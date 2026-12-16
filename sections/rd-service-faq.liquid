@@ -1,0 +1,57 @@
+<section class="sec" id="faq">
+  <div class="wrap">
+    <h2>{{ section.settings.heading | escape }}</h2>
+    <div class="faq">
+      {%- for block in section.blocks -%}
+        <details {{ block.shopify_attributes }}>
+          <summary>
+            <h3>{{ block.settings.question | escape }}</h3>
+            {% render 'rd-icon', name: 'chevron', class: 'ch' %}
+          </summary>
+          <p class="mut">{{ block.settings.answer | escape }}</p>
+        </details>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.rd_service_faq.name",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Titular de sección",
+      "default": "Preguntas frecuentes"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "Pregunta",
+      "limit": 10,
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Pregunta",
+          "default": "¿Cuánto cuesta?"
+        },
+        {
+          "type": "textarea",
+          "id": "answer",
+          "label": "Respuesta",
+          "default": "[AÑADE RANGO DE PRECIO]."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.rd_service_faq.name"
+    }
+  ]
+}
+{% endschema %}

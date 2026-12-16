@@ -1,0 +1,12 @@
+extends: theme-check:all
+ignore:
+  - node_modules/**
+
+# GSAP 3.13 + ScrollTrigger + Lenis self-hosted en assets/ (cero CDN en produccion,
+# mismo patron que cucuyo para cumplir licencia comercial y evitar waterfall).
+AssetSizeJavaScript:
+  threshold_in_bytes: 100000
+
+# base.css consolidado como hoja principal del sistema visual (Shopify lo minifica al servir).
+AssetSizeCSS:
+  threshold_in_bytes: 130000

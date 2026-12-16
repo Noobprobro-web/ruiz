@@ -1,0 +1,93 @@
+{
+  "sections": {
+    "hero": {
+      "type": "rd-service-hero",
+      "blocks": {
+        "l1": { "type": "layer", "settings": { "icon": "apps", "label": "Estrategia de contenido según tu marca", "detail": "Estrategia de contenido según tu marca y tu público." } },
+        "l2": { "type": "layer", "settings": { "icon": "catalog", "label": "Calendario de publicaciones", "detail": "Calendario de publicaciones." } },
+        "l3": { "type": "layer", "settings": { "icon": "theme", "label": "Diseño y edición de las piezas", "detail": "Diseño y edición de las piezas." } },
+        "l4": { "type": "layer", "settings": { "icon": "checkout", "label": "Publicación y seguimiento", "detail": "Publicación y seguimiento de la comunidad." } },
+        "l5": { "type": "layer", "settings": { "icon": "speed", "label": "Reporte de resultados", "detail": "Reporte de resultados. [CONFIRMA LA FRECUENCIA]" } }
+      },
+      "block_order": ["l1", "l2", "l3", "l4", "l5"],
+      "settings": {
+        "breadcrumb_label": "Gestión de redes sociales",
+        "service_name": "Gestión de redes sociales",
+        "heading": "Gestión de redes sociales para que tu marca se vea y se recuerde",
+        "intro": "Nos encargamos de tus redes con estrategia, contenido y constancia, para que tú te dediques a tu negocio.",
+        "primary_label": "Pedir mi cotización",
+        "secondary_label": "Ver proyectos",
+        "secondary_url": "/#proyectos",
+        "diagram_title": "Plano de redes · Contenido"
+      }
+    },
+    "includes": {
+      "type": "rd-service-includes",
+      "blocks": {
+        "i1": { "type": "item", "settings": { "text": "Estrategia de contenido según tu marca y tu público." } },
+        "i2": { "type": "item", "settings": { "text": "Calendario de publicaciones." } },
+        "i3": { "type": "item", "settings": { "text": "Diseño y edición de las piezas." } },
+        "i4": { "type": "item", "settings": { "text": "Publicación y seguimiento de la comunidad." } },
+        "i5": { "type": "item", "settings": { "text": "Reporte de resultados. [CONFIRMA LA FRECUENCIA]" } }
+      },
+      "block_order": ["i1", "i2", "i3", "i4", "i5"],
+      "settings": {
+        "heading": "¿Qué incluye la gestión de redes sociales?"
+      }
+    },
+    "audience": {
+      "type": "rd-service-audience",
+      "settings": {
+        "heading": "¿Para quién es?",
+        "statement": "Para marcas que quieren presencia constante en redes sin llevarla ellas mismas."
+      }
+    },
+    "steps": {
+      "type": "rd-service-steps",
+      "blocks": {
+        "s1": { "type": "step", "settings": { "text": "Nos cuentas tu marca y en qué redes quieres estar." } },
+        "s2": { "type": "step", "settings": { "text": "Recibes una propuesta con alcance claro y link de pago." } },
+        "s3": { "type": "step", "settings": { "text": "Planificamos, publicamos y te mostramos resultados." } }
+      },
+      "block_order": ["s1", "s2", "s3"],
+      "settings": {
+        "heading": "¿Cómo trabajamos?"
+      }
+    },
+    "faq": {
+      "type": "rd-service-faq",
+      "blocks": {
+        "q1": { "type": "question", "settings": { "question": "¿Qué redes gestionan?", "answer": "[CONFIRMA LAS REDES QUE OFRECES]." } },
+        "q2": { "type": "question", "settings": { "question": "¿Cuánto cuesta?", "answer": "[AÑADE RANGO DE PRECIO]. Depende de las redes y de la frecuencia de publicación." } }
+      },
+      "block_order": ["q1", "q2"],
+      "settings": {
+        "heading": "Preguntas frecuentes"
+      }
+    },
+    "quote": {
+      "type": "rd-quote-band",
+      "settings": {
+        "heading": "¿Quieres delegar tus redes sociales?",
+        "subtitle": "Nos cuentas tu marca y en qué redes quieres estar. Recibes una propuesta con alcance claro y link de pago.",
+        "cta_label": "Pedir mi cotización"
+      }
+    },
+    "links": {
+      "type": "rd-service-links",
+      "blocks": {
+        "k1": { "type": "service_link", "settings": { "title": "Creación de páginas web", "url": "/pages/creacion-de-paginas-web" } },
+        "k2": { "type": "service_link", "settings": { "title": "Desarrollo Shopify", "url": "/pages/desarrollo-shopify" } },
+        "k3": { "type": "service_link", "settings": { "title": "Temas Shopify a medida", "url": "/pages/temas-shopify" } },
+        "k4": { "type": "service_link", "settings": { "title": "Ecommerce", "url": "/pages/ecommerce" } },
+        "k5": { "type": "service_link", "settings": { "title": "CRO (optimización de conversión)", "url": "/pages/cro-optimizacion-de-conversion" } },
+        "k6": { "type": "service_link", "settings": { "title": "Mantenimiento web", "url": "/pages/mantenimiento-web" } }
+      },
+      "block_order": ["k1", "k2", "k3", "k4", "k5", "k6"],
+      "settings": {
+        "heading": "Otros servicios"
+      }
+    }
+  },
+  "order": ["hero", "includes", "audience", "steps", "faq", "quote", "links"]
+}

@@ -1,0 +1,227 @@
+<section class="sec" id="como-trabajamos">
+  <div class="wrap">
+    <h2 class="srv-steps-h2">{{ section.settings.heading | escape }}</h2>
+    <div class="srv-rail-wrap">
+      <div class="srv-rail-track" aria-hidden="true">
+        <span class="srv-rail-fill"></span>
+      </div>
+      <ol class="srv-cols">
+        {%- for block in section.blocks -%}
+          <li
+            class="srv-st2{% if forloop.first %} is-active is-done{% endif %}"
+            data-step="{{ forloop.index }}"
+            {{ block.shopify_attributes }}
+          >
+            <button type="button" class="srv-st2-btn" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">
+              <span class="srv-st2-head">
+                <span class="srv-st2-dot" aria-hidden="true"></span>
+                <span class="srv-st2-n tnum">{{ forloop.index }}</span>
+              </span>
+              <span class="srv-st2-txt">{{ block.settings.text | escape }}</span>
+            </button>
+          </li>
+        {%- endfor -%}
+      </ol>
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+.srv-steps-h2 {
+  margin-bottom: 48px;
+}
+
+.srv-rail-wrap {
+  position: relative;
+}
+
+.srv-rail-track {
+  position: relative;
+  height: 2px;
+  background: var(--line);
+  margin: 0 0 28px;
+}
+
+.srv-rail-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--acc);
+  transform-origin: 0 50%;
+  transform: scaleX(.3333);
+  transition: transform .35s var(--out);
+}
+
+.srv-cols {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+.srv-st2 {
+  position: relative;
+}
+
+.srv-st2-btn {
+  width: 100%;
+  min-height: 44px;
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.srv-st2-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.srv-st2-dot {
+  position: absolute;
+  top: -34px;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 1.5px solid var(--bd2);
+  transition: border-color .25s var(--out), background-color .25s var(--out);
+}
+
+.srv-st2.is-done .srv-st2-dot,
+.srv-st2.is-active .srv-st2-dot {
+  background: var(--acc);
+  border-color: var(--acc);
+}
+
+.srv-st2-n {
+  font-family: var(--hd);
+  font-weight: 700;
+  font-size: 36px;
+  line-height: 1;
+  color: var(--mut);
+  transition: color .25s var(--out);
+}
+
+.srv-st2.is-active .srv-st2-n,
+.srv-st2.is-done .srv-st2-n {
+  color: var(--acc);
+}
+
+.srv-st2-txt {
+  font-size: 18px;
+  line-height: 1.45;
+  color: var(--fg);
+}
+
+@media (max-width: 820px) {
+  .srv-rail-track {
+    display: none;
+  }
+  .srv-cols {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding-left: 24px;
+    border-left: 2px solid var(--line);
+  }
+  .srv-st2-btn {
+    padding: 0 0 28px;
+  }
+  .srv-st2:last-child .srv-st2-btn {
+    padding-bottom: 0;
+  }
+  .srv-st2-dot {
+    top: 10px;
+    left: -30px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .srv-rail-fill {
+    transition-property: opacity;
+  }
+}
+{% endstylesheet %}
+
+{% javascript %}
+(() => {
+  function initSrvSteps(wrap) {
+    if (!wrap || wrap.dataset.rdSrvStepsReady === '1') return;
+    wrap.dataset.rdSrvStepsReady = '1';
+
+    const items = [...wrap.querySelectorAll('.srv-st2')];
+    const fill = wrap.querySelector('.srv-rail-fill');
+    if (!items.length) return;
+
+    const setStep = (n) => {
+      if (fill) fill.style.transform = `scaleX(${n / items.length})`;
+      items.forEach((li) => {
+        const s = Number(li.dataset.step);
+        const btn = li.querySelector('.srv-st2-btn');
+        li.classList.toggle('is-active', s === n);
+        li.classList.toggle('is-done', s <= n);
+        if (btn) btn.setAttribute('aria-pressed', String(s === n));
+      });
+    };
+
+    items.forEach((li) => {
+      const n = Number(li.dataset.step);
+      const btn = li.querySelector('.srv-st2-btn');
+      if (!btn) return;
+      btn.addEventListener('mouseenter', () => setStep(n));
+      btn.addEventListener('focus', () => setStep(n));
+      btn.addEventListener('click', () => setStep(n));
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.srv-rail-wrap').forEach(initSrvSteps);
+  });
+  document.addEventListener('shopify:section:load', (e) => {
+    e.target.querySelectorAll('.srv-rail-wrap').forEach(initSrvSteps);
+  });
+})();
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "t:sections.rd_service_steps.name",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Titular de sección",
+      "default": "¿Cómo trabajamos?"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Paso",
+      "limit": 5,
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Descripción del paso",
+          "default": "Nos cuentas qué vendes y a quién."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.rd_service_steps.name"
+    }
+  ]
+}
+{% endschema %}

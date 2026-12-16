@@ -1,0 +1,59 @@
+{% doc %}
+  Renders technical SVG architectural schematics for project cards without uploaded photography.
+  @param {string} category - Project category (Shopify, WordPress, Mantenimiento)
+  @param {number} [variant] - Optional numeric variant index to vary schematics across adjacent cards
+  @example
+  {% render 'rd-project-art', category: block.settings.category, variant: forloop.index %}
+{% enddoc %}
+{%- liquid
+  assign cat_handle = category | default: 'Shopify' | downcase
+  assign idx_mod = variant | default: 1 | modulo: 2
+-%}
+<div class="pj-art" aria-hidden="true">
+  {%- if cat_handle contains 'wordpress' -%}
+    {%- if idx_mod == 0 -%}
+      <svg viewBox="0 0 240 120" fill="none">
+        <rect x="14" y="16" width="132" height="88" rx="8" stroke="currentColor" stroke-opacity=".35"/>
+        <line x1="28" y1="38" x2="114" y2="38" stroke="var(--art-acc)" stroke-width="1.8"/>
+        <line x1="28" y1="54" x2="128" y2="54" stroke="currentColor" stroke-opacity=".3"/>
+        <line x1="28" y1="68" x2="96" y2="68" stroke="currentColor" stroke-opacity=".22"/>
+        <rect x="158" y="16" width="68" height="40" rx="6" stroke="var(--art-acc)" stroke-opacity=".85"/>
+        <rect x="158" y="64" width="68" height="40" rx="6" stroke="currentColor" stroke-opacity=".32"/>
+      </svg>
+    {%- else -%}
+      <svg viewBox="0 0 240 120" fill="none">
+        <rect x="18" y="20" width="204" height="20" rx="5" stroke="var(--art-acc)" stroke-opacity=".85"/>
+        <rect x="18" y="50" width="96" height="50" rx="6" stroke="currentColor" stroke-opacity=".38"/>
+        <rect x="126" y="50" width="96" height="50" rx="6" stroke="currentColor" stroke-opacity=".38"/>
+        <circle cx="34" cy="30" r="3" fill="var(--art-acc)"/>
+      </svg>
+    {%- endif -%}
+  {%- elsif cat_handle contains 'mantenimiento' -%}
+    <svg viewBox="0 0 240 120" fill="none">
+      <circle cx="48" cy="60" r="16" stroke="var(--art-acc)" stroke-width="1.6"/>
+      <circle cx="120" cy="34" r="13" stroke="currentColor" stroke-opacity=".42"/>
+      <circle cx="120" cy="86" r="13" stroke="currentColor" stroke-opacity=".42"/>
+      <circle cx="194" cy="60" r="16" stroke="var(--art-acc)" stroke-width="1.6"/>
+      <path d="M64 54L107 38M64 66L107 82M133 38L178 54M133 82L178 66" stroke="currentColor" stroke-opacity=".36"/>
+    </svg>
+  {%- else -%}
+    {%- if idx_mod == 0 -%}
+      <svg viewBox="0 0 240 120" fill="none">
+        <rect x="16" y="16" width="60" height="88" rx="8" stroke="currentColor" stroke-opacity=".34"/>
+        <rect x="90" y="16" width="60" height="88" rx="8" stroke="var(--art-acc)" stroke-opacity=".9"/>
+        <rect x="164" y="16" width="60" height="88" rx="8" stroke="currentColor" stroke-opacity=".34"/>
+        <circle cx="120" cy="48" r="11" stroke="var(--art-acc)"/>
+        <line x1="102" y1="76" x2="138" y2="76" stroke="currentColor" stroke-opacity=".48"/>
+      </svg>
+    {%- else -%}
+      <svg viewBox="0 0 240 120" fill="none">
+        <rect x="10" y="12" width="220" height="96" rx="10" stroke="currentColor" stroke-opacity=".35"/>
+        <line x1="10" y1="34" x2="230" y2="34" stroke="currentColor" stroke-opacity=".28"/>
+        <rect x="24" y="46" width="88" height="48" rx="6" stroke="var(--art-acc)" stroke-opacity=".9"/>
+        <rect x="124" y="46" width="92" height="14" rx="4" stroke="currentColor" stroke-opacity=".4"/>
+        <rect x="124" y="68" width="68" height="10" rx="4" stroke="currentColor" stroke-opacity=".26"/>
+        <rect x="124" y="84" width="46" height="10" rx="5" fill="var(--art-acc)" fill-opacity=".85"/>
+      </svg>
+    {%- endif -%}
+  {%- endif -%}
+</div>

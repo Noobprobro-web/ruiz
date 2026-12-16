@@ -1,0 +1,44 @@
+<footer class="foot">
+  <div class="wrap">
+    <h2>{{ section.settings.heading | default: 'Construyamos algo que valga la pena.' | escape }}</h2>
+    <a class="btn p" href="{{ section.settings.cta_url | default: '#cotizar' }}">
+      {{- section.settings.cta_label | default: 'Pedir mi cotización' | escape -}}
+    </a>
+    <div class="fl">
+      <span>{{ section.settings.brand_name | default: shop.name | escape }} · {{ settings.agency_location | default: 'Mérida, Venezuela' | escape }}</span>
+      <span>{{ settings.agency_email | default: '[CORREO]' | escape }} · {{ settings.agency_social | default: '[REDES]' | escape }}</span>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "t:sections.footer.name",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Titular de cierre",
+      "default": "Construyamos algo que valga la pena."
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Texto del botón",
+      "default": "Pedir mi cotización"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "Enlace del botón"
+    },
+    {
+      "type": "text",
+      "id": "brand_name",
+      "label": "Nombre de marca",
+      "default": "Ruiz Digital"
+    }
+  ]
+}
+{% endschema %}

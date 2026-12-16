@@ -1,0 +1,18 @@
+{
+  "name": "Footer",
+  "type": "footer",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "settings": {
+        "heading": "Construyamos algo que valga la pena.",
+        "cta_label": "Pedir mi cotización",
+        "cta_url": "#cotizar",
+        "brand_name": "Ruiz Digital"
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "settings_schema": {
+    "colors": {
+      "name": "Colores",
+      "settings": {
+        "color_background": { "label": "Fondo principal" },
+        "color_surface": { "label": "Superficies y tarjetas" },
+        "color_foreground": { "label": "Texto principal" },
+        "color_muted": { "label": "Texto secundario" },
+        "color_border": { "label": "Líneas y bordes" },
+        "color_accent": { "label": "Acento principal" },
+        "color_on_accent": { "label": "Texto sobre acento" },
+        "color_error": { "label": "Color de error" }
+      }
+    },
+    "typography": {
+      "name": "Tipografía",
+      "settings": {
+        "syne_note": {
+          "content": "Los titulares cargan Syne auto-hospedada desde assets/Syne-VariableFont_wght.ttf. El cuerpo utiliza la fuente seleccionada abajo."
+        },
+        "body_font": { "label": "Tipografía de cuerpo" },
+        "heading_scale": { "label": "Escala de titulares" },
+        "body_scale": { "label": "Escala de cuerpo" }
+      }
+    },
+    "layout": {
+      "name": "Retícula y espacios",
+      "settings": {
+        "page_width": { "label": "Ancho máximo de página" },
+        "page_padding": { "label": "Margen lateral en escritorio" }
+      }
+    },
+    "motion": {
+      "name": "Movimiento y transiciones",
+      "settings": {
+        "enable_scroll_animations": { "label": "Activar animaciones de entrada y scroll" },
+        "enable_smooth_scroll": { "label": "Activar scroll suave (Lenis)" },
+        "enable_view_transitions": { "label": "Activar transiciones nativas entre páginas" }
+      }
+    },
+    "brand": {
+      "name": "Marca y carrito",
+      "settings": {
+        "favicon": { "label": "Favicon personalizado" },
+        "agency_location": { "label": "Ubicación en pie de página" },
+        "agency_email": { "label": "Correo o marcador de contacto" },
+        "agency_social": { "label": "Redes sociales o marcador" },
+        "cart_type": {
+          "label": "Tipo de carrito",
+          "options": {
+            "drawer": "Panel lateral (Drawer)",
+            "page": "Página completa"
+          }
+        }
+      }
+    }
+  },
+  "sections": {
+    "header": { "name": "Encabezado Ruiz Digital" },
+    "footer": { "name": "Pie de página" },
+    "rd_hero": { "name": "Hero principal" },
+    "rd_services": { "name": "Servicios (índice)" },
+    "rd_projects": { "name": "Proyectos" },
+    "rd_plans": { "name": "Planes mensuales" },
+    "rd_steps": { "name": "Cómo trabajamos" },
+    "rd_faq": { "name": "Preguntas frecuentes" },
+    "rd_quote_band": { "name": "Banda de cotización" },
+    "rd_plan_product": { "name": "Ficha de plan" },
+    "rd_service_hero": { "name": "Servicio: Hero y plano" },
+    "rd_service_includes": { "name": "Servicio: Qué incluye" },
+    "rd_service_audience": { "name": "Servicio: Para quién es" },
+    "rd_service_steps": { "name": "Servicio: Pasos" },
+    "rd_service_faq": { "name": "Servicio: Preguntas" },
+    "rd_service_links": { "name": "Servicio: Otros" },
+    "main_cart": { "name": "Carrito principal" },
+    "main_page": { "name": "Página estándar" },
+    "main_404": { "name": "Página 404" },
+    "main_collection": { "name": "Colección" },
+    "main_list_collections": { "name": "Colecciones" },
+    "main_search": { "name": "Búsqueda" },
+    "main_password": { "name": "Contraseña" }
+  }
+}

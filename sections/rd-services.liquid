@@ -1,0 +1,287 @@
+<section class="sec sv" id="servicios">
+  <div class="wrap">
+    <h2>{{ section.settings.heading | escape }}</h2>
+    <div class="sv-list">
+      {%- for block in section.blocks -%}
+        {%- assign has_sub = false -%}
+        {%- if block.settings.sub_label_1 != blank or block.settings.sub_label_2 != blank or block.settings.sub_label_3 != blank -%}
+          {%- assign has_sub = true -%}
+        {%- endif -%}
+        <div class="it{% if has_sub %} it-has-sub{% endif %}" {{ block.shopify_attributes }}>
+          <a class="it-row" href="{{ block.settings.url | default: '#cotizar' }}">
+            <h3>{{ block.settings.title | escape }}</h3>
+            <p class="mut">{{ block.settings.description | escape }}</p>
+            {% render 'rd-icon', name: 'arrow-right', class: 'sv-ar' %}
+          </a>
+          {%- if has_sub -%}
+            <div class="it-sub-grid">
+              <div class="it-sub">
+                {%- if block.settings.sub_label_1 != blank -%}
+                  <a href="{{ block.settings.sub_url_1 | default: '/pages/desarrollo-shopify' }}">{{ block.settings.sub_label_1 | escape }}</a>
+                {%- endif -%}
+                {%- if block.settings.sub_label_2 != blank -%}
+                  <a href="{{ block.settings.sub_url_2 | default: '/pages/temas-shopify' }}">{{ block.settings.sub_label_2 | escape }}</a>
+                {%- endif -%}
+                {%- if block.settings.sub_label_3 != blank -%}
+                  <a href="{{ block.settings.sub_url_3 | default: '/pages/ecommerce' }}">{{ block.settings.sub_label_3 | escape }}</a>
+                {%- endif -%}
+              </div>
+            </div>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+.sv h2 {
+  max-width: 720px;
+  margin: 0 auto 48px;
+  text-align: center;
+}
+
+.sv-list {
+  border-bottom: 1px solid var(--line);
+}
+
+.it {
+  border-top: 1px solid var(--line);
+  transition: border-color .3s var(--out);
+}
+
+.it-row {
+  display: grid;
+  grid-template-columns: 1.25fr .75fr auto;
+  gap: 24px;
+  align-items: baseline;
+  padding: 30px 0;
+}
+
+.it-row > * {
+  min-width: 0;
+}
+
+.it-has-sub .it-row {
+  padding-bottom: 14px;
+}
+
+.it h3 {
+  font-size: calc(clamp(28px, 4.4vw, 56px) * var(--hd-scale, 1));
+  line-height: 1.05;
+  letter-spacing: -.02em;
+  transition: color .3s var(--out);
+}
+
+.it p {
+  max-width: 32ch;
+}
+
+.sv-ar {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  color: var(--mut);
+  align-self: center;
+  transition: transform .3s var(--out), color .3s var(--out);
+}
+
+.it:hover {
+  border-top-color: var(--acc);
+}
+
+.it-row:hover h3,
+.it-row:focus-visible h3 {
+  color: var(--acc);
+}
+
+.it-row:hover .sv-ar,
+.it-row:focus-visible .sv-ar {
+  transform: translateX(6px);
+  color: var(--acc);
+}
+
+.it-sub-grid {
+  display: grid;
+  grid-template-columns: 1.25fr .75fr 22px;
+  gap: 24px;
+  padding-bottom: 26px;
+}
+
+.it-sub {
+  grid-column: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  align-items: center;
+}
+
+.it-sub a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  font-size: 14.5px;
+  color: var(--fg);
+  text-decoration: underline;
+  text-decoration-color: var(--bd2);
+  text-underline-offset: .3em;
+  transition: color .2s var(--out), text-decoration-color .2s var(--out);
+}
+
+.it-sub a:hover,
+.it-sub a:focus-visible {
+  color: var(--acc);
+  text-decoration-color: var(--acc);
+}
+
+@media (max-width: 899px) {
+  .it-row {
+    grid-template-columns: 1fr auto;
+    gap: 10px 16px;
+    padding: 24px 0;
+  }
+  .it-row p {
+    grid-column: 1;
+  }
+  .it-row .sv-ar {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    align-self: center;
+  }
+  .it-sub-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding-bottom: 20px;
+  }
+  .it-sub {
+    grid-column: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .it-row:hover .sv-ar,
+  .it-row:focus-visible .sv-ar {
+    transform: none;
+  }
+  .sv-ar {
+    transition-property: color, opacity;
+    transition-duration: .2s;
+  }
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:sections.rd_services.name",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Titular de sección",
+      "default": "¿Qué servicios ofrece Ruiz Digital?"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "service",
+      "name": "Servicio",
+      "limit": 8,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Título",
+          "default": "Crear webs y tiendas"
+        },
+        {
+          "type": "text",
+          "id": "description",
+          "label": "Descripción corta",
+          "default": "Desarrollo web, temas Shopify a medida y ecommerce."
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Página de servicio principal"
+        },
+        {
+          "type": "text",
+          "id": "sub_label_1",
+          "label": "Subenlace 1 (opcional)"
+        },
+        {
+          "type": "url",
+          "id": "sub_url_1",
+          "label": "URL subenlace 1"
+        },
+        {
+          "type": "text",
+          "id": "sub_label_2",
+          "label": "Subenlace 2 (opcional)"
+        },
+        {
+          "type": "url",
+          "id": "sub_url_2",
+          "label": "URL subenlace 2"
+        },
+        {
+          "type": "text",
+          "id": "sub_label_3",
+          "label": "Subenlace 3 (opcional)"
+        },
+        {
+          "type": "url",
+          "id": "sub_url_3",
+          "label": "URL subenlace 3"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.rd_services.name",
+      "blocks": [
+        {
+          "type": "service",
+          "settings": {
+            "title": "Crear webs y tiendas",
+            "description": "Desarrollo web, temas Shopify a medida y ecommerce.",
+            "url": "/pages/creacion-de-paginas-web",
+            "sub_label_1": "Desarrollo Shopify",
+            "sub_url_1": "/pages/desarrollo-shopify",
+            "sub_label_2": "Temas Shopify a medida",
+            "sub_url_2": "/pages/temas-shopify",
+            "sub_label_3": "Ecommerce",
+            "sub_url_3": "/pages/ecommerce"
+          }
+        },
+        {
+          "type": "service",
+          "settings": {
+            "title": "Convertir más visitas",
+            "description": "CRO: analizamos tu web y mejoramos lo que frena tus ventas.",
+            "url": "/pages/cro-optimizacion-de-conversion"
+          }
+        },
+        {
+          "type": "service",
+          "settings": {
+            "title": "Mantener tu web al día",
+            "description": "Seguridad, actualizaciones, backups y cambios cada mes.",
+            "url": "/pages/mantenimiento-web"
+          }
+        },
+        {
+          "type": "service",
+          "settings": {
+            "title": "Crecer en redes",
+            "description": "Gestión de redes sociales para que tu marca se vea y se recuerde.",
+            "url": "/pages/gestion-de-redes-sociales"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

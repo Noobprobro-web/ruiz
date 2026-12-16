@@ -1,0 +1,24 @@
+{
+  "current": {
+    "color_background": "#0E0E10",
+    "color_surface": "#17171A",
+    "color_foreground": "#F2F2EE",
+    "color_muted": "#B9B9B2",
+    "color_border": "#2E2E32",
+    "color_accent": "#C6F432",
+    "color_on_accent": "#0E0E10",
+    "color_error": "#FF7B72",
+    "body_font": "inter_n4",
+    "heading_scale": 100,
+    "body_scale": 100,
+    "page_width": 1200,
+    "page_padding": 48,
+    "enable_scroll_animations": true,
+    "enable_smooth_scroll": true,
+    "enable_view_transitions": true,
+    "agency_location": "Mérida, Venezuela",
+    "agency_email": "[CORREO]",
+    "agency_social": "[REDES]",
+    "cart_type": "drawer"
+  }
+}

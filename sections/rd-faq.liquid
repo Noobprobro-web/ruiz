@@ -1,0 +1,108 @@
+<section class="sec" id="faq">
+  <div class="wrap">
+    <h2>{{ section.settings.heading | escape }}</h2>
+    <div class="faq">
+      {%- for block in section.blocks -%}
+        <details {{ block.shopify_attributes }}>
+          <summary>
+            <h3>{{ block.settings.question | escape }}</h3>
+            {% render 'rd-icon', name: 'chevron', class: 'ch' %}
+          </summary>
+          <p class="mut">{{ block.settings.answer | escape }}</p>
+        </details>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.rd_faq.name",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Titular de sección",
+      "default": "Preguntas frecuentes"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "Pregunta",
+      "limit": 12,
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Pregunta",
+          "default": "¿Cómo pago el mantenimiento?"
+        },
+        {
+          "type": "textarea",
+          "id": "answer",
+          "label": "Respuesta",
+          "default": "Con PayPal, en dólares (USD), cada mes."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.rd_faq.name",
+      "blocks": [
+        {
+          "type": "question",
+          "settings": {
+            "question": "¿Qué servicios ofrece Ruiz Digital?",
+            "answer": "Creación de webs y temas Shopify, ecommerce, CRO, mantenimiento web y gestión de redes sociales."
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "¿Hacen webs y tiendas desde cero?",
+            "answer": "Sí. Desarrollamos webs en WordPress y tiendas en Shopify, con temas a medida."
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "¿Cómo pago el mantenimiento?",
+            "answer": "Con PayPal, en dólares (USD), cada mes."
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "¿Qué pasa si me quedo sin horas?",
+            "answer": "Compras una bolsa de horas extra solo cuando la necesites."
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "¿Una web o app nueva está incluida en el plan mensual?",
+            "answer": "No. Los proyectos nuevos se cotizan aparte, con propuesta y link de pago."
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "¿Puedo cancelar cuando quiera?",
+            "answer": "[CONFIRMA TU POLÍTICA DE CANCELACIÓN]"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "¿Trabajan con agencias?",
+            "answer": "Sí. El plan Agencia es white-label y cubre varios sitios."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

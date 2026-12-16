@@ -1,0 +1,39 @@
+<section class="sec main-404">
+  <div class="wrap">
+    <p class="acc tnum nf-code">{{ 'not_found.code' | t }}</p>
+    <h1>{{ 'not_found.title' | t }}</h1>
+    <p class="mut nf-desc">{{ 'not_found.description' | t }}</p>
+    <a class="btn p" href="{{ routes.root_url }}">{{ 'not_found.cta' | t }}</a>
+  </div>
+</section>
+
+{% stylesheet %}
+.main-404 {
+  padding-top: 150px;
+}
+
+.nf-code {
+  font-family: var(--hd);
+  font-weight: 700;
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+
+.main-404 h1 {
+  font-size: clamp(34px, 5vw, 62px);
+  margin-bottom: 18px;
+}
+
+.nf-desc {
+  max-width: 44ch;
+  margin-bottom: 32px;
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:sections.main_404.name",
+  "tag": "div",
+  "settings": []
+}
+{% endschema %}

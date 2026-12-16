@@ -1,0 +1,200 @@
+<section class="sec main-cart" id="cart-{{ section.id }}">
+  <div class="wrap">
+    <h1>{{ 'cart.title' | t }}</h1>
+
+    {%- if cart.empty? -%}
+      <div class="cart-page-empty">
+        <p class="mut">{{ 'cart.empty' | t }}</p>
+        <a class="btn p" href="{{ routes.root_url }}#planes">{{ 'cart.continue' | t }}</a>
+      </div>
+    {%- else -%}
+      <form action="{{ routes.cart_url }}" method="post" class="cart-page-form" id="main-cart-form">
+        <div class="cart-page-grid">
+          <div class="cart-page-items">
+            {%- for line_item in cart.items -%}
+              <article class="cart-page-row" data-line="{{ forloop.index }}">
+                <div>
+                  <a class="cart-item-title" href="{{ line_item.url }}">{{ line_item.product.title | escape }}</a>
+                  {%- unless line_item.product.has_only_default_variant -%}
+                    <p class="mut cart-item-var">{{ line_item.variant.title | escape }}</p>
+                  {%- endunless -%}
+                  {%- if line_item.selling_plan_allocation -%}
+                    <p class="acc cart-item-plan">{{ line_item.selling_plan_allocation.selling_plan.name | escape }}</p>
+                  {%- endif -%}
+                </div>
+
+                {%- if line_item.variant.selling_plan_allocations.size > 0 -%}
+                  <div class="cart-plan-switch">
+                    <label for="page-sp-{{ forloop.index }}">{{ 'cart.plan_label' | t }}</label>
+                    <select
+                      id="page-sp-{{ forloop.index }}"
+                      class="cart-sp-select"
+                      data-page-selling-plan
+                      data-line="{{ forloop.index }}"
+                      data-quantity="{{ line_item.quantity }}"
+                    >
+                      {%- unless line_item.variant.requires_selling_plan -%}
+                        <option value="" {% unless line_item.selling_plan_allocation %}selected{% endunless %}>
+                          {{ 'cart.one_time' | t }}
+                        </option>
+                      {%- endunless -%}
+                      {%- for allocation in line_item.variant.selling_plan_allocations -%}
+                        <option
+                          value="{{ allocation.selling_plan.id }}"
+                          {% if line_item.selling_plan_allocation.selling_plan.id == allocation.selling_plan.id %}selected{% endif %}
+                        >
+                          {{ allocation.selling_plan.name | escape }}
+                        </option>
+                      {%- endfor -%}
+                    </select>
+                  </div>
+                {%- endif -%}
+
+                <div class="cart-page-qty">
+                  <label class="sr-only" for="updates_{{ line_item.key }}">{{ 'cart.quantity' | t }}</label>
+                  <input
+                    id="updates_{{ line_item.key }}"
+                    class="cart-qty-input tnum"
+                    type="number"
+                    name="updates[]"
+                    value="{{ line_item.quantity }}"
+                    min="0"
+                  >
+                </div>
+
+                <div class="cart-page-line-price tnum">
+                  {{ line_item.final_line_price | money }}
+                </div>
+              </article>
+            {%- endfor -%}
+          </div>
+
+          <aside class="cart-page-summary">
+            <div class="cart-sub">
+              <span>{{ 'cart.subtotal' | t }}</span>
+              <strong class="tnum">{{ cart.total_price | money }}</strong>
+            </div>
+            <p class="mut cart-note">{{ 'cart.taxes_note' | t }}</p>
+            <div class="cart-page-actions">
+              <button type="submit" name="update" class="btn">Actualizar</button>
+              <button type="submit" name="checkout" class="btn p">{{ 'cart.checkout' | t }}</button>
+            </div>
+          </aside>
+        </div>
+      </form>
+    {%- endif -%}
+  </div>
+</section>
+
+{% stylesheet %}
+.main-cart {
+  padding-top: 132px;
+}
+
+.main-cart h1 {
+  font-size: clamp(32px, 4.5vw, 54px);
+  margin-bottom: 32px;
+}
+
+.cart-page-empty {
+  display: grid;
+  gap: 20px;
+  justify-items: start;
+  padding: 24px 0;
+}
+
+.cart-page-grid {
+  display: grid;
+  grid-template-columns: 1.3fr .7fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.cart-page-items {
+  border-top: 1px solid var(--line);
+}
+
+.cart-page-row {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr auto auto;
+  gap: 20px;
+  align-items: center;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.cart-qty-input {
+  width: 72px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--bd2);
+  background: var(--card);
+  color: var(--fg);
+  text-align: center;
+}
+
+.cart-page-line-price {
+  font-family: var(--hd);
+  font-weight: 700;
+  font-size: 20px;
+  white-space: nowrap;
+}
+
+.cart-page-summary {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 24px;
+  display: grid;
+  gap: 16px;
+}
+
+.cart-page-actions {
+  display: grid;
+  gap: 10px;
+}
+
+.cart-page-actions .btn {
+  width: 100%;
+}
+
+@media (max-width: 899px) {
+  .cart-page-grid {
+    grid-template-columns: 1fr;
+  }
+  .cart-page-row {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+{% endstylesheet %}
+
+{% javascript %}
+(() => {
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('[data-page-selling-plan]').forEach((sel) => {
+      sel.addEventListener('change', async () => {
+        const res = await fetch(window.RuizRoutes.cartChange + '.js', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            line: Number(sel.dataset.line),
+            quantity: Number(sel.dataset.quantity),
+            selling_plan: sel.value || null
+          })
+        });
+        if (res.ok) window.location.reload();
+      });
+    });
+  });
+})();
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "t:sections.main_cart.name",
+  "tag": "div",
+  "settings": []
+}
+{% endschema %}

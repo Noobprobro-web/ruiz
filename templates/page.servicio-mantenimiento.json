@@ -1,0 +1,100 @@
+{
+  "sections": {
+    "hero": {
+      "type": "rd-service-hero",
+      "blocks": {
+        "l1": { "type": "layer", "settings": { "icon": "shield", "label": "Seguridad y monitoreo", "detail": "Seguridad y monitoreo: vigilamos tu sitio para que no se caiga." } },
+        "l2": { "type": "layer", "settings": { "icon": "apps", "label": "Actualizaciones y backups", "detail": "Actualizaciones y backups: tema, plugins y apps al día, con respaldo." } },
+        "l3": { "type": "layer", "settings": { "icon": "speed", "label": "Velocidad y SEO técnico", "detail": "Velocidad y SEO técnico: tu web carga rápido y se mantiene sana para Google." } },
+        "l4": { "type": "layer", "settings": { "icon": "theme", "label": "Cambios y mejoras", "detail": "Cambios y mejoras: pides lo que necesitas y se descuenta de tus horas." } }
+      },
+      "block_order": ["l1", "l2", "l3", "l4"],
+      "settings": {
+        "breadcrumb_label": "Mantenimiento web",
+        "service_name": "Mantenimiento web",
+        "heading": "Mantenimiento web mensual para tu Shopify o WordPress",
+        "intro": "Actualizaciones, seguridad y cambios por un pago fijo al mes. Tu web al día, sin dolores de cabeza.",
+        "primary_label": "Pedir mi cotización",
+        "secondary_label": "Ver planes",
+        "secondary_url": "/#planes",
+        "diagram_title": "Plano de mantenimiento · Mensual"
+      }
+    },
+    "includes": {
+      "type": "rd-service-includes",
+      "blocks": {
+        "i1": { "type": "item", "settings": { "text": "Seguridad y monitoreo: vigilamos tu sitio para que no se caiga." } },
+        "i2": { "type": "item", "settings": { "text": "Actualizaciones y backups: tema, plugins y apps al día, con respaldo." } },
+        "i3": { "type": "item", "settings": { "text": "Velocidad y SEO técnico: tu web carga rápido y se mantiene sana para Google." } },
+        "i4": { "type": "item", "settings": { "text": "Cambios y mejoras: pides lo que necesitas y se descuenta de tus horas." } }
+      },
+      "block_order": ["i1", "i2", "i3", "i4"],
+      "settings": {
+        "heading": "¿Qué incluye el mantenimiento de tu web?"
+      }
+    },
+    "plans": {
+      "type": "rd-plans",
+      "blocks": {
+        "plan_1": { "type": "plan", "settings": { "name": "Esencial", "description": "<strong>Para mantener tu web sana.</strong> Seguridad, backups y [X] horas de cambios menores.", "price_text": "[TU PRECIO]", "period": "/mes", "cta_label": "Empezar con Esencial", "url": "/products/plan-esencial" } },
+        "plan_2": { "type": "plan", "settings": { "name": "Crecimiento", "badge": "Más elegido", "description": "<strong>Para que tu web mejore.</strong> Todo lo anterior, [X] horas, velocidad y SEO técnico.", "price_text": "[TU PRECIO]", "period": "/mes", "cta_label": "Quiero Crecimiento", "url": "/products/plan-crecimiento", "featured": true } },
+        "plan_3": { "type": "plan", "settings": { "name": "Pro", "description": "<strong>Para atención prioritaria.</strong> [X] horas, informe y llamada cada mes.", "price_text": "[TU PRECIO]", "period": "/mes", "cta_label": "Quiero Pro", "url": "/products/plan-pro" } },
+        "plan_4": { "type": "plan", "settings": { "name": "Agencia", "description": "<strong>Para agencias.</strong> White-label: horas en bloque y varios sitios bajo tu marca.", "price_text": "[TU PRECIO]", "period": "/mes", "cta_label": "Hablar del plan Agencia", "url": "#cotizar" } }
+      },
+      "block_order": ["plan_1", "plan_2", "plan_3", "plan_4"],
+      "settings": {
+        "heading": "¿Cuánto cuesta el mantenimiento de una web Shopify o WordPress?",
+        "subtitle": "Hay cuatro planes: Esencial, Crecimiento, Pro y Agencia. Precios en USD, con pago mensual por PayPal.",
+        "note": "Cada plan abre su ficha con qué incluye, proyectos afines y selector de 1, 3 o 6 meses de soporte y horas."
+      }
+    },
+    "steps": {
+      "type": "rd-service-steps",
+      "blocks": {
+        "s1": { "type": "step", "settings": { "text": "Eliges tu plan." } },
+        "s2": { "type": "step", "settings": { "text": "Completas el onboarding con tus accesos y prioridades." } },
+        "s3": { "type": "step", "settings": { "text": "Pides cambios cuando quieras y ves tus horas del mes." } }
+      },
+      "block_order": ["s1", "s2", "s3"],
+      "settings": {
+        "heading": "¿Cómo empiezo?"
+      }
+    },
+    "faq": {
+      "type": "rd-service-faq",
+      "blocks": {
+        "q1": { "type": "question", "settings": { "question": "¿Cómo pago el plan?", "answer": "Con PayPal, en dólares (USD), cada mes." } },
+        "q2": { "type": "question", "settings": { "question": "¿Qué pasa si me quedo sin horas?", "answer": "Compras una bolsa de horas extra solo cuando la necesites." } },
+        "q3": { "type": "question", "settings": { "question": "¿Puedo cancelar cuando quiera?", "answer": "[CONFIRMA TU POLÍTICA DE CANCELACIÓN]" } }
+      },
+      "block_order": ["q1", "q2", "q3"],
+      "settings": {
+        "heading": "Preguntas frecuentes"
+      }
+    },
+    "quote": {
+      "type": "rd-quote-band",
+      "settings": {
+        "heading": "¿Necesitas una web, tienda o app nueva?",
+        "subtitle": "Se cotiza aparte. Cuéntanos qué necesitas y te enviamos la propuesta con link de pago.",
+        "cta_label": "Pedir mi cotización"
+      }
+    },
+    "links": {
+      "type": "rd-service-links",
+      "blocks": {
+        "k1": { "type": "service_link", "settings": { "title": "Creación de páginas web", "url": "/pages/creacion-de-paginas-web" } },
+        "k2": { "type": "service_link", "settings": { "title": "Desarrollo Shopify", "url": "/pages/desarrollo-shopify" } },
+        "k3": { "type": "service_link", "settings": { "title": "Temas Shopify a medida", "url": "/pages/temas-shopify" } },
+        "k4": { "type": "service_link", "settings": { "title": "Ecommerce", "url": "/pages/ecommerce" } },
+        "k5": { "type": "service_link", "settings": { "title": "CRO (optimización de conversión)", "url": "/pages/cro-optimizacion-de-conversion" } },
+        "k6": { "type": "service_link", "settings": { "title": "Gestión de redes sociales", "url": "/pages/gestion-de-redes-sociales" } }
+      },
+      "block_order": ["k1", "k2", "k3", "k4", "k5", "k6"],
+      "settings": {
+        "heading": "Otros servicios"
+      }
+    }
+  },
+  "order": ["hero", "includes", "plans", "steps", "faq", "quote", "links"]
+}

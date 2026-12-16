@@ -1,0 +1,61 @@
+{% doc %}
+  Renders consistent stroke SVG icons from the Ruiz Digital symbol set.
+  @param {string} name - Icon key: check, chevron, arrow-right, arrow-left, replay, menu, close, shield, refresh, speed, layers, bag, catalog, theme, checkout, apps
+  @param {string} [class] - Optional extra CSS classes
+  @example
+  {% render 'rd-icon', name: 'arrow-right', class: 'sv-ar' %}
+{% enddoc %}
+{%- liquid
+  assign icon_class = 'i'
+  if class != blank
+    assign icon_class = icon_class | append: ' ' | append: class
+  endif
+-%}
+<svg class="{{ icon_class }}" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+  {%- case name -%}
+    {%- when 'check' -%}
+      <path d="M3.5 9.5l3.5 3.5L14.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    {%- when 'chevron' -%}
+      <path d="M4 6.75l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    {%- when 'arrow-right' -%}
+      <path d="M3.5 9h11M10.5 5l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    {%- when 'arrow-left' -%}
+      <path d="M14.5 9h-11M7.5 5l-4 4 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    {%- when 'replay' -%}
+      <path d="M14.5 9a5.5 5.5 0 1 1-1.6-3.9M14.5 3v3.2h-3.2" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+    {%- when 'menu' -%}
+      <path d="M2.5 6h13M2.5 12h13" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    {%- when 'close' -%}
+      <path d="M4.5 4.5l9 9M13.5 4.5l-9 9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    {%- when 'shield' -%}
+      <path d="M9 2.5l5.5 2v4.3c0 3.5-2.3 5.8-5.5 6.7-3.2-.9-5.5-3.2-5.5-6.7V4.5l5.5-2z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M6.8 9l1.6 1.6 3-3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    {%- when 'refresh' -%}
+      <path d="M14.5 9a5.5 5.5 0 0 1-9.4 3.9M3.5 9a5.5 5.5 0 0 1 9.4-3.9M14 2.8v2.8h-2.8M4 15.2v-2.8h2.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    {%- when 'speed' -%}
+      <path d="M3.5 12.5a6.2 6.2 0 1 1 11 0M9 9.5l2.8-2.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      <circle cx="9" cy="10" r="1.2" fill="currentColor"/>
+    {%- when 'layers' -%}
+      <path d="M3 7h12M3 10.5h8.5M3 14h5.5M12 13l1.6 1.6 2.8-2.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    {%- when 'bag' -%}
+      <path d="M4.5 6.5h9l.8 8.5H3.7l.8-8.5zM6.8 6.5V5a2.2 2.2 0 0 1 4.4 0v1.5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+    {%- when 'catalog' -%}
+      <rect x="2.5" y="2.5" width="5.5" height="5.5" rx="1" stroke="currentColor" stroke-width="1.6"/>
+      <rect x="10" y="2.5" width="5.5" height="5.5" rx="1" stroke="currentColor" stroke-width="1.6"/>
+      <rect x="2.5" y="10" width="5.5" height="5.5" rx="1" stroke="currentColor" stroke-width="1.6"/>
+      <rect x="10" y="10" width="5.5" height="5.5" rx="1" stroke="currentColor" stroke-width="1.6"/>
+    {%- when 'theme' -%}
+      <rect x="2.5" y="3" width="13" height="12" rx="1.5" stroke="currentColor" stroke-width="1.6"/>
+      <path d="M2.5 7h13M7.5 7v8" stroke="currentColor" stroke-width="1.6"/>
+    {%- when 'checkout' -%}
+      <rect x="2" y="4" width="14" height="10" rx="1.5" stroke="currentColor" stroke-width="1.6"/>
+      <path d="M2 7.5h14M5.5 11h3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    {%- when 'apps' -%}
+      <circle cx="5.5" cy="5.5" r="2" stroke="currentColor" stroke-width="1.6"/>
+      <circle cx="12.5" cy="5.5" r="2" stroke="currentColor" stroke-width="1.6"/>
+      <circle cx="9" cy="12.5" r="2" stroke="currentColor" stroke-width="1.6"/>
+      <path d="M7.2 6.8l1.2 4M10.8 6.8l-1.2 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+    {%- else -%}
+      <path d="M3.5 9h11M10.5 5l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  {%- endcase -%}
+</svg>

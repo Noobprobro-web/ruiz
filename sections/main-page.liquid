@@ -1,0 +1,36 @@
+<section class="sec main-page">
+  <div class="wrap">
+    <h1>{{ page.title | escape }}</h1>
+    <div class="rte mut">{{ page.content }}</div>
+  </div>
+</section>
+
+{% stylesheet %}
+.main-page {
+  padding-top: 132px;
+}
+
+.main-page h1 {
+  font-size: clamp(32px, 4.5vw, 56px);
+  margin-bottom: 28px;
+}
+
+.rte {
+  max-width: 68ch;
+  display: grid;
+  gap: 16px;
+}
+
+.rte a {
+  color: var(--acc);
+  text-decoration: underline;
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:sections.main_page.name",
+  "tag": "div",
+  "settings": []
+}
+{% endschema %}

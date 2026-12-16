@@ -1,0 +1,810 @@
+<section class="hero" id="hero-{{ section.id }}">
+  <canvas class="rd-grid-canvas" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="hero-txt">
+      {%- assign words = section.settings.headline | split: ' ' -%}
+      {%- assign acc_words = section.settings.accent_words | split: '|' -%}
+      <h1>
+        {%- for word in words -%}
+          {%- assign is_acc = false -%}
+          {%- for aw in acc_words -%}
+            {%- if aw != blank and word contains aw -%}
+              {%- assign is_acc = true -%}
+            {%- endif -%}
+          {%- endfor -%}
+          <span class="w"><span{% if is_acc %} class="acc"{% endif %}>{{ word | escape }}</span></span>
+          {%- unless forloop.last %} {% endunless -%}
+        {%- endfor -%}
+      </h1>
+
+      <p class="lead hero-in">{{ section.settings.lead }}</p>
+
+      <div class="row hero-in">
+        <a class="btn p" href="{{ section.settings.primary_url | default: '#cotizar' }}">
+          {{- section.settings.primary_label | escape -}}
+        </a>
+        <a class="btn" href="{{ section.settings.secondary_url | default: '#planes' }}">
+          {{- section.settings.secondary_label | escape -}}
+        </a>
+        {%- if section.settings.status_text != blank -%}
+          <span class="status-line">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>{{ section.settings.status_text | escape }}</span>
+          </span>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <div class="con hero-in" role="region" aria-label="Vista previa interactiva del servicio">
+      <div class="con-h">
+        <span class="con-dom">{{ section.settings.console_domain | escape }}</span>
+        <span class="mut">{{ section.settings.console_label | escape }}</span>
+      </div>
+      <div class="con-tabs" role="group" aria-label="Cambiar vista de ejemplo">
+        <button type="button" class="con-tab" data-mode="shopify" aria-pressed="true">Shopify</button>
+        <button type="button" class="con-tab" data-mode="wordpress" aria-pressed="false">WordPress</button>
+        <button type="button" class="con-tab" data-mode="cro" aria-pressed="false">CRO y redes</button>
+      </div>
+      <ul class="con-l">
+        <li data-s="d">
+          <button type="button" class="con-row-btn" aria-expanded="false">
+            <span class="st" aria-hidden="true">{% render 'rd-icon', name: 'check' %}</span>
+            <span class="con-tx">Tema Shopify publicado</span>
+            <b>Listo</b>
+            {% render 'rd-icon', name: 'chevron', class: 'con-exp' %}
+          </button>
+          <p class="con-det mut" hidden>Tema en Liquid revisado antes de publicar para no cortar ventas.</p>
+        </li>
+        <li data-s="d">
+          <button type="button" class="con-row-btn" aria-expanded="false">
+            <span class="st" aria-hidden="true">{% render 'rd-icon', name: 'check' %}</span>
+            <span class="con-tx">Prueba de conversión (CRO)</span>
+            <b>Listo</b>
+            {% render 'rd-icon', name: 'chevron', class: 'con-exp' %}
+          </button>
+          <p class="con-det mut" hidden>Auditoría del flujo de compra y mensajes para destrabar pedidos.</p>
+        </li>
+        <li data-s="d">
+          <button type="button" class="con-row-btn" aria-expanded="false">
+            <span class="st" aria-hidden="true">{% render 'rd-icon', name: 'check' %}</span>
+            <span class="con-tx">Copia de seguridad y updates</span>
+            <b>Listo</b>
+            {% render 'rd-icon', name: 'chevron', class: 'con-exp' %}
+          </button>
+          <p class="con-det mut" hidden>Respaldo completo y actualización segura de apps o plugins al día.</p>
+        </li>
+        <li data-s="d">
+          <button type="button" class="con-row-btn" aria-expanded="false">
+            <span class="st" aria-hidden="true">{% render 'rd-icon', name: 'check' %}</span>
+            <span class="con-tx">Velocidad optimizada</span>
+            <b>Listo</b>
+            {% render 'rd-icon', name: 'chevron', class: 'con-exp' %}
+          </button>
+          <p class="con-det mut" hidden>Revisión de carga y código para que tu tienda responda rápido.</p>
+        </li>
+        <li data-s="d">
+          <button type="button" class="con-row-btn" aria-expanded="false">
+            <span class="st" aria-hidden="true">{% render 'rd-icon', name: 'check' %}</span>
+            <span class="con-tx">Publicaciones de redes programadas</span>
+            <b>Listo</b>
+            {% render 'rd-icon', name: 'chevron', class: 'con-exp' %}
+          </button>
+          <p class="con-det mut" hidden>Calendario de piezas y publicaciones listas para sostener presencia.</p>
+        </li>
+      </ul>
+      <div class="con-f">
+        <span>Este mes · <span class="cnt">5</span> / 5 tareas</span>
+        <button type="button" class="con-replay">
+          {% render 'rd-icon', name: 'replay' %}
+          <span>Repetir revisión</span>
+        </button>
+      </div>
+      <div class="con-bar" aria-hidden="true"><i></i></div>
+    </div>
+
+    {%- if section.blocks.size > 0 -%}
+      <div class="trust hero-in">
+        {%- for block in section.blocks -%}
+          <span {{ block.shopify_attributes }}>
+            {% render 'rd-icon', name: 'check' %}
+            <span>{{ block.settings.text | escape }}</span>
+          </span>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% stylesheet %}
+.hero {
+  position: relative;
+  padding: 146px 0 72px;
+  overflow: hidden;
+}
+
+.rd-grid-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(#000 55%, transparent);
+  mask-image: linear-gradient(#000 55%, transparent);
+}
+
+.hero .wrap {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  gap: 56px;
+  align-items: center;
+}
+
+.hero-txt {
+  min-width: 0;
+}
+
+.hero h1 {
+  font-size: calc(clamp(32px, 4.4vw, 62px) * var(--hd-scale, 1));
+  line-height: 1.04;
+  letter-spacing: -.03em;
+  margin: 0 0 24px;
+}
+
+.w {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: .1em;
+  margin-bottom: -.1em;
+}
+
+.w > span {
+  display: inline-block;
+}
+
+.lead {
+  font-size: clamp(19px, 2vw, 22px);
+  color: var(--mut);
+  max-width: 42ch;
+  margin-bottom: 36px;
+}
+
+.lead strong {
+  color: var(--fg);
+}
+
+.row {
+  display: flex;
+  gap: 14px 18px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.status-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--mut);
+  padding: 6px 0;
+}
+
+.pulse-dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--acc);
+  flex: none;
+}
+
+.pulse-dot::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid var(--acc);
+  opacity: 0;
+  animation: rd-pulse 2.4s ease-out infinite;
+}
+
+@keyframes rd-pulse {
+  0% { transform: scale(.7); opacity: .7; }
+  80%, 100% { transform: scale(1.9); opacity: 0; }
+}
+
+.trust {
+  grid-column: 1 / -1;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  gap: 16px 36px;
+  flex-wrap: wrap;
+  color: #D6D6CF;
+  font-size: 15px;
+}
+
+.trust > span {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.trust svg {
+  color: var(--acc);
+  font-size: 16px;
+}
+
+/* Consola interactiva */
+.con {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: 0 28px 48px -16px rgba(0, 0, 0, .7);
+  padding: 20px;
+  font-size: 15px;
+}
+
+.con-h {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding-bottom: 12px;
+  font-weight: 500;
+}
+
+.con-dom {
+  font-family: var(--hd);
+  font-weight: 700;
+}
+
+.con-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.con-tab {
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--bd2);
+  background: transparent;
+  color: var(--mut);
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color .2s var(--out), color .2s var(--out), background-color .2s var(--out);
+}
+
+.con-tab:hover {
+  border-color: var(--acc);
+  color: var(--fg);
+}
+
+.con-tab[aria-pressed="true"] {
+  background: var(--acc);
+  border-color: var(--acc);
+  color: var(--ink);
+}
+
+.con-l {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.con-l li {
+  border-bottom: 1px solid var(--line);
+}
+
+.con-row-btn {
+  width: 100%;
+  min-height: 48px;
+  padding: 11px 4px;
+  background: transparent;
+  border: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  cursor: pointer;
+  transition: color .2s var(--out);
+}
+
+.con-row-btn:hover {
+  color: var(--acc);
+}
+
+.con-tx {
+  flex: 1;
+  min-width: 0;
+}
+
+.con-row-btn b {
+  font-weight: 500;
+  font-size: 13px;
+  min-width: 72px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--mut);
+}
+
+.con-exp {
+  width: 16px;
+  height: 16px;
+  color: var(--mut);
+  flex: none;
+  transition: transform .25s var(--out), color .2s var(--out);
+}
+
+.con-row-btn[aria-expanded="true"] .con-exp {
+  transform: rotate(180deg);
+  color: var(--acc);
+}
+
+.con-det {
+  padding: 0 4px 12px 32px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  max-width: 48ch;
+}
+
+.st {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1.5px solid var(--bd2);
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: var(--ink);
+}
+
+.st svg {
+  width: 12px;
+  height: 12px;
+  opacity: 0;
+}
+
+li[data-s="r"] .st {
+  border-color: var(--acc);
+  border-top-color: transparent;
+  animation: rd-sp .8s linear infinite;
+}
+
+li[data-s="d"] .st {
+  background: var(--acc);
+  border-color: var(--acc);
+}
+
+li[data-s="d"] .st svg {
+  opacity: 1;
+}
+
+li[data-s="d"] b {
+  color: var(--acc);
+}
+
+@keyframes rd-sp {
+  to { transform: rotate(360deg); }
+}
+
+.con-f {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+  font-size: 14px;
+  color: var(--mut);
+  font-variant-numeric: tabular-nums;
+}
+
+.con-replay {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--bd2);
+  background: transparent;
+  color: var(--fg);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color .2s var(--out), color .2s var(--out);
+}
+
+.con-replay:hover {
+  border-color: var(--acc);
+  color: var(--acc);
+}
+
+.con-bar {
+  height: 3px;
+  background: var(--line);
+  border-radius: 2px;
+  margin-top: 10px;
+  overflow: hidden;
+}
+
+.con-bar i {
+  display: block;
+  height: 100%;
+  background: var(--acc);
+  transform-origin: 0 50%;
+  transition: transform .5s var(--out);
+}
+
+@media (max-width: 899px) {
+  .hero .wrap {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .con {
+    max-width: 540px;
+  }
+}
+
+@media (max-width: 700px) {
+  .hero {
+    padding-top: 116px;
+  }
+  .lead {
+    font-size: 19px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse-dot::after,
+  li[data-s="r"] .st {
+    animation: none;
+    opacity: 0;
+  }
+  .con-row-btn[aria-expanded="true"] .con-exp {
+    transform: none;
+  }
+  .con-exp,
+  .con-bar i {
+    transition-property: color, background-color, border-color, opacity;
+    transition-duration: .2s;
+  }
+}
+{% endstylesheet %}
+
+{% javascript %}
+(() => {
+  const MODES = {
+    shopify: [
+      ['Tema Shopify publicado', 'Tema en Liquid revisado antes de publicar para no cortar ventas.'],
+      ['Prueba de conversión (CRO)', 'Auditoría del flujo de compra y mensajes para destrabar pedidos.'],
+      ['Copia de seguridad y updates', 'Respaldo completo y actualización segura de apps al día.'],
+      ['Velocidad optimizada', 'Revisión de carga y código para que tu tienda responda rápido.'],
+      ['Publicaciones de redes programadas', 'Calendario de piezas y publicaciones listas para sostener presencia.']
+    ],
+    wordpress: [
+      ['Copia de seguridad y updates', 'Respaldo completo y actualización segura de tema y plugins.'],
+      ['Seguridad y monitoreo', 'Vigilancia activa para mantener tu web estable y sin caídas.'],
+      ['Velocidad optimizada', 'Limpieza y ajustes técnicos para que tu web cargue rápido para Google.'],
+      ['Cambios y mejoras del mes', 'Pides lo que necesitas en tu sitio y se descuenta de tus horas.'],
+      ['SEO técnico al día', 'Metadatos, estructura y enlaces revisados en cada entrega.']
+    ],
+    cro: [
+      ['Revisión de tu analítica', 'Detectamos en qué paso del recorrido se pierden tus visitas.'],
+      ['Prueba de conversión (CRO)', 'Mejoras en mensajes, diseño y flujo de compra con foco en ventas.'],
+      ['Calendario de publicaciones', 'Planificación constante según tu marca y tu público.'],
+      ['Diseño y edición de piezas', 'Piezas visuales listas para publicar y reforzar tu identidad.'],
+      ['Publicación y seguimiento', 'Constancia en tus redes con reporte de resultados al cierre.']
+    ]
+  };
+  const STATE_LBL = { p: 'Pendiente', r: 'En curso', d: 'Listo' };
+
+  function initHero(hero) {
+    if (!hero || hero.dataset.rdHeroReady === '1') return;
+    hero.dataset.rdHeroReady = '1';
+
+    const motion = document.documentElement.classList.contains('motion') && document.body.dataset.scrollAnimations !== 'false';
+    const con = hero.querySelector('.con');
+    const rows = [...hero.querySelectorAll('.con-l li')];
+    const cnt = hero.querySelector('.cnt');
+    const cb = hero.querySelector('.con-bar i');
+    const replayBtn = hero.querySelector('.con-replay');
+    const tabBtns = [...hero.querySelectorAll('.con-tab')];
+    const rowBtns = [...hero.querySelectorAll('.con-row-btn')];
+
+    let tok = 0;
+    let stepTimer = null;
+    let loopTimer = null;
+    let heroVisible = false;
+
+    const clearTimers = () => {
+      clearTimeout(stepTimer);
+      clearTimeout(loopTimer);
+    };
+
+    const setS = (li, s) => {
+      li.dataset.s = s;
+      const b = li.querySelector('b');
+      if (b) b.textContent = STATE_LBL[s];
+    };
+
+    function cycle(t) {
+      if (t !== tok || !motion || document.hidden || !heroVisible) return;
+      clearTimers();
+      rows.forEach((li) => setS(li, 'p'));
+      if (cnt) cnt.textContent = '0';
+      if (cb) cb.style.transform = 'scaleX(0)';
+      let i = 0;
+      const next = () => {
+        if (t !== tok || document.hidden || !heroVisible) return;
+        if (i >= rows.length) {
+          loopTimer = setTimeout(() => cycle(t), 3400);
+          return;
+        }
+        const li = rows[i];
+        setS(li, 'r');
+        stepTimer = setTimeout(() => {
+          if (t !== tok || document.hidden || !heroVisible) return;
+          setS(li, 'd');
+          i++;
+          if (cnt) cnt.textContent = String(i);
+          if (cb) cb.style.transform = `scaleX(${i / rows.length})`;
+          next();
+        }, 780);
+      };
+      next();
+    }
+
+    function applyMode(modeKey) {
+      const list = MODES[modeKey] || MODES.shopify;
+      tabBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === modeKey)));
+      rows.forEach((li, idx) => {
+        const pair = list[idx];
+        if (!pair) return;
+        const tx = li.querySelector('.con-tx');
+        const det = li.querySelector('.con-det');
+        if (tx) tx.textContent = pair[0];
+        if (det) det.textContent = pair[1];
+      });
+      if (motion) {
+        tok++;
+        cycle(tok);
+      }
+    }
+
+    tabBtns.forEach((b) => b.addEventListener('click', () => applyMode(b.dataset.mode)));
+
+    rowBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const det = btn.parentElement.querySelector('.con-det');
+        const willOpen = btn.getAttribute('aria-expanded') !== 'true';
+        rowBtns.forEach((other) => {
+          other.setAttribute('aria-expanded', 'false');
+          const od = other.parentElement.querySelector('.con-det');
+          if (od) od.hidden = true;
+        });
+        btn.setAttribute('aria-expanded', String(willOpen));
+        if (det) det.hidden = !willOpen;
+      });
+    });
+
+    if (replayBtn) {
+      replayBtn.addEventListener('click', () => {
+        if (!motion) {
+          rows.forEach((li) => setS(li, 'd'));
+          if (cnt) cnt.textContent = String(rows.length);
+          if (cb) cb.style.transform = 'scaleX(1)';
+          return;
+        }
+        tok++;
+        cycle(tok);
+      });
+    }
+
+    /* Canvas grid reactivo */
+    const cv = hero.querySelector('.rd-grid-canvas');
+    if (cv) {
+      const cx = cv.getContext('2d');
+      let W = 0, H = 0, mx = -999, my = -999, rafId = 0;
+
+      const size = () => {
+        const r = hero.getBoundingClientRect();
+        const k = Math.min(2, window.devicePixelRatio || 1);
+        W = r.width;
+        H = r.height;
+        cv.width = W * k;
+        cv.height = H * k;
+        cx.setTransform(k, 0, 0, k, 0, 0);
+      };
+
+      const draw = (t) => {
+        cx.clearRect(0, 0, W, H);
+        const g = 34;
+        const sx = motion ? ((t * .00007) % 1.25 - .12) * W : -999;
+        for (let y = g / 2; y < H; y += g) {
+          for (let x = g / 2; x < W; x += g) {
+            const p = Math.max(0, 1 - Math.hypot(x - mx, y - my) / 170);
+            const s = Math.max(0, 1 - Math.abs(x - sx) / 80);
+            const v = Math.min(1, p + s * .65);
+            if (v > .03) {
+              cx.fillStyle = `rgba(198,244,50,${.15 + v * .85})`;
+              cx.beginPath();
+              cx.arc(x, y, 1.2 + v * 1.8, 0, 6.283);
+              cx.fill();
+            } else {
+              cx.fillStyle = 'rgba(242,242,238,.11)';
+              cx.fillRect(x - 1, y - 1, 2, 2);
+            }
+          }
+        }
+      };
+
+      const loop = (t) => {
+        if (!heroVisible || document.hidden) { rafId = 0; return; }
+        draw(t);
+        rafId = requestAnimationFrame(loop);
+      };
+
+      const startLoop = () => { if (!rafId && heroVisible && !document.hidden) rafId = requestAnimationFrame(loop); };
+      const stopLoop = () => { if (rafId) { cancelAnimationFrame(rafId); rafId = 0; } };
+
+      size();
+      draw(0);
+      window.addEventListener('resize', () => { size(); draw(0); });
+
+      if (motion && 'IntersectionObserver' in window) {
+        new IntersectionObserver(([e]) => {
+          heroVisible = e.isIntersecting;
+          if (heroVisible) {
+            startLoop();
+            tok++;
+            cycle(tok);
+          } else {
+            stopLoop();
+            tok++;
+            clearTimers();
+          }
+        }, { threshold: .15 }).observe(hero);
+
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden) { stopLoop(); tok++; clearTimers(); }
+          else if (heroVisible) { startLoop(); tok++; cycle(tok); }
+        });
+
+        hero.addEventListener('pointermove', (e) => {
+          const r = hero.getBoundingClientRect();
+          mx = e.clientX - r.left;
+          my = e.clientY - r.top;
+        });
+        hero.addEventListener('pointerleave', () => { mx = my = -999; });
+      }
+    }
+
+    /* Único momento autoral GSAP desde estado visible */
+    if (motion && window.gsap) {
+      gsap.timeline({ defaults: { ease: 'expo.out' } })
+        .from(hero.querySelectorAll('.w > span'), { yPercent: 105, duration: .95, stagger: .05, clearProps: 'transform' }, .05)
+        .from(hero.querySelectorAll('.lead, .row, .trust'), { y: 14, opacity: 0, duration: .7, stagger: .08, clearProps: 'opacity,transform' }, .25)
+        .from(con, { clipPath: 'inset(0 0 100% 0)', duration: .95, clearProps: 'clipPath' }, .25);
+
+      if (window.matchMedia('(pointer:fine)').matches && con) {
+        hero.addEventListener('pointermove', (e) => {
+          const r = hero.getBoundingClientRect();
+          const nx = (e.clientX - r.left) / r.width - .5;
+          const ny = (e.clientY - r.top) / r.height - .5;
+          gsap.to(con, { rotationY: nx * 6, rotationX: -ny * 4, transformPerspective: 900, duration: .8, ease: 'power3.out' });
+        });
+        hero.addEventListener('pointerleave', () => {
+          gsap.to(con, { rotationY: 0, rotationX: 0, duration: 1, ease: 'power3.out' });
+        });
+      }
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.hero').forEach(initHero);
+  });
+  document.addEventListener('shopify:section:load', (e) => {
+    e.target.querySelectorAll('.hero').forEach(initHero);
+  });
+})();
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "t:sections.rd_hero.name",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "text",
+      "id": "headline",
+      "label": "Titular principal (H1)",
+      "default": "Creamos, optimizamos y cuidamos tu tienda online para que venda más."
+    },
+    {
+      "type": "text",
+      "id": "accent_words",
+      "label": "Palabras destacadas en acento (separadas por |)",
+      "default": "venda|más."
+    },
+    {
+      "type": "inline_richtext",
+      "id": "lead",
+      "label": "Bajada",
+      "default": "Webs y temas Shopify, CRO, mantenimiento y redes sociales: <strong>un solo equipo</strong> para que tu marca venda online."
+    },
+    {
+      "type": "text",
+      "id": "primary_label",
+      "label": "Texto botón primario",
+      "default": "Pedir mi cotización"
+    },
+    {
+      "type": "url",
+      "id": "primary_url",
+      "label": "Enlace botón primario"
+    },
+    {
+      "type": "text",
+      "id": "secondary_label",
+      "label": "Texto botón secundario",
+      "default": "Ver planes de mantenimiento"
+    },
+    {
+      "type": "url",
+      "id": "secondary_url",
+      "label": "Enlace botón secundario"
+    },
+    {
+      "type": "text",
+      "id": "status_text",
+      "label": "Estado junto a botones",
+      "default": "Cupos abiertos este mes"
+    },
+    {
+      "type": "text",
+      "id": "console_domain",
+      "label": "Dominio de ejemplo en consola",
+      "default": "tuweb.com"
+    },
+    {
+      "type": "text",
+      "id": "console_label",
+      "label": "Etiqueta derecha en consola",
+      "default": "Vista de ejemplo"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "trust",
+      "name": "Punto de confianza",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Texto",
+          "default": "Un solo equipo para web, CRO y redes"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.rd_hero.name",
+      "blocks": [
+        { "type": "trust", "settings": { "text": "Un solo equipo para web, CRO y redes" } },
+        { "type": "trust", "settings": { "text": "Planes mensuales o proyectos a medida" } },
+        { "type": "trust", "settings": { "text": "Top Rated en Upwork · 96% JSS" } },
+        { "type": "trust", "settings": { "text": "Trabajamos con agencias y marcas de EE. UU. y España" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

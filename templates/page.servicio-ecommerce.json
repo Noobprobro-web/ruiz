@@ -1,0 +1,93 @@
+{
+  "sections": {
+    "hero": {
+      "type": "rd-service-hero",
+      "blocks": {
+        "l1": { "type": "layer", "settings": { "icon": "theme", "label": "Recomendación: Shopify o WooCommerce", "detail": "Recomendación de plataforma según tu caso: Shopify o WooCommerce." } },
+        "l2": { "type": "layer", "settings": { "icon": "catalog", "label": "Catálogo, categorías y fichas", "detail": "Catálogo, categorías y fichas de producto." } },
+        "l3": { "type": "layer", "settings": { "icon": "checkout", "label": "Pagos, envíos y suscripciones", "detail": "Pagos, envíos y suscripciones configurados." } },
+        "l4": { "type": "layer", "settings": { "icon": "apps", "label": "Integraciones con tus herramientas", "detail": "Integraciones con las herramientas que ya usas." } },
+        "l5": { "type": "layer", "settings": { "icon": "speed", "label": "Experiencia pensada para convertir", "detail": "Una experiencia de compra pensada para convertir." } }
+      },
+      "block_order": ["l1", "l2", "l3", "l4", "l5"],
+      "settings": {
+        "breadcrumb_label": "Ecommerce",
+        "service_name": "Desarrollo ecommerce",
+        "heading": "Desarrollo de ecommerce: tu tienda online lista para vender",
+        "intro": "Elegimos contigo la plataforma adecuada y construimos una tienda online clara, rápida y fácil de gestionar.",
+        "primary_label": "Pedir mi cotización",
+        "secondary_label": "Ver proyectos",
+        "secondary_url": "/#proyectos",
+        "diagram_title": "Plano de ecommerce"
+      }
+    },
+    "includes": {
+      "type": "rd-service-includes",
+      "blocks": {
+        "i1": { "type": "item", "settings": { "text": "Recomendación de plataforma según tu caso: Shopify o WooCommerce." } },
+        "i2": { "type": "item", "settings": { "text": "Catálogo, categorías y fichas de producto." } },
+        "i3": { "type": "item", "settings": { "text": "Pagos, envíos y suscripciones configurados." } },
+        "i4": { "type": "item", "settings": { "text": "Integraciones con las herramientas que ya usas." } },
+        "i5": { "type": "item", "settings": { "text": "Una experiencia de compra pensada para convertir." } }
+      },
+      "block_order": ["i1", "i2", "i3", "i4", "i5"],
+      "settings": {
+        "heading": "¿Qué incluye el desarrollo de un ecommerce?"
+      }
+    },
+    "audience": {
+      "type": "rd-service-audience",
+      "settings": {
+        "heading": "¿Para quién es?",
+        "statement": "Para marcas que quieren empezar a vender online o ordenar y mejorar la tienda que ya tienen."
+      }
+    },
+    "steps": {
+      "type": "rd-service-steps",
+      "blocks": {
+        "s1": { "type": "step", "settings": { "text": "Nos cuentas tu producto y tu forma de vender." } },
+        "s2": { "type": "step", "settings": { "text": "Recibes una propuesta con alcance claro y link de pago." } },
+        "s3": { "type": "step", "settings": { "text": "Construimos, probamos y lanzamos tu tienda." } }
+      },
+      "block_order": ["s1", "s2", "s3"],
+      "settings": {
+        "heading": "¿Cómo trabajamos?"
+      }
+    },
+    "faq": {
+      "type": "rd-service-faq",
+      "blocks": {
+        "q1": { "type": "question", "settings": { "question": "¿Shopify o WooCommerce?", "answer": "Depende de tu catálogo, tu presupuesto y cómo vas a cobrar. Lo definimos contigo en la propuesta." } },
+        "q2": { "type": "question", "settings": { "question": "¿Cuánto cuesta un ecommerce?", "answer": "[AÑADE RANGO DE PRECIO]." } }
+      },
+      "block_order": ["q1", "q2"],
+      "settings": {
+        "heading": "Preguntas frecuentes"
+      }
+    },
+    "quote": {
+      "type": "rd-quote-band",
+      "settings": {
+        "heading": "¿Quieres lanzar o mejorar tu ecommerce?",
+        "subtitle": "Cuéntanos tu producto y tu forma de vender. Recibes una propuesta con alcance claro y link de pago.",
+        "cta_label": "Pedir mi cotización"
+      }
+    },
+    "links": {
+      "type": "rd-service-links",
+      "blocks": {
+        "k1": { "type": "service_link", "settings": { "title": "Creación de páginas web", "url": "/pages/creacion-de-paginas-web" } },
+        "k2": { "type": "service_link", "settings": { "title": "Desarrollo Shopify", "url": "/pages/desarrollo-shopify" } },
+        "k3": { "type": "service_link", "settings": { "title": "Temas Shopify a medida", "url": "/pages/temas-shopify" } },
+        "k4": { "type": "service_link", "settings": { "title": "CRO (optimización de conversión)", "url": "/pages/cro-optimizacion-de-conversion" } },
+        "k5": { "type": "service_link", "settings": { "title": "Gestión de redes sociales", "url": "/pages/gestion-de-redes-sociales" } },
+        "k6": { "type": "service_link", "settings": { "title": "Mantenimiento web", "url": "/pages/mantenimiento-web" } }
+      },
+      "block_order": ["k1", "k2", "k3", "k4", "k5", "k6"],
+      "settings": {
+        "heading": "Otros servicios"
+      }
+    }
+  },
+  "order": ["hero", "includes", "audience", "steps", "faq", "quote", "links"]
+}

@@ -1,0 +1,133 @@
+<header class="nav" id="site-header">
+  <div class="wrap">
+    <a class="logo" href="{{ routes.root_url }}">
+      {{- section.settings.logo_text | default: shop.name | escape -}}<span class="acc">.</span>
+    </a>
+
+    <div class="nav-right">
+      <nav aria-label="{{ 'general.main_nav' | t }}">
+        <ul>
+          {%- if section.settings.menu != blank and linklists[section.settings.menu].links.size > 0 -%}
+            {%- for link in linklists[section.settings.menu].links -%}
+              <li>
+                <a href="{{ link.url }}" {% if link.current %}aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+              </li>
+            {%- endfor -%}
+          {%- else -%}
+            <li><a href="{{ routes.root_url }}#servicios">Servicios</a></li>
+            <li><a href="{{ routes.root_url }}#proyectos">Proyectos</a></li>
+            <li><a href="{{ routes.root_url }}#planes">Planes</a></li>
+            <li><a href="{{ routes.root_url }}#faq">Preguntas</a></li>
+          {%- endif -%}
+          <li class="cta">
+            <a class="btn p" href="{{ section.settings.cta_url | default: '#cotizar' }}">
+              {{- section.settings.cta_label | default: 'Pedir mi cotización' | escape -}}
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      {%- if section.settings.show_cart != false -%}
+        <a
+          class="cart-trigger"
+          href="{{ routes.cart_url }}"
+          data-cart-open
+          aria-label="{{ 'cart.title' | t }}"
+        >
+          {% render 'rd-icon', name: 'bag' %}
+          <span class="tnum" data-header-cart-count>{{ cart.item_count }}</span>
+        </a>
+      {%- endif -%}
+
+      <button
+        type="button"
+        class="nav-menu-btn"
+        id="menu-open"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+      >
+        {% render 'rd-icon', name: 'menu' %}
+        <span>{{ 'general.menu_open' | t }}</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div
+  class="drawer"
+  id="mobile-drawer"
+  role="dialog"
+  aria-modal="true"
+  aria-label="{{ 'general.mobile_nav' | t }}"
+  hidden
+>
+  <div class="drawer-top">
+    <a class="logo" href="{{ routes.root_url }}">
+      {{- section.settings.logo_text | default: shop.name | escape -}}<span class="acc">.</span>
+    </a>
+    <button
+      type="button"
+      class="drawer-close"
+      id="menu-close"
+      aria-label="{{ 'general.menu_close' | t }}"
+    >
+      {% render 'rd-icon', name: 'close' %}
+    </button>
+  </div>
+
+  <nav class="drawer-nav" aria-label="{{ 'general.mobile_nav' | t }}">
+    {%- if section.settings.menu != blank and linklists[section.settings.menu].links.size > 0 -%}
+      {%- for link in linklists[section.settings.menu].links -%}
+        <a href="{{ link.url }}">{{ link.title | escape }}</a>
+      {%- endfor -%}
+    {%- else -%}
+      <a href="{{ routes.root_url }}#servicios">Servicios</a>
+      <a href="{{ routes.root_url }}#proyectos">Proyectos</a>
+      <a href="{{ routes.root_url }}#planes">Planes</a>
+      <a href="{{ routes.root_url }}#faq">Preguntas</a>
+    {%- endif -%}
+  </nav>
+
+  <div class="drawer-foot">
+    <a class="btn p" href="{{ section.settings.cta_url | default: '#cotizar' }}">
+      {{- section.settings.cta_label | default: 'Pedir mi cotización' | escape -}}
+    </a>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.header.name",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "text",
+      "id": "logo_text",
+      "label": "Nombre de marca",
+      "default": "Ruiz Digital"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menú principal"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Texto del botón principal",
+      "default": "Pedir mi cotización"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "Enlace del botón principal"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cart",
+      "label": "Mostrar botón de carrito",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

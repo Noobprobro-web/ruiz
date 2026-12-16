@@ -1,0 +1,101 @@
+<section class="sec srv-links" id="otros-servicios">
+  <div class="wrap">
+    <h2>{{ section.settings.heading | escape }}</h2>
+    <ul class="srv-links-list">
+      {%- if section.settings.menu != blank and linklists[section.settings.menu].links.size > 0 -%}
+        {%- for link in linklists[section.settings.menu].links -%}
+          {%- unless link.current -%}
+            <li>
+              <a class="srv-a" href="{{ link.url }}">
+                <span>{{ link.title | escape }}</span>
+                {% render 'rd-icon', name: 'arrow-right', class: 'ar' %}
+              </a>
+            </li>
+          {%- endunless -%}
+        {%- endfor -%}
+      {%- else -%}
+        {%- for block in section.blocks -%}
+          {%- unless block.settings.url == page.url -%}
+            <li {{ block.shopify_attributes }}>
+              <a class="srv-a" href="{{ block.settings.url | default: '#' }}">
+                <span>{{ block.settings.title | escape }}</span>
+                {% render 'rd-icon', name: 'arrow-right', class: 'ar' %}
+              </a>
+            </li>
+          {%- endunless -%}
+        {%- endfor -%}
+      {%- endif -%}
+    </ul>
+  </div>
+</section>
+
+{% stylesheet %}
+.srv-links h2 {
+  margin-bottom: 32px;
+}
+
+.srv-links-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.srv-links-list li {
+  border-bottom: 1px solid var(--line);
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:sections.rd_service_links.name",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Titular",
+      "default": "Otros servicios"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menú de servicios (opcional)"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "service_link",
+      "name": "Enlace de servicio",
+      "limit": 8,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Nombre",
+          "default": "Creación de páginas web"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "URL"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.rd_service_links.name",
+      "blocks": [
+        { "type": "service_link", "settings": { "title": "Creación de páginas web", "url": "/pages/creacion-de-paginas-web" } },
+        { "type": "service_link", "settings": { "title": "Desarrollo Shopify", "url": "/pages/desarrollo-shopify" } },
+        { "type": "service_link", "settings": { "title": "Temas Shopify a medida", "url": "/pages/temas-shopify" } },
+        { "type": "service_link", "settings": { "title": "Ecommerce", "url": "/pages/ecommerce" } },
+        { "type": "service_link", "settings": { "title": "CRO (optimización de conversión)", "url": "/pages/cro-optimizacion-de-conversion" } },
+        { "type": "service_link", "settings": { "title": "Gestión de redes sociales", "url": "/pages/gestion-de-redes-sociales" } },
+        { "type": "service_link", "settings": { "title": "Mantenimiento web", "url": "/pages/mantenimiento-web" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

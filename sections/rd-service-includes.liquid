@@ -1,0 +1,193 @@
+<section class="sec inc-sec" id="que-incluye">
+  <div class="wrap">
+    <h2>{{ section.settings.heading | escape }}</h2>
+    <ol class="inc-rows">
+      {%- for block in section.blocks -%}
+        {%- assign num = forloop.index | prepend: '0' | slice: -2, 2 -%}
+        <li {{ block.shopify_attributes }}>
+          <button
+            type="button"
+            class="inc-row{% if forloop.first %} is-active{% endif %}"
+            data-layer="{{ forloop.index }}"
+            aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"
+          >
+            <span class="inc-num">{{ num }}</span>
+            <span class="inc-txt">{{ block.settings.text | escape }}</span>
+            <span class="inc-ar" aria-hidden="true">{% render 'rd-icon', name: 'arrow-right' %}</span>
+          </button>
+        </li>
+      {%- endfor -%}
+    </ol>
+  </div>
+</section>
+
+{% stylesheet %}
+.inc-sec h2 {
+  max-width: 760px;
+  margin-bottom: 40px;
+}
+
+.inc-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.inc-row {
+  width: 100%;
+  min-height: 68px;
+  padding: 22px 16px 22px 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-left: 2px solid transparent;
+  background: transparent;
+  display: grid;
+  grid-template-columns: 56px 1fr 20px;
+  gap: 24px;
+  align-items: center;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color .2s var(--out), border-color .2s var(--out);
+}
+
+.inc-row.is-active,
+.inc-row.is-hot {
+  background: rgba(198, 244, 50, .05);
+}
+
+.inc-row.is-active {
+  border-left-color: var(--acc);
+}
+
+.inc-num {
+  padding-left: 12px;
+  font-family: var(--hd);
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--mut);
+  font-variant-numeric: tabular-nums;
+  transition: color .2s var(--out);
+}
+
+.inc-txt {
+  font-size: clamp(18px, 2vw, 22px);
+  font-weight: 500;
+  color: var(--fg);
+}
+
+.inc-ar {
+  width: 20px;
+  height: 20px;
+  color: var(--mut);
+  display: inline-flex;
+  transition: transform .25s var(--out), color .2s var(--out);
+}
+
+.inc-row.is-active .inc-num,
+.inc-row.is-hot .inc-num,
+.inc-row.is-active .inc-ar,
+.inc-row.is-hot .inc-ar {
+  color: var(--acc);
+}
+
+.inc-row.is-active .inc-ar {
+  transform: translateX(4px);
+}
+
+@media (max-width: 700px) {
+  .inc-row {
+    grid-template-columns: 42px 1fr 18px;
+    gap: 14px;
+    padding: 18px 8px 18px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inc-row.is-active .inc-ar {
+    transform: none;
+  }
+}
+{% endstylesheet %}
+
+{% javascript %}
+(() => {
+  function initIncludes(sec) {
+    if (!sec || sec.dataset.rdIncReady === '1') return;
+    sec.dataset.rdIncReady = '1';
+
+    const rows = [...sec.querySelectorAll('.inc-row')];
+    let selected = '1';
+
+    function paint(activeId, hotId) {
+      rows.forEach((btn) => {
+        const id = btn.dataset.layer;
+        btn.classList.toggle('is-active', id === activeId);
+        btn.classList.toggle('is-hot', Boolean(hotId) && id === hotId);
+        btn.setAttribute('aria-pressed', String(id === activeId));
+      });
+    }
+
+    const emit = (activeId, hotId) => {
+      document.dispatchEvent(new CustomEvent('rd:layer-sync', { detail: { activeId, hotId } }));
+    };
+
+    rows.forEach((btn) => {
+      const id = btn.dataset.layer;
+      btn.addEventListener('mouseenter', () => { paint(selected, id); emit(selected, id); });
+      btn.addEventListener('mouseleave', () => { paint(selected, null); emit(selected, null); });
+      btn.addEventListener('focus', () => { paint(selected, id); emit(selected, id); });
+      btn.addEventListener('blur', () => { paint(selected, null); emit(selected, null); });
+      btn.addEventListener('click', () => { selected = id; paint(selected, null); emit(selected, null); });
+    });
+
+    document.addEventListener('rd:layer-sync', (e) => {
+      if (!e.detail) return;
+      selected = e.detail.activeId || selected;
+      paint(selected, e.detail.hotId || null);
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.inc-sec').forEach(initIncludes);
+  });
+  document.addEventListener('shopify:section:load', (e) => {
+    e.target.querySelectorAll('.inc-sec').forEach(initIncludes);
+  });
+})();
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "t:sections.rd_service_includes.name",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Titular de sección",
+      "default": "¿Qué incluye el desarrollo de una tienda Shopify?"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Ítem incluido",
+      "limit": 8,
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Texto",
+          "default": "Configuración de la tienda: catálogo, colecciones, variantes y páginas."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.rd_service_includes.name"
+    }
+  ]
+}
+{% endschema %}

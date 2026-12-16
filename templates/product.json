@@ -1,0 +1,77 @@
+{
+  "sections": {
+    "rd_plan_product": {
+      "type": "rd-plan-product",
+      "blocks": {
+        "inc_1": {
+          "type": "include_item",
+          "settings": {
+            "icon": "shield",
+            "title": "Seguridad y monitoreo:",
+            "summary": "vigilamos tu sitio para que no se caiga.",
+            "detail": "Alertas continuas y revisión técnica preventiva sobre el entorno en línea."
+          }
+        },
+        "inc_2": {
+          "type": "include_item",
+          "settings": {
+            "icon": "refresh",
+            "title": "Actualizaciones y backups:",
+            "summary": "tema, plugins y apps al día, con respaldo.",
+            "detail": "Respaldo completo previo a cada ajuste para revertir ante cualquier conflicto."
+          }
+        },
+        "inc_3": {
+          "type": "include_item",
+          "settings": {
+            "icon": "speed",
+            "title": "Velocidad y SEO técnico:",
+            "summary": "tu web carga rápido y se mantiene sana para Google.",
+            "detail": "Control de peso de recursos, metadatos y salud técnica tras cada cambio."
+          }
+        },
+        "inc_4": {
+          "type": "include_item",
+          "settings": {
+            "icon": "layers",
+            "title": "Cambios y mejoras:",
+            "summary": "pides lo que necesitas y se descuenta de tus horas.",
+            "detail": "Banners, secciones nuevas, ajustes de contenido o mejoras de conversión."
+          }
+        },
+        "rel_1": { "type": "related_project", "settings": { "title": "[Nombre del proyecto]", "category": "Shopify", "year": "[AÑO]" } },
+        "rel_2": { "type": "related_project", "settings": { "title": "[Nombre del proyecto]", "category": "Shopify", "year": "[AÑO]" } },
+        "rel_3": { "type": "related_project", "settings": { "title": "[Nombre del proyecto]", "category": "Mantenimiento", "year": "[AÑO]" } },
+        "st_1": { "type": "step", "settings": { "text": "Eliges tu plan." } },
+        "st_2": { "type": "step", "settings": { "text": "Completas el onboarding con tus accesos y prioridades." } },
+        "st_3": { "type": "step", "settings": { "text": "Pides cambios cuando quieras y ves tus horas del mes." } },
+        "fq_1": { "type": "faq", "settings": { "question": "¿Cómo pago el plan?", "answer": "Con PayPal, en dólares (USD), cada mes." } },
+        "fq_2": { "type": "faq", "settings": { "question": "¿Qué pasa si me quedo sin horas?", "answer": "Compras una bolsa de horas extra solo cuando la necesites." } },
+        "fq_3": { "type": "faq", "settings": { "question": "¿Puedo cancelar cuando quiera?", "answer": "[CONFIRMA TU POLÍTICA DE CANCELACIÓN]" } }
+      },
+      "block_order": ["inc_1", "inc_2", "inc_3", "inc_4", "rel_1", "rel_2", "rel_3", "st_1", "st_2", "st_3", "fq_1", "fq_2", "fq_3"],
+      "settings": {
+        "badge": "Más elegido",
+        "fallback_lead": "<strong>Para que tu web mejore.</strong> Todo lo anterior, [X] horas, velocidad y SEO técnico.",
+        "cta_label": "Quiero este plan",
+        "show_dynamic_checkout": true,
+        "trust_note": "Precios en USD. Pagas cada mes con PayPal.",
+        "includes_heading": "Qué incluye",
+        "hours_heading": "¿Cómo funcionan tus [X] horas al mes?",
+        "hours_intro": "Cada mes dispones de <strong>[X] horas</strong> incluidas en el plan. Pides lo que necesitas, ejecutamos tus mejoras y ves tus horas del mes.",
+        "hours_label_1": "Cómo se descuentan",
+        "hours_text_1": "Cada cambio o mejora que pides se descuenta de tu saldo disponible según el tiempo trabajado.",
+        "hours_label_2": "Si te quedas sin horas",
+        "hours_text_2": "Compras una bolsa de horas extra solo cuando la necesites.",
+        "hours_label_3": "Alcance del plan",
+        "hours_text_3": "Cubre mejoras y mantenimiento continuo; una web o app nueva se cotiza aparte.",
+        "projects_heading": "Proyectos afines",
+        "steps_heading": "¿Cómo empiezo?",
+        "faq_heading": "Preguntas frecuentes"
+      }
+    }
+  },
+  "order": [
+    "rd_plan_product"
+  ]
+}

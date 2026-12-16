@@ -1,0 +1,57 @@
+{
+  "general": {
+    "skip_to_content": "Saltar al contenido",
+    "menu_open": "Menú",
+    "menu_close": "Cerrar menú",
+    "mobile_nav": "Navegación móvil",
+    "main_nav": "Navegación principal",
+    "breadcrumb": "Ruta de navegación",
+    "home": "Inicio"
+  },
+  "cart": {
+    "title": "Tu selección",
+    "close": "Cerrar carrito",
+    "empty": "Todavía no hay planes en tu selección.",
+    "continue": "Ver planes",
+    "subtotal": "Subtotal",
+    "checkout": "Ir a pagar",
+    "view_cart": "Ver detalle",
+    "remove": "Quitar",
+    "quantity": "Cantidad",
+    "one_time": "Compra única",
+    "plan_label": "Frecuencia",
+    "taxes_note": "Precios en USD. El detalle final se confirma antes de pagar."
+  },
+  "product": {
+    "add_to_cart": "Quiero este plan",
+    "adding": "Agregando...",
+    "added": "Agregado al carrito",
+    "sold_out": "No disponible",
+    "unavailable": "Combinación no disponible",
+    "purchase_options": "Opciones de compra",
+    "one_time_purchase": "Compra única",
+    "subscription_save": "Ahorra {{ value }}"
+  },
+  "contact": {
+    "success": "Recibimos tu solicitud. Te respondemos pronto con tu propuesta y link de pago.",
+    "error": "Revisa los campos marcados antes de enviar."
+  },
+  "search": {
+    "title": "Buscar",
+    "placeholder": "Buscar servicios o planes...",
+    "submit": "Buscar",
+    "empty": "Escribe lo que necesitas buscar.",
+    "no_results": "No encontramos resultados para \"{{ terms }}\"."
+  },
+  "password": {
+    "title": "Próximamente",
+    "label": "Contraseña",
+    "submit": "Entrar"
+  },
+  "not_found": {
+    "code": "404",
+    "title": "No encontramos esta página",
+    "description": "El enlace pudo cambiar de ruta o todavía no está publicado.",
+    "cta": "Volver al inicio"
+  }
+}

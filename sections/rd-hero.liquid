@@ -24,45 +24,16 @@
     justify-content: space-between;
     border-radius: 28px;
     overflow: hidden;
-    background:
-      radial-gradient(72% 48% at 50% -4%, rgba(198, 244, 50, 0.13), rgba(198, 244, 50, 0.03) 44%, rgba(14, 14, 16, 0) 74%),
-      linear-gradient(180deg, rgba(28, 28, 33, 0.86) 0%, rgba(19, 19, 23, 0.93) 50%, rgba(14, 14, 17, 0.98) 100%);
-    box-shadow:
-      inset 0 1px 0 rgba(242, 242, 238, 0.14),
-      inset 0 0 80px rgba(198, 244, 50, 0.03),
-      inset 0 -1px 0 rgba(242, 242, 238, 0.04),
-      0 28px 80px -24px rgba(0, 0, 0, 0.78);
+    background: #121215;
+    border: 1px solid var(--line, #2E2E32);
+    box-shadow: 0 24px 64px -28px rgba(0, 0, 0, 0.78);
   }
 
-  #hero-{{ section.id }} .hero-box > .hero-box-aura,
   #hero-{{ section.id }} .hero-box > .hero-box-bg {
     position: absolute;
     inset: 0;
     z-index: 1;
     pointer-events: none;
-  }
-
-  #hero-{{ section.id }} .hero-box-aura::before {
-    content: "";
-    position: absolute;
-    top: -130px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: min(760px, 90%);
-    height: 280px;
-    border-radius: 50%;
-    background: radial-gradient(ellipse at center, rgba(198, 244, 50, 0.18) 0%, rgba(198, 244, 50, 0.05) 46%, rgba(14, 14, 16, 0) 72%);
-  }
-
-  #hero-{{ section.id }} .hero-box-aura::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: min(440px, 60%);
-    height: 1px;
-    background: linear-gradient(90deg, rgba(198, 244, 50, 0), rgba(198, 244, 50, 0.55) 50%, rgba(198, 244, 50, 0));
   }
 
   #hero-{{ section.id }} .hero-box-bg img {
@@ -83,10 +54,10 @@
 
   #hero-{{ section.id }} .hero-title {
     max-width: 24ch;
-    margin: 14px auto 0;
+    margin: 0 auto;
     font-size: clamp(28px, min(calc(3.85 * var(--zvw)), calc(5.8 * var(--zvh))), 56px);
     line-height: 0.99;
-    letter-spacing: -0.045em;
+    letter-spacing: -0.04em;
   }
 
   #hero-{{ section.id }} .hero-sub {
@@ -108,8 +79,28 @@
       inset 0 1px 0 rgba(242, 242, 238, 0.16);
   }
 
+  #hero-{{ section.id }} .hero-status {
+    margin: 14px auto 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--mut, #B9B9B2);
+  }
+
+  #hero-{{ section.id }} .hero-status .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex: none;
+    background: var(--acc, #C6F432);
+  }
+
   #hero-{{ section.id }} .hero-proof {
-    margin-top: 16px;
+    margin-top: 14px;
     gap: 8px 14px;
     font-size: 10px;
     letter-spacing: 0.12em;
@@ -172,9 +163,7 @@
     overflow: hidden;
     background: #141418;
     border: 1px solid rgba(242, 242, 238, 0.12);
-    box-shadow:
-      0 12px 28px -12px rgba(0, 0, 0, 0.65),
-      inset 0 1px 0 rgba(242, 242, 238, 0.08);
+    box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.65);
     transition:
       transform 0.45s var(--ease, cubic-bezier(.16, 1, .3, 1)),
       border-color 0.3s ease,
@@ -190,10 +179,8 @@
   #hero-{{ section.id }} a.hero-card:hover,
   #hero-{{ section.id }} a.hero-card:focus-visible {
     transform: translateY(-3px);
-    border-color: rgba(198, 244, 50, 0.48);
-    box-shadow:
-      0 18px 36px -14px rgba(0, 0, 0, 0.8),
-      0 0 0 1px rgba(198, 244, 50, 0.16);
+    border-color: rgba(198, 244, 50, 0.55);
+    box-shadow: 0 18px 36px -14px rgba(0, 0, 0, 0.8);
     color: var(--fg, #F2F2EE);
   }
 
@@ -213,66 +200,75 @@
 
   #hero-{{ section.id }} .hero-card-overlay {
     position: absolute;
-    inset: 0;
+    inset: auto 0 0;
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
     align-items: flex-start;
-    gap: 5px;
-    padding: 11px 13px;
+    gap: 3px;
+    padding: 36px 12px 10px;
     background: linear-gradient(
       180deg,
-      rgba(14, 14, 16, 0) 36%,
-      rgba(14, 14, 16, 0.72) 74%,
-      rgba(14, 14, 16, 0.94) 100%
-    );
-    transition: background 0.3s ease;
-  }
-
-  #hero-{{ section.id }} a.hero-card:hover .hero-card-overlay {
-    background: linear-gradient(
-      180deg,
-      rgba(14, 14, 16, 0.04) 28%,
-      rgba(14, 14, 16, 0.78) 70%,
+      rgba(14, 14, 16, 0) 0%,
+      rgba(14, 14, 16, 0.82) 55%,
       rgba(14, 14, 16, 0.96) 100%
     );
+    opacity: 0;
+    transform: translateY(4px);
+    pointer-events: none;
+    transition:
+      opacity 0.25s ease,
+      transform 0.25s var(--ease, cubic-bezier(.16, 1, .3, 1));
+  }
+
+  #hero-{{ section.id }} a.hero-card:hover .hero-card-overlay,
+  #hero-{{ section.id }} a.hero-card:focus-visible .hero-card-overlay,
+  #hero-{{ section.id }} .hero-card.is-placeholder .hero-card-overlay {
+    opacity: 1;
+    transform: translateY(0);
   }
 
   #hero-{{ section.id }} .hero-card-tag {
-    display: inline-flex;
-    align-items: center;
-    padding: 3px 8px;
-    border-radius: 999px;
     font-size: 9.5px;
     font-weight: 600;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    line-height: 1.1;
-    color: rgba(242, 242, 238, 0.92);
-    background: rgba(14, 14, 16, 0.68);
-    border: 1px solid rgba(242, 242, 238, 0.18);
-    -webkit-backdrop-filter: blur(8px);
-    backdrop-filter: blur(8px);
-    transition: border-color 0.3s ease, color 0.3s ease;
+    line-height: 1.15;
+    color: var(--mut, #B9B9B2);
+    transition: color 0.25s ease;
   }
 
-  #hero-{{ section.id }} a.hero-card:hover .hero-card-tag {
-    border-color: rgba(198, 244, 50, 0.45);
+  #hero-{{ section.id }} a.hero-card:hover .hero-card-tag,
+  #hero-{{ section.id }} a.hero-card:focus-visible .hero-card-tag {
     color: var(--acc, #C6F432);
   }
 
   #hero-{{ section.id }} .hero-card-name {
     font-family: var(--hd, 'Syne', sans-serif);
-    font-size: 13.5px;
+    font-size: 13px;
     font-weight: 700;
     letter-spacing: -0.02em;
     line-height: 1.15;
     color: var(--fg, #F2F2EE);
-    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.65);
   }
 
   #hero-{{ section.id }} .hero-card.is-placeholder {
     background: linear-gradient(145deg, rgba(28, 28, 34, 0.9), rgba(16, 16, 20, 0.95));
+  }
+
+  @media (hover: none), (pointer: coarse) {
+    #hero-{{ section.id }} .hero-card-overlay {
+      opacity: 1;
+      transform: none;
+      padding: 20px 10px 8px;
+      gap: 2px;
+      background: linear-gradient(
+        180deg,
+        rgba(14, 14, 16, 0) 0%,
+        rgba(14, 14, 16, 0.78) 65%,
+        rgba(14, 14, 16, 0.92) 100%
+      );
+    }
   }
 
   @media (min-width: 1920px) {
@@ -336,7 +332,7 @@
     #hero-{{ section.id }} .hero-title {
       font-size: clamp(27px, calc(7.4 * var(--zvw)), 38px);
       line-height: 0.99;
-      margin-top: 16px;
+      margin-top: 0;
     }
 
     #hero-{{ section.id }} .hero-sub {
@@ -373,13 +369,12 @@
     }
 
     #hero-{{ section.id }} .hero-card-overlay {
-      padding: 9px 10px;
-      gap: 4px;
+      padding: 20px 10px 8px;
+      gap: 2px;
     }
 
     #hero-{{ section.id }} .hero-card-tag {
       font-size: 9px;
-      padding: 2px 7px;
     }
 
     #hero-{{ section.id }} .hero-card-name {
@@ -417,6 +412,12 @@
       text-align: center;
       padding: 13px 16px;
       font-size: 14.5px;
+    }
+
+    #hero-{{ section.id }} .hero-status {
+      font-size: 11.5px;
+      gap: 6px;
+      text-align: center;
     }
 
     #hero-{{ section.id }} .hero-card {
@@ -462,8 +463,7 @@
 
 <section class="hero hero-boxed" id="hero-{{ section.id }}">
   <div class="hero-shell">
-    <div class="hero-box glass">
-      <div class="hero-box-aura" aria-hidden="true"></div>
+    <div class="hero-box">
       {%- if section.settings.bg_image != blank -%}
         <div class="hero-box-bg" aria-hidden="true">
           <img
@@ -477,13 +477,6 @@
       {%- endif -%}
 
       <div class="hero-box-top">
-        {%- if section.settings.status_text != blank -%}
-          <div class="chip glass">
-            <i class="dot" aria-hidden="true"></i>
-            <span>{{ section.settings.status_text | escape }}</span>
-          </div>
-        {%- endif -%}
-
         {%- assign words = section.settings.headline | split: ' ' -%}
         {%- assign acc_words = section.settings.accent_words | split: '|' -%}
         {%- assign acc_buf = '' -%}
@@ -532,6 +525,13 @@
             <span>{{ section.settings.secondary_label | escape }}</span>
           </a>
         </div>
+
+        {%- if section.settings.status_text != blank -%}
+          <p class="hero-status">
+            <i class="dot" aria-hidden="true"></i>
+            <span>{{ section.settings.status_text | escape }}</span>
+          </p>
+        {%- endif -%}
 
         {%- if trust_blocks.size > 0 -%}
           <ul class="hero-proof">

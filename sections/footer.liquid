@@ -36,14 +36,14 @@
 
         <div class="socials">
           {%- if has_social_url -%}
-            <a class="round glass" href="{{ agency_social | escape }}" target="_blank" rel="noopener noreferrer" aria-label="Instagram · {{ agency_social | escape }}">
+            <a class="round" href="{{ agency_social | escape }}" target="_blank" rel="noopener noreferrer" aria-label="Instagram · {{ agency_social | escape }}">
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <rect x="3" y="3" width="18" height="18" rx="5"/>
                 <circle cx="12" cy="12" r="4"/>
                 <circle class="fill" cx="17.5" cy="6.5" r="1"/>
               </svg>
             </a>
-            <a class="round glass" href="{{ agency_social | escape }}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn · {{ agency_social | escape }}">
+            <a class="round" href="{{ agency_social | escape }}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn · {{ agency_social | escape }}">
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/>
                 <rect x="2" y="9" width="4" height="12"/>
@@ -51,14 +51,14 @@
               </svg>
             </a>
           {%- else -%}
-            <a class="round glass" href="{{ cta_url }}" aria-label="Redes sociales: {{ agency_social | escape }}">
+            <a class="round" href="{{ cta_url }}" aria-label="Redes sociales: {{ agency_social | escape }}">
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <rect x="3" y="3" width="18" height="18" rx="5"/>
                 <circle cx="12" cy="12" r="4"/>
                 <circle class="fill" cx="17.5" cy="6.5" r="1"/>
               </svg>
             </a>
-            <a class="round glass" href="{{ cta_url }}" aria-label="Contacto directo: {{ agency_social | escape }}">
+            <a class="round" href="{{ cta_url }}" aria-label="Contacto directo: {{ agency_social | escape }}">
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/>
                 <rect x="2" y="9" width="4" height="12"/>
@@ -118,7 +118,7 @@
       </div>
     </div>
 
-    <details class="areas glass">
+    <details class="areas">
       <summary>
         <span>Todas nuestras áreas de servicio</span>
         <i aria-hidden="true"></i>

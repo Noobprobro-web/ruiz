@@ -1,8 +1,5 @@
 <section class="process wrap" id="proceso">
   <div class="process-sticky">
-    {%- if section.settings.eyebrow != blank -%}
-      <p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>
-    {%- endif -%}
     <h2 class="display">{{ section.settings.heading | escape }}</h2>
     {%- if section.blocks.size > 0 -%}
       <div class="step-counter" aria-hidden="true">
@@ -40,12 +37,6 @@
   "name": "t:sections.rd_steps.name",
   "tag": "div",
   "settings": [
-    {
-      "type": "text",
-      "id": "eyebrow",
-      "label": "Etiqueta superior",
-      "default": "CÓMO TRABAJAMOS"
-    },
     {
       "type": "text",
       "id": "heading",

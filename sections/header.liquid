@@ -19,7 +19,7 @@
 
 <header class="nav" id="site-header">
   <div class="nav-wrap">
-    <div class="nav-pill glass">
+    <div class="nav-pill">
       <a class="nav-logo" href="{{ routes.root_url }}" aria-label="{{ brand_name | escape }}">
         <svg class="nav-logo-mark" viewBox="0 0 28 28" fill="none" aria-hidden="true">
           <rect x="1" y="1" width="26" height="26" rx="8" fill="#17171A" stroke="rgba(242,242,238,0.18)"/>
@@ -105,7 +105,7 @@
       {%- for link in custom_menu -%}
         {%- if link.links.size > 0 -%}
           <div class="mega" id="mega-custom-{{ forloop.index }}-{{ section.id }}" hidden>
-            <div class="mega-panel glass">
+            <div class="mega-panel">
               <div class="mega-grid mega-grid--custom">
                 <div class="mega-custom-col">
                   <span class="mega-head">{{ link.title | escape }}</span>
@@ -119,8 +119,7 @@
                 </div>
                 <a class="mega-feature" href="{{ root_prefix }}products/plan-crecimiento">
                   <div>
-                    <span class="mega-head">Plan recomendado</span>
-                    <b>Plan Crecimiento · Más elegido</b>
+                    <b>Plan Crecimiento</b>
                     <span class="mega-blurb">Soporte continuo, horas de desarrollo, velocidad y SEO técnico en USD.</span>
                   </div>
                   <span class="mega-go">Ver plan →</span>
@@ -132,7 +131,7 @@
       {%- endfor -%}
     {%- else -%}
       <div class="mega" id="mega-servicios-{{ section.id }}" hidden>
-        <div class="mega-panel glass">
+        <div class="mega-panel">
           <div class="mega-grid">
             <div>
               <span class="mega-head">Webs y Tiendas</span>
@@ -176,8 +175,7 @@
 
             <a class="mega-feature" href="{{ root_prefix }}products/plan-crecimiento">
               <div>
-                <span class="mega-head">Plan recomendado</span>
-                <b>Plan Crecimiento · Más elegido</b>
+                <b>Plan Crecimiento</b>
                 <span class="mega-blurb">Mantenimiento mensual, horas incluidas, velocidad y SEO técnico en USD.</span>
               </div>
               <span class="mega-go">Ver plan →</span>
@@ -202,7 +200,7 @@
   aria-label="{{ 'general.mobile_nav' | t }}"
   hidden
 >
-  <div class="sheet-inner glass" data-lenis-prevent>
+  <div class="sheet-inner" data-lenis-prevent>
     {%- if custom_menu != blank -%}
       {%- for link in custom_menu -%}
         {%- if link.links.size > 0 -%}
@@ -241,7 +239,7 @@
           <a href="{{ root_prefix }}pages/cro-optimizacion-de-conversion">CRO (Conversión)</a>
           <a href="{{ root_prefix }}pages/mantenimiento-web">Mantenimiento web</a>
           <a href="{{ root_prefix }}pages/gestion-de-redes-sociales">Gestión de redes sociales</a>
-          <a class="sheet-all" href="{{ root_prefix }}products/plan-crecimiento">Plan Crecimiento · Más elegido →</a>
+          <a class="sheet-all" href="{{ root_prefix }}products/plan-crecimiento">Plan Crecimiento →</a>
         </div>
       </div>
       <a href="{{ root_prefix }}#proyectos">Proyectos</a>

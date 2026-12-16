@@ -16,7 +16,6 @@
   const BLANK_GIF = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
   let lenis = null;
   let globalScrollBound = false;
-  let pointerBound = false;
   let docEscBound = false;
   let resizeBound = false;
   let projectModalBound = false;
@@ -129,44 +128,6 @@
         lastY = y;
       }, { passive: true });
     }
-  }
-
-  /* ---------- Cursor Light & Glass Sheen (--mx / --my) ---------- */
-  function setupPointerLight() {
-    if (pointerBound) return;
-    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-    pointerBound = true;
-
-    root.classList.add('has-pointer');
-    body.classList.add('has-pointer');
-
-    const light = $('.cursor-light');
-    let px = -999;
-    let py = -999;
-    let lastTarget = null;
-    let rafId = 0;
-
-    const paint = () => {
-      rafId = 0;
-      if (light) {
-        light.style.transform = `translate3d(${px}px, ${py}px, 0)`;
-      }
-      if (!lastTarget || !lastTarget.closest) return;
-      let node = lastTarget.closest('.glass, .glass-lite, .services .row, .rows .row');
-      while (node) {
-        const r = node.getBoundingClientRect();
-        node.style.setProperty('--mx', `${px - r.left}px`);
-        node.style.setProperty('--my', `${py - r.top}px`);
-        node = node.parentElement ? node.parentElement.closest('.glass, .glass-lite, .services .row, .rows .row') : null;
-      }
-    };
-
-    d.addEventListener('pointermove', (e) => {
-      px = e.clientX;
-      py = e.clientY;
-      lastTarget = e.target;
-      if (!rafId) rafId = requestAnimationFrame(paint);
-    }, { passive: true });
   }
 
   /* ---------- Header Desktop Mega Menu & Mobile Sheet ---------- */
@@ -641,29 +602,6 @@
       });
     });
 
-    /* Proof ghost backdrop scrub */
-    $$('.proof', scope).forEach((sec) => {
-      if (sec.dataset.rdProofAnim === '1') return;
-      sec.dataset.rdProofAnim = '1';
-      const ghost = $('.proof-ghost', sec);
-      if (ghost) {
-        gsap.fromTo(
-          ghost,
-          { scale: 1.06 },
-          {
-            scale: 0.92,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: sec,
-              start: 'top bottom',
-              end: 'bottom top',
-              scrub: true
-            }
-          }
-        );
-      }
-    });
-
     /* Bento tile photo parallax */
     $$('.tile-photo', scope).forEach((tile) => {
       if (tile.dataset.rdTileAnim === '1') return;
@@ -952,41 +890,9 @@
     }
   }
 
-  /* ---------- Quote Band (#cotizar): Lens Float + Reveal + Validation ---------- */
+  /* ---------- Quote Band (#cotizar): Reveal + Validation ---------- */
   function setupQuoteBand(scope = d) {
     $$('#cotizar, .rd-quote-sec', scope).forEach((sec) => {
-      if (sec.dataset.rdLensBound !== '1') {
-        sec.dataset.rdLensBound = '1';
-        const lens = $('.cta-lens', sec);
-        if (lens) {
-          lens.classList.add('on');
-          if (isMotionAllowed() && window.gsap) {
-            gsap.to(lens, {
-              y: -18,
-              x: 12,
-              duration: 5.5,
-              repeat: -1,
-              yoyo: true,
-              ease: 'sine.inOut'
-            });
-            if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-              sec.addEventListener('pointermove', (e) => {
-                const r = sec.getBoundingClientRect();
-                const nx = (e.clientX - r.left) / Math.max(1, r.width) - 0.5;
-                const ny = (e.clientY - r.top) / Math.max(1, r.height) - 0.5;
-                gsap.to(lens, {
-                  x: nx * 42,
-                  y: ny * 32,
-                  duration: 1.1,
-                  ease: 'power3.out',
-                  overwrite: 'auto'
-                });
-              }, { passive: true });
-            }
-          }
-        }
-      }
-
       const toggleBtn = $('.rd-quote-toggle, [data-quote-toggle]', sec);
       const panelId = toggleBtn && toggleBtn.getAttribute('aria-controls');
       const panel = (panelId && d.getElementById(panelId)) || $('.quote-panel, .form-card[data-quote-panel]', sec);
@@ -1411,7 +1317,6 @@
 
   function boot(scope = d) {
     setupCoreScroll();
-    setupPointerLight();
     setupHeader(scope);
     setupScrollChoreography(scope);
     setupServiceBlueprint(scope);

@@ -99,9 +99,9 @@
 
   {%- if section.blocks.size > 0 -%}
     <div class="wrap svc-bp-wrap">
-      <div class="g-panel glass bp" role="region" aria-label="{{ section.settings.diagram_title | escape }}">
+      <div class="g-panel bp" role="region" aria-label="{{ section.settings.diagram_title | escape }}">
         <div class="bp-bar">
-          <span class="eyebrow">{{ section.settings.diagram_title | escape }}</span>
+          <span class="bp-title">{{ section.settings.diagram_title | escape }}</span>
           <span class="bp-count tnum">{{ section.blocks.size }} capas</span>
         </div>
         <ol class="bp-stack">
@@ -138,8 +138,20 @@
 </section>
 
 <style>
+  #srv-hero-{{ section.id }} .g-panel.bp {
+    background: var(--card, #17171A);
+    border: 1px solid var(--line, #2E2E32);
+    box-shadow: none;
+  }
   #srv-hero-{{ section.id }} .bp-bar {
     flex-wrap: wrap;
+  }
+  #srv-hero-{{ section.id }} .bp-title {
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--mut, #B9B9B2);
+    font-size: 12px;
+    font-weight: 600;
   }
   #srv-hero-{{ section.id }} .bp-layer {
     grid-template-columns: 28px 20px minmax(0, 1fr) 16px;

@@ -159,15 +159,14 @@
     "rd_built": {
       "type": "rd-built",
       "settings": {
-        "eyebrow": "PROYECTO REAL · NEO4IC SHOPIFY",
-        "heading": "Construido",
-        "heading_accent": "así.",
+        "heading": "Así se ve un proyecto",
+        "heading_accent": "en producción.",
         "asset_slug": "neo4ic",
         "project_title": "NEO4IC",
         "project_meta": "Shopify · Rediseño y CRO",
         "project_url": "neo4ic.com",
         "project_tags": "Shopify,Rediseño,CRO",
-        "subtitle": "Trabajo real para marcas y agencias. Tiendas Shopify a medida, WordPress y CRO construidos para convertir."
+        "subtitle": "Trabajo real para marcas y agencias en Shopify, WordPress y CRO."
       }
     },
     "rd_trusted": {
@@ -204,7 +203,7 @@
         "cell_1": {
           "type": "cell",
           "settings": {
-            "tag": "01 · WEBS",
+            "tag": "Webs",
             "title": "Creación de páginas web",
             "blurb": "Sitios en WordPress y Elementor a medida de tu marca.",
             "url": "/pages/creacion-de-paginas-web"
@@ -213,7 +212,7 @@
         "cell_2": {
           "type": "cell",
           "settings": {
-            "tag": "02 · SHOPIFY",
+            "tag": "Shopify",
             "title": "Desarrollo Shopify",
             "blurb": "Tiendas completas, migraciones, apps y flujos optimizados.",
             "url": "/pages/desarrollo-shopify"
@@ -222,7 +221,7 @@
         "cell_3": {
           "type": "cell",
           "settings": {
-            "tag": "03 · LIQUID",
+            "tag": "Temas Liquid",
             "title": "Temas Shopify a medida",
             "blurb": "Arquitectura OS 2.0 en Liquid sin plantillas pesadas.",
             "url": "/pages/temas-shopify"
@@ -231,7 +230,7 @@
         "cell_4": {
           "type": "cell",
           "settings": {
-            "tag": "04 · VENTAS",
+            "tag": "Ecommerce",
             "title": "Tiendas Ecommerce",
             "blurb": "Catálogos, variantes, carrito y checkout pensados para vender.",
             "url": "/pages/ecommerce"
@@ -240,7 +239,7 @@
         "cell_5": {
           "type": "cell",
           "settings": {
-            "tag": "05 · CONVERSIÓN",
+            "tag": "CRO",
             "title": "CRO y conversión",
             "blurb": "Auditoría de embudo, diseño y pruebas para destrabar pedidos.",
             "url": "/pages/cro-optimizacion-de-conversion"
@@ -249,7 +248,7 @@
         "cell_6": {
           "type": "cell",
           "settings": {
-            "tag": "06 · SOPORTE",
+            "tag": "Soporte",
             "title": "Mantenimiento y redes",
             "blurb": "Backups, mejoras mensuales y gestión constante de redes.",
             "url": "/pages/mantenimiento-web"
@@ -258,8 +257,8 @@
       },
       "block_order": ["cell_1", "cell_2", "cell_3", "cell_4", "cell_5", "cell_6"],
       "settings": {
-        "statement": "Diseño estratégico, desarrollo a medida en Shopify y WordPress, y mantenimiento continuo cada mes.",
-        "body": "Webs, temas Shopify OS 2.0, tiendas ecommerce, CRO y redes sociales coordinados desde un solo equipo.",
+        "statement": "Diseño y código en Shopify y WordPress, más el mantenimiento que tu sitio necesita cada mes.",
+        "body": "Un solo equipo para construir tu tienda, ajustar lo que frena ventas y mantener todo funcionando.",
         "link_1_label": "Ver servicios",
         "link_1_url": "#servicios",
         "link_2_label": "Ver planes",
@@ -269,8 +268,8 @@
     "rd_pain": {
       "type": "rd-pain",
       "settings": {
-        "headline": "Tienes un negocio que atender, <strong>clientes que fidelizar</strong> y ventas que hacer crecer.",
-        "subtext": "Lo último que necesitas es una web lenta, desactualizada o sin estrategia que deje pedidos sobre la mesa.",
+        "headline": "Un solo equipo para tu web, <strong>tu tienda y tu soporte</strong> mensual.",
+        "subtext": "Sin coordinar diseñadores, programadores y agencias distintas cada vez que necesitas un cambio.",
         "cta_label": "Pedir mi cotización",
         "cta_url": "#cotizar"
       }
@@ -465,9 +464,9 @@
         "proj_11", "proj_12", "proj_13", "proj_14", "proj_15"
       ],
       "settings": {
-        "eyebrow": "PORTAFOLIO REAL",
-        "heading": "De la idea a producción.",
-        "heading_accent": "Sitios que venden.",
+        "heading": "¿Qué proyectos manejamos?",
+        "heading_accent": "",
+        "subtitle": "Algunos sitios que construimos y cuidamos.",
         "see_all_label": "Cotizar proyecto",
         "see_all_url": "#cotizar"
       }
@@ -534,7 +533,6 @@
       },
       "block_order": ["plan_1", "plan_2", "plan_3", "plan_4"],
       "settings": {
-        "eyebrow": "PLANES MENSUALES",
         "heading": "¿Cuánto cuesta el mantenimiento de una web Shopify o WordPress?",
         "subtitle": "Precios en USD. Pagas cada mes con PayPal.",
         "note": "Cada plan abre su ficha con qué incluye, proyectos afines y selector de 1, 3 o 6 meses de soporte y horas.",
@@ -640,7 +638,6 @@
       },
       "block_order": ["step_1", "step_2", "step_3"],
       "settings": {
-        "eyebrow": "CÓMO TRABAJAMOS",
         "heading": "¿Cómo trabajamos?"
       }
     },
@@ -654,10 +651,9 @@
       },
       "block_order": ["stat_1", "stat_2", "stat_3", "stat_4"],
       "settings": {
-        "ghost_number": "96%",
-        "lead": "Top Rated en Upwork. 96% Job Success.",
-        "body": "Trabajamos con agencias y marcas de EE. UU. y España desde Mérida, Venezuela. Desarrollo directo sin intermediarios.",
-        "tag": "Web, Shopify, CRO y soporte continuo."
+        "lead": "Top Rated en Upwork · 96% Job Success.",
+        "body": "Trabajamos con marcas y agencias en EE. UU. y España desde Mérida, Venezuela.",
+        "tag": "Shopify, WordPress, CRO y mantenimiento."
       }
     },
     "rd_why": {
@@ -667,43 +663,39 @@
           "type": "tile",
           "settings": {
             "style": "glass",
-            "number": "01",
-            "title": "Todo en un solo equipo",
-            "description": "Web, Shopify, CRO, mantenimiento y redes sociales coordinados con comunicación directa y sin intermediarios."
+            "title": "Un equipo, no tres proveedores",
+            "description": "Web, Shopify, CRO, mantenimiento y redes sociales en un mismo lugar, hablando directo con quien ejecuta."
           }
         },
         "tile_2": {
           "type": "tile",
           "settings": {
             "style": "glass",
-            "number": "02",
-            "title": "Propuesta y link de pago claros",
-            "description": "Alcance cerrado desde el día uno y pago en dólares (USD) mediante PayPal o link directo."
+            "title": "Alcance y pagos claros",
+            "description": "Definimos qué entra antes de arrancar y pagas en dólares (USD) por PayPal o link de pago."
           }
         },
         "tile_3": {
           "type": "tile",
           "settings": {
             "style": "glass",
-            "number": "03",
-            "title": "Informe y mejora continua",
-            "description": "Ves cada avance en producción y, en los planes mensuales, recibes un informe claro al cierre de cada mes."
+            "title": "Avances visibles cada mes",
+            "description": "Ves cada cambio en tu sitio y, en los planes mensuales, recibes un resumen de horas al cierre de mes."
           }
         },
         "tile_4": {
           "type": "tile",
           "settings": {
             "style": "photo",
-            "number": "04",
-            "title": "Código propio Shopify y WordPress",
-            "description": "Temas en Liquid OS 2.0 y sitios Elementor editables, ligeros y listos para crecer contigo.",
+            "title": "Código limpio en Shopify y WordPress",
+            "description": "Temas en Liquid OS 2.0 y sitios en Elementor que tu equipo puede editar sin romper el diseño.",
             "asset_slug": "cucuyo"
           }
         }
       },
       "block_order": ["tile_1", "tile_2", "tile_3", "tile_4"],
       "settings": {
-        "heading": "¿Por qué elegir Ruiz Digital?"
+        "heading": "Cómo trabajamos contigo"
       }
     },
     "rd_faq": {

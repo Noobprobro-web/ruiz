@@ -1,15 +1,13 @@
 <section class="sec inc-sec" id="que-incluye">
   <div class="wrap">
     <div class="sec-head">
-      <span class="eyebrow">Qué incluye</span>
       <h2>{{ section.settings.heading | escape }}</h2>
     </div>
     {%- if section.blocks.size > 0 -%}
       <div class="g-grid-3">
         {%- for block in section.blocks -%}
-          {%- assign num = forloop.index | prepend: '0' | slice: -2, 2 -%}
           <article class="g-card glass" {{ block.shopify_attributes }}>
-            <span class="g-num tnum">{{ num }}</span>
+            <span class="tick" aria-hidden="true" style="margin-bottom: 18px;">{% render 'rd-icon', name: 'check' %}</span>
             <h3>{{ block.settings.text | escape }}</h3>
           </article>
         {%- endfor -%}

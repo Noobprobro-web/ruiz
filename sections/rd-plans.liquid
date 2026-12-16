@@ -11,9 +11,6 @@
 <section class="sec" id="planes">
   <div class="wrap">
     <div class="lanes-head">
-      {%- if section.settings.eyebrow != blank -%}
-        <p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>
-      {%- endif -%}
       <h2 class="display">{{ section.settings.heading | escape }}</h2>
       {%- if section.settings.subtitle != blank -%}
         <p class="lede">{{ section.settings.subtitle | escape }}</p>
@@ -182,12 +179,6 @@
   "name": "t:sections.rd_plans.name",
   "tag": "div",
   "settings": [
-    {
-      "type": "text",
-      "id": "eyebrow",
-      "label": "Etiqueta superior",
-      "default": "PLANES MENSUALES"
-    },
     {
       "type": "text",
       "id": "heading",

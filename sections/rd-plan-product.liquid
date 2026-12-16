@@ -74,7 +74,7 @@
               {%- if forloop.last -%}
                 <span class="chrome-acc">{{ w | escape }}</span>
               {%- else -%}
-                {{ w | escape }}{% unless forloop.last %} {% endunless %}
+                {{ w | escape }}{{ ' ' }}
               {%- endif -%}
             {%- endfor -%}
           {%- else -%}

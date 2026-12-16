@@ -41,8 +41,8 @@
         {%- assign split_at = h_words.size | minus: 2 -%}
         {%- for w in h_words -%}
           {%- if forloop.index0 == split_at -%}<span class="chrome-acc">{%- endif -%}
-          {{- w | escape -}}
-          {%- if forloop.last -%}</span>{%- else %} {% endif -%}
+          {{ w | escape }}
+          {%- if forloop.last -%}</span>{%- else -%}{{ ' ' }}{%- endif -%}
         {%- endfor -%}
       {%- else -%}
         <span class="chrome">{{ heading_text | escape }}</span>

@@ -486,19 +486,16 @@
               {%- endif -%}
             {%- else -%}
               {%- if acc_buf != '' -%}
-                {%- if has_output %} {% endif -%}
-                <span class="chrome-acc">{{ acc_buf | escape }}</span>
+                {%- if has_output -%}{{ ' ' }}{%- endif -%}<span class="chrome-acc">{{ acc_buf | escape }}</span>
                 {%- assign acc_buf = '' -%}
                 {%- assign has_output = true -%}
               {%- endif -%}
-              {%- if has_output %} {% endif -%}
-              {{- word | escape -}}
+              {%- if has_output -%}{{ ' ' }}{%- endif -%}{{ word | escape }}
               {%- assign has_output = true -%}
             {%- endif -%}
           {%- endfor -%}
           {%- if acc_buf != '' -%}
-            {%- if has_output %} {% endif -%}
-            <span class="chrome-acc">{{ acc_buf | escape }}</span>
+            {%- if has_output -%}{{ ' ' }}{%- endif -%}<span class="chrome-acc">{{ acc_buf | escape }}</span>
           {%- endif -%}
         </{{ heading_tag }}>
 

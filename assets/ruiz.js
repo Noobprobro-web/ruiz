@@ -453,50 +453,141 @@
       }
     });
 
-    /* Built showcase: 3D tilt + full-page image scroll inside frame */
+    /* Built showcase: configurable 3D tilt + full-page image scroll inside frame */
     $$('.built-stage', scope).forEach((stage) => {
       if (stage.dataset.rdBuiltAnim === '1') return;
       stage.dataset.rdBuiltAnim = '1';
 
+      const animEnabled = stage.dataset.builtAnim !== 'false';
+      const rawMode = stage.dataset.builtMode || 'scrub_slow';
       const dev = $('.device', stage);
       const shot = $('.built-shot', stage);
       const screen = $('.device-screen', stage);
 
-      if (dev) {
+      if (!animEnabled || rawMode === 'static') return;
+
+      const travel = Math.max(10, Math.min(100, Number(stage.dataset.builtTravel || 55)));
+      const distanceVh = Math.max(80, Math.min(300, Number(stage.dataset.builtDistance || 180)));
+      const scrubInt = Math.max(0, Math.min(30, Number(stage.dataset.builtScrub !== undefined ? stage.dataset.builtScrub : 14)));
+      const scrubVal = scrubInt > 0 ? scrubInt / 10 : true;
+      const scrollStart = stage.dataset.builtStart || 'top 70%';
+      const tiltAngle = Math.max(0, Math.min(24, Number(stage.dataset.builtTilt !== undefined ? stage.dataset.builtTilt : 10)));
+      const initScalePct = Math.max(84, Math.min(100, Number(stage.dataset.builtScale !== undefined ? stage.dataset.builtScale : 94)));
+      const initScale = initScalePct / 100;
+      const autoDur = Math.max(10, Math.min(60, Number(stage.dataset.builtAutoDur || 26)));
+
+      const mode = rawMode === 'pinned' && window.innerWidth < 760 ? 'scrub_slow' : rawMode;
+
+      const computeYPercent = () => {
+        if (!shot || !screen) return -35 * (travel / 100);
+        const sh = shot.offsetHeight || 0;
+        const vh = screen.clientHeight || 0;
+        if (sh <= vh) return 0;
+        const pct = -((sh - vh) / sh) * 100 * (travel / 100);
+        return Math.max(-92, Math.min(0, pct));
+      };
+
+      if (dev && (tiltAngle > 0 || initScale < 1)) {
         gsap.from(dev, {
-          rotateX: 16,
-          scale: 0.9,
-          y: 40,
+          rotateX: tiltAngle,
+          scale: initScale,
+          y: tiltAngle > 0 ? Math.round(tiltAngle * 2.5) : 20,
           ease: 'none',
           clearProps: 'transform',
           scrollTrigger: {
             trigger: stage,
             start: 'top 92%',
-            end: 'top 35%',
-            scrub: true
-          }
-        });
-      }
-      if (shot) {
-        gsap.to(shot, {
-          yPercent: () => {
-            if (!screen) return -35;
-            const sh = shot.offsetHeight || 0;
-            const vh = screen.clientHeight || 0;
-            if (sh <= vh) return 0;
-            const pct = -((sh - vh) / sh) * 100;
-            return Math.max(-78, Math.min(-10, pct));
-          },
-          ease: 'none',
-          scrollTrigger: {
-            trigger: stage,
-            start: 'top 65%',
-            end: 'bottom 20%',
-            scrub: true,
+            end: mode === 'pinned' ? 'top 15%' : 'top 35%',
+            scrub: scrubVal,
             invalidateOnRefresh: true
           }
         });
       }
+
+      if (!shot) return;
+
+      if (mode === 'auto_loop') {
+        const startAutoLoop = () => {
+          if (stage._rdAutoTween) {
+            stage._rdAutoTween.kill();
+            stage._rdAutoTween = null;
+          }
+          const targetY = computeYPercent();
+          if (targetY === 0) return;
+          gsap.set(shot, { yPercent: 0 });
+          stage._rdAutoTween = gsap.to(shot, {
+            yPercent: targetY,
+            duration: autoDur,
+            repeat: -1,
+            yoyo: true,
+            ease: 'sine.inOut'
+          });
+        };
+
+        if (shot.complete && shot.naturalHeight > 0) {
+          startAutoLoop();
+        } else {
+          shot.addEventListener('load', startAutoLoop, { once: true });
+        }
+
+        if (dev && dev.dataset.rdAutoHoverBound !== '1') {
+          dev.dataset.rdAutoHoverBound = '1';
+          const ctrl = new AbortController();
+          stage._rdBuiltAbort = ctrl;
+          const slowDown = () => {
+            if (stage._rdAutoTween) {
+              gsap.to(stage._rdAutoTween, { timeScale: 0.2, duration: 0.45, ease: 'power2.out', overwrite: true });
+            }
+          };
+          const speedUp = () => {
+            if (stage._rdAutoTween) {
+              gsap.to(stage._rdAutoTween, { timeScale: 1, duration: 0.45, ease: 'power2.out', overwrite: true });
+            }
+          };
+          dev.addEventListener('mouseenter', slowDown, { signal: ctrl.signal });
+          dev.addEventListener('mouseleave', speedUp, { signal: ctrl.signal });
+          dev.addEventListener('focusin', slowDown, { signal: ctrl.signal });
+          dev.addEventListener('focusout', speedUp, { signal: ctrl.signal });
+        }
+        return;
+      }
+
+      if (!shot.complete || shot.naturalHeight === 0) {
+        shot.addEventListener('load', () => {
+          if (window.ScrollTrigger) ScrollTrigger.refresh();
+        }, { once: true });
+      }
+
+      if (mode === 'pinned') {
+        gsap.to(shot, {
+          yPercent: computeYPercent,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: stage,
+            start: () => (stage.offsetHeight > window.innerHeight * 0.82 ? 'top 10%' : 'center center'),
+            end: () => `+=${Math.round(window.innerHeight * (distanceVh / 100))}`,
+            pin: true,
+            pinSpacing: true,
+            anticipatePin: 1,
+            scrub: scrubVal,
+            invalidateOnRefresh: true
+          }
+        });
+        return;
+      }
+
+      /* Default: 'scrub_slow' */
+      gsap.to(shot, {
+        yPercent: computeYPercent,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: stage,
+          start: scrollStart,
+          end: () => `+=${Math.round(window.innerHeight * (distanceVh / 100))}`,
+          scrub: scrubVal,
+          invalidateOnRefresh: true
+        }
+      });
     });
 
     /* Service hero browser showcase (.svc-pin or standalone .svc-stage) */
@@ -568,6 +659,15 @@
       if (stack.dataset.rdStackAnim === '1') return;
       stack.dataset.rdStackAnim = '1';
 
+      if (stack.dataset.stackAnim === 'false') return;
+
+      const scalePct = Math.max(85, Math.min(100, Number(stack.dataset.stackScale !== undefined ? stack.dataset.stackScale : 94)));
+      const targetScale = scalePct / 100;
+      const scrubInt = Math.max(0, Math.min(24, Number(stack.dataset.stackScrub !== undefined ? stack.dataset.stackScrub : 8)));
+      const scrubVal = scrubInt > 0 ? scrubInt / 10 : true;
+      const dimPct = Math.max(0, Math.min(60, Number(stack.dataset.stackDim !== undefined ? stack.dataset.stackDim : 0)));
+      const dimOpacity = dimPct / 100;
+
       const cards = $$('.stack-card', stack);
       cards.forEach((card, idx) => {
         if (idx === cards.length - 1) return;
@@ -575,27 +675,27 @@
         const inner = $('.stack-inner', card);
         const dim = $('.stack-dim', card);
 
-        if (inner) {
+        if (inner && targetScale < 1) {
           gsap.to(inner, {
-            scale: 0.92,
+            scale: targetScale,
             ease: 'none',
             scrollTrigger: {
               trigger: nextCard,
               start: 'top 86%',
               end: 'top 20%',
-              scrub: true
+              scrub: scrubVal
             }
           });
         }
-        if (dim) {
+        if (dim && dimOpacity > 0) {
           gsap.to(dim, {
-            opacity: 0.55,
+            opacity: dimOpacity,
             ease: 'none',
             scrollTrigger: {
               trigger: nextCard,
               start: 'top 86%',
               end: 'top 20%',
-              scrub: true
+              scrub: scrubVal
             }
           });
         }
@@ -646,24 +746,185 @@
     });
   }
 
-  /* ---------- Horizontal Rail (Drag + Prev/Next Buttons) ---------- */
+  /* ---------- Marquee Smooth Hover Slowdown (Web Animations API) ---------- */
+  const marqueeRampMap = new WeakMap();
+
+  function setupMarquee(scope = d) {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    $$('.marquee', scope).forEach((marquee) => {
+      if (marquee.dataset.rdMarqueeBound === '1') return;
+      marquee.dataset.rdMarqueeBound = '1';
+
+      const enabled = marquee.dataset.marqueeEnabled !== 'false';
+      const hoverBehavior = marquee.dataset.hoverBehavior || 'slow';
+      const ratioPct = Math.max(10, Math.min(80, Number(marquee.dataset.hoverRatio || 25)));
+      const slowRatio = ratioPct / 100;
+      const hoverScope = marquee.dataset.hoverScope || 'row';
+
+      const rows = $$('.marquee-row', marquee);
+      const tracks = $$('.marquee-track', marquee);
+      if (!tracks.length) return;
+
+      if (!enabled || reducedMotion) {
+        tracks.forEach((track) => {
+          track.style.animationPlayState = 'paused';
+        });
+        return;
+      }
+
+      const ctrl = new AbortController();
+      marquee._rdAbort = ctrl;
+
+      if (hoverBehavior === 'none') {
+        tracks.forEach((track) => {
+          track.style.animationPlayState = 'running';
+          if (typeof track.getAnimations === 'function') {
+            track.getAnimations().forEach((anim) => {
+              anim.playbackRate = 1;
+            });
+          }
+        });
+        return;
+      }
+
+      if (hoverBehavior === 'pause') {
+        const bindPauseTarget = (targetEl, targetTracks) => {
+          const setPaused = (paused) => {
+            targetTracks.forEach((track) => {
+              track.style.animationPlayState = paused ? 'paused' : 'running';
+            });
+          };
+          targetEl.addEventListener('mouseenter', () => setPaused(true), { signal: ctrl.signal });
+          targetEl.addEventListener('mouseleave', () => setPaused(false), { signal: ctrl.signal });
+          targetEl.addEventListener('focusin', () => setPaused(true), { signal: ctrl.signal });
+          targetEl.addEventListener('focusout', (e) => {
+            if (!targetEl.contains(e.relatedTarget)) setPaused(false);
+          }, { signal: ctrl.signal });
+        };
+
+        tracks.forEach((track) => {
+          track.style.animationPlayState = 'running';
+        });
+        if (hoverScope === 'marquee') {
+          bindPauseTarget(marquee, tracks);
+        } else {
+          rows.forEach((row) => {
+            const rowTracks = $$('.marquee-track', row);
+            if (rowTracks.length) bindPauseTarget(row, rowTracks);
+          });
+        }
+        return;
+      }
+
+      /* Default: 'slow' — smoothly ramp playbackRate without ever pausing to 0 */
+      tracks.forEach((track) => {
+        track.style.animationPlayState = 'running';
+      });
+
+      const rampTrack = (track, targetRate) => {
+        track.style.animationPlayState = 'running';
+        if (typeof track.getAnimations !== 'function') return;
+        const anims = track.getAnimations();
+        anims.forEach((anim) => {
+          const prevRaf = marqueeRampMap.get(anim);
+          if (prevRaf) cancelAnimationFrame(prevRaf);
+
+          const startRate = Number.isFinite(anim.playbackRate) ? anim.playbackRate : 1;
+          if (Math.abs(startRate - targetRate) < 0.005) {
+            anim.playbackRate = targetRate;
+            return;
+          }
+
+          const startTime = performance.now();
+          const duration = 360;
+          const tick = (now) => {
+            const t = Math.min(1, (now - startTime) / duration);
+            const eased = 1 - Math.pow(1 - t, 3);
+            anim.playbackRate = startRate + (targetRate - startRate) * eased;
+            if (t < 1) {
+              marqueeRampMap.set(anim, requestAnimationFrame(tick));
+            } else {
+              anim.playbackRate = targetRate;
+              marqueeRampMap.delete(anim);
+            }
+          };
+          marqueeRampMap.set(anim, requestAnimationFrame(tick));
+        });
+      };
+
+      const bindSlowTarget = (targetEl, targetTracks) => {
+        const enter = () => targetTracks.forEach((t) => rampTrack(t, slowRatio));
+        const leave = () => targetTracks.forEach((t) => rampTrack(t, 1));
+        targetEl.addEventListener('mouseenter', enter, { signal: ctrl.signal });
+        targetEl.addEventListener('mouseleave', leave, { signal: ctrl.signal });
+        targetEl.addEventListener('focusin', enter, { signal: ctrl.signal });
+        targetEl.addEventListener('focusout', (e) => {
+          if (!targetEl.contains(e.relatedTarget)) leave();
+        }, { signal: ctrl.signal });
+      };
+
+      if (hoverScope === 'marquee') {
+        bindSlowTarget(marquee, tracks);
+      } else {
+        rows.forEach((row) => {
+          const rowTracks = $$('.marquee-track', row);
+          if (rowTracks.length) bindSlowTarget(row, rowTracks);
+        });
+      }
+    });
+  }
+
+  /* ---------- Horizontal Rail (Drag + Prev/Next Buttons + Optional Auto-Drift) ---------- */
   function setupRail(scope = d) {
     $$('.rail-wrap', scope).forEach((wrap) => {
       if (wrap.dataset.rdRailBound === '1') return;
       wrap.dataset.rdRailBound = '1';
 
+      const animEnabled = wrap.dataset.railAnim !== 'false';
       const rail = $('.rail', wrap);
+      const cards = $$('.rail-card', wrap);
+
+      if (animEnabled && cards.length && isMotionAllowed() && window.gsap && window.ScrollTrigger) {
+        gsap.from(cards, {
+          y: 18,
+          duration: 0.7,
+          stagger: 0.05,
+          ease: 'power3.out',
+          clearProps: 'transform',
+          scrollTrigger: {
+            trigger: wrap,
+            start: 'top 88%',
+            once: true
+          }
+        });
+      }
+
       if (!rail) return;
+
+      const ctrl = new AbortController();
+      wrap._rdRailAbort = ctrl;
+
+      let autoPaused = false;
+      let resumeTimer = null;
+      const pauseTemporarily = (ms = 1200) => {
+        autoPaused = true;
+        clearTimeout(resumeTimer);
+        resumeTimer = setTimeout(() => {
+          autoPaused = false;
+        }, ms);
+      };
 
       $$('[data-rail]', wrap).forEach((btn) => {
         btn.addEventListener('click', () => {
+          pauseTemporarily(1200);
           const dir = Number(btn.dataset.rail || 1);
           const step = Math.max(300, rail.clientWidth * 0.72);
           rail.scrollBy({
             left: dir * step,
             behavior: isMotionAllowed() ? 'smooth' : 'auto'
           });
-        });
+        }, { signal: ctrl.signal });
       });
 
       let isDown = false;
@@ -675,10 +936,11 @@
         if (e.pointerType !== 'mouse' || e.button !== 0) return;
         isDown = true;
         moved = false;
+        autoPaused = true;
         startX = e.clientX;
         startScroll = rail.scrollLeft;
         rail.dataset.justDragged = '0';
-      });
+      }, { signal: ctrl.signal });
 
       window.addEventListener('pointermove', (e) => {
         if (!isDown) return;
@@ -688,7 +950,7 @@
           rail.classList.add('dragging');
           rail.scrollLeft = startScroll - dx;
         }
-      });
+      }, { signal: ctrl.signal });
 
       const endDrag = () => {
         if (!isDown) return;
@@ -698,10 +960,71 @@
           rail.dataset.justDragged = '1';
           setTimeout(() => { rail.dataset.justDragged = '0'; }, 80);
         }
+        pauseTemporarily(900);
       };
 
-      window.addEventListener('pointerup', endDrag);
-      window.addEventListener('pointercancel', endDrag);
+      window.addEventListener('pointerup', endDrag, { signal: ctrl.signal });
+      window.addEventListener('pointercancel', endDrag, { signal: ctrl.signal });
+
+      /* Optional continuous slow horizontal auto-drift */
+      const autoScroll = wrap.dataset.railAuto === 'true';
+      if (autoScroll && animEnabled && isMotionAllowed()) {
+        const speedSec = Math.max(15, Math.min(80, Number(wrap.dataset.railSpeed || 35)));
+        rail.style.scrollSnapType = 'none';
+
+        let hovered = false;
+        let touching = false;
+        let driftDir = 1;
+        let edgeWait = 0;
+        let floatScroll = rail.scrollLeft;
+        let lastTime = performance.now();
+
+        wrap.addEventListener('mouseenter', () => { hovered = true; }, { signal: ctrl.signal });
+        wrap.addEventListener('mouseleave', () => { hovered = false; floatScroll = rail.scrollLeft; }, { signal: ctrl.signal });
+        wrap.addEventListener('focusin', () => { hovered = true; }, { signal: ctrl.signal });
+        wrap.addEventListener('focusout', (e) => {
+          if (!wrap.contains(e.relatedTarget)) {
+            hovered = false;
+            floatScroll = rail.scrollLeft;
+          }
+        }, { signal: ctrl.signal });
+        rail.addEventListener('touchstart', () => { touching = true; }, { passive: true, signal: ctrl.signal });
+        rail.addEventListener('touchend', () => { touching = false; pauseTemporarily(1200); floatScroll = rail.scrollLeft; }, { passive: true, signal: ctrl.signal });
+
+        const stepAuto = (now) => {
+          const dt = Math.min(0.05, Math.max(0, (now - lastTime) / 1000));
+          lastTime = now;
+
+          const maxScroll = Math.max(0, rail.scrollWidth - rail.clientWidth);
+          if (maxScroll > 2 && !hovered && !touching && !isDown && !autoPaused && !d.hidden) {
+            if (edgeWait > 0) {
+              edgeWait -= dt;
+            } else {
+              if (Math.abs(rail.scrollLeft - floatScroll) > 4) {
+                floatScroll = rail.scrollLeft;
+              }
+              const pxPerSec = Math.max(18, Math.min(200, maxScroll / speedSec));
+              floatScroll += driftDir * pxPerSec * dt;
+              if (floatScroll >= maxScroll) {
+                floatScroll = maxScroll;
+                driftDir = -1;
+                edgeWait = 0.8;
+              } else if (floatScroll <= 0) {
+                floatScroll = 0;
+                driftDir = 1;
+                edgeWait = 0.8;
+              }
+              rail.scrollLeft = floatScroll;
+            }
+          } else {
+            floatScroll = rail.scrollLeft;
+          }
+
+          wrap._rdRailRaf = requestAnimationFrame(stepAuto);
+        };
+
+        wrap._rdRailRaf = requestAnimationFrame(stepAuto);
+      }
     });
   }
 
@@ -1315,10 +1638,72 @@
     window.addEventListener('orientationchange', scheduleRefresh, { passive: true });
   }
 
+  function cleanupSection(sectionEl) {
+    if (!sectionEl) return;
+
+    if (window.ScrollTrigger) {
+      ScrollTrigger.getAll().forEach((st) => {
+        const trig = st.trigger;
+        if (trig && (trig === sectionEl || sectionEl.contains(trig))) {
+          st.kill();
+        }
+      });
+    }
+
+    $$('.built-stage', sectionEl).forEach((stage) => {
+      if (stage._rdAutoTween) {
+        stage._rdAutoTween.kill();
+        stage._rdAutoTween = null;
+      }
+      if (stage._rdBuiltAbort) {
+        stage._rdBuiltAbort.abort();
+        stage._rdBuiltAbort = null;
+      }
+      delete stage.dataset.rdBuiltAnim;
+      const dev = $('.device', stage);
+      const shot = $('.built-shot', stage);
+      if (dev) delete dev.dataset.rdAutoHoverBound;
+      if (window.gsap) {
+        if (dev) gsap.set(dev, { clearProps: 'transform' });
+        if (shot) gsap.set(shot, { clearProps: 'transform' });
+      }
+    });
+
+    $$('.stack', sectionEl).forEach((stack) => {
+      delete stack.dataset.rdStackAnim;
+      if (window.gsap) {
+        $$('.stack-inner, .stack-dim', stack).forEach((el) => {
+          gsap.set(el, { clearProps: 'transform,opacity' });
+        });
+      }
+    });
+
+    $$('.marquee', sectionEl).forEach((marquee) => {
+      if (marquee._rdAbort) {
+        marquee._rdAbort.abort();
+        marquee._rdAbort = null;
+      }
+      delete marquee.dataset.rdMarqueeBound;
+    });
+
+    $$('.rail-wrap', sectionEl).forEach((wrap) => {
+      if (wrap._rdRailRaf) {
+        cancelAnimationFrame(wrap._rdRailRaf);
+        wrap._rdRailRaf = null;
+      }
+      if (wrap._rdRailAbort) {
+        wrap._rdRailAbort.abort();
+        wrap._rdRailAbort = null;
+      }
+      delete wrap.dataset.rdRailBound;
+    });
+  }
+
   function boot(scope = d) {
     setupCoreScroll();
     setupHeader(scope);
     setupScrollChoreography(scope);
+    setupMarquee(scope);
     setupServiceBlueprint(scope);
     setupRail(scope);
     setupProjectModal();
@@ -1350,8 +1735,14 @@
     if (window.ScrollTrigger) ScrollTrigger.refresh();
   });
 
+  d.addEventListener('shopify:section:unload', (e) => {
+    cleanupSection(e.target);
+  });
+
   d.addEventListener('shopify:section:load', (e) => {
-    boot(e.target || d);
+    const sectionEl = e.target || d;
+    cleanupSection(sectionEl);
+    boot(sectionEl);
     if (window.ScrollTrigger) ScrollTrigger.refresh();
   });
 })();

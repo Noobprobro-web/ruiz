@@ -1,8 +1,50 @@
 {% doc %}
-  Bridges global theme settings and self-hosted Syne display font into CSS custom properties.
+  Bridges global theme settings, self-hosted Syne display font, Shopify OS 2.0
+  color schemes with automatic WCAG 2.1 AA contrast guards, and responsive
+  h1-h6/p/span typography tokens into CSS custom properties.
   @example
   {% render 'css-variables' %}
 {% enddoc %}
+{%- liquid
+  assign body_font_600 = blank
+  if settings.body_font != blank
+    assign body_font_600 = settings.body_font | font_modify: 'weight', '600'
+  endif
+
+  assign fs_h1_d = settings.fs_h1_desktop | default: 60
+  assign fs_h1_t = settings.fs_h1_tablet | default: 46
+  assign fs_h1_m = settings.fs_h1_mobile | default: 30
+
+  assign fs_h2_d = settings.fs_h2_desktop | default: 52
+  assign fs_h2_t = settings.fs_h2_tablet | default: 40
+  assign fs_h2_m = settings.fs_h2_mobile | default: 28
+
+  assign fs_h3_d = settings.fs_h3_desktop | default: 28
+  assign fs_h3_t = settings.fs_h3_tablet | default: 24
+  assign fs_h3_m = settings.fs_h3_mobile | default: 21
+
+  assign fs_h4_d = settings.fs_h4_desktop | default: 22
+  assign fs_h4_t = settings.fs_h4_tablet | default: 20
+  assign fs_h4_m = settings.fs_h4_mobile | default: 18
+
+  assign fs_h5_d = settings.fs_h5_desktop | default: 18
+  assign fs_h5_t = settings.fs_h5_tablet | default: 17
+  assign fs_h5_m = settings.fs_h5_mobile | default: 16
+
+  assign fs_h6_d = settings.fs_h6_desktop | default: 15
+  assign fs_h6_t = settings.fs_h6_tablet | default: 14
+  assign fs_h6_m = settings.fs_h6_mobile | default: 14
+
+  assign fs_p_d = settings.fs_p_desktop | default: 16
+  assign fs_p_t = settings.fs_p_tablet | default: 16
+  assign fs_p_m = settings.fs_p_mobile | default: 15
+
+  assign fs_span_d = settings.fs_span_desktop | default: 14
+  assign fs_span_t = settings.fs_span_tablet | default: 14
+  assign fs_span_m = settings.fs_span_mobile | default: 13
+
+  assign ff_tags = 'h1,h2,h3,h4,h5,h6,p,span' | split: ','
+-%}
 {% style %}
   @font-face {
     font-family: 'Syne';
@@ -11,40 +53,87 @@
     font-display: swap;
   }
 
+  {% if settings.heading_font != blank %}
+    {{ settings.heading_font | font_face: font_display: 'swap' }}
+  {% endif %}
+
   {% if settings.body_font != blank %}
     {{ settings.body_font | font_face: font_display: 'swap' }}
   {% endif %}
 
+  {% if body_font_600 != blank %}
+    {{ body_font_600 | font_face: font_display: 'swap' }}
+  {% endif %}
+
+  {% if settings.accent_font != blank and settings.accent_font != settings.body_font and settings.accent_font != settings.heading_font %}
+    {{ settings.accent_font | font_face: font_display: 'swap' }}
+  {% endif %}
+
+  {% if settings.editorial_font != blank and settings.editorial_font != settings.body_font and settings.editorial_font != settings.heading_font and settings.editorial_font != settings.accent_font %}
+    {{ settings.editorial_font | font_face: font_display: 'swap' }}
+  {% endif %}
+
   :root {
-    --bg: {% if settings.color_background != blank %}{{ settings.color_background }}{% else %}#0E0E10{% endif %};
-    --card: {% if settings.color_surface != blank %}{{ settings.color_surface }}{% else %}#17171A{% endif %};
-    --fg: {% if settings.color_foreground != blank %}{{ settings.color_foreground }}{% else %}#F2F2EE{% endif %};
-    --mut: {% if settings.color_muted != blank %}{{ settings.color_muted }}{% else %}#B9B9B2{% endif %};
-    --line: {% if settings.color_border != blank %}{{ settings.color_border }}{% else %}#2E2E32{% endif %};
-    --bd2: #3A3A40;
-    --acc: {% if settings.color_accent != blank %}{{ settings.color_accent }}{% else %}#C6F432{% endif %};
-    --ink-on-acc: {% if settings.color_on_accent != blank %}{{ settings.color_on_accent }}{% else %}#0E0E10{% endif %};
-    --err: {% if settings.color_error != blank %}{{ settings.color_error }}{% else %}#FF7B72{% endif %};
-
-    --ink: var(--fg);
-    --ink-2: rgba(242, 242, 238, 0.72);
-    --ink-3: rgba(185, 185, 178, 0.72);
-    --glass-line: rgba(242, 242, 238, 0.11);
-
-    --hd: 'Syne', sans-serif;
+    --font-syne: 'Syne', sans-serif;
+    {% if settings.heading_font != blank %}
+      --font-heading: {{ settings.heading_font.family }}, {{ settings.heading_font.fallback_families }};
+    {% else %}
+      --font-heading: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    {% endif %}
     {% if settings.body_font != blank %}
-      --ui: {{ settings.body_font.family }}, {{ settings.body_font.fallback_families }};
+      --font-body: {{ settings.body_font.family }}, {{ settings.body_font.fallback_families }};
       --ui-weight: {{ settings.body_font.weight }};
     {% else %}
-      --ui: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
       --ui-weight: 400;
     {% endif %}
+    {% if settings.accent_font != blank %}
+      --font-accent: {{ settings.accent_font.family }}, {{ settings.accent_font.fallback_families }};
+    {% else %}
+      --font-accent: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    {% endif %}
+    {% if settings.editorial_font != blank %}
+      --font-editorial: {{ settings.editorial_font.family }}, {{ settings.editorial_font.fallback_families }};
+    {% else %}
+      --font-editorial: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    {% endif %}
+    --font-system-sans: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+
+    {% for tag in ff_tags %}
+      {%- liquid
+        assign ff_key = 'global_font_' | append: tag
+        assign ff_val = settings[ff_key]
+        if ff_val == blank
+          if tag == 'h1' or tag == 'h2' or tag == 'h3' or tag == 'h4'
+            assign ff_val = 'syne'
+          else
+            assign ff_val = 'body'
+          endif
+        endif
+        assign ff_slug = ff_val | replace: '_', '-'
+      -%}
+      --ff-{{ tag }}: var(--font-{{ ff_slug }});
+    {% endfor %}
+
+    --hd: var(--ff-h1);
+    --ui: var(--ff-p);
+
+    --hd-scale: {{ settings.heading_scale | default: 100 | divided_by: 100.0 }};
+    --ui-scale: {{ settings.body_scale | default: 100 | divided_by: 100.0 }};
+
+    --fs-h1: calc({{ fs_h1_d }}px * var(--hd-scale, 1));
+    --fs-h2: calc({{ fs_h2_d }}px * var(--hd-scale, 1));
+    --fs-h3: calc({{ fs_h3_d }}px * var(--hd-scale, 1));
+    --fs-h4: calc({{ fs_h4_d }}px * var(--hd-scale, 1));
+    --fs-h5: calc({{ fs_h5_d }}px * var(--hd-scale, 1));
+    --fs-h6: calc({{ fs_h6_d }}px * var(--hd-scale, 1));
+    --fs-p: calc({{ fs_p_d }}px * var(--ui-scale, 1));
+    --fs-span: calc({{ fs_span_d }}px * var(--ui-scale, 1));
 
     --maxw: {{ settings.page_width | default: 1280 }}px;
     --max-w: var(--maxw);
     --pad: {{ settings.page_padding | default: 48 }}px;
-    --hd-scale: {{ settings.heading_scale | default: 100 | divided_by: 100.0 }};
-    --ui-scale: {{ settings.body_scale | default: 100 | divided_by: 100.0 }};
     --ease: cubic-bezier(.16, 1, .3, 1);
     --out: var(--ease);
     --r-xl: 32px;
@@ -60,4 +149,267 @@
     --gutter: clamp(20px, calc(4.6 * var(--zvw)), 64px);
     --gut: var(--gutter);
   }
+
+  @media (min-width: 1920px) {
+    :root {
+      --fs-h1: calc({{ fs_h1_d }}px * var(--hd-scale, 1) * 1.06);
+      --fs-h2: calc({{ fs_h2_d }}px * var(--hd-scale, 1) * 1.06);
+      --fs-h3: calc({{ fs_h3_d }}px * var(--hd-scale, 1) * 1.06);
+      --fs-h4: calc({{ fs_h4_d }}px * var(--hd-scale, 1) * 1.06);
+      --fs-h5: calc({{ fs_h5_d }}px * var(--hd-scale, 1) * 1.06);
+      --fs-h6: calc({{ fs_h6_d }}px * var(--hd-scale, 1) * 1.06);
+      --fs-p: calc({{ fs_p_d }}px * var(--ui-scale, 1) * 1.06);
+      --fs-span: calc({{ fs_span_d }}px * var(--ui-scale, 1) * 1.06);
+    }
+  }
+
+  @media (max-width: 1024px) {
+    :root {
+      --fs-h1: calc({{ fs_h1_t }}px * var(--hd-scale, 1));
+      --fs-h2: calc({{ fs_h2_t }}px * var(--hd-scale, 1));
+      --fs-h3: calc({{ fs_h3_t }}px * var(--hd-scale, 1));
+      --fs-h4: calc({{ fs_h4_t }}px * var(--hd-scale, 1));
+      --fs-h5: calc({{ fs_h5_t }}px * var(--hd-scale, 1));
+      --fs-h6: calc({{ fs_h6_t }}px * var(--hd-scale, 1));
+      --fs-p: calc({{ fs_p_t }}px * var(--ui-scale, 1));
+      --fs-span: calc({{ fs_span_t }}px * var(--ui-scale, 1));
+    }
+  }
+
+  @media (max-width: 760px) {
+    :root {
+      --fs-h1: calc({{ fs_h1_m }}px * var(--hd-scale, 1));
+      --fs-h2: calc({{ fs_h2_m }}px * var(--hd-scale, 1));
+      --fs-h3: calc({{ fs_h3_m }}px * var(--hd-scale, 1));
+      --fs-h4: calc({{ fs_h4_m }}px * var(--hd-scale, 1));
+      --fs-h5: calc({{ fs_h5_m }}px * var(--hd-scale, 1));
+      --fs-h6: calc({{ fs_h6_m }}px * var(--hd-scale, 1));
+      --fs-p: calc({{ fs_p_m }}px * var(--ui-scale, 1));
+      --fs-span: calc({{ fs_span_m }}px * var(--ui-scale, 1));
+    }
+  }
+
+  @media (max-width: 360px) {
+    :root {
+      --fs-h1: max(22px, calc({{ fs_h1_m }}px * 0.9));
+      --fs-h2: max(20px, calc({{ fs_h2_m }}px * 0.9));
+      --fs-h3: max(16px, calc({{ fs_h3_m }}px * 0.92));
+      --fs-h4: max(15px, calc({{ fs_h4_m }}px * 0.94));
+      --fs-h5: max(14px, calc({{ fs_h5_m }}px * 0.95));
+      --fs-h6: max(12px, calc({{ fs_h6_m }}px * 0.95));
+      --fs-p: max(14px, calc({{ fs_p_m }}px * 0.96));
+      --fs-span: max(12px, calc({{ fs_span_m }}px * 0.96));
+    }
+  }
+
+  {% if settings.color_schemes.size > 0 %}
+    {% for scheme in settings.color_schemes %}
+      {%- liquid
+        assign bg = scheme.settings.background | default: '#0E0E10'
+        assign bg_grad = scheme.settings.background_gradient
+        assign surf = scheme.settings.surface | default: '#17171A'
+        assign fg = scheme.settings.text | default: '#F2F2EE'
+        assign mut = scheme.settings.muted | default: '#B9B9B2'
+        assign line_c = scheme.settings.border | default: '#2E2E32'
+        assign acc = scheme.settings.accent | default: '#C6F432'
+        assign on_acc = scheme.settings.on_accent | default: '#0E0E10'
+        assign sec_btn_fg = scheme.settings.secondary_button_label | default: fg
+        assign err_c = settings.color_error | default: '#FF7B72'
+
+        assign bg_brightness = bg | color_brightness
+        assign is_dark = true
+        if bg_brightness >= 128
+          assign is_dark = false
+        endif
+
+        assign fg_contrast = fg | color_contrast: bg
+        if fg_contrast < 4.5
+          if is_dark
+            assign fg = '#F2F2EE'
+          else
+            assign fg = '#111113'
+          endif
+        endif
+
+        assign mut_contrast = mut | color_contrast: bg
+        if mut_contrast < 4.5
+          if is_dark
+            assign mut = '#C4C4BC'
+          else
+            assign mut = '#46464D'
+          endif
+        endif
+
+        assign on_acc_contrast = on_acc | color_contrast: acc
+        if on_acc_contrast < 4.5
+          assign dark_on_acc = '#0E0E10' | color_contrast: acc
+          assign light_on_acc = '#F2F2EE' | color_contrast: acc
+          if dark_on_acc >= light_on_acc
+            assign on_acc = '#0E0E10'
+          else
+            assign on_acc = '#F2F2EE'
+          endif
+        endif
+
+        assign acc_bg_contrast = acc | color_contrast: bg
+        if acc_bg_contrast >= 3.0
+          assign acc_text = acc
+        else
+          if is_dark
+            assign acc_text = '#C6F432'
+          else
+            assign acc_text = '#2B3F00'
+            assign acc_text_contrast = acc_text | color_contrast: bg
+            if acc_text_contrast < 4.5
+              assign acc_text = '#111113'
+            endif
+          endif
+        endif
+
+        assign sec_btn_contrast = sec_btn_fg | color_contrast: surf
+        if sec_btn_contrast < 4.5
+          assign surf_brightness = surf | color_brightness
+          if surf_brightness < 128
+            assign sec_btn_fg = '#F2F2EE'
+          else
+            assign sec_btn_fg = '#111113'
+          endif
+        endif
+
+        assign err_contrast = err_c | color_contrast: bg
+        if err_contrast < 4.5
+          if is_dark
+            assign err_c = '#FF8A80'
+          else
+            assign err_c = '#B42318'
+          endif
+        endif
+
+        assign acc_brightness = acc | color_brightness
+        if acc_brightness < 128
+          assign acc_hover = acc | color_lighten: 12
+        else
+          assign acc_hover = acc | color_lighten: 6
+        endif
+
+        if is_dark
+          assign bd2 = line_c | color_lighten: 8
+          assign surface_hover = surf | color_lighten: 5
+          assign glass_bg = bg | color_modify: 'alpha', 0.86
+          assign glass_bg_solid = bg | color_modify: 'alpha', 0.94
+          assign glass_line = fg | color_modify: 'alpha', 0.14
+          assign ink_2 = fg | color_modify: 'alpha', 0.78
+          assign ink_3 = mut
+          assign input_bg = bg | color_lighten: 3
+          assign input_focus_bg = bg | color_lighten: 6
+          assign tier_hi_bg = surf | color_mix: acc, 94
+          assign acc_tint = acc | color_modify: 'alpha', 0.12
+          assign acc_tint_strong = acc | color_modify: 'alpha', 0.18
+          assign acc_border = acc | color_modify: 'alpha', 0.42
+          assign subtle_fill = fg | color_modify: 'alpha', 0.05
+          assign subtle_hover = fg | color_modify: 'alpha', 0.08
+          assign subtle_border = fg | color_modify: 'alpha', 0.16
+          assign marquee_ink = fg | color_modify: 'alpha', 0.24
+          assign placeholder_ink = fg | color_modify: 'alpha', 0.42
+          assign shadow_color = 'rgba(0, 0, 0, 0.72)'
+        else
+          assign bd2 = line_c | color_darken: 12
+          assign surface_hover = surf | color_darken: 4
+          assign glass_bg = surf | color_modify: 'alpha', 0.88
+          assign glass_bg_solid = surf | color_modify: 'alpha', 0.96
+          assign glass_line = fg | color_modify: 'alpha', 0.16
+          assign ink_2 = mut
+          assign ink_3 = mut
+          assign input_bg = surf
+          assign input_focus_bg = surf
+          assign tier_hi_bg = surf | color_mix: acc, 92
+          assign acc_tint = acc | color_modify: 'alpha', 0.10
+          assign acc_tint_strong = acc | color_modify: 'alpha', 0.16
+          assign acc_border = acc | color_modify: 'alpha', 0.45
+          assign subtle_fill = fg | color_modify: 'alpha', 0.05
+          assign subtle_hover = fg | color_modify: 'alpha', 0.09
+          assign subtle_border = fg | color_modify: 'alpha', 0.2
+          assign marquee_ink = fg | color_modify: 'alpha', 0.36
+          assign placeholder_ink = fg | color_modify: 'alpha', 0.52
+          assign shadow_color = 'rgba(14, 14, 16, 0.14)'
+        endif
+
+        assign bg_fill = bg
+        if bg_grad != blank
+          assign bg_fill = bg_grad
+        endif
+      -%}
+      {% if forloop.first %}:root, {% endif %}.color-{{ scheme.id }} {
+        --bg: {{ bg }};
+        --bg-fill: {{ bg_fill }};
+        --card: {{ surf }};
+        --fg: {{ fg }};
+        --mut: {{ mut }};
+        --line: {{ line_c }};
+        --bd2: {{ bd2 }};
+        --acc: {{ acc }};
+        --acc-hover: {{ acc_hover }};
+        --acc-text: {{ acc_text }};
+        --ink-on-acc: {{ on_acc }};
+        --err: {{ err_c }};
+        --ink: var(--fg);
+        --ink-2: {{ ink_2 }};
+        --ink-3: {{ ink_3 }};
+        --glass-bg: {{ glass_bg }};
+        --glass-bg-solid: {{ glass_bg_solid }};
+        --glass-line: {{ glass_line }};
+        --surface-hover: {{ surface_hover }};
+        --btn-sec-fg: {{ sec_btn_fg }};
+        --btn-sec-border: {{ line_c }};
+        --input-bg: {{ input_bg }};
+        --input-focus-bg: {{ input_focus_bg }};
+        --tier-hi-bg: {{ tier_hi_bg }};
+        --acc-tint: {{ acc_tint }};
+        --acc-tint-strong: {{ acc_tint_strong }};
+        --acc-border: {{ acc_border }};
+        --subtle-fill: {{ subtle_fill }};
+        --subtle-hover: {{ subtle_hover }};
+        --subtle-border: {{ subtle_border }};
+        --marquee-ink: {{ marquee_ink }};
+        --placeholder-ink: {{ placeholder_ink }};
+        --shadow-color: {{ shadow_color }};
+      }
+    {% endfor %}
+  {% else %}
+    :root {
+      --bg: #0E0E10;
+      --bg-fill: #0E0E10;
+      --card: #17171A;
+      --fg: #F2F2EE;
+      --mut: #B9B9B2;
+      --line: #2E2E32;
+      --bd2: #3A3A40;
+      --acc: #C6F432;
+      --acc-hover: #D2F852;
+      --acc-text: #C6F432;
+      --ink-on-acc: #0E0E10;
+      --err: {{ settings.color_error | default: '#FF7B72' }};
+      --ink: var(--fg);
+      --ink-2: rgba(242, 242, 238, 0.78);
+      --ink-3: #B9B9B2;
+      --glass-bg: rgba(18, 18, 22, 0.84);
+      --glass-bg-solid: rgba(18, 18, 22, 0.94);
+      --glass-line: rgba(242, 242, 238, 0.14);
+      --surface-hover: #1E1E23;
+      --btn-sec-fg: #F2F2EE;
+      --btn-sec-border: #2E2E32;
+      --input-bg: #121215;
+      --input-focus-bg: #16161A;
+      --tier-hi-bg: #1A1B17;
+      --acc-tint: rgba(198, 244, 50, 0.12);
+      --acc-tint-strong: rgba(198, 244, 50, 0.18);
+      --acc-border: rgba(198, 244, 50, 0.42);
+      --subtle-fill: rgba(242, 242, 238, 0.05);
+      --subtle-hover: rgba(242, 242, 238, 0.08);
+      --subtle-border: rgba(242, 242, 238, 0.16);
+      --marquee-ink: rgba(242, 242, 238, 0.24);
+      --placeholder-ink: rgba(242, 242, 238, 0.42);
+      --shadow-color: rgba(0, 0, 0, 0.72);
+    }
+  {% endif %}
 {% endstyle %}

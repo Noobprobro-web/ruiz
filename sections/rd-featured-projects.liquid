@@ -1,0 +1,524 @@
+{%- render 'rd-section-styles', section: section -%}
+{%- liquid
+  assign zoom_val = section.settings.hover_zoom | default: 103 | divided_by: 100.0
+  assign dim_pct = section.settings.card_dim_opacity | default: 0
+-%}
+
+<section
+  class="work featured-work color-{{ section.settings.color_scheme | default: 'scheme-1' }} rd-scheme"
+  id="destacados"
+  aria-label="{{ section.settings.heading | default: 'Proyectos destacados' | escape }}"
+>
+  <div class="wrap work-head">
+    <div>
+      <h2 class="display">
+        {{- section.settings.heading | escape -}}
+        {%- if section.settings.heading_accent != blank -%}
+          <br><span class="chrome-acc">{{ section.settings.heading_accent | escape }}</span>
+        {%- endif -%}
+      </h2>
+      {%- if section.settings.subtitle != blank -%}
+        <p class="lede" style="margin-top: 18px; max-width: 600px;">{{ section.settings.subtitle | escape }}</p>
+      {%- endif -%}
+    </div>
+    {%- if section.settings.see_all_label != blank -%}
+      <a class="see-all" href="{{ section.settings.see_all_url | default: '#proyectos' }}">
+        {{- section.settings.see_all_label | escape }} →
+      </a>
+    {%- endif -%}
+  </div>
+
+  {%- if section.blocks.size > 0 -%}
+    <div
+      class="stack wrap"
+      style="--rd-stack-zoom: {{ zoom_val }};"
+      data-stack-anim="{{ section.settings.enable_stack_anim }}"
+      data-stack-scale="{{ section.settings.stack_scale | default: 94 }}"
+      data-stack-scrub="{{ section.settings.stack_scrub | default: 8 }}"
+      data-stack-dim="{{ dim_pct }}"
+    >
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign slug = block.settings.asset_slug | strip
+          assign card_src = ''
+          assign full_src = ''
+          assign img_w = 1280
+          assign img_h = 800
+          if block.settings.image != blank
+            assign card_src = block.settings.image | image_url: width: 1280
+            assign full_src = block.settings.image | image_url: width: 1600
+            assign img_w = block.settings.image.width | default: 1280
+            assign img_h = block.settings.image.height | default: 800
+          elsif slug != blank
+            assign work_asset = 'rd-work-' | append: slug | append: '.webp'
+            assign full_asset = 'rd-full-' | append: slug | append: '.webp'
+            assign card_src = work_asset | asset_url
+            assign full_src = full_asset | asset_url
+          endif
+          if block.settings.full_image != blank
+            assign full_src = block.settings.full_image | image_url: width: 1600
+          endif
+          assign meta_text = block.settings.meta | default: block.settings.category
+          assign tags_raw = block.settings.tags | default: block.settings.category
+          assign tag_list = tags_raw | split: ','
+          assign card_alt = block.settings.title | escape
+          if block.settings.image != blank and block.settings.image.alt != blank
+            assign card_alt = block.settings.image.alt | escape
+          endif
+        -%}
+        {%- if full_src != blank -%}
+          <a
+            href="#rd-project-modal"
+            role="button"
+            class="stack-card"
+            data-project-open
+            data-full-src="{{ full_src }}"
+            data-title="{{ block.settings.title | escape }}"
+            data-meta="{{ meta_text | escape }}"
+            data-url="{{ block.settings.url | default: 'ruizdigital.io' | escape }}"
+            data-tags="{{ tags_raw | escape }}"
+            data-pills="{{ tags_raw | escape }}"
+            aria-label="Abrir vista completa de {{ block.settings.title | escape }}"
+            {{ block.shopify_attributes }}
+          >
+        {%- else -%}
+          <article class="stack-card" {{ block.shopify_attributes }}>
+        {%- endif -%}
+            <div class="stack-inner">
+              {%- if card_src != blank -%}
+                <img
+                  src="{{ card_src }}"
+                  width="{{ img_w }}"
+                  height="{{ img_h }}"
+                  alt="{{ card_alt }}"
+                  loading="lazy"
+                >
+              {%- else -%}
+                {% render 'rd-project-art', category: block.settings.category, variant: forloop.index %}
+              {%- endif -%}
+              <span class="live-badge glass">{{ 'projects.live_badge' | t }}</span>
+              <div class="stack-cap glass">
+                <p class="meta">{{ meta_text | escape }}</p>
+                <h3>{{ block.settings.title | escape }}</h3>
+                {%- if tag_list.size > 0 -%}
+                  <div class="pills">
+                    {%- for t in tag_list -%}
+                      {%- assign clean_t = t | strip -%}
+                      {%- if clean_t != blank -%}
+                        <span class="pill">{{ clean_t | escape }}</span>
+                      {%- endif -%}
+                    {%- endfor -%}
+                  </div>
+                {%- endif -%}
+              </div>
+              {%- if dim_pct > 0 -%}
+                <span class="stack-dim" aria-hidden="true"></span>
+              {%- endif -%}
+            </div>
+        {%- if full_src != blank -%}
+          </a>
+        {%- else -%}
+          </article>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.rd_featured_projects.name",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Esquema de colores",
+      "default": "scheme-1"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Titular de sección",
+      "default": "Proyectos destacados"
+    },
+    {
+      "type": "text",
+      "id": "heading_accent",
+      "label": "Segunda línea destacada",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtítulo",
+      "default": "Casos principales construidos y cuidados en Shopify y WordPress."
+    },
+    {
+      "type": "text",
+      "id": "see_all_label",
+      "label": "Texto enlace derecho",
+      "default": "Ver todos los proyectos"
+    },
+    {
+      "type": "url",
+      "id": "see_all_url",
+      "label": "URL enlace derecho"
+    },
+    {
+      "type": "header",
+      "content": "Animación de tarjetas destacadas"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_stack_anim",
+      "label": "Activar apilado progresivo al hacer scroll",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "stack_scale",
+      "label": "Escala de profundidad al apilar",
+      "min": 85,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 94
+    },
+    {
+      "type": "range",
+      "id": "stack_scrub",
+      "label": "Suavizado de apilado",
+      "min": 0,
+      "max": 24,
+      "step": 2,
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "hover_zoom",
+      "label": "Zoom de imagen al pasar cursor",
+      "min": 100,
+      "max": 110,
+      "step": 1,
+      "unit": "%",
+      "default": 103
+    },
+    {
+      "type": "range",
+      "id": "card_dim_opacity",
+      "label": "Oscurecimiento al apilar (0% = sin cortina oscura)",
+      "min": 0,
+      "max": 60,
+      "step": 5,
+      "unit": "%",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Tipografía de sección: fuentes"
+    },
+    {
+      "type": "select",
+      "id": "font_h1",
+      "label": "Fuente H1",
+      "options": [
+        { "value": "inherit", "label": "Global (heredar)" },
+        { "value": "syne", "label": "Syne (Ruiz Digital)" },
+        { "value": "heading", "label": "Fuente de titulares" },
+        { "value": "body", "label": "Fuente de cuerpo" },
+        { "value": "accent", "label": "Fuente de acento" },
+        { "value": "editorial", "label": "Fuente editorial" },
+        { "value": "system_sans", "label": "Sistema Sans" },
+        { "value": "mono", "label": "Monoespaciada" }
+      ],
+      "default": "inherit"
+    },
+    {
+      "type": "select",
+      "id": "font_h2",
+      "label": "Fuente H2",
+      "options": [
+        { "value": "inherit", "label": "Global (heredar)" },
+        { "value": "syne", "label": "Syne (Ruiz Digital)" },
+        { "value": "heading", "label": "Fuente de titulares" },
+        { "value": "body", "label": "Fuente de cuerpo" },
+        { "value": "accent", "label": "Fuente de acento" },
+        { "value": "editorial", "label": "Fuente editorial" },
+        { "value": "system_sans", "label": "Sistema Sans" },
+        { "value": "mono", "label": "Monoespaciada" }
+      ],
+      "default": "inherit"
+    },
+    {
+      "type": "select",
+      "id": "font_h3",
+      "label": "Fuente H3",
+      "options": [
+        { "value": "inherit", "label": "Global (heredar)" },
+        { "value": "syne", "label": "Syne (Ruiz Digital)" },
+        { "value": "heading", "label": "Fuente de titulares" },
+        { "value": "body", "label": "Fuente de cuerpo" },
+        { "value": "accent", "label": "Fuente de acento" },
+        { "value": "editorial", "label": "Fuente editorial" },
+        { "value": "system_sans", "label": "Sistema Sans" },
+        { "value": "mono", "label": "Monoespaciada" }
+      ],
+      "default": "inherit"
+    },
+    {
+      "type": "select",
+      "id": "font_h4",
+      "label": "Fuente H4",
+      "options": [
+        { "value": "inherit", "label": "Global (heredar)" },
+        { "value": "syne", "label": "Syne (Ruiz Digital)" },
+        { "value": "heading", "label": "Fuente de titulares" },
+        { "value": "body", "label": "Fuente de cuerpo" },
+        { "value": "accent", "label": "Fuente de acento" },
+        { "value": "editorial", "label": "Fuente editorial" },
+        { "value": "system_sans", "label": "Sistema Sans" },
+        { "value": "mono", "label": "Monoespaciada" }
+      ],
+      "default": "inherit"
+    },
+    {
+      "type": "select",
+      "id": "font_h5",
+      "label": "Fuente H5",
+      "options": [
+        { "value": "inherit", "label": "Global (heredar)" },
+        { "value": "syne", "label": "Syne (Ruiz Digital)" },
+        { "value": "heading", "label": "Fuente de titulares" },
+        { "value": "body", "label": "Fuente de cuerpo" },
+        { "value": "accent", "label": "Fuente de acento" },
+        { "value": "editorial", "label": "Fuente editorial" },
+        { "value": "system_sans", "label": "Sistema Sans" },
+        { "value": "mono", "label": "Monoespaciada" }
+      ],
+      "default": "inherit"
+    },
+    {
+      "type": "select",
+      "id": "font_h6",
+      "label": "Fuente H6",
+      "options": [
+        { "value": "inherit", "label": "Global (heredar)" },
+        { "value": "syne", "label": "Syne (Ruiz Digital)" },
+        { "value": "heading", "label": "Fuente de titulares" },
+        { "value": "body", "label": "Fuente de cuerpo" },
+        { "value": "accent", "label": "Fuente de acento" },
+        { "value": "editorial", "label": "Fuente editorial" },
+        { "value": "system_sans", "label": "Sistema Sans" },
+        { "value": "mono", "label": "Monoespaciada" }
+      ],
+      "default": "inherit"
+    },
+    {
+      "type": "select",
+      "id": "font_p",
+      "label": "Fuente párrafos (p)",
+      "options": [
+        { "value": "inherit", "label": "Global (heredar)" },
+        { "value": "syne", "label": "Syne (Ruiz Digital)" },
+        { "value": "heading", "label": "Fuente de titulares" },
+        { "value": "body", "label": "Fuente de cuerpo" },
+        { "value": "accent", "label": "Fuente de acento" },
+        { "value": "editorial", "label": "Fuente editorial" },
+        { "value": "system_sans", "label": "Sistema Sans" },
+        { "value": "mono", "label": "Monoespaciada" }
+      ],
+      "default": "inherit"
+    },
+    {
+      "type": "select",
+      "id": "font_span",
+      "label": "Fuente etiquetas y spans",
+      "options": [
+        { "value": "inherit", "label": "Global (heredar)" },
+        { "value": "syne", "label": "Syne (Ruiz Digital)" },
+        { "value": "heading", "label": "Fuente de titulares" },
+        { "value": "body", "label": "Fuente de cuerpo" },
+        { "value": "accent", "label": "Fuente de acento" },
+        { "value": "editorial", "label": "Fuente editorial" },
+        { "value": "system_sans", "label": "Sistema Sans" },
+        { "value": "mono", "label": "Monoespaciada" }
+      ],
+      "default": "inherit"
+    },
+    {
+      "type": "header",
+      "content": "Tipografía de sección: tamaños (0 = escala global)"
+    },
+    {
+      "type": "range",
+      "id": "size_h1",
+      "label": "Tamaño H1",
+      "min": 0,
+      "max": 110,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "size_h2",
+      "label": "Tamaño H2",
+      "min": 0,
+      "max": 96,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "size_h3",
+      "label": "Tamaño H3",
+      "min": 0,
+      "max": 64,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "size_h4",
+      "label": "Tamaño H4",
+      "min": 0,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "size_h5",
+      "label": "Tamaño H5",
+      "min": 0,
+      "max": 36,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "size_h6",
+      "label": "Tamaño H6",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "size_p",
+      "label": "Tamaño párrafos (p)",
+      "min": 0,
+      "max": 32,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "size_span",
+      "label": "Tamaño etiquetas y spans",
+      "min": 0,
+      "max": 32,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    }
+  ],
+  "blocks": [
+    {
+      "type": "project",
+      "name": "Proyecto destacado",
+      "limit": 8,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Nombre del proyecto",
+          "default": "Cucuyo Home"
+        },
+        {
+          "type": "text",
+          "id": "meta",
+          "label": "Subtítulo técnico",
+          "default": "Shopify · Ecommerce · Tema a medida"
+        },
+        {
+          "type": "select",
+          "id": "category",
+          "label": "Categoría",
+          "options": [
+            { "value": "Shopify", "label": "Shopify" },
+            { "value": "WordPress", "label": "WordPress" },
+            { "value": "WooCommerce", "label": "WooCommerce" },
+            { "value": "Mantenimiento", "label": "Mantenimiento" }
+          ],
+          "default": "Shopify"
+        },
+        {
+          "type": "text",
+          "id": "tags",
+          "label": "Etiquetas (separadas por coma)",
+          "default": "Shopify,Tema a medida,Ecommerce"
+        },
+        {
+          "type": "text",
+          "id": "url",
+          "label": "Dominio mostrado en modal",
+          "default": "cucuyohome.com"
+        },
+        {
+          "type": "select",
+          "id": "asset_slug",
+          "label": "Captura WebP incluida",
+          "options": [
+            { "value": "", "label": "Ninguna (usar esquema SVG o imagen propia)" },
+            { "value": "cucuyo", "label": "Cucuyo Home" },
+            { "value": "neo4ic", "label": "NEO4IC" },
+            { "value": "dailymelt", "label": "Daily Melt" },
+            { "value": "schar", "label": "Dr. Schär México" },
+            { "value": "aiklo", "label": "Aiklo" },
+            { "value": "grupobelleza", "label": "Grupo Belleza" },
+            { "value": "efinanzia", "label": "e-Finanzia" },
+            { "value": "alicia", "label": "Alicia Psicología" },
+            { "value": "altea", "label": "Altea Educativa" },
+            { "value": "amh", "label": "AMH Growth" },
+            { "value": "cacaoastax", "label": "Cacaoastax" },
+            { "value": "dolmians", "label": "Dolmians Rentals" },
+            { "value": "sofe", "label": "SOFE Interiorismo" },
+            { "value": "golf", "label": "Locos por el Golf" },
+            { "value": "taiji", "label": "Centro Taiji" }
+          ],
+          "default": ""
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Imagen de portada opcional"
+        },
+        {
+          "type": "image_picker",
+          "id": "full_image",
+          "label": "Captura completa opcional para modal"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.rd_featured_projects.name",
+      "blocks": [
+        { "type": "project", "settings": { "title": "Cucuyo Home", "meta": "Shopify · Ecommerce · Tema a medida", "category": "Shopify", "tags": "Shopify,Tema a medida,Ecommerce", "url": "cucuyohome.com", "asset_slug": "cucuyo" } },
+        { "type": "project", "settings": { "title": "NEO4IC", "meta": "Shopify · Rediseño y CRO", "category": "Shopify", "tags": "Shopify,Rediseño,CRO", "url": "neo4ic.com", "asset_slug": "neo4ic" } },
+        { "type": "project", "settings": { "title": "Daily Melt", "meta": "Shopify · Producto de suscripción", "category": "Shopify", "tags": "Shopify,Suscripciones,CRO", "url": "dailymelt.com", "asset_slug": "dailymelt" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

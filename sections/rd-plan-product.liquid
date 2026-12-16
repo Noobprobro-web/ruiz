@@ -53,7 +53,8 @@
   assign default_pro_url = routes.root_url | append: 'products/plan-pro'
 -%}
 
-<section class="pdp" id="pdp-{{ section.id }}">
+{% render 'rd-section-styles', section: section %}
+<section class="pdp color-{{ section.settings.color_scheme | default: 'scheme-1' }} rd-scheme" id="pdp-{{ section.id }}">
   <div class="svc-hero pdp-hero">
     <div class="wrap svc-hero-inner">
       <nav class="crumbs" aria-label="{{ 'general.breadcrumb' | t }}">
@@ -916,6 +917,12 @@
   "tag": "div",
   "settings": [
     {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Esquema de colores",
+      "default": "scheme-1"
+    },
+    {
       "type": "text",
       "id": "badge",
       "label": "Etiqueta junto al nombre",
@@ -1031,6 +1038,414 @@
       "id": "faq_heading",
       "label": "Título Preguntas frecuentes",
       "default": "Preguntas frecuentes"
+    },
+    {
+      "type": "header",
+      "content": "Tipografía de sección: fuentes"
+    },
+    {
+      "type": "select",
+      "id": "font_h1",
+      "label": "Fuente H1",
+      "default": "inherit",
+      "options": [
+        {
+          "value": "inherit",
+          "label": "Global (heredar)"
+        },
+        {
+          "value": "syne",
+          "label": "Syne (Ruiz Digital)"
+        },
+        {
+          "value": "heading",
+          "label": "Fuente de titulares"
+        },
+        {
+          "value": "body",
+          "label": "Fuente de cuerpo"
+        },
+        {
+          "value": "accent",
+          "label": "Fuente de acento"
+        },
+        {
+          "value": "editorial",
+          "label": "Fuente editorial"
+        },
+        {
+          "value": "system_sans",
+          "label": "Sistema Sans"
+        },
+        {
+          "value": "mono",
+          "label": "Monoespaciada"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "font_h2",
+      "label": "Fuente H2",
+      "default": "inherit",
+      "options": [
+        {
+          "value": "inherit",
+          "label": "Global (heredar)"
+        },
+        {
+          "value": "syne",
+          "label": "Syne (Ruiz Digital)"
+        },
+        {
+          "value": "heading",
+          "label": "Fuente de titulares"
+        },
+        {
+          "value": "body",
+          "label": "Fuente de cuerpo"
+        },
+        {
+          "value": "accent",
+          "label": "Fuente de acento"
+        },
+        {
+          "value": "editorial",
+          "label": "Fuente editorial"
+        },
+        {
+          "value": "system_sans",
+          "label": "Sistema Sans"
+        },
+        {
+          "value": "mono",
+          "label": "Monoespaciada"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "font_h3",
+      "label": "Fuente H3",
+      "default": "inherit",
+      "options": [
+        {
+          "value": "inherit",
+          "label": "Global (heredar)"
+        },
+        {
+          "value": "syne",
+          "label": "Syne (Ruiz Digital)"
+        },
+        {
+          "value": "heading",
+          "label": "Fuente de titulares"
+        },
+        {
+          "value": "body",
+          "label": "Fuente de cuerpo"
+        },
+        {
+          "value": "accent",
+          "label": "Fuente de acento"
+        },
+        {
+          "value": "editorial",
+          "label": "Fuente editorial"
+        },
+        {
+          "value": "system_sans",
+          "label": "Sistema Sans"
+        },
+        {
+          "value": "mono",
+          "label": "Monoespaciada"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "font_h4",
+      "label": "Fuente H4",
+      "default": "inherit",
+      "options": [
+        {
+          "value": "inherit",
+          "label": "Global (heredar)"
+        },
+        {
+          "value": "syne",
+          "label": "Syne (Ruiz Digital)"
+        },
+        {
+          "value": "heading",
+          "label": "Fuente de titulares"
+        },
+        {
+          "value": "body",
+          "label": "Fuente de cuerpo"
+        },
+        {
+          "value": "accent",
+          "label": "Fuente de acento"
+        },
+        {
+          "value": "editorial",
+          "label": "Fuente editorial"
+        },
+        {
+          "value": "system_sans",
+          "label": "Sistema Sans"
+        },
+        {
+          "value": "mono",
+          "label": "Monoespaciada"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "font_h5",
+      "label": "Fuente H5",
+      "default": "inherit",
+      "options": [
+        {
+          "value": "inherit",
+          "label": "Global (heredar)"
+        },
+        {
+          "value": "syne",
+          "label": "Syne (Ruiz Digital)"
+        },
+        {
+          "value": "heading",
+          "label": "Fuente de titulares"
+        },
+        {
+          "value": "body",
+          "label": "Fuente de cuerpo"
+        },
+        {
+          "value": "accent",
+          "label": "Fuente de acento"
+        },
+        {
+          "value": "editorial",
+          "label": "Fuente editorial"
+        },
+        {
+          "value": "system_sans",
+          "label": "Sistema Sans"
+        },
+        {
+          "value": "mono",
+          "label": "Monoespaciada"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "font_h6",
+      "label": "Fuente H6",
+      "default": "inherit",
+      "options": [
+        {
+          "value": "inherit",
+          "label": "Global (heredar)"
+        },
+        {
+          "value": "syne",
+          "label": "Syne (Ruiz Digital)"
+        },
+        {
+          "value": "heading",
+          "label": "Fuente de titulares"
+        },
+        {
+          "value": "body",
+          "label": "Fuente de cuerpo"
+        },
+        {
+          "value": "accent",
+          "label": "Fuente de acento"
+        },
+        {
+          "value": "editorial",
+          "label": "Fuente editorial"
+        },
+        {
+          "value": "system_sans",
+          "label": "Sistema Sans"
+        },
+        {
+          "value": "mono",
+          "label": "Monoespaciada"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "font_p",
+      "label": "Fuente P (párrafos)",
+      "default": "inherit",
+      "options": [
+        {
+          "value": "inherit",
+          "label": "Global (heredar)"
+        },
+        {
+          "value": "syne",
+          "label": "Syne (Ruiz Digital)"
+        },
+        {
+          "value": "heading",
+          "label": "Fuente de titulares"
+        },
+        {
+          "value": "body",
+          "label": "Fuente de cuerpo"
+        },
+        {
+          "value": "accent",
+          "label": "Fuente de acento"
+        },
+        {
+          "value": "editorial",
+          "label": "Fuente editorial"
+        },
+        {
+          "value": "system_sans",
+          "label": "Sistema Sans"
+        },
+        {
+          "value": "mono",
+          "label": "Monoespaciada"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "font_span",
+      "label": "Fuente Span (etiquetas)",
+      "default": "inherit",
+      "options": [
+        {
+          "value": "inherit",
+          "label": "Global (heredar)"
+        },
+        {
+          "value": "syne",
+          "label": "Syne (Ruiz Digital)"
+        },
+        {
+          "value": "heading",
+          "label": "Fuente de titulares"
+        },
+        {
+          "value": "body",
+          "label": "Fuente de cuerpo"
+        },
+        {
+          "value": "accent",
+          "label": "Fuente de acento"
+        },
+        {
+          "value": "editorial",
+          "label": "Fuente editorial"
+        },
+        {
+          "value": "system_sans",
+          "label": "Sistema Sans"
+        },
+        {
+          "value": "mono",
+          "label": "Monoespaciada"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Tipografía de sección: tamaños (0 = escala global)"
+    },
+    {
+      "type": "range",
+      "id": "size_h1",
+      "label": "Tamaño H1 (escritorio, 0 = global)",
+      "min": 0,
+      "max": 110,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "size_h2",
+      "label": "Tamaño H2 (escritorio, 0 = global)",
+      "min": 0,
+      "max": 96,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "size_h3",
+      "label": "Tamaño H3 (escritorio, 0 = global)",
+      "min": 0,
+      "max": 64,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "size_h4",
+      "label": "Tamaño H4 (escritorio, 0 = global)",
+      "min": 0,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "size_h5",
+      "label": "Tamaño H5 (escritorio, 0 = global)",
+      "min": 0,
+      "max": 36,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "size_h6",
+      "label": "Tamaño H6 (escritorio, 0 = global)",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "size_p",
+      "label": "Tamaño P (escritorio, 0 = global)",
+      "min": 0,
+      "max": 32,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "size_span",
+      "label": "Tamaño Span (escritorio, 0 = global)",
+      "min": 0,
+      "max": 32,
+      "step": 1,
+      "unit": "px",
+      "default": 0
     }
   ],
   "blocks": [
@@ -1043,10 +1458,22 @@
           "id": "icon",
           "label": "Icono",
           "options": [
-            { "value": "shield", "label": "Seguridad" },
-            { "value": "refresh", "label": "Actualizaciones" },
-            { "value": "speed", "label": "Velocidad" },
-            { "value": "layers", "label": "Cambios" }
+            {
+              "value": "shield",
+              "label": "Seguridad"
+            },
+            {
+              "value": "refresh",
+              "label": "Actualizaciones"
+            },
+            {
+              "value": "speed",
+              "label": "Velocidad"
+            },
+            {
+              "value": "layers",
+              "label": "Cambios"
+            }
           ],
           "default": "shield"
         },
@@ -1084,9 +1511,18 @@
           "id": "category",
           "label": "Categoría",
           "options": [
-            { "value": "Shopify", "label": "Shopify" },
-            { "value": "WordPress", "label": "WordPress" },
-            { "value": "Mantenimiento", "label": "Mantenimiento" }
+            {
+              "value": "Shopify",
+              "label": "Shopify"
+            },
+            {
+              "value": "WordPress",
+              "label": "WordPress"
+            },
+            {
+              "value": "Mantenimiento",
+              "label": "Mantenimiento"
+            }
           ],
           "default": "Shopify"
         },
@@ -1154,19 +1590,114 @@
     {
       "name": "t:sections.rd_plan_product.name",
       "blocks": [
-        { "type": "include_item", "settings": { "icon": "shield", "title": "Seguridad y monitoreo:", "summary": "vigilamos tu sitio para que no se caiga.", "detail": "Alertas continuas y revisión técnica preventiva sobre el entorno en línea." } },
-        { "type": "include_item", "settings": { "icon": "refresh", "title": "Actualizaciones y backups:", "summary": "tema, plugins y apps al día, con respaldo.", "detail": "Respaldo completo previo a cada ajuste para revertir ante cualquier conflicto." } },
-        { "type": "include_item", "settings": { "icon": "speed", "title": "Velocidad y SEO técnico:", "summary": "tu web carga rápido y se mantiene sana para Google.", "detail": "Control de peso de recursos, metadatos y salud técnica tras cada cambio." } },
-        { "type": "include_item", "settings": { "icon": "layers", "title": "Cambios y mejoras:", "summary": "pides lo que necesitas y se descuenta de tus horas.", "detail": "Banners, secciones nuevas, ajustes de contenido o mejoras de conversión." } },
-        { "type": "related_project", "settings": { "title": "Cucuyo Home", "category": "Shopify", "year": "2026", "live_url": "cucuyohome.com", "asset_image": "rd-work-cucuyo.webp", "full_asset": "rd-full-cucuyo.webp" } },
-        { "type": "related_project", "settings": { "title": "neo4ic", "category": "Shopify", "year": "2026", "live_url": "neo4ic.com", "asset_image": "rd-work-neo4ic.webp", "full_asset": "rd-full-neo4ic.webp" } },
-        { "type": "related_project", "settings": { "title": "Daily Melt", "category": "Mantenimiento", "year": "2026", "live_url": "dailymelt.co", "asset_image": "rd-work-dailymelt.webp", "full_asset": "rd-full-dailymelt.webp" } },
-        { "type": "step", "settings": { "text": "Eliges tu plan." } },
-        { "type": "step", "settings": { "text": "Completas el onboarding con tus accesos y prioridades." } },
-        { "type": "step", "settings": { "text": "Pides cambios cuando quieras y ves tus horas del mes." } },
-        { "type": "faq", "settings": { "question": "¿Cómo pago el plan?", "answer": "Con PayPal, en dólares (USD), cada mes." } },
-        { "type": "faq", "settings": { "question": "¿Qué pasa si me quedo sin horas?", "answer": "Compras una bolsa de horas extra solo cuando la necesites." } },
-        { "type": "faq", "settings": { "question": "¿Puedo cancelar cuando quiera?", "answer": "[CONFIRMA TU POLÍTICA DE CANCELACIÓN]" } }
+        {
+          "type": "include_item",
+          "settings": {
+            "icon": "shield",
+            "title": "Seguridad y monitoreo:",
+            "summary": "vigilamos tu sitio para que no se caiga.",
+            "detail": "Alertas continuas y revisión técnica preventiva sobre el entorno en línea."
+          }
+        },
+        {
+          "type": "include_item",
+          "settings": {
+            "icon": "refresh",
+            "title": "Actualizaciones y backups:",
+            "summary": "tema, plugins y apps al día, con respaldo.",
+            "detail": "Respaldo completo previo a cada ajuste para revertir ante cualquier conflicto."
+          }
+        },
+        {
+          "type": "include_item",
+          "settings": {
+            "icon": "speed",
+            "title": "Velocidad y SEO técnico:",
+            "summary": "tu web carga rápido y se mantiene sana para Google.",
+            "detail": "Control de peso de recursos, metadatos y salud técnica tras cada cambio."
+          }
+        },
+        {
+          "type": "include_item",
+          "settings": {
+            "icon": "layers",
+            "title": "Cambios y mejoras:",
+            "summary": "pides lo que necesitas y se descuenta de tus horas.",
+            "detail": "Banners, secciones nuevas, ajustes de contenido o mejoras de conversión."
+          }
+        },
+        {
+          "type": "related_project",
+          "settings": {
+            "title": "Cucuyo Home",
+            "category": "Shopify",
+            "year": "2026",
+            "live_url": "cucuyohome.com",
+            "asset_image": "rd-work-cucuyo.webp",
+            "full_asset": "rd-full-cucuyo.webp"
+          }
+        },
+        {
+          "type": "related_project",
+          "settings": {
+            "title": "neo4ic",
+            "category": "Shopify",
+            "year": "2026",
+            "live_url": "neo4ic.com",
+            "asset_image": "rd-work-neo4ic.webp",
+            "full_asset": "rd-full-neo4ic.webp"
+          }
+        },
+        {
+          "type": "related_project",
+          "settings": {
+            "title": "Daily Melt",
+            "category": "Mantenimiento",
+            "year": "2026",
+            "live_url": "dailymelt.co",
+            "asset_image": "rd-work-dailymelt.webp",
+            "full_asset": "rd-full-dailymelt.webp"
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "text": "Eliges tu plan."
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "text": "Completas el onboarding con tus accesos y prioridades."
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "text": "Pides cambios cuando quieras y ves tus horas del mes."
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "¿Cómo pago el plan?",
+            "answer": "Con PayPal, en dólares (USD), cada mes."
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "¿Qué pasa si me quedo sin horas?",
+            "answer": "Compras una bolsa de horas extra solo cuando la necesites."
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "¿Puedo cancelar cuando quiera?",
+            "answer": "[CONFIRMA TU POLÍTICA DE CANCELACIÓN]"
+          }
+        }
       ]
     }
   ]

@@ -274,10 +274,10 @@
         "cta_url": "#cotizar"
       }
     },
-    "rd_projects": {
-      "type": "rd-projects",
+    "rd_featured_projects": {
+      "type": "rd-featured-projects",
       "blocks": {
-        "proj_1": {
+        "feat_1": {
           "type": "project",
           "settings": {
             "title": "Cucuyo Home",
@@ -285,11 +285,10 @@
             "category": "Shopify",
             "tags": "Shopify,Tema a medida,Ecommerce",
             "url": "cucuyohome.com",
-            "asset_slug": "cucuyo",
-            "placement": "stack"
+            "asset_slug": "cucuyo"
           }
         },
-        "proj_2": {
+        "feat_2": {
           "type": "project",
           "settings": {
             "title": "NEO4IC",
@@ -297,11 +296,10 @@
             "category": "Shopify",
             "tags": "Shopify,Rediseño,CRO",
             "url": "neo4ic.com",
-            "asset_slug": "neo4ic",
-            "placement": "stack"
+            "asset_slug": "neo4ic"
           }
         },
-        "proj_3": {
+        "feat_3": {
           "type": "project",
           "settings": {
             "title": "Daily Melt",
@@ -309,11 +307,23 @@
             "category": "Shopify",
             "tags": "Shopify,Suscripciones,CRO",
             "url": "dailymelt.com",
-            "asset_slug": "dailymelt",
-            "placement": "stack"
+            "asset_slug": "dailymelt"
           }
-        },
-        "proj_4": {
+        }
+      },
+      "block_order": ["feat_1", "feat_2", "feat_3"],
+      "settings": {
+        "heading": "Proyectos destacados",
+        "heading_accent": "",
+        "subtitle": "Casos principales construidos y cuidados en Shopify y WordPress.",
+        "see_all_label": "Ver todos los proyectos",
+        "see_all_url": "#proyectos"
+      }
+    },
+    "rd_projects": {
+      "type": "rd-projects",
+      "blocks": {
+        "proj_1": {
           "type": "project",
           "settings": {
             "title": "Dr. Schär México",
@@ -321,11 +331,10 @@
             "category": "Shopify",
             "tags": "Shopify,Catálogo,SEO",
             "url": "schar.mx",
-            "asset_slug": "schar",
-            "placement": "rail"
+            "asset_slug": "schar"
           }
         },
-        "proj_5": {
+        "proj_2": {
           "type": "project",
           "settings": {
             "title": "Aiklo",
@@ -333,11 +342,10 @@
             "category": "Shopify",
             "tags": "Shopify,Tienda DTC,Liquid",
             "url": "aiklo.com",
-            "asset_slug": "aiklo",
-            "placement": "rail"
+            "asset_slug": "aiklo"
           }
         },
-        "proj_6": {
+        "proj_3": {
           "type": "project",
           "settings": {
             "title": "Grupo Belleza",
@@ -345,11 +353,10 @@
             "category": "Shopify",
             "tags": "Shopify,Catálogo B2B,Ecommerce",
             "url": "grupobelleza.com",
-            "asset_slug": "grupobelleza",
-            "placement": "rail"
+            "asset_slug": "grupobelleza"
           }
         },
-        "proj_7": {
+        "proj_4": {
           "type": "project",
           "settings": {
             "title": "Alicia Psicología",
@@ -357,11 +364,10 @@
             "category": "WordPress",
             "tags": "WordPress,Elementor,Web a medida",
             "url": "aliciapsicologia.com",
-            "asset_slug": "alicia",
-            "placement": "rail"
+            "asset_slug": "alicia"
           }
         },
-        "proj_8": {
+        "proj_5": {
           "type": "project",
           "settings": {
             "title": "Altea Educativa",
@@ -369,11 +375,10 @@
             "category": "WordPress",
             "tags": "WordPress,Elementor,Web corporativa",
             "url": "alteaeducativa.com",
-            "asset_slug": "altea",
-            "placement": "rail"
+            "asset_slug": "altea"
           }
         },
-        "proj_9": {
+        "proj_6": {
           "type": "project",
           "settings": {
             "title": "e-Finanzia",
@@ -381,11 +386,10 @@
             "category": "WordPress",
             "tags": "WordPress,Elementor,Fintech",
             "url": "efinanzia.com",
-            "asset_slug": "efinanzia",
-            "placement": "rail"
+            "asset_slug": "efinanzia"
           }
         },
-        "proj_10": {
+        "proj_7": {
           "type": "project",
           "settings": {
             "title": "AMH Growth",
@@ -393,11 +397,10 @@
             "category": "WordPress",
             "tags": "WordPress,Elementor,B2B",
             "url": "amhgrowth.com",
-            "asset_slug": "amh",
-            "placement": "rail"
+            "asset_slug": "amh"
           }
         },
-        "proj_11": {
+        "proj_8": {
           "type": "project",
           "settings": {
             "title": "Cacaoastax",
@@ -405,11 +408,10 @@
             "category": "WooCommerce",
             "tags": "WooCommerce,CRO,Ecommerce",
             "url": "cacaoastax.com",
-            "asset_slug": "cacaoastax",
-            "placement": "rail"
+            "asset_slug": "cacaoastax"
           }
         },
-        "proj_12": {
+        "proj_9": {
           "type": "project",
           "settings": {
             "title": "Dolmians Rentals",
@@ -417,11 +419,10 @@
             "category": "WordPress",
             "tags": "WordPress,Elementor,Reservas",
             "url": "dolmiansrentals.com",
-            "asset_slug": "dolmians",
-            "placement": "rail"
+            "asset_slug": "dolmians"
           }
         },
-        "proj_13": {
+        "proj_10": {
           "type": "project",
           "settings": {
             "title": "SOFE Interiorismo",
@@ -429,11 +430,10 @@
             "category": "WordPress",
             "tags": "WordPress,Elementor,Interiorismo",
             "url": "sofeinteriorismo.com",
-            "asset_slug": "sofe",
-            "placement": "rail"
+            "asset_slug": "sofe"
           }
         },
-        "proj_14": {
+        "proj_11": {
           "type": "project",
           "settings": {
             "title": "Locos por el Golf",
@@ -441,11 +441,10 @@
             "category": "WordPress",
             "tags": "WordPress,Elementor,Comunidad",
             "url": "locosporelgolf.com",
-            "asset_slug": "golf",
-            "placement": "rail"
+            "asset_slug": "golf"
           }
         },
-        "proj_15": {
+        "proj_12": {
           "type": "project",
           "settings": {
             "title": "Centro Taiji",
@@ -453,15 +452,13 @@
             "category": "WordPress",
             "tags": "WordPress,Elementor,Web a medida",
             "url": "centrotaiji.com",
-            "asset_slug": "taiji",
-            "placement": "rail"
+            "asset_slug": "taiji"
           }
         }
       },
       "block_order": [
-        "proj_1", "proj_2", "proj_3", "proj_4", "proj_5",
-        "proj_6", "proj_7", "proj_8", "proj_9", "proj_10",
-        "proj_11", "proj_12", "proj_13", "proj_14", "proj_15"
+        "proj_1", "proj_2", "proj_3", "proj_4", "proj_5", "proj_6",
+        "proj_7", "proj_8", "proj_9", "proj_10", "proj_11", "proj_12"
       ],
       "settings": {
         "heading": "¿Qué proyectos manejamos?",
@@ -732,6 +729,7 @@
     "rd_trusted",
     "rd_intro",
     "rd_pain",
+    "rd_featured_projects",
     "rd_projects",
     "rd_plans",
     "rd_services",

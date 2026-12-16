@@ -24,7 +24,7 @@
     justify-content: space-between;
     border-radius: 28px;
     overflow: hidden;
-    background: #121215;
+    background: var(--card, #121215);
     border: 1px solid var(--line, #2E2E32);
     box-shadow: 0 24px 64px -28px rgba(0, 0, 0, 0.78);
   }
@@ -65,7 +65,8 @@
     margin: 14px auto 0;
     font-size: clamp(15px, calc(1.18 * var(--zvw)), 18px);
     line-height: 1.5;
-    color: rgba(242, 242, 238, 0.8);
+    color: var(--mut, #B9B9B2);
+    color: color-mix(in srgb, var(--fg, #F2F2EE) 82%, transparent);
   }
 
   #hero-{{ section.id }} .hero-ctas {
@@ -75,8 +76,8 @@
 
   #hero-{{ section.id }} .hero-ctas .btn-glass {
     box-shadow:
-      inset 0 0 0 1px rgba(242, 242, 238, 0.14),
-      inset 0 1px 0 rgba(242, 242, 238, 0.16);
+      inset 0 0 0 1px var(--glass-line, rgba(242, 242, 238, 0.14)),
+      inset 0 1px 0 var(--glass-line, rgba(242, 242, 238, 0.16));
   }
 
   #hero-{{ section.id }} .hero-status {
@@ -161,8 +162,8 @@
     aspect-ratio: 4 / 3;
     border-radius: 16px;
     overflow: hidden;
-    background: #141418;
-    border: 1px solid rgba(242, 242, 238, 0.12);
+    background: var(--bg, #141418);
+    border: 1px solid var(--line, rgba(242, 242, 238, 0.12));
     box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.65);
     transition:
       transform 0.45s var(--ease, cubic-bezier(.16, 1, .3, 1)),
@@ -179,7 +180,7 @@
   #hero-{{ section.id }} a.hero-card:hover,
   #hero-{{ section.id }} a.hero-card:focus-visible {
     transform: translateY(-3px);
-    border-color: rgba(198, 244, 50, 0.55);
+    border-color: var(--acc, #C6F432);
     box-shadow: 0 18px 36px -14px rgba(0, 0, 0, 0.8);
     color: var(--fg, #F2F2EE);
   }
@@ -234,7 +235,7 @@
     letter-spacing: 0.1em;
     text-transform: uppercase;
     line-height: 1.15;
-    color: var(--mut, #B9B9B2);
+    color: rgba(242, 242, 238, 0.78);
     transition: color 0.25s ease;
   }
 
@@ -249,7 +250,7 @@
     font-weight: 700;
     letter-spacing: -0.02em;
     line-height: 1.15;
-    color: var(--fg, #F2F2EE);
+    color: #F2F2EE;
   }
 
   #hero-{{ section.id }} .hero-card.is-placeholder {
@@ -461,7 +462,8 @@
   assign showcase_cards = section.blocks | where: 'type', 'showcase_card'
 -%}
 
-<section class="hero hero-boxed" id="hero-{{ section.id }}">
+{% render 'rd-section-styles', section: section %}
+<section class="hero hero-boxed color-{{ section.settings.color_scheme | default: 'scheme-1' }} rd-scheme" id="hero-{{ section.id }}">
   <div class="hero-shell">
     <div class="hero-box">
       {%- if section.settings.bg_image != blank -%}
@@ -814,6 +816,12 @@
   "tag": "div",
   "settings": [
     {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Esquema de colores",
+      "default": "scheme-1"
+    },
+    {
       "type": "image_picker",
       "id": "bg_image",
       "label": "Imagen de fondo atmosférica (opcional)"
@@ -863,6 +871,414 @@
       "type": "url",
       "id": "secondary_url",
       "label": "Enlace botón secundario"
+    },
+    {
+      "type": "header",
+      "content": "Tipografía de sección: fuentes"
+    },
+    {
+      "type": "select",
+      "id": "font_h1",
+      "label": "Fuente H1",
+      "default": "inherit",
+      "options": [
+        {
+          "value": "inherit",
+          "label": "Global (heredar)"
+        },
+        {
+          "value": "syne",
+          "label": "Syne (Ruiz Digital)"
+        },
+        {
+          "value": "heading",
+          "label": "Fuente de titulares"
+        },
+        {
+          "value": "body",
+          "label": "Fuente de cuerpo"
+        },
+        {
+          "value": "accent",
+          "label": "Fuente de acento"
+        },
+        {
+          "value": "editorial",
+          "label": "Fuente editorial"
+        },
+        {
+          "value": "system_sans",
+          "label": "Sistema Sans"
+        },
+        {
+          "value": "mono",
+          "label": "Monoespaciada"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "font_h2",
+      "label": "Fuente H2",
+      "default": "inherit",
+      "options": [
+        {
+          "value": "inherit",
+          "label": "Global (heredar)"
+        },
+        {
+          "value": "syne",
+          "label": "Syne (Ruiz Digital)"
+        },
+        {
+          "value": "heading",
+          "label": "Fuente de titulares"
+        },
+        {
+          "value": "body",
+          "label": "Fuente de cuerpo"
+        },
+        {
+          "value": "accent",
+          "label": "Fuente de acento"
+        },
+        {
+          "value": "editorial",
+          "label": "Fuente editorial"
+        },
+        {
+          "value": "system_sans",
+          "label": "Sistema Sans"
+        },
+        {
+          "value": "mono",
+          "label": "Monoespaciada"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "font_h3",
+      "label": "Fuente H3",
+      "default": "inherit",
+      "options": [
+        {
+          "value": "inherit",
+          "label": "Global (heredar)"
+        },
+        {
+          "value": "syne",
+          "label": "Syne (Ruiz Digital)"
+        },
+        {
+          "value": "heading",
+          "label": "Fuente de titulares"
+        },
+        {
+          "value": "body",
+          "label": "Fuente de cuerpo"
+        },
+        {
+          "value": "accent",
+          "label": "Fuente de acento"
+        },
+        {
+          "value": "editorial",
+          "label": "Fuente editorial"
+        },
+        {
+          "value": "system_sans",
+          "label": "Sistema Sans"
+        },
+        {
+          "value": "mono",
+          "label": "Monoespaciada"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "font_h4",
+      "label": "Fuente H4",
+      "default": "inherit",
+      "options": [
+        {
+          "value": "inherit",
+          "label": "Global (heredar)"
+        },
+        {
+          "value": "syne",
+          "label": "Syne (Ruiz Digital)"
+        },
+        {
+          "value": "heading",
+          "label": "Fuente de titulares"
+        },
+        {
+          "value": "body",
+          "label": "Fuente de cuerpo"
+        },
+        {
+          "value": "accent",
+          "label": "Fuente de acento"
+        },
+        {
+          "value": "editorial",
+          "label": "Fuente editorial"
+        },
+        {
+          "value": "system_sans",
+          "label": "Sistema Sans"
+        },
+        {
+          "value": "mono",
+          "label": "Monoespaciada"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "font_h5",
+      "label": "Fuente H5",
+      "default": "inherit",
+      "options": [
+        {
+          "value": "inherit",
+          "label": "Global (heredar)"
+        },
+        {
+          "value": "syne",
+          "label": "Syne (Ruiz Digital)"
+        },
+        {
+          "value": "heading",
+          "label": "Fuente de titulares"
+        },
+        {
+          "value": "body",
+          "label": "Fuente de cuerpo"
+        },
+        {
+          "value": "accent",
+          "label": "Fuente de acento"
+        },
+        {
+          "value": "editorial",
+          "label": "Fuente editorial"
+        },
+        {
+          "value": "system_sans",
+          "label": "Sistema Sans"
+        },
+        {
+          "value": "mono",
+          "label": "Monoespaciada"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "font_h6",
+      "label": "Fuente H6",
+      "default": "inherit",
+      "options": [
+        {
+          "value": "inherit",
+          "label": "Global (heredar)"
+        },
+        {
+          "value": "syne",
+          "label": "Syne (Ruiz Digital)"
+        },
+        {
+          "value": "heading",
+          "label": "Fuente de titulares"
+        },
+        {
+          "value": "body",
+          "label": "Fuente de cuerpo"
+        },
+        {
+          "value": "accent",
+          "label": "Fuente de acento"
+        },
+        {
+          "value": "editorial",
+          "label": "Fuente editorial"
+        },
+        {
+          "value": "system_sans",
+          "label": "Sistema Sans"
+        },
+        {
+          "value": "mono",
+          "label": "Monoespaciada"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "font_p",
+      "label": "Fuente P (párrafos)",
+      "default": "inherit",
+      "options": [
+        {
+          "value": "inherit",
+          "label": "Global (heredar)"
+        },
+        {
+          "value": "syne",
+          "label": "Syne (Ruiz Digital)"
+        },
+        {
+          "value": "heading",
+          "label": "Fuente de titulares"
+        },
+        {
+          "value": "body",
+          "label": "Fuente de cuerpo"
+        },
+        {
+          "value": "accent",
+          "label": "Fuente de acento"
+        },
+        {
+          "value": "editorial",
+          "label": "Fuente editorial"
+        },
+        {
+          "value": "system_sans",
+          "label": "Sistema Sans"
+        },
+        {
+          "value": "mono",
+          "label": "Monoespaciada"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "font_span",
+      "label": "Fuente Span (etiquetas)",
+      "default": "inherit",
+      "options": [
+        {
+          "value": "inherit",
+          "label": "Global (heredar)"
+        },
+        {
+          "value": "syne",
+          "label": "Syne (Ruiz Digital)"
+        },
+        {
+          "value": "heading",
+          "label": "Fuente de titulares"
+        },
+        {
+          "value": "body",
+          "label": "Fuente de cuerpo"
+        },
+        {
+          "value": "accent",
+          "label": "Fuente de acento"
+        },
+        {
+          "value": "editorial",
+          "label": "Fuente editorial"
+        },
+        {
+          "value": "system_sans",
+          "label": "Sistema Sans"
+        },
+        {
+          "value": "mono",
+          "label": "Monoespaciada"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Tipografía de sección: tamaños (0 = escala global)"
+    },
+    {
+      "type": "range",
+      "id": "size_h1",
+      "label": "Tamaño H1 (escritorio, 0 = global)",
+      "min": 0,
+      "max": 110,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "size_h2",
+      "label": "Tamaño H2 (escritorio, 0 = global)",
+      "min": 0,
+      "max": 96,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "size_h3",
+      "label": "Tamaño H3 (escritorio, 0 = global)",
+      "min": 0,
+      "max": 64,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "size_h4",
+      "label": "Tamaño H4 (escritorio, 0 = global)",
+      "min": 0,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "size_h5",
+      "label": "Tamaño H5 (escritorio, 0 = global)",
+      "min": 0,
+      "max": 36,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "size_h6",
+      "label": "Tamaño H6 (escritorio, 0 = global)",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "size_p",
+      "label": "Tamaño P (escritorio, 0 = global)",
+      "min": 0,
+      "max": 32,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "size_span",
+      "label": "Tamaño Span (escritorio, 0 = global)",
+      "min": 0,
+      "max": 32,
+      "step": 1,
+      "unit": "px",
+      "default": 0
     }
   ],
   "blocks": [
@@ -895,10 +1311,22 @@
           "id": "card_type",
           "label": "Tipo de tarjeta",
           "options": [
-            { "value": "web", "label": "Web" },
-            { "value": "ecommerce", "label": "Ecommerce" },
-            { "value": "producto", "label": "Producto" },
-            { "value": "corporativo", "label": "Corporativo" }
+            {
+              "value": "web",
+              "label": "Web"
+            },
+            {
+              "value": "ecommerce",
+              "label": "Ecommerce"
+            },
+            {
+              "value": "producto",
+              "label": "Producto"
+            },
+            {
+              "value": "corporativo",
+              "label": "Corporativo"
+            }
           ],
           "default": "ecommerce"
         },
@@ -907,8 +1335,14 @@
           "id": "row",
           "label": "Fila del carrusel",
           "options": [
-            { "value": "1", "label": "Fila 1 (superior)" },
-            { "value": "2", "label": "Fila 2 (inferior)" }
+            {
+              "value": "1",
+              "label": "Fila 1 (superior)"
+            },
+            {
+              "value": "2",
+              "label": "Fila 2 (inferior)"
+            }
           ],
           "default": "1"
         },
@@ -917,22 +1351,70 @@
           "id": "asset_slug",
           "label": "Captura WebP incluida",
           "options": [
-            { "value": "", "label": "Ninguna (usar imagen personalizada)" },
-            { "value": "cucuyo", "label": "Cucuyo Home" },
-            { "value": "neo4ic", "label": "NEO4IC" },
-            { "value": "dailymelt", "label": "Daily Melt" },
-            { "value": "schar", "label": "Dr. Schär México" },
-            { "value": "aiklo", "label": "Aiklo" },
-            { "value": "grupobelleza", "label": "Grupo Belleza" },
-            { "value": "efinanzia", "label": "e-Finanzia" },
-            { "value": "alicia", "label": "Alicia Psicología" },
-            { "value": "altea", "label": "Altea Educativa" },
-            { "value": "amh", "label": "AMH Growth" },
-            { "value": "cacaoastax", "label": "Cacaoastax" },
-            { "value": "dolmians", "label": "Dolmians Rentals" },
-            { "value": "sofe", "label": "SOFE Interiorismo" },
-            { "value": "golf", "label": "Locos por el Golf" },
-            { "value": "taiji", "label": "Centro Taiji" }
+            {
+              "value": "",
+              "label": "Ninguna (usar imagen personalizada)"
+            },
+            {
+              "value": "cucuyo",
+              "label": "Cucuyo Home"
+            },
+            {
+              "value": "neo4ic",
+              "label": "NEO4IC"
+            },
+            {
+              "value": "dailymelt",
+              "label": "Daily Melt"
+            },
+            {
+              "value": "schar",
+              "label": "Dr. Schär México"
+            },
+            {
+              "value": "aiklo",
+              "label": "Aiklo"
+            },
+            {
+              "value": "grupobelleza",
+              "label": "Grupo Belleza"
+            },
+            {
+              "value": "efinanzia",
+              "label": "e-Finanzia"
+            },
+            {
+              "value": "alicia",
+              "label": "Alicia Psicología"
+            },
+            {
+              "value": "altea",
+              "label": "Altea Educativa"
+            },
+            {
+              "value": "amh",
+              "label": "AMH Growth"
+            },
+            {
+              "value": "cacaoastax",
+              "label": "Cacaoastax"
+            },
+            {
+              "value": "dolmians",
+              "label": "Dolmians Rentals"
+            },
+            {
+              "value": "sofe",
+              "label": "SOFE Interiorismo"
+            },
+            {
+              "value": "golf",
+              "label": "Locos por el Golf"
+            },
+            {
+              "value": "taiji",
+              "label": "Centro Taiji"
+            }
           ],
           "default": ""
         },
@@ -969,22 +1451,138 @@
     {
       "name": "t:sections.rd_hero.name",
       "blocks": [
-        { "type": "trust", "settings": { "text": "Un solo equipo para web, CRO y redes" } },
-        { "type": "trust", "settings": { "text": "Planes mensuales o proyectos a medida" } },
-        { "type": "trust", "settings": { "text": "Top Rated en Upwork · 96% JSS" } },
-        { "type": "trust", "settings": { "text": "EE. UU. y España" } },
-        { "type": "showcase_card", "settings": { "title": "Cucuyo Home", "card_type": "ecommerce", "row": "1", "asset_slug": "cucuyo" } },
-        { "type": "showcase_card", "settings": { "title": "NEO4IC", "card_type": "ecommerce", "row": "1", "asset_slug": "neo4ic" } },
-        { "type": "showcase_card", "settings": { "title": "Daily Melt", "card_type": "producto", "row": "1", "asset_slug": "dailymelt" } },
-        { "type": "showcase_card", "settings": { "title": "Dr. Schär México", "card_type": "ecommerce", "row": "1", "asset_slug": "schar" } },
-        { "type": "showcase_card", "settings": { "title": "Aiklo", "card_type": "producto", "row": "1", "asset_slug": "aiklo" } },
-        { "type": "showcase_card", "settings": { "title": "Grupo Belleza", "card_type": "ecommerce", "row": "1", "asset_slug": "grupobelleza" } },
-        { "type": "showcase_card", "settings": { "title": "e-Finanzia", "card_type": "corporativo", "row": "2", "asset_slug": "efinanzia" } },
-        { "type": "showcase_card", "settings": { "title": "Alicia Psicología", "card_type": "web", "row": "2", "asset_slug": "alicia" } },
-        { "type": "showcase_card", "settings": { "title": "Altea Educativa", "card_type": "corporativo", "row": "2", "asset_slug": "altea" } },
-        { "type": "showcase_card", "settings": { "title": "AMH Growth", "card_type": "corporativo", "row": "2", "asset_slug": "amh" } },
-        { "type": "showcase_card", "settings": { "title": "Cacaoastax", "card_type": "producto", "row": "2", "asset_slug": "cacaoastax" } },
-        { "type": "showcase_card", "settings": { "title": "SOFE Interiorismo", "card_type": "web", "row": "2", "asset_slug": "sofe" } }
+        {
+          "type": "trust",
+          "settings": {
+            "text": "Un solo equipo para web, CRO y redes"
+          }
+        },
+        {
+          "type": "trust",
+          "settings": {
+            "text": "Planes mensuales o proyectos a medida"
+          }
+        },
+        {
+          "type": "trust",
+          "settings": {
+            "text": "Top Rated en Upwork · 96% JSS"
+          }
+        },
+        {
+          "type": "trust",
+          "settings": {
+            "text": "EE. UU. y España"
+          }
+        },
+        {
+          "type": "showcase_card",
+          "settings": {
+            "title": "Cucuyo Home",
+            "card_type": "ecommerce",
+            "row": "1",
+            "asset_slug": "cucuyo"
+          }
+        },
+        {
+          "type": "showcase_card",
+          "settings": {
+            "title": "NEO4IC",
+            "card_type": "ecommerce",
+            "row": "1",
+            "asset_slug": "neo4ic"
+          }
+        },
+        {
+          "type": "showcase_card",
+          "settings": {
+            "title": "Daily Melt",
+            "card_type": "producto",
+            "row": "1",
+            "asset_slug": "dailymelt"
+          }
+        },
+        {
+          "type": "showcase_card",
+          "settings": {
+            "title": "Dr. Schär México",
+            "card_type": "ecommerce",
+            "row": "1",
+            "asset_slug": "schar"
+          }
+        },
+        {
+          "type": "showcase_card",
+          "settings": {
+            "title": "Aiklo",
+            "card_type": "producto",
+            "row": "1",
+            "asset_slug": "aiklo"
+          }
+        },
+        {
+          "type": "showcase_card",
+          "settings": {
+            "title": "Grupo Belleza",
+            "card_type": "ecommerce",
+            "row": "1",
+            "asset_slug": "grupobelleza"
+          }
+        },
+        {
+          "type": "showcase_card",
+          "settings": {
+            "title": "e-Finanzia",
+            "card_type": "corporativo",
+            "row": "2",
+            "asset_slug": "efinanzia"
+          }
+        },
+        {
+          "type": "showcase_card",
+          "settings": {
+            "title": "Alicia Psicología",
+            "card_type": "web",
+            "row": "2",
+            "asset_slug": "alicia"
+          }
+        },
+        {
+          "type": "showcase_card",
+          "settings": {
+            "title": "Altea Educativa",
+            "card_type": "corporativo",
+            "row": "2",
+            "asset_slug": "altea"
+          }
+        },
+        {
+          "type": "showcase_card",
+          "settings": {
+            "title": "AMH Growth",
+            "card_type": "corporativo",
+            "row": "2",
+            "asset_slug": "amh"
+          }
+        },
+        {
+          "type": "showcase_card",
+          "settings": {
+            "title": "Cacaoastax",
+            "card_type": "producto",
+            "row": "2",
+            "asset_slug": "cacaoastax"
+          }
+        },
+        {
+          "type": "showcase_card",
+          "settings": {
+            "title": "SOFE Interiorismo",
+            "card_type": "web",
+            "row": "2",
+            "asset_slug": "sofe"
+          }
+        }
       ]
     }
   ]

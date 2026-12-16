@@ -1,21 +1,24 @@
 <section class="sec main-col">
   <div class="wrap">
-    <h1>{{ section.settings.heading | default: 'Planes y servicios' | escape }}</h1>
+    <div class="sec-head">
+      <span class="eyebrow">Catálogo</span>
+      <h1>{{ section.settings.heading | default: 'Planes y servicios' | escape }}</h1>
+    </div>
+
     {%- paginate collections by 12 -%}
-      <div class="col-grid">
+      <div class="g-grid-3 col-grid">
         {%- for collection in collections -%}
-          <a class="pj" href="{{ collection.url }}">
+          <a class="g-card glass" href="{{ collection.url }}">
+            <span class="arrow" aria-hidden="true"></span>
             {%- if collection.featured_image != blank -%}
               <div class="pj-art">
-                {{ collection.featured_image | image_url: width: 640 | image_tag: loading: 'lazy', alt: collection.title }}
+                {{ collection.featured_image | image_url: width: 800 | image_tag: loading: 'lazy', decoding: 'async', alt: collection.title }}
               </div>
             {%- else -%}
               {% render 'rd-project-art', category: 'Shopify', variant: forloop.index %}
             {%- endif -%}
-            <div>
-              <h3>{{ collection.title | escape }}</h3>
-              <p class="tnum">{{ collection.all_products_count }} planes</p>
-            </div>
+            <span class="tag tnum">{{ collection.all_products_count }} planes</span>
+            <h3>{{ collection.title | escape }}</h3>
           </a>
         {%- endfor -%}
       </div>

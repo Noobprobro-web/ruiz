@@ -50,6 +50,14 @@
     data-smooth-scroll="{{ settings.enable_smooth_scroll }}"
     data-cart-type="{{ settings.cart_type | default: 'drawer' }}"
   >
+    <div class="field" aria-hidden="true">
+      <div class="bloom b1"></div>
+      <div class="bloom b2"></div>
+      <div class="bloom b3"></div>
+      <div class="grain"></div>
+    </div>
+    <div class="cursor-light" aria-hidden="true"></div>
+
     <nav class="skip-nav" aria-label="{{ 'general.skip_to_content' | t }}">
       <a class="skip" href="#main">{{ 'general.skip_to_content' | t }}</a>
     </nav>
@@ -63,6 +71,8 @@
     </main>
 
     {% sections 'footer-group' %}
+
+    {% render 'rd-project-modal' %}
 
     {%- if settings.cart_type != 'page' -%}
       {% render 'cart-drawer' %}

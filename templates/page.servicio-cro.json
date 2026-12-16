@@ -18,7 +18,9 @@
         "primary_label": "Pedir mi cotización",
         "secondary_label": "Ver proyectos",
         "secondary_url": "/#proyectos",
-        "diagram_title": "Plano de optimización · CRO"
+        "diagram_title": "Plano de optimización · CRO",
+        "showcase_asset": "rd-full-neo4ic.webp",
+        "showcase_url": "neo4ic.com"
       }
     },
     "includes": {

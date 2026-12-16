@@ -1,0 +1,156 @@
+<section class="why wrap" id="por-que">
+  <div class="bento">
+    <h2 class="display why-title">{{ section.settings.heading | escape }}</h2>
+
+    {%- for block in section.blocks -%}
+      {%- if block.settings.style == 'photo' -%}
+        {%- liquid
+          assign slug = block.settings.asset_slug | default: 'cucuyo'
+          assign photo_asset = 'rd-work-' | append: slug | append: '.webp'
+          assign photo_src = photo_asset | asset_url
+          assign photo_w = 1280
+          assign photo_h = 800
+          if block.settings.image != blank
+            assign photo_src = block.settings.image | image_url: width: 1280
+            assign photo_w = block.settings.image.width | default: 1280
+            assign photo_h = block.settings.image.height | default: 800
+          endif
+        -%}
+        <article class="tile tile-photo" {{ block.shopify_attributes }}>
+          <img
+            src="{{ photo_src }}"
+            width="{{ photo_w }}"
+            height="{{ photo_h }}"
+            alt="{{ block.settings.title | escape }}"
+            loading="lazy"
+          >
+          <div class="tile-glass glass">
+            <span class="tile-no tnum">{{ block.settings.number | escape }}</span>
+            <h3>{{ block.settings.title | escape }}</h3>
+            <p>{{ block.settings.description | escape }}</p>
+          </div>
+        </article>
+      {%- else -%}
+        <article class="tile glass" {{ block.shopify_attributes }}>
+          <span class="tile-no tnum">{{ block.settings.number | escape }}</span>
+          <h3>{{ block.settings.title | escape }}</h3>
+          <p>{{ block.settings.description | escape }}</p>
+        </article>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.rd_why.name",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Titular de sección",
+      "default": "¿Por qué elegir Ruiz Digital?"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tile",
+      "name": "Tarjeta",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "select",
+          "id": "style",
+          "label": "Estilo de tarjeta",
+          "options": [
+            { "value": "glass", "label": "Tarjeta de cristal" },
+            { "value": "photo", "label": "Tarjeta alta con captura" }
+          ],
+          "default": "glass"
+        },
+        {
+          "type": "text",
+          "id": "number",
+          "label": "Número",
+          "default": "01"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Título",
+          "default": "Todo en un solo equipo"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Descripción",
+          "default": "Web, Shopify, CRO, mantenimiento y redes coordinados sin pasar por varios proveedores."
+        },
+        {
+          "type": "select",
+          "id": "asset_slug",
+          "label": "Captura de fondo (solo estilo con captura)",
+          "options": [
+            { "value": "cucuyo", "label": "Cucuyo Home" },
+            { "value": "neo4ic", "label": "NEO4IC" },
+            { "value": "dailymelt", "label": "Daily Melt" },
+            { "value": "schar", "label": "Dr. Schär México" },
+            { "value": "aiklo", "label": "Aiklo" }
+          ],
+          "default": "cucuyo"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Imagen personalizada opcional (solo estilo con captura)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.rd_why.name",
+      "blocks": [
+        {
+          "type": "tile",
+          "settings": {
+            "style": "glass",
+            "number": "01",
+            "title": "Todo en un solo equipo",
+            "description": "Web, Shopify, CRO, mantenimiento y redes sociales coordinados con comunicación directa y sin intermediarios."
+          }
+        },
+        {
+          "type": "tile",
+          "settings": {
+            "style": "glass",
+            "number": "02",
+            "title": "Propuesta y link de pago claros",
+            "description": "Alcance cerrado desde el día uno y pago en dólares (USD) mediante PayPal o link directo."
+          }
+        },
+        {
+          "type": "tile",
+          "settings": {
+            "style": "glass",
+            "number": "03",
+            "title": "Informe y mejora continua",
+            "description": "Ves cada avance en producción y, en los planes mensuales, recibes un informe claro al cierre de cada mes."
+          }
+        },
+        {
+          "type": "tile",
+          "settings": {
+            "style": "photo",
+            "number": "04",
+            "title": "Código propio Shopify y WordPress",
+            "description": "Temas en Liquid OS 2.0 y sitios Elementor editables, ligeros y listos para crecer contigo.",
+            "asset_slug": "cucuyo"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -106,7 +106,7 @@
         "step": 40,
         "unit": "px",
         "label": "t:settings_schema.layout.settings.page_width.label",
-        "default": 1200
+        "default": 1280
       },
       {
         "type": "range",

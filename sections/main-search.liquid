@@ -1,66 +1,51 @@
 <section class="sec main-search">
   <div class="wrap">
-    <h1>{{ 'search.title' | t }}</h1>
-    <form action="{{ routes.search_url }}" method="get" class="srch-form" role="search">
-      <label class="sr-only" for="Search-In">{{ 'search.placeholder' | t }}</label>
-      <input
-        id="Search-In"
-        class="q-input"
-        type="search"
-        name="q"
-        value="{{ search.terms | escape }}"
-        placeholder="{{ 'search.placeholder' | t }}"
-      >
-      <button type="submit" class="btn p">{{ 'search.submit' | t }}</button>
-    </form>
+    <div class="sec-head">
+      <span class="eyebrow">Búsqueda</span>
+      <h1>{{ 'search.title' | t }}</h1>
+    </div>
+
+    <div class="g-panel glass srch-panel">
+      <form action="{{ routes.search_url }}" method="get" class="srch-form" role="search">
+        <label class="sr-only" for="Search-In">{{ 'search.placeholder' | t }}</label>
+        <input
+          id="Search-In"
+          class="g-input"
+          type="search"
+          name="q"
+          value="{{ search.terms | escape }}"
+          placeholder="{{ 'search.placeholder' | t }}"
+        >
+        <button type="submit" class="btn btn-solid">
+          <span>{{ 'search.submit' | t }}</span>
+        </button>
+      </form>
+    </div>
 
     {%- if search.performed -%}
       {%- paginate search.results by 12 -%}
         {%- if search.results_count == 0 -%}
-          <p class="mut">{{ 'search.no_results' | t: terms: search.terms }}</p>
+          <p class="g-muted srch-empty">{{ 'search.no_results' | t: terms: search.terms }}</p>
         {%- else -%}
-          <ul class="srch-list">
+          <div class="g-grid-3 srch-list">
             {%- for item in search.results -%}
-              <li>
-                <a class="srv-a" href="{{ item.url }}">
-                  <span>{{ item.title | escape }}</span>
-                  {% render 'rd-icon', name: 'arrow-right', class: 'ar' %}
-                </a>
-              </li>
+              <a class="g-card glass" href="{{ item.url }}">
+                <span class="tag">{{ item.object_type | escape }}</span>
+                <span class="arrow" aria-hidden="true"></span>
+                <h3>{{ item.title | escape }}</h3>
+              </a>
             {%- endfor -%}
-          </ul>
+          </div>
           {%- if paginate.pages > 1 -%}
             <div class="col-pag">{{ paginate | default_pagination }}</div>
           {%- endif -%}
         {%- endif -%}
       {%- endpaginate -%}
     {%- else -%}
-      <p class="mut">{{ 'search.empty' | t }}</p>
+      <p class="g-muted srch-empty">{{ 'search.empty' | t }}</p>
     {%- endif -%}
   </div>
 </section>
-
-{% stylesheet %}
-.main-search {
-  padding-top: 132px;
-}
-
-.main-search h1 {
-  font-size: clamp(32px, 4.5vw, 56px);
-  margin-bottom: 24px;
-}
-
-.srch-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  border-top: 1px solid var(--line);
-}
-
-.srch-list li {
-  border-bottom: 1px solid var(--line);
-}
-{% endstylesheet %}
 
 {% schema %}
 {

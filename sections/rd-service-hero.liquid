@@ -1,61 +1,121 @@
-<section class="s-hero" id="srv-hero-{{ section.id }}">
-  <div class="wrap">
-    <nav class="crumb" aria-label="{{ 'general.breadcrumb' | t }}">
-      <ol>
-        <li><a href="{{ routes.root_url }}#servicios">Servicios</a></li>
-        <li aria-hidden="true">/</li>
-        <li aria-current="page">{{ section.settings.breadcrumb_label | default: page.title | escape }}</li>
-      </ol>
+{%- liquid
+  assign showcase_file = section.settings.showcase_asset | default: 'rd-full-aiklo.webp'
+  assign showcase_url = section.settings.showcase_url | default: 'aiklo.es'
+  assign showcase_src = showcase_file | asset_url
+  if section.settings.showcase_image != blank
+    assign showcase_src = section.settings.showcase_image | image_url: width: 1440
+  endif
+  assign heading_text = section.settings.heading | default: page.title
+  assign h_words = heading_text | split: ' '
+-%}
+
+<section class="svc-hero" id="srv-hero-{{ section.id }}">
+  <div class="wrap svc-hero-inner">
+    <nav class="crumbs" aria-label="{{ 'general.breadcrumb' | t }}">
+      <span class="crumb"><a href="{{ routes.root_url }}#servicios">Servicios</a></span>
+      <i aria-hidden="true">/</i>
+      <span class="crumb" aria-current="page">{{ section.settings.breadcrumb_label | default: page.title | escape }}</span>
     </nav>
 
-    <div class="s-hero-grid">
-      <div class="s-hero-txt">
-        <h1>{{ section.settings.heading | default: page.title | escape }}</h1>
-        <p class="s-lead">{{ section.settings.intro | escape }}</p>
-        <div class="s-hero-actions">
-          <a class="btn p" href="#cotizar">{{ section.settings.primary_label | default: 'Pedir mi cotización' | escape }}</a>
-          <a class="btn" href="{{ section.settings.secondary_url | default: '/#proyectos' }}">{{ section.settings.secondary_label | default: 'Ver proyectos' | escape }}</a>
-        </div>
-      </div>
-
-      {%- if section.blocks.size > 0 -%}
-        <div class="bp" role="region" aria-label="{{ section.settings.diagram_title | escape }}">
-          <div class="bp-bar">
-            <span>{{ section.settings.diagram_title | escape }}</span>
-            <span class="bp-count tnum">{{ section.blocks.size }} capas</span>
-          </div>
-          <ol class="bp-stack">
-            {%- for block in section.blocks -%}
-              {%- assign num = forloop.index | prepend: '0' | slice: -2, 2 -%}
-              <li
-                class="bp-item{% if forloop.first %} is-active{% endif %}"
-                data-bp-item="{{ forloop.index }}"
-                {{ block.shopify_attributes }}
-              >
-                <span class="bp-node" aria-hidden="true"></span>
-                <button
-                  type="button"
-                  class="bp-layer"
-                  data-layer="{{ forloop.index }}"
-                  data-detail="{{ block.settings.detail | escape }}"
-                  aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"
-                >
-                  <span class="bp-idx">{{ num }}</span>
-                  <span class="bp-ico" aria-hidden="true">{% render 'rd-icon', name: block.settings.icon %}</span>
-                  <span class="bp-name">{{ block.settings.label | escape }}</span>
-                  <span class="bp-arrow" aria-hidden="true">{% render 'rd-icon', name: 'arrow-right' %}</span>
-                </button>
-              </li>
-            {%- endfor -%}
-          </ol>
-          <div class="bp-readout" aria-live="polite">
-            <span class="bp-ro-idx">01</span>
-            <p class="bp-ro-text">{{ section.blocks.first.settings.detail | escape }}</p>
-          </div>
-        </div>
+    <h1 class="svc-title">
+      {%- if h_words.size >= 4 -%}
+        {%- assign split_at = h_words.size | minus: 2 -%}
+        {%- for w in h_words -%}
+          {%- if forloop.index0 == split_at -%}<span class="chrome-acc">{%- endif -%}
+          {{- w | escape -}}
+          {%- if forloop.last -%}</span>{%- else %} {% endif -%}
+        {%- endfor -%}
+      {%- else -%}
+        <span class="chrome">{{ heading_text | escape }}</span>
       {%- endif -%}
+    </h1>
+
+    <p class="lede pdp-lead">{{ section.settings.intro | escape }}</p>
+
+    <div class="hero-ctas">
+      <a class="btn btn-solid" href="#cotizar">
+        <span>{{ section.settings.primary_label | default: 'Pedir mi cotización' | escape }}</span>
+      </a>
+      <a class="btn btn-glass" href="{{ section.settings.secondary_url | default: '/#proyectos' }}">
+        <span>{{ section.settings.secondary_label | default: 'Ver proyectos' | escape }}</span>
+      </a>
     </div>
   </div>
+
+  <div class="svc-stage">
+    <a
+      href="#rd-project-modal"
+      class="device glass svc-device"
+      data-project-open
+      data-full-src="{{ showcase_src }}"
+      data-title="{{ section.settings.service_name | default: page.title | escape }}"
+      data-meta="{{ section.settings.diagram_title | escape }}"
+      data-url="{{ showcase_url | escape }}"
+      data-pills="{{ section.settings.breadcrumb_label | default: page.title | escape }}"
+      aria-label="Abrir vista completa de {{ showcase_url | escape }}"
+    >
+      <div class="device-bar">
+        <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="url glass"><em>https://</em>{{ showcase_url | escape }}</span>
+        <span class="bar-end"></span>
+      </div>
+      <div class="device-screen svc-screen">
+        {%- if section.settings.showcase_image != blank -%}
+          {{ section.settings.showcase_image | image_url: width: 1440 | image_tag: class: 'svc-shot', loading: 'eager', decoding: 'async', alt: showcase_url }}
+        {%- else -%}
+          <img
+            class="svc-shot"
+            src="{{ showcase_src }}"
+            alt="{{ section.settings.service_name | default: page.title | escape }} · {{ showcase_url | escape }}"
+            width="1080"
+            height="4104"
+            loading="eager"
+            decoding="async"
+          >
+        {%- endif -%}
+        <span class="live-badge glass">{{ 'projects.live_badge' | t }}</span>
+      </div>
+    </a>
+  </div>
+
+  {%- if section.blocks.size > 0 -%}
+    <div class="wrap svc-bp-wrap">
+      <div class="g-panel glass bp" role="region" aria-label="{{ section.settings.diagram_title | escape }}">
+        <div class="bp-bar">
+          <span class="eyebrow">{{ section.settings.diagram_title | escape }}</span>
+          <span class="bp-count tnum">{{ section.blocks.size }} capas</span>
+        </div>
+        <ol class="bp-stack">
+          {%- for block in section.blocks -%}
+            {%- assign num = forloop.index | prepend: '0' | slice: -2, 2 -%}
+            <li
+              class="bp-item{% if forloop.first %} is-active{% endif %}"
+              data-bp-item="{{ forloop.index }}"
+              {{ block.shopify_attributes }}
+            >
+              <span class="bp-node" aria-hidden="true"></span>
+              <button
+                type="button"
+                class="bp-layer"
+                data-layer="{{ forloop.index }}"
+                data-detail="{{ block.settings.detail | escape }}"
+                aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"
+              >
+                <span class="bp-idx tnum">{{ num }}</span>
+                <span class="bp-ico" aria-hidden="true">{% render 'rd-icon', name: block.settings.icon %}</span>
+                <span class="bp-name">{{ block.settings.label | escape }}</span>
+                <span class="bp-arrow" aria-hidden="true">{% render 'rd-icon', name: 'arrow-right' %}</span>
+              </button>
+            </li>
+          {%- endfor -%}
+        </ol>
+        <div class="bp-readout" aria-live="polite">
+          <span class="bp-ro-idx">01</span>
+          <p class="bp-ro-text">{{ section.blocks.first.settings.detail | escape }}</p>
+        </div>
+      </div>
+    </div>
+  {%- endif -%}
 </section>
 
 <script type="application/ld+json">
@@ -99,298 +159,6 @@
     ]
   }
 </script>
-
-{% stylesheet %}
-.s-hero {
-  padding: 132px 0 88px;
-}
-
-.s-hero-grid {
-  display: grid;
-  grid-template-columns: 1.08fr .92fr;
-  gap: 56px;
-  align-items: center;
-}
-
-.s-hero-txt {
-  min-width: 0;
-}
-
-.s-hero-txt h1 {
-  font-size: calc(clamp(34px, 4.4vw, 60px) * var(--hd-scale, 1));
-  line-height: 1.04;
-  letter-spacing: -.03em;
-}
-
-.s-lead {
-  font-size: clamp(18px, 2vw, 21px);
-  color: var(--mut);
-  max-width: 38ch;
-  margin: 24px 0 36px;
-}
-
-.s-hero-actions {
-  display: flex;
-  gap: 14px;
-  flex-wrap: wrap;
-}
-
-.bp {
-  min-width: 0;
-}
-
-.bp-bar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid var(--line);
-  font-size: 13px;
-  color: var(--mut);
-  font-variant-numeric: tabular-nums;
-}
-
-.bp-stack {
-  position: relative;
-  list-style: none;
-  margin: 0;
-  padding: 0 0 0 28px;
-}
-
-.bp-stack::before {
-  content: '';
-  position: absolute;
-  left: 7px;
-  top: 26px;
-  bottom: 26px;
-  width: 1px;
-  background: var(--line);
-}
-
-.bp-item {
-  position: relative;
-  border-bottom: 1px solid var(--line);
-}
-
-.bp-node {
-  position: absolute;
-  left: -28px;
-  top: 50%;
-  width: 15px;
-  height: 15px;
-  margin-top: -7.5px;
-  border-radius: 50%;
-  background: var(--bg);
-  border: 1.5px solid var(--bd2);
-  transition: border-color .25s var(--out), background-color .25s var(--out);
-}
-
-.bp-node::after {
-  content: '';
-  position: absolute;
-  left: 13px;
-  top: 50%;
-  width: 15px;
-  height: 1px;
-  background: var(--line);
-  transition: background-color .25s var(--out);
-}
-
-.bp-item.is-active .bp-node {
-  background: var(--acc);
-  border-color: var(--acc);
-}
-
-.bp-item.is-active .bp-node::after,
-.bp-item.is-hot .bp-node::after {
-  background: var(--acc);
-}
-
-.bp-item.is-hot:not(.is-active) .bp-node {
-  border-color: var(--acc);
-}
-
-.bp-layer {
-  width: 100%;
-  min-height: 54px;
-  padding: 13px 14px;
-  border: 0;
-  border-left: 2px solid transparent;
-  background: transparent;
-  display: grid;
-  grid-template-columns: 28px 20px 1fr 16px;
-  gap: 12px;
-  align-items: center;
-  text-align: left;
-  cursor: pointer;
-  transition: background-color .2s var(--out), border-color .2s var(--out);
-}
-
-.bp-item.is-active .bp-layer,
-.bp-item.is-hot .bp-layer {
-  background: rgba(198, 244, 50, .06);
-}
-
-.bp-item.is-active .bp-layer {
-  border-left-color: var(--acc);
-}
-
-.bp-idx {
-  font-size: 13px;
-  color: var(--mut);
-  font-variant-numeric: tabular-nums;
-  transition: color .2s var(--out);
-}
-
-.bp-ico {
-  width: 20px;
-  height: 20px;
-  color: var(--mut);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition: color .2s var(--out);
-}
-
-.bp-ico svg {
-  width: 18px;
-  height: 18px;
-}
-
-.bp-name {
-  font-family: var(--hd);
-  font-weight: 500;
-  font-size: 15px;
-  line-height: 1.3;
-  color: var(--fg);
-}
-
-.bp-arrow {
-  width: 16px;
-  height: 16px;
-  color: var(--mut);
-  display: inline-flex;
-  transition: transform .25s var(--out), color .2s var(--out);
-}
-
-.bp-item.is-active .bp-idx,
-.bp-item.is-hot .bp-idx,
-.bp-item.is-active .bp-ico,
-.bp-item.is-hot .bp-ico,
-.bp-item.is-active .bp-arrow,
-.bp-item.is-hot .bp-arrow {
-  color: var(--acc);
-}
-
-.bp-item.is-active .bp-arrow {
-  transform: translateX(3px);
-}
-
-.bp-readout {
-  display: flex;
-  gap: 14px;
-  align-items: baseline;
-  padding-top: 16px;
-  font-size: 14.5px;
-  color: var(--mut);
-}
-
-.bp-ro-idx {
-  font-family: var(--hd);
-  font-weight: 700;
-  font-size: 13px;
-  color: var(--acc);
-  font-variant-numeric: tabular-nums;
-  flex: none;
-}
-
-@media (max-width: 960px) {
-  .s-hero-grid {
-    grid-template-columns: 1fr;
-    gap: 40px;
-  }
-}
-
-@media (max-width: 700px) {
-  .s-hero {
-    padding-top: 108px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .bp-item.is-active .bp-arrow {
-    transform: none;
-  }
-}
-{% endstylesheet %}
-
-{% javascript %}
-(() => {
-  function initServiceHero(sec) {
-    if (!sec || sec.dataset.rdSvcHeroReady === '1') return;
-    sec.dataset.rdSvcHeroReady = '1';
-
-    const motion = document.documentElement.classList.contains('motion') && document.body.dataset.scrollAnimations !== 'false';
-    const items = [...sec.querySelectorAll('.bp-item')];
-    const btns = [...sec.querySelectorAll('.bp-layer')];
-    const roIdx = sec.querySelector('.bp-ro-idx');
-    const roTxt = sec.querySelector('.bp-ro-text');
-    let selected = '1';
-
-    function paint(activeId, hotId) {
-      const shown = hotId || activeId;
-      items.forEach((item) => {
-        const id = item.dataset.bpItem;
-        item.classList.toggle('is-active', id === activeId);
-        item.classList.toggle('is-hot', Boolean(hotId) && id === hotId);
-      });
-      btns.forEach((btn) => {
-        btn.setAttribute('aria-pressed', String(btn.dataset.layer === activeId));
-      });
-      const targetBtn = btns.find((b) => b.dataset.layer === shown);
-      if (roIdx) roIdx.textContent = String(shown).padStart(2, '0');
-      if (roTxt && targetBtn) roTxt.textContent = targetBtn.dataset.detail || '';
-    }
-
-    const emit = (activeId, hotId) => {
-      document.dispatchEvent(new CustomEvent('rd:layer-sync', { detail: { activeId, hotId } }));
-    };
-
-    btns.forEach((btn) => {
-      const id = btn.dataset.layer;
-      btn.addEventListener('mouseenter', () => { paint(selected, id); emit(selected, id); });
-      btn.addEventListener('mouseleave', () => { paint(selected, null); emit(selected, null); });
-      btn.addEventListener('focus', () => { paint(selected, id); emit(selected, id); });
-      btn.addEventListener('blur', () => { paint(selected, null); emit(selected, null); });
-      btn.addEventListener('click', () => { selected = id; paint(selected, null); emit(selected, null); });
-    });
-
-    document.addEventListener('rd:layer-sync', (e) => {
-      if (!e.detail) return;
-      selected = e.detail.activeId || selected;
-      paint(selected, e.detail.hotId || null);
-    });
-
-    if (motion && window.gsap && window.ScrollTrigger && items.length) {
-      gsap.from(items, {
-        x: 18,
-        duration: .55,
-        stagger: .06,
-        ease: 'expo.out',
-        clearProps: 'transform'
-      });
-    }
-  }
-
-  document.addEventListener('DOMContentLoaded', () => {
-    document.querySelectorAll('.s-hero').forEach(initServiceHero);
-  });
-  document.addEventListener('shopify:section:load', (e) => {
-    e.target.querySelectorAll('.s-hero').forEach(initServiceHero);
-  });
-})();
-{% endjavascript %}
 
 {% schema %}
 {
@@ -443,6 +211,23 @@
       "id": "diagram_title",
       "label": "Título del plano",
       "default": "Plano de tienda · Shopify"
+    },
+    {
+      "type": "text",
+      "id": "showcase_asset",
+      "label": "Archivo de captura en assets/",
+      "default": "rd-full-aiklo.webp"
+    },
+    {
+      "type": "text",
+      "id": "showcase_url",
+      "label": "Dominio en barra del navegador",
+      "default": "aiklo.es"
+    },
+    {
+      "type": "image_picker",
+      "id": "showcase_image",
+      "label": "Imagen personalizada opcional (reemplaza captura por defecto)"
     }
   ],
   "blocks": [

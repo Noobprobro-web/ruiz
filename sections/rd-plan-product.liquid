@@ -32,54 +32,219 @@
   assign project_blocks = section.blocks | where: 'type', 'related_project'
   assign step_blocks = section.blocks | where: 'type', 'step'
   assign faq_blocks = section.blocks | where: 'type', 'faq'
+
+  assign p_esencial = section.settings.plan_esencial
+  assign p_crecimiento = section.settings.plan_crecimiento
+  assign p_pro = section.settings.plan_pro
 -%}
 
 <section class="pdp" id="pdp-{{ section.id }}">
-  <div class="wrap">
-    <nav class="crumb" aria-label="{{ 'general.breadcrumb' | t }}">
-      <ol>
-        <li><a href="{{ routes.root_url }}#planes">Planes</a></li>
-        <li aria-hidden="true">/</li>
-        <li aria-current="page">{{ product.title | escape }}</li>
-      </ol>
-    </nav>
+  <div class="svc-hero pdp-hero">
+    <div class="wrap svc-hero-inner">
+      <nav class="crumbs" aria-label="{{ 'general.breadcrumb' | t }}">
+        <span class="crumb"><a href="{{ routes.root_url }}#planes">Planes</a></span>
+        <i aria-hidden="true">/</i>
+        <span class="crumb" aria-current="page">{{ product.title | escape }}</span>
+      </nav>
 
-    <div class="plan-nav-row" aria-label="Cambiar de plan">
-      {%- assign p_esencial = section.settings.plan_esencial -%}
-      {%- assign p_crecimiento = section.settings.plan_crecimiento -%}
-      {%- assign p_pro = section.settings.plan_pro -%}
-      <div class="seg" role="navigation" aria-label="Planes mensuales">
-        <a
-          href="{{ p_esencial.url | default: '/products/plan-esencial' }}"
-          {% if p_esencial != blank and p_esencial.id == product.id %}aria-current="page"{% elsif product.handle == 'plan-esencial' %}aria-current="page"{% endif %}
-        >Esencial</a>
-        <a
-          href="{{ p_crecimiento.url | default: '/products/plan-crecimiento' }}"
-          {% if p_crecimiento != blank and p_crecimiento.id == product.id %}aria-current="page"{% elsif product.handle == 'plan-crecimiento' %}aria-current="page"{% endif %}
-        >Crecimiento</a>
-        <a
-          href="{{ p_pro.url | default: '/products/plan-pro' }}"
-          {% if p_pro != blank and p_pro.id == product.id %}aria-current="page"{% elsif product.handle == 'plan-pro' %}aria-current="page"{% endif %}
-        >Pro</a>
+      {%- if section.settings.badge != blank -%}
+        <div class="pdp-badge-row">
+          <span class="chip glass">
+            <i class="dot" aria-hidden="true"></i>
+            <span>{{ section.settings.badge | escape }}</span>
+          </span>
+        </div>
+      {%- endif -%}
+
+      <h1 class="svc-title">
+        {%- assign title_words = product.title | split: ' ' -%}
+        {%- if title_words.size > 1 -%}
+          {%- for w in title_words -%}
+            {%- if forloop.last -%}
+              <span class="chrome-acc">{{ w | escape }}</span>
+            {%- else -%}
+              {{ w | escape }}{% unless forloop.last %} {% endunless %}
+            {%- endif -%}
+          {%- endfor -%}
+        {%- else -%}
+          <span class="chrome-acc">{{ product.title | escape }}</span>
+        {%- endif -%}
+      </h1>
+
+      {%- if product.description != blank -%}
+        <div class="lede pdp-lead">{{ product.description }}</div>
+      {%- elsif section.settings.fallback_lead != blank -%}
+        <p class="lede pdp-lead">{{ section.settings.fallback_lead }}</p>
+      {%- endif -%}
+
+      <div class="seg-row" aria-label="Cambiar de plan">
+        <div class="seg glass" role="navigation" aria-label="Planes mensuales">
+          <a
+            href="{{ p_esencial.url | default: '/products/plan-esencial' }}"
+            {% if p_esencial != blank and p_esencial.id == product.id %}class="on" aria-current="page"{% elsif product.handle == 'plan-esencial' %}class="on" aria-current="page"{% endif %}
+          >Esencial</a>
+          <a
+            href="{{ p_crecimiento.url | default: '/products/plan-crecimiento' }}"
+            {% if p_crecimiento != blank and p_crecimiento.id == product.id %}class="on" aria-current="page"{% elsif product.handle == 'plan-crecimiento' %}class="on" aria-current="page"{% endif %}
+          >Crecimiento</a>
+          <a
+            href="{{ p_pro.url | default: '/products/plan-pro' }}"
+            {% if p_pro != blank and p_pro.id == product.id %}class="on" aria-current="page"{% elsif product.handle == 'plan-pro' %}class="on" aria-current="page"{% endif %}
+          >Pro</a>
+        </div>
       </div>
     </div>
+  </div>
 
+  <div class="wrap">
     <div class="pdp-grid">
-      <div class="pdp-head">
-        <div class="pdp-title-row">
-          <h1>{{ product.title | escape }}</h1>
-          {%- if section.settings.badge != blank -%}
-            <span class="pdp-badge">{{ section.settings.badge | escape }}</span>
-          {%- endif -%}
-        </div>
-        {%- if product.description != blank -%}
-          <div class="pdp-lead">{{ product.description }}</div>
-        {%- elsif section.settings.fallback_lead != blank -%}
-          <p class="pdp-lead">{{ section.settings.fallback_lead }}</p>
+      <div class="pdp-main">
+        {%- if include_blocks.size > 0 -%}
+          <div class="pdp-block">
+            <h2>{{ section.settings.includes_heading | escape }}</h2>
+            <div class="inc-list faq-list">
+              {%- for block in include_blocks -%}
+                <details class="qa glass inc-item" {{ block.shopify_attributes }}>
+                  <summary>
+                    <span class="inc-lead">
+                      <span class="inc-ico" aria-hidden="true">{% render 'rd-icon', name: block.settings.icon %}</span>
+                      <span>
+                        <strong>{{ block.settings.title | escape }}</strong>
+                        <span class="g-muted">{{ block.settings.summary | escape }}</span>
+                      </span>
+                    </span>
+                    <i aria-hidden="true"></i>
+                  </summary>
+                  {%- if block.settings.detail != blank -%}
+                    <div class="qa-body">
+                      <p>{{ block.settings.detail | escape }}</p>
+                    </div>
+                  {%- endif -%}
+                </details>
+              {%- endfor -%}
+            </div>
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.hours_heading != blank -%}
+          <div class="pdp-block g-panel glass">
+            <h2>{{ section.settings.hours_heading | escape }}</h2>
+            <p class="g-muted hours-lead">{{ section.settings.hours_intro }}</p>
+            <div class="hours-list">
+              <div class="hours-row">
+                <strong>{{ section.settings.hours_label_1 | escape }}</strong>
+                <span class="g-muted">{{ section.settings.hours_text_1 | escape }}</span>
+              </div>
+              <div class="hours-row">
+                <strong>{{ section.settings.hours_label_2 | escape }}</strong>
+                <span class="g-muted">{{ section.settings.hours_text_2 | escape }}</span>
+              </div>
+              <div class="hours-row">
+                <strong>{{ section.settings.hours_label_3 | escape }}</strong>
+                <span class="g-muted">{{ section.settings.hours_text_3 | escape }}</span>
+              </div>
+            </div>
+          </div>
+        {%- endif -%}
+
+        {%- if project_blocks.size > 0 -%}
+          <div class="pdp-block">
+            <div class="pdp-subhead">
+              <h2>{{ section.settings.projects_heading | escape }}</h2>
+              <a class="see-all" href="{{ routes.root_url }}#proyectos">
+                <span>Ver todos los proyectos</span>
+                <span>→</span>
+              </a>
+            </div>
+            <div class="rail-grid">
+              {%- for block in project_blocks -%}
+                {%- liquid
+                  assign full_src = ''
+                  if block.settings.full_asset != blank
+                    assign full_src = block.settings.full_asset | asset_url
+                  elsif block.settings.image != blank
+                    assign full_src = block.settings.image | image_url: width: 1440
+                  elsif block.settings.asset_image != blank
+                    assign full_src = block.settings.asset_image | asset_url
+                  endif
+                -%}
+                <a
+                  class="rail-card"
+                  href="{% if full_src != blank %}#rd-project-modal{% else %}{{ routes.root_url }}#proyectos{% endif %}"
+                  {% if full_src != blank %}
+                    data-project-open
+                    data-full-src="{{ full_src }}"
+                    data-title="{{ block.settings.title | escape }}"
+                    data-meta="{{ block.settings.category | escape }} · {{ block.settings.year | escape }}"
+                    data-url="{{ block.settings.live_url | default: 'ruizdigital.io' | escape }}"
+                    data-pills="{{ block.settings.category | escape }}"
+                  {% endif %}
+                  {{ block.shopify_attributes }}
+                >
+                  <div class="rail-media">
+                    {%- if block.settings.image != blank -%}
+                      {{ block.settings.image | image_url: width: 1280 | image_tag: loading: 'lazy', decoding: 'async', alt: block.settings.title }}
+                    {%- elsif block.settings.asset_image != blank -%}
+                      <img
+                        src="{{ block.settings.asset_image | asset_url }}"
+                        alt="{{ block.settings.title | escape }}"
+                        width="1280"
+                        height="800"
+                        loading="lazy"
+                        decoding="async"
+                      >
+                    {%- else -%}
+                      {% render 'rd-project-art', category: block.settings.category, variant: forloop.index %}
+                    {%- endif -%}
+                    <span class="live-badge glass">{{ 'projects.live_badge' | t }}</span>
+                  </div>
+                  <p class="meta">{{ block.settings.category | escape }} · {{ block.settings.year | escape }}</p>
+                  <h3>{{ block.settings.title | escape }}</h3>
+                  <div class="pills">
+                    <span class="pill">{{ block.settings.category | escape }}</span>
+                  </div>
+                </a>
+              {%- endfor -%}
+            </div>
+          </div>
+        {%- endif -%}
+
+        {%- if step_blocks.size > 0 -%}
+          <div class="pdp-block">
+            <h2>{{ section.settings.steps_heading | escape }}</h2>
+            <ol class="steps pdp-steps">
+              {%- for block in step_blocks -%}
+                {%- assign step_num = forloop.index | prepend: '0' | slice: -2, 2 -%}
+                <li class="step glass is-active" {{ block.shopify_attributes }}>
+                  <span class="step-label tnum">Paso {{ step_num }}</span>
+                  <h3>{{ block.settings.text | escape }}</h3>
+                </li>
+              {%- endfor -%}
+            </ol>
+          </div>
+        {%- endif -%}
+
+        {%- if faq_blocks.size > 0 -%}
+          <div class="pdp-block">
+            <h2>{{ section.settings.faq_heading | escape }}</h2>
+            <div class="faq-list">
+              {%- for block in faq_blocks -%}
+                <details class="qa glass" {{ block.shopify_attributes }}>
+                  <summary>
+                    <span>{{ block.settings.question | escape }}</span>
+                    <i aria-hidden="true"></i>
+                  </summary>
+                  <div class="qa-body">
+                    <p>{{ block.settings.answer | escape }}</p>
+                  </div>
+                </details>
+              {%- endfor -%}
+            </div>
+          </div>
         {%- endif -%}
       </div>
 
-      <aside class="buy-box" aria-label="Configurar y contratar {{ product.title | escape }}">
+      <aside class="buy-box glass" aria-label="Configurar y contratar {{ product.title | escape }}">
         <div class="buy-head">
           <span class="buy-name">{{ product.title | escape }}</span>
           <div class="buy-price-wrap" aria-live="polite">
@@ -90,11 +255,11 @@
                 {{ display_price | money }}
               {%- endif -%}
             </span>
-            <span class="mut buy-unit">/mes</span>
+            <span class="g-muted buy-unit">/mes</span>
             {%- if display_compare and display_compare > display_price -%}
-              <s class="mut tnum buy-compare" data-pdp-compare>{{ display_compare | money }}</s>
+              <s class="g-muted tnum buy-compare" data-pdp-compare>{{ display_compare | money }}</s>
             {%- else -%}
-              <s class="mut tnum buy-compare" data-pdp-compare hidden></s>
+              <s class="g-muted tnum buy-compare" data-pdp-compare hidden></s>
             {%- endif -%}
           </div>
         </div>
@@ -126,7 +291,7 @@
                           {% if option_value.selected %}checked{% endif %}
                           {% unless option_value.available %}disabled{% endunless %}
                         >
-                        <span class="pill-lbl">{{ option_value | escape }}</span>
+                        <span class="pill-lbl glass">{{ option_value | escape }}</span>
                       </label>
                     {%- endfor -%}
                   </div>
@@ -145,7 +310,7 @@
                     value="one_time"
                     {% if selected_selling_plan == blank %}checked{% endif %}
                   >
-                  <span>{{ 'product.one_time_purchase' | t }} · <strong class="tnum">{{ current_variant.price | money }}</strong></span>
+                  <span>{{ 'product.one_time_purchase' | t }} · <strong class="tnum" data-pdp-onetime-price>{{ current_variant.price | money }}</strong></span>
                 </label>
               {%- endunless -%}
 
@@ -166,7 +331,7 @@
                   {%- endif -%}
 
                   {%- for sp_option in group.options -%}
-                    <p class="mut sub-opt-name">{{ sp_option.name | escape }}</p>
+                    <p class="g-muted sub-opt-name">{{ sp_option.name | escape }}</p>
                   {%- endfor -%}
 
                   <div class="buy-pills">
@@ -186,7 +351,7 @@
                           value="{{ sp.id }}"
                           {% if selected_selling_plan != blank and selected_selling_plan.id == sp.id %}checked{% elsif product.requires_selling_plan and forloop.first and selected_selling_plan == blank %}checked{% endif %}
                         >
-                        <span class="pill-lbl">
+                        <span class="pill-lbl glass">
                           {{- sp.name | escape -}}
                           {%- if sp_alloc and sp_alloc.per_delivery_price != sp_alloc.price -%}
                             <small class="tnum"> · {{ sp_alloc.per_delivery_price | money }}/mes</small>
@@ -202,13 +367,13 @@
 
           <div class="buy-summary" data-pdp-summary aria-live="polite">
             <div class="sum-row">
-              <span class="mut">Pagas</span>
+              <span class="g-muted">Pagas</span>
               <strong class="tnum" data-sum-monthly>
                 {%- if display_per_delivery -%}{{ display_per_delivery | money }} / mes{%- else -%}{{ display_price | money }} / mes{%- endif -%}
               </strong>
             </div>
             <div class="sum-row">
-              <span class="mut">Total del periodo</span>
+              <span class="g-muted">Total del periodo</span>
               <strong class="tnum" data-sum-total>{{ display_price | money }}</strong>
             </div>
             <div class="sum-saving" data-sum-saving {% unless active_allocation and active_allocation.selling_plan.price_adjustments.size > 0 %}hidden{% endunless %}>
@@ -227,15 +392,17 @@
           <button
             type="submit"
             name="add"
-            class="btn p buy-submit"
+            class="btn btn-solid buy-submit"
             data-pdp-submit
             {% unless current_variant.available %}disabled{% endunless %}
           >
-            {%- if current_variant.available -%}
-              {{ section.settings.cta_label | default: 'Quiero este plan' | escape }}
-            {%- else -%}
-              {{ 'product.sold_out' | t }}
-            {%- endif -%}
+            <span>
+              {%- if current_variant.available -%}
+                {{ section.settings.cta_label | default: 'Quiero este plan' | escape }}
+              {%- else -%}
+                {{ 'product.sold_out' | t }}
+              {%- endif -%}
+            </span>
           </button>
 
           {%- if section.settings.show_dynamic_checkout != false -%}
@@ -244,133 +411,28 @@
 
           <p class="buy-msg" data-pdp-feedback role="status" aria-live="polite" hidden></p>
 
-          <p class="mut buy-trust">
+          <p class="g-muted buy-trust">
             {% render 'rd-icon', name: 'check' %}
             <span>{{ section.settings.trust_note | escape }}</span>
           </p>
         {%- endform -%}
       </aside>
-
-      <div class="pdp-main">
-        {%- if include_blocks.size > 0 -%}
-          <div class="pdp-block">
-            <h2>{{ section.settings.includes_heading | escape }}</h2>
-            <div class="inc-list">
-              {%- for block in include_blocks -%}
-                <details class="inc-item" {{ block.shopify_attributes }}>
-                  <summary>
-                    <span class="inc-lead">
-                      <span class="inc-ico" aria-hidden="true">{% render 'rd-icon', name: block.settings.icon %}</span>
-                      <span><strong>{{ block.settings.title | escape }}</strong> <span class="mut">{{ block.settings.summary | escape }}</span></span>
-                    </span>
-                    {% render 'rd-icon', name: 'chevron', class: 'ch' %}
-                  </summary>
-                  {%- if block.settings.detail != blank -%}
-                    <p class="mut inc-det">{{ block.settings.detail | escape }}</p>
-                  {%- endif -%}
-                </details>
-              {%- endfor -%}
-            </div>
-          </div>
-        {%- endif -%}
-
-        {%- if section.settings.hours_heading != blank -%}
-          <div class="pdp-block">
-            <h2>{{ section.settings.hours_heading | escape }}</h2>
-            <p class="mut hours-lead">{{ section.settings.hours_intro }}</p>
-            <div class="hours-list">
-              <div class="hours-row">
-                <strong>{{ section.settings.hours_label_1 | escape }}</strong>
-                <span class="mut">{{ section.settings.hours_text_1 | escape }}</span>
-              </div>
-              <div class="hours-row">
-                <strong>{{ section.settings.hours_label_2 | escape }}</strong>
-                <span class="mut">{{ section.settings.hours_text_2 | escape }}</span>
-              </div>
-              <div class="hours-row">
-                <strong>{{ section.settings.hours_label_3 | escape }}</strong>
-                <span class="mut">{{ section.settings.hours_text_3 | escape }}</span>
-              </div>
-            </div>
-          </div>
-        {%- endif -%}
-
-        {%- if project_blocks.size > 0 -%}
-          <div class="pdp-block">
-            <div class="pdp-subhead">
-              <h2>{{ section.settings.projects_heading | escape }}</h2>
-              <a class="pdp-more" href="{{ routes.root_url }}#proyectos">
-                <span>Ver todos los proyectos</span>
-                {% render 'rd-icon', name: 'arrow-right' %}
-              </a>
-            </div>
-            <div class="rel-grid">
-              {%- for block in project_blocks -%}
-                <a class="pj" href="{{ routes.root_url }}#proyectos" {{ block.shopify_attributes }}>
-                  {%- if block.settings.image != blank -%}
-                    <div class="pj-art">
-                      {{ block.settings.image | image_url: width: 520 | image_tag: loading: 'lazy', alt: block.settings.title }}
-                    </div>
-                  {%- else -%}
-                    {% render 'rd-project-art', category: block.settings.category, variant: forloop.index %}
-                  {%- endif -%}
-                  <div>
-                    <h3>{{ block.settings.title | escape }}</h3>
-                    <p>{{ block.settings.category | escape }} · {{ block.settings.year | escape }}</p>
-                  </div>
-                </a>
-              {%- endfor -%}
-            </div>
-          </div>
-        {%- endif -%}
-
-        {%- if step_blocks.size > 0 -%}
-          <div class="pdp-block">
-            <h2>{{ section.settings.steps_heading | escape }}</h2>
-            <ol class="pdp-steps">
-              {%- for block in step_blocks -%}
-                <li {{ block.shopify_attributes }}>
-                  <span class="pdp-step-n tnum">{{ forloop.index }}</span>
-                  <span>{{ block.settings.text | escape }}</span>
-                </li>
-              {%- endfor -%}
-            </ol>
-          </div>
-        {%- endif -%}
-
-        {%- if faq_blocks.size > 0 -%}
-          <div class="pdp-block">
-            <h2>{{ section.settings.faq_heading | escape }}</h2>
-            <div class="faq">
-              {%- for block in faq_blocks -%}
-                <details {{ block.shopify_attributes }}>
-                  <summary>
-                    <h3>{{ block.settings.question | escape }}</h3>
-                    {% render 'rd-icon', name: 'chevron', class: 'ch' %}
-                  </summary>
-                  <p class="mut">{{ block.settings.answer | escape }}</p>
-                </details>
-              {%- endfor -%}
-            </div>
-          </div>
-        {%- endif -%}
-      </div>
     </div>
   </div>
 
-  <div class="mob-bar" id="mob-bar-{{ section.id }}" hidden>
+  <div class="mob-bar glass" id="mob-bar-{{ section.id }}" hidden>
     <div>
       <strong class="tnum" data-mob-price>
         {%- if display_per_delivery -%}{{ display_per_delivery | money }}{%- else -%}{{ display_price | money }}{%- endif -%}
       </strong>
-      <small class="mut">/mes</small>
+      <small class="g-muted">/mes</small>
     </div>
-    <button type="button" class="btn p" data-mob-submit>
-      {{- section.settings.cta_label | default: 'Quiero este plan' | escape -}}
+    <button type="button" class="btn btn-solid btn-sm" data-mob-submit>
+      <span>{{ section.settings.cta_label | default: 'Quiero este plan' | escape }}</span>
     </button>
   </div>
 
-  <script type="application/json" data-pdp-json>
+  <script type="application/json" data-pdp-variants-json data-pdp-json>
     {
       "variants": [
         {%- for v in product.variants -%}
@@ -404,475 +466,26 @@
   </script>
 </section>
 
-{% stylesheet %}
-.pdp {
-  padding: 120px 0 80px;
-}
-
-.plan-nav-row {
-  margin-bottom: 36px;
-}
-
-.seg {
-  display: inline-flex;
-  border: 1px solid var(--bd2);
-  border-radius: 999px;
-  padding: 4px;
-  background: var(--card);
-  gap: 4px;
-  flex-wrap: wrap;
-}
-
-.seg a {
-  min-height: 44px;
-  padding: 10px 20px;
-  border-radius: 999px;
-  display: inline-flex;
-  align-items: center;
-  font-size: 14.5px;
-  font-weight: 500;
-  color: var(--mut);
-  transition: background-color .2s var(--out), color .2s var(--out);
-}
-
-.seg a:hover {
-  color: var(--fg);
-}
-
-.seg a[aria-current="page"] {
-  background: var(--acc);
-  color: var(--ink);
-}
-
-.pdp-grid {
-  display: grid;
-  grid-template-columns: 1.18fr .82fr;
-  gap: 40px 56px;
-  align-items: start;
-}
-
-.pdp-head {
-  grid-column: 1;
-}
-
-.pdp-title-row {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-
-.pdp-head h1 {
-  font-size: calc(clamp(38px, 5vw, 64px) * var(--hd-scale, 1));
-  line-height: 1.03;
-  letter-spacing: -.03em;
-}
-
-.pdp-badge {
-  display: inline-flex;
-  align-items: center;
-  min-height: 30px;
-  padding: 4px 14px;
-  border-radius: 999px;
-  background: var(--acc);
-  color: var(--ink);
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.pdp-lead {
-  margin-top: 20px;
-  font-size: 20px;
-  color: var(--mut);
-  max-width: 48ch;
-}
-
-.pdp-lead strong {
-  color: var(--fg);
-}
-
-.pdp-main {
-  grid-column: 1;
-  display: grid;
-  gap: 64px;
-  margin-top: 20px;
-}
-
-.pdp-block h2 {
-  font-size: clamp(24px, 3vw, 34px);
-  margin-bottom: 20px;
-}
-
-.inc-list {
-  border-top: 1px solid var(--line);
-}
-
-.inc-item {
-  border-bottom: 1px solid var(--line);
-}
-
-.inc-item summary {
-  list-style: none;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  min-height: 56px;
-  padding: 18px 0;
-}
-
-.inc-item summary::-webkit-details-marker {
-  display: none;
-}
-
-.inc-lead {
-  display: flex;
-  align-items: flex-start;
-  gap: 14px;
-}
-
-.inc-ico {
-  color: var(--acc);
-  display: inline-flex;
-  padding-top: 3px;
-  flex: none;
-}
-
-.inc-ico svg {
-  width: 20px;
-  height: 20px;
-}
-
-.inc-item .ch {
-  width: 18px;
-  height: 18px;
-  color: var(--acc);
-  flex: none;
-  transition: transform .25s var(--out);
-}
-
-.inc-item[open] .ch {
-  transform: rotate(180deg);
-}
-
-.inc-det {
-  padding: 0 0 18px 34px;
-  font-size: 15px;
-  max-width: 58ch;
-}
-
-.hours-lead {
-  max-width: 58ch;
-  margin-bottom: 24px;
-}
-
-.hours-list {
-  border-top: 1px solid var(--line);
-}
-
-.hours-row {
-  display: grid;
-  grid-template-columns: 180px 1fr;
-  gap: 16px;
-  padding: 16px 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.pdp-subhead {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 16px;
-  flex-wrap: wrap;
-  margin-bottom: 20px;
-}
-
-.pdp-subhead h2 {
-  margin-bottom: 0;
-}
-
-.pdp-more {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  font-size: 15px;
-}
-
-.rel-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 14px;
-}
-
-.rel-grid .pj {
-  min-height: 220px;
-}
-
-.pdp-steps {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  border-top: 1px solid var(--line);
-}
-
-.pdp-steps li {
-  display: flex;
-  align-items: baseline;
-  gap: 18px;
-  padding: 18px 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.pdp-step-n {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: var(--card);
-  border: 1px solid var(--line);
-  color: var(--acc);
-  display: inline-grid;
-  place-items: center;
-  font-family: var(--hd);
-  font-size: 14px;
-  font-weight: 700;
-  flex: none;
-}
-
-/* Caja de compra sticky */
-.buy-box {
-  grid-column: 2;
-  grid-row: 1 / 3;
-  position: sticky;
-  top: 100px;
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  padding: 24px;
-  display: grid;
-  gap: 20px;
-}
-
-.buy-head {
-  padding-bottom: 18px;
-  border-bottom: 1px solid var(--line);
-  display: grid;
-  gap: 8px;
-}
-
-.buy-name {
-  font-family: var(--hd);
-  font-weight: 700;
-  font-size: 20px;
-}
-
-.buy-price-wrap {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.buy-price {
-  font-family: var(--hd);
-  font-size: 36px;
-  font-weight: 700;
-  line-height: 1.05;
-}
-
-.buy-compare {
-  font-size: 15px;
-}
-
-.buy-form {
-  display: grid;
-  gap: 20px;
-}
-
-.buy-options,
-.buy-subs {
-  display: grid;
-  gap: 18px;
-}
-
-.buy-fs {
-  border: 0;
-  margin: 0;
-  padding: 0;
-  min-width: 0;
-}
-
-.buy-fs legend {
-  font-size: 14px;
-  font-weight: 500;
-  margin-bottom: 10px;
-  color: var(--fg);
-}
-
-.buy-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.pill-opt {
-  position: relative;
-  display: inline-flex;
-}
-
-.pill-lbl {
-  min-height: 44px;
-  padding: 10px 16px;
-  border-radius: 999px;
-  border: 1px solid var(--bd2);
-  font-size: 14px;
-  font-weight: 500;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  cursor: pointer;
-  transition: border-color .2s var(--out), background-color .2s var(--out), color .2s var(--out);
-}
-
-.pill-lbl:hover {
-  border-color: var(--acc);
-}
-
-.pill-opt input:checked + .pill-lbl {
-  background: var(--acc);
-  border-color: var(--acc);
-  color: var(--ink);
-}
-
-.pill-opt input:checked + .pill-lbl small {
-  color: var(--ink);
-}
-
-.pill-opt input:disabled + .pill-lbl {
-  opacity: .38;
-  cursor: not-allowed;
-  text-decoration: line-through;
-}
-
-.pill-opt input:focus-visible + .pill-lbl {
-  outline: 2px solid var(--acc);
-  outline-offset: 3px;
-}
-
-.sub-group-opt {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 36px;
-  cursor: pointer;
-  margin-bottom: 6px;
-  font-size: 14.5px;
-}
-
-.sub-opt-name {
-  font-size: 13px;
-  margin-bottom: 8px;
-}
-
-.buy-summary {
-  padding-top: 16px;
-  border-top: 1px solid var(--line);
-  display: grid;
-  gap: 8px;
-  font-size: 14.5px;
-}
-
-.sum-row {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.sum-saving {
-  font-size: 13.5px;
-  font-weight: 500;
-}
-
-.buy-submit {
-  width: 100%;
-}
-
-.buy-dyn {
-  min-height: 48px;
-}
-
-.buy-msg {
-  font-size: 14px;
-  color: var(--acc);
-}
-
-.buy-trust {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 13.5px;
-}
-
-.buy-trust svg {
-  color: var(--acc);
-}
-
-.mob-bar {
-  display: none;
-}
-
-@media (max-width: 959px) {
-  .pdp-grid {
-    grid-template-columns: 1fr;
-    gap: 28px;
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Planes",
+        "item": {{ routes.root_url | append: '#planes' | prepend: request.origin | json }}
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": {{ product.title | json }},
+        "item": {{ canonical_url | default: request.origin | json }}
+      }
+    ]
   }
-  .pdp-head,
-  .pdp-main,
-  .buy-box {
-    grid-column: 1;
-    grid-row: auto;
-  }
-  .buy-box {
-    position: static;
-  }
-  .rel-grid {
-    grid-template-columns: 1fr;
-  }
-  .hours-row {
-    grid-template-columns: 1fr;
-    gap: 6px;
-  }
-  .mob-bar {
-    position: fixed;
-    inset: auto 0 0;
-    z-index: 45;
-    background: rgba(14, 14, 16, .96);
-    border-top: 1px solid var(--line);
-    padding: 12px var(--pad) max(12px, env(safe-area-inset-bottom));
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-  }
-  .mob-bar .btn {
-    padding: 12px 20px;
-    min-height: 44px;
-  }
-}
-
-@media (max-width: 700px) {
-  .pdp {
-    padding-top: 96px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .inc-item[open] .ch {
-    transform: none;
-  }
-}
-{% endstylesheet %}
+</script>
 
 {% javascript %}
 (() => {
@@ -880,7 +493,7 @@
     if (!sec || sec.dataset.rdPdpReady === '1') return;
     sec.dataset.rdPdpReady = '1';
 
-    const jsonEl = sec.querySelector('[data-pdp-json]');
+    const jsonEl = sec.querySelector('[data-pdp-variants-json], [data-pdp-json]');
     const form = sec.querySelector('#pdp-form');
     if (!jsonEl || !form) return;
 
@@ -894,6 +507,7 @@
     const variants = data.variants || [];
     const variantInput = form.querySelector('[data-pdp-variant-id]');
     const spInput = form.querySelector('[data-pdp-selling-plan-input]');
+    const oneTimePriceEl = form.querySelector('[data-pdp-onetime-price]');
     const priceEl = sec.querySelector('[data-pdp-price]');
     const compareEl = sec.querySelector('[data-pdp-compare]');
     const sumMonthly = sec.querySelector('[data-sum-monthly]');
@@ -922,6 +536,7 @@
       const v = findVariant();
       if (!v) return;
       if (variantInput) variantInput.value = String(v.id);
+      if (oneTimePriceEl) oneTimePriceEl.textContent = v.priceFormatted;
 
       const modeRadio = form.querySelector('input[name="purchase_option_mode"]:checked');
       const spRadio = form.querySelector('input[name="selling_plan_choice"]:checked');
@@ -935,7 +550,10 @@
         spId = String(v.allocations[0].sellingPlanId);
       }
 
-      const alloc = spId ? v.allocations.find((a) => String(a.sellingPlanId) === String(spId)) : null;
+      let alloc = spId ? v.allocations.find((a) => String(a.sellingPlanId) === String(spId)) : null;
+      if (!alloc && v.requiresSellingPlan && v.allocations.length) {
+        alloc = v.allocations[0];
+      }
       if (spInput) spInput.value = alloc ? String(alloc.sellingPlanId) : '';
 
       const monthlyTxt = alloc ? (alloc.isPrepaid ? alloc.perDeliveryFormatted : alloc.priceFormatted) : v.priceFormatted;
@@ -1069,7 +687,7 @@
       "type": "text",
       "id": "cta_label",
       "label": "Texto del botón principal",
-      "default": "Quiero Crecimiento"
+      "default": "Quiero este plan"
     },
     {
       "type": "checkbox",
@@ -1200,7 +818,7 @@
           "type": "text",
           "id": "title",
           "label": "Nombre del proyecto",
-          "default": "[Nombre del proyecto]"
+          "default": "Cucuyo Home"
         },
         {
           "type": "select",
@@ -1217,12 +835,28 @@
           "type": "text",
           "id": "year",
           "label": "Año",
-          "default": "[AÑO]"
+          "default": "2026"
+        },
+        {
+          "type": "text",
+          "id": "live_url",
+          "label": "Dominio visible",
+          "default": "cucuyohome.com"
+        },
+        {
+          "type": "text",
+          "id": "asset_image",
+          "label": "Archivo de miniatura en assets/"
+        },
+        {
+          "type": "text",
+          "id": "full_asset",
+          "label": "Archivo de captura completa en assets/"
         },
         {
           "type": "image_picker",
           "id": "image",
-          "label": "Imagen opcional"
+          "label": "Imagen opcional (reemplaza captura por defecto)"
         }
       ]
     },
@@ -1265,9 +899,9 @@
         { "type": "include_item", "settings": { "icon": "refresh", "title": "Actualizaciones y backups:", "summary": "tema, plugins y apps al día, con respaldo.", "detail": "Respaldo completo previo a cada ajuste para revertir ante cualquier conflicto." } },
         { "type": "include_item", "settings": { "icon": "speed", "title": "Velocidad y SEO técnico:", "summary": "tu web carga rápido y se mantiene sana para Google.", "detail": "Control de peso de recursos, metadatos y salud técnica tras cada cambio." } },
         { "type": "include_item", "settings": { "icon": "layers", "title": "Cambios y mejoras:", "summary": "pides lo que necesitas y se descuenta de tus horas.", "detail": "Banners, secciones nuevas, ajustes de contenido o mejoras de conversión." } },
-        { "type": "related_project", "settings": { "category": "Shopify" } },
-        { "type": "related_project", "settings": { "category": "Shopify" } },
-        { "type": "related_project", "settings": { "category": "Mantenimiento" } },
+        { "type": "related_project", "settings": { "title": "Cucuyo Home", "category": "Shopify", "year": "2026", "live_url": "cucuyohome.com", "asset_image": "rd-work-cucuyo.webp", "full_asset": "rd-full-cucuyo.webp" } },
+        { "type": "related_project", "settings": { "title": "neo4ic", "category": "Shopify", "year": "2026", "live_url": "neo4ic.com", "asset_image": "rd-work-neo4ic.webp", "full_asset": "rd-full-neo4ic.webp" } },
+        { "type": "related_project", "settings": { "title": "Daily Melt", "category": "Mantenimiento", "year": "2026", "live_url": "dailymelt.co", "asset_image": "rd-work-dailymelt.webp", "full_asset": "rd-full-dailymelt.webp" } },
         { "type": "step", "settings": { "text": "Eliges tu plan." } },
         { "type": "step", "settings": { "text": "Completas el onboarding con tus accesos y prioridades." } },
         { "type": "step", "settings": { "text": "Pides cambios cuando quieras y ves tus horas del mes." } },

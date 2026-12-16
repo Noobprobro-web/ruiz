@@ -1,22 +1,21 @@
-<section class="lime rd-quote-sec" id="cotizar">
-  <div class="wrap">
-    <div class="lime-top">
-      <div>
-        <h2>{{ section.settings.heading | escape }}</h2>
-        <p>{{ section.settings.subtitle | escape }}</p>
-      </div>
-      <button
-        type="button"
-        class="btn rd-quote-toggle"
-        id="quote-toggle-{{ section.id }}"
-        aria-expanded="false"
-        aria-controls="quote-panel-{{ section.id }}"
-      >
-        {{- section.settings.cta_label | default: 'Pedir mi cotización' | escape -}}
-      </button>
-    </div>
+<section class="cta rd-quote-sec" id="cotizar">
+  <div class="cta-lens liquid-on" aria-hidden="true"></div>
 
-    <div class="quote-panel" id="quote-panel-{{ section.id }}" hidden>
+  <div class="wrap-narrow cta-inner">
+    <h2 class="cta-title">{{ section.settings.heading | escape }}</h2>
+    <p class="lede">{{ section.settings.subtitle | escape }}</p>
+
+    <button
+      type="button"
+      class="btn btn-solid btn-lg rd-quote-toggle"
+      id="quote-toggle-{{ section.id }}"
+      aria-expanded="false"
+      aria-controls="quote-panel-{{ section.id }}"
+    >
+      {{- section.settings.cta_label | default: 'Pedir mi cotización' | escape -}}
+    </button>
+
+    <div class="form-card glass quote-panel" id="quote-panel-{{ section.id }}" hidden>
       {%- form 'contact', id: 'quote-form', class: 'q-form' -%}
         {%- if form.posted_successfully? -%}
           <div class="q-success" role="status" aria-live="polite" data-posted-ok="true">
@@ -115,240 +114,14 @@
           </div>
 
           <div class="q-actions">
-            <button type="submit" class="btn p q-submit">Enviar solicitud</button>
-            <button type="button" class="btn sec-act q-close">Cerrar</button>
+            <button type="submit" class="btn btn-solid q-submit">Enviar solicitud</button>
+            <button type="button" class="btn btn-glass q-close">Cerrar</button>
           </div>
         {%- endif -%}
       {%- endform -%}
     </div>
   </div>
 </section>
-
-{% stylesheet %}
-.quote-panel {
-  background: var(--bg);
-  color: var(--fg);
-  border-radius: 20px;
-  padding: 36px;
-  margin-top: 36px;
-}
-
-.quote-panel :focus-visible {
-  outline-color: var(--acc);
-}
-
-.q-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 16px;
-  flex-wrap: wrap;
-  padding-bottom: 20px;
-  border-bottom: 1px solid var(--line);
-  margin-bottom: 24px;
-}
-
-.q-head h3 {
-  font-size: 24px;
-}
-
-.q-head p {
-  font-size: 15px;
-  color: var(--mut);
-}
-
-.q-form {
-  display: grid;
-  gap: 24px;
-}
-
-.q-fs {
-  border: 0;
-  margin: 0;
-  padding: 0;
-  min-width: 0;
-}
-
-.q-fs legend {
-  font-weight: 500;
-  font-size: 15px;
-  margin-bottom: 12px;
-  color: var(--fg);
-}
-
-.q-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.q-chip-opt {
-  position: relative;
-  display: inline-flex;
-}
-
-.q-chip {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 10px 18px;
-  border-radius: 999px;
-  border: 1px solid var(--bd2);
-  color: var(--fg);
-  font-size: 14px;
-  font-weight: 500;
-  cursor: pointer;
-  user-select: none;
-  transition: border-color .2s var(--out), background-color .2s var(--out), color .2s var(--out);
-}
-
-.q-chip:hover {
-  border-color: var(--acc);
-}
-
-.q-chip-opt input:checked + .q-chip {
-  background: var(--acc);
-  border-color: var(--acc);
-  color: var(--ink);
-}
-
-.q-chip-opt input:focus-visible + .q-chip {
-  outline: 2px solid var(--acc);
-  outline-offset: 3px;
-}
-
-.q-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-}
-
-.q-field {
-  display: grid;
-  gap: 8px;
-  align-content: start;
-}
-
-.q-field label {
-  font-weight: 500;
-  font-size: 15px;
-}
-
-.q-input {
-  width: 100%;
-  min-height: 48px;
-  padding: 12px 16px;
-  border-radius: 12px;
-  border: 1px solid var(--bd2);
-  background: var(--bg);
-  color: var(--fg);
-  font: inherit;
-  caret-color: var(--acc);
-  transition: border-color .2s var(--out);
-}
-
-.q-input:hover {
-  border-color: #5A5A64;
-}
-
-.q-input:focus {
-  border-color: var(--acc);
-}
-
-.q-input[aria-invalid="true"] {
-  border-color: var(--err);
-}
-
-textarea.q-input {
-  min-height: 112px;
-  resize: vertical;
-}
-
-.q-help {
-  font-size: 13.5px;
-  color: var(--mut);
-}
-
-.q-err {
-  font-size: 14px;
-  color: var(--err);
-  line-height: 1.4;
-}
-
-.q-actions {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-  padding-top: 8px;
-  border-top: 1px solid var(--line);
-}
-
-.quote-panel .btn.p {
-  background: var(--acc);
-  border-color: var(--acc);
-  color: var(--ink);
-}
-
-.quote-panel .btn.p:hover {
-  filter: brightness(1.08);
-  color: var(--ink);
-}
-
-.quote-panel .btn.sec-act {
-  background: transparent;
-  border-color: var(--bd2);
-  color: var(--fg);
-}
-
-.quote-panel .btn.sec-act:hover {
-  border-color: var(--acc);
-  color: var(--acc);
-}
-
-.q-success {
-  display: grid;
-  gap: 16px;
-  justify-items: start;
-}
-
-.q-success-mark {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: var(--acc);
-  color: var(--ink);
-  display: grid;
-  place-items: center;
-}
-
-.q-success-mark svg {
-  width: 20px;
-  height: 20px;
-}
-
-.q-success h3 {
-  font-size: 26px;
-}
-
-.q-success p {
-  max-width: 56ch;
-  color: var(--mut);
-}
-
-@media (max-width: 759px) {
-  .q-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 700px) {
-  .quote-panel {
-    padding: 24px 20px;
-  }
-}
-{% endstylesheet %}
 
 {% javascript %}
 (() => {

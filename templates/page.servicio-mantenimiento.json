@@ -17,7 +17,9 @@
         "primary_label": "Pedir mi cotización",
         "secondary_label": "Ver planes",
         "secondary_url": "/#planes",
-        "diagram_title": "Plano de mantenimiento · Mensual"
+        "diagram_title": "Plano de mantenimiento · Mensual",
+        "showcase_asset": "rd-full-schar.webp",
+        "showcase_url": "schar.com"
       }
     },
     "includes": {

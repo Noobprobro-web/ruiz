@@ -17,89 +17,335 @@
         },
         "trust_4": {
           "type": "trust",
-          "settings": { "text": "Trabajamos con agencias y marcas de EE. UU. y España" }
+          "settings": { "text": "EE. UU. y España" }
         }
       },
       "block_order": ["trust_1", "trust_2", "trust_3", "trust_4"],
       "settings": {
+        "status_text": "Cupos abiertos este mes · Ruiz Digital",
         "headline": "Creamos, optimizamos y cuidamos tu tienda online para que venda más.",
         "accent_words": "venda|más.",
         "lead": "Webs y temas Shopify, CRO, mantenimiento y redes sociales: <strong>un solo equipo</strong> para que tu marca venda online.",
         "primary_label": "Pedir mi cotización",
         "primary_url": "#cotizar",
         "secondary_label": "Ver planes de mantenimiento",
-        "secondary_url": "#planes",
-        "status_text": "Cupos abiertos este mes",
-        "console_domain": "tuweb.com",
-        "console_label": "Vista de ejemplo"
+        "secondary_url": "#planes"
       }
     },
-    "rd_services": {
-      "type": "rd-services",
+    "rd_built": {
+      "type": "rd-built",
+      "settings": {
+        "eyebrow": "PROYECTO REAL · NEO4IC SHOPIFY",
+        "heading": "Construido",
+        "heading_accent": "así.",
+        "asset_slug": "neo4ic",
+        "project_title": "NEO4IC",
+        "project_meta": "Shopify · Rediseño y CRO",
+        "project_url": "neo4ic.com",
+        "project_tags": "Shopify,Rediseño,CRO",
+        "subtitle": "Trabajo real para marcas y agencias. Tiendas Shopify a medida, WordPress y CRO construidos para convertir."
+      }
+    },
+    "rd_trusted": {
+      "type": "rd-trusted",
       "blocks": {
-        "svc_1": {
-          "type": "service",
+        "brand_1": { "type": "brand", "settings": { "name": "Cucuyo Home", "url": "#proyectos", "row": "1" } },
+        "brand_2": { "type": "brand", "settings": { "name": "NEO4IC", "url": "#proyectos", "row": "1" } },
+        "brand_3": { "type": "brand", "settings": { "name": "Daily Melt", "url": "#proyectos", "row": "1" } },
+        "brand_4": { "type": "brand", "settings": { "name": "Dr. Schär México", "url": "#proyectos", "row": "1" } },
+        "brand_5": { "type": "brand", "settings": { "name": "Aiklo", "url": "#proyectos", "row": "1" } },
+        "brand_6": { "type": "brand", "settings": { "name": "Grupo Belleza", "url": "#proyectos", "row": "1" } },
+        "brand_7": { "type": "brand", "settings": { "name": "e-Finanzia", "url": "#proyectos", "row": "1" } },
+        "brand_8": { "type": "brand", "settings": { "name": "Alicia Psicología", "url": "#proyectos", "row": "1" } },
+        "brand_9": { "type": "brand", "settings": { "name": "Altea Educativa", "url": "#proyectos", "row": "2" } },
+        "brand_10": { "type": "brand", "settings": { "name": "AMH Growth", "url": "#proyectos", "row": "2" } },
+        "brand_11": { "type": "brand", "settings": { "name": "Cacaoastax", "url": "#proyectos", "row": "2" } },
+        "brand_12": { "type": "brand", "settings": { "name": "Dolmians Rentals", "url": "#proyectos", "row": "2" } },
+        "brand_13": { "type": "brand", "settings": { "name": "SOFE Interiorismo", "url": "#proyectos", "row": "2" } },
+        "brand_14": { "type": "brand", "settings": { "name": "Locos por el Golf", "url": "#proyectos", "row": "2" } },
+        "brand_15": { "type": "brand", "settings": { "name": "Centro Taiji", "url": "#proyectos", "row": "2" } }
+      },
+      "block_order": [
+        "brand_1", "brand_2", "brand_3", "brand_4", "brand_5",
+        "brand_6", "brand_7", "brand_8", "brand_9", "brand_10",
+        "brand_11", "brand_12", "brand_13", "brand_14", "brand_15"
+      ],
+      "settings": {
+        "label": "Sitios reales que diseñamos, desarrollamos y cuidamos"
+      }
+    },
+    "rd_intro": {
+      "type": "rd-intro",
+      "blocks": {
+        "cell_1": {
+          "type": "cell",
           "settings": {
-            "title": "Crear webs y tiendas",
-            "description": "Desarrollo web, temas Shopify a medida y ecommerce.",
-            "url": "/pages/creacion-de-paginas-web",
-            "sub_label_1": "Desarrollo Shopify",
-            "sub_url_1": "/pages/desarrollo-shopify",
-            "sub_label_2": "Temas Shopify a medida",
-            "sub_url_2": "/pages/temas-shopify",
-            "sub_label_3": "Ecommerce",
-            "sub_url_3": "/pages/ecommerce"
+            "tag": "01 · WEBS",
+            "title": "Creación de páginas web",
+            "blurb": "Sitios en WordPress y Elementor a medida de tu marca.",
+            "url": "/pages/creacion-de-paginas-web"
           }
         },
-        "svc_2": {
-          "type": "service",
+        "cell_2": {
+          "type": "cell",
           "settings": {
-            "title": "Convertir más visitas",
-            "description": "CRO: analizamos tu web y mejoramos lo que frena tus ventas.",
+            "tag": "02 · SHOPIFY",
+            "title": "Desarrollo Shopify",
+            "blurb": "Tiendas completas, migraciones, apps y flujos optimizados.",
+            "url": "/pages/desarrollo-shopify"
+          }
+        },
+        "cell_3": {
+          "type": "cell",
+          "settings": {
+            "tag": "03 · LIQUID",
+            "title": "Temas Shopify a medida",
+            "blurb": "Arquitectura OS 2.0 en Liquid sin plantillas pesadas.",
+            "url": "/pages/temas-shopify"
+          }
+        },
+        "cell_4": {
+          "type": "cell",
+          "settings": {
+            "tag": "04 · VENTAS",
+            "title": "Tiendas Ecommerce",
+            "blurb": "Catálogos, variantes, carrito y checkout pensados para vender.",
+            "url": "/pages/ecommerce"
+          }
+        },
+        "cell_5": {
+          "type": "cell",
+          "settings": {
+            "tag": "05 · CONVERSIÓN",
+            "title": "CRO y conversión",
+            "blurb": "Auditoría de embudo, diseño y pruebas para destrabar pedidos.",
             "url": "/pages/cro-optimizacion-de-conversion"
           }
         },
-        "svc_3": {
-          "type": "service",
+        "cell_6": {
+          "type": "cell",
           "settings": {
-            "title": "Mantener tu web al día",
-            "description": "Seguridad, actualizaciones, backups y cambios cada mes.",
+            "tag": "06 · SOPORTE",
+            "title": "Mantenimiento y redes",
+            "blurb": "Backups, mejoras mensuales y gestión constante de redes.",
             "url": "/pages/mantenimiento-web"
-          }
-        },
-        "svc_4": {
-          "type": "service",
-          "settings": {
-            "title": "Crecer en redes",
-            "description": "Gestión de redes sociales para que tu marca se vea y se recuerde.",
-            "url": "/pages/gestion-de-redes-sociales"
           }
         }
       },
-      "block_order": ["svc_1", "svc_2", "svc_3", "svc_4"],
+      "block_order": ["cell_1", "cell_2", "cell_3", "cell_4", "cell_5", "cell_6"],
       "settings": {
-        "heading": "¿Qué servicios ofrece Ruiz Digital?"
+        "statement": "Diseño estratégico, desarrollo a medida en Shopify y WordPress, y mantenimiento continuo cada mes.",
+        "body": "Webs, temas Shopify OS 2.0, tiendas ecommerce, CRO y redes sociales coordinados desde un solo equipo.",
+        "link_1_label": "Ver servicios",
+        "link_1_url": "#servicios",
+        "link_2_label": "Ver planes",
+        "link_2_url": "#planes"
+      }
+    },
+    "rd_pain": {
+      "type": "rd-pain",
+      "settings": {
+        "headline": "Tienes un negocio que atender, <strong>clientes que fidelizar</strong> y ventas que hacer crecer.",
+        "subtext": "Lo último que necesitas es una web lenta, desactualizada o sin estrategia que deje pedidos sobre la mesa.",
+        "cta_label": "Pedir mi cotización",
+        "cta_url": "#cotizar"
       }
     },
     "rd_projects": {
       "type": "rd-projects",
       "blocks": {
-        "p_1": { "type": "project", "settings": { "title": "[Nombre del proyecto]", "category": "Shopify", "year": "[AÑO]", "rows": "8", "cols": "1", "accent": true } },
-        "p_2": { "type": "project", "settings": { "title": "[Nombre del proyecto]", "category": "WordPress", "year": "[AÑO]", "rows": "4", "cols": "1" } },
-        "p_3": { "type": "project", "settings": { "title": "[Nombre del proyecto]", "category": "Mantenimiento", "year": "[AÑO]", "rows": "6", "cols": "1" } },
-        "p_4": { "type": "project", "settings": { "title": "[Nombre del proyecto]", "category": "Shopify", "year": "[AÑO]", "rows": "6", "cols": "1" } },
-        "p_5": { "type": "project", "settings": { "title": "[Nombre del proyecto]", "category": "WordPress", "year": "[AÑO]", "rows": "6", "cols": "2" } },
-        "p_6": { "type": "project", "settings": { "title": "[Nombre del proyecto]", "category": "Shopify", "year": "[AÑO]", "rows": "6", "cols": "2" } },
-        "p_7": { "type": "project", "settings": { "title": "[Nombre del proyecto]", "category": "Mantenimiento", "year": "[AÑO]", "rows": "4", "cols": "1" } },
-        "p_8": { "type": "project", "settings": { "title": "[Nombre del proyecto]", "category": "WordPress", "year": "[AÑO]", "rows": "4", "cols": "1" } },
-        "p_9": { "type": "project", "settings": { "title": "[Nombre del proyecto]", "category": "Shopify", "year": "[AÑO]", "rows": "4", "cols": "1" } },
-        "p_10": { "type": "project", "settings": { "title": "[Nombre del proyecto]", "category": "Shopify", "year": "[AÑO]", "rows": "8", "cols": "1" } },
-        "p_11": { "type": "project", "settings": { "title": "[Nombre del proyecto]", "category": "Mantenimiento", "year": "[AÑO]", "rows": "4", "cols": "1", "accent": true } }
+        "proj_1": {
+          "type": "project",
+          "settings": {
+            "title": "Cucuyo Home",
+            "meta": "Shopify · Ecommerce · Tema a medida",
+            "category": "Shopify",
+            "tags": "Shopify,Tema a medida,Ecommerce",
+            "url": "cucuyohome.com",
+            "asset_slug": "cucuyo",
+            "placement": "stack"
+          }
+        },
+        "proj_2": {
+          "type": "project",
+          "settings": {
+            "title": "NEO4IC",
+            "meta": "Shopify · Rediseño y CRO",
+            "category": "Shopify",
+            "tags": "Shopify,Rediseño,CRO",
+            "url": "neo4ic.com",
+            "asset_slug": "neo4ic",
+            "placement": "stack"
+          }
+        },
+        "proj_3": {
+          "type": "project",
+          "settings": {
+            "title": "Daily Melt",
+            "meta": "Shopify · Producto de suscripción",
+            "category": "Shopify",
+            "tags": "Shopify,Suscripciones,CRO",
+            "url": "dailymelt.com",
+            "asset_slug": "dailymelt",
+            "placement": "stack"
+          }
+        },
+        "proj_4": {
+          "type": "project",
+          "settings": {
+            "title": "Dr. Schär México",
+            "meta": "Shopify · Catálogo y SEO",
+            "category": "Shopify",
+            "tags": "Shopify,Catálogo,SEO",
+            "url": "schar.mx",
+            "asset_slug": "schar",
+            "placement": "rail"
+          }
+        },
+        "proj_5": {
+          "type": "project",
+          "settings": {
+            "title": "Aiklo",
+            "meta": "Shopify · Tienda DTC",
+            "category": "Shopify",
+            "tags": "Shopify,Tienda DTC,Liquid",
+            "url": "aiklo.com",
+            "asset_slug": "aiklo",
+            "placement": "rail"
+          }
+        },
+        "proj_6": {
+          "type": "project",
+          "settings": {
+            "title": "Grupo Belleza",
+            "meta": "Shopify · Catálogo B2B",
+            "category": "Shopify",
+            "tags": "Shopify,Catálogo B2B,Ecommerce",
+            "url": "grupobelleza.com",
+            "asset_slug": "grupobelleza",
+            "placement": "rail"
+          }
+        },
+        "proj_7": {
+          "type": "project",
+          "settings": {
+            "title": "Alicia Psicología",
+            "meta": "WordPress · Elementor",
+            "category": "WordPress",
+            "tags": "WordPress,Elementor,Web a medida",
+            "url": "aliciapsicologia.com",
+            "asset_slug": "alicia",
+            "placement": "rail"
+          }
+        },
+        "proj_8": {
+          "type": "project",
+          "settings": {
+            "title": "Altea Educativa",
+            "meta": "WordPress · Elementor",
+            "category": "WordPress",
+            "tags": "WordPress,Elementor,Web corporativa",
+            "url": "alteaeducativa.com",
+            "asset_slug": "altea",
+            "placement": "rail"
+          }
+        },
+        "proj_9": {
+          "type": "project",
+          "settings": {
+            "title": "e-Finanzia",
+            "meta": "WordPress · Elementor",
+            "category": "WordPress",
+            "tags": "WordPress,Elementor,Fintech",
+            "url": "efinanzia.com",
+            "asset_slug": "efinanzia",
+            "placement": "rail"
+          }
+        },
+        "proj_10": {
+          "type": "project",
+          "settings": {
+            "title": "AMH Growth",
+            "meta": "WordPress · Elementor",
+            "category": "WordPress",
+            "tags": "WordPress,Elementor,B2B",
+            "url": "amhgrowth.com",
+            "asset_slug": "amh",
+            "placement": "rail"
+          }
+        },
+        "proj_11": {
+          "type": "project",
+          "settings": {
+            "title": "Cacaoastax",
+            "meta": "WooCommerce · CRO",
+            "category": "WooCommerce",
+            "tags": "WooCommerce,CRO,Ecommerce",
+            "url": "cacaoastax.com",
+            "asset_slug": "cacaoastax",
+            "placement": "rail"
+          }
+        },
+        "proj_12": {
+          "type": "project",
+          "settings": {
+            "title": "Dolmians Rentals",
+            "meta": "WordPress · Elementor",
+            "category": "WordPress",
+            "tags": "WordPress,Elementor,Reservas",
+            "url": "dolmiansrentals.com",
+            "asset_slug": "dolmians",
+            "placement": "rail"
+          }
+        },
+        "proj_13": {
+          "type": "project",
+          "settings": {
+            "title": "SOFE Interiorismo",
+            "meta": "WordPress · Elementor",
+            "category": "WordPress",
+            "tags": "WordPress,Elementor,Interiorismo",
+            "url": "sofeinteriorismo.com",
+            "asset_slug": "sofe",
+            "placement": "rail"
+          }
+        },
+        "proj_14": {
+          "type": "project",
+          "settings": {
+            "title": "Locos por el Golf",
+            "meta": "WordPress · Elementor",
+            "category": "WordPress",
+            "tags": "WordPress,Elementor,Comunidad",
+            "url": "locosporelgolf.com",
+            "asset_slug": "golf",
+            "placement": "rail"
+          }
+        },
+        "proj_15": {
+          "type": "project",
+          "settings": {
+            "title": "Centro Taiji",
+            "meta": "WordPress · Elementor",
+            "category": "WordPress",
+            "tags": "WordPress,Elementor,Web a medida",
+            "url": "centrotaiji.com",
+            "asset_slug": "taiji",
+            "placement": "rail"
+          }
+        }
       },
-      "block_order": ["p_1", "p_2", "p_3", "p_4", "p_5", "p_6", "p_7", "p_8", "p_9", "p_10", "p_11"],
+      "block_order": [
+        "proj_1", "proj_2", "proj_3", "proj_4", "proj_5",
+        "proj_6", "proj_7", "proj_8", "proj_9", "proj_10",
+        "proj_11", "proj_12", "proj_13", "proj_14", "proj_15"
+      ],
       "settings": {
-        "heading": "¿Qué proyectos manejamos?",
-        "subtitle": "Algunos sitios que cuidamos y construimos."
+        "eyebrow": "PORTAFOLIO REAL",
+        "heading": "De la idea a producción.",
+        "heading_accent": "Sitios que venden.",
+        "see_all_label": "Cotizar proyecto",
+        "see_all_url": "#cotizar"
       }
     },
     "rd_plans": {
@@ -112,8 +358,11 @@
             "description": "<strong>Para mantener tu web sana.</strong> Seguridad, backups y [X] horas de cambios menores.",
             "price_text": "[TU PRECIO]",
             "period": "/mes",
+            "cadence_note": "Soporte de 1, 3 o 6 meses",
+            "features": "Seguridad y monitoreo activo|Backups periódicos verificados|[X] horas de cambios menores",
             "cta_label": "Empezar con Esencial",
-            "url": "/products/plan-esencial"
+            "url": "/products/plan-esencial",
+            "layout": "card"
           }
         },
         "plan_2": {
@@ -124,9 +373,12 @@
             "description": "<strong>Para que tu web mejore.</strong> Todo lo anterior, [X] horas, velocidad y SEO técnico.",
             "price_text": "[TU PRECIO]",
             "period": "/mes",
+            "cadence_note": "Soporte de 1, 3 o 6 meses",
+            "features": "Todo lo del plan Esencial|[X] horas de mejoras cada mes|Velocidad y SEO técnico al día",
             "cta_label": "Quiero Crecimiento",
             "url": "/products/plan-crecimiento",
-            "featured": true
+            "featured": true,
+            "layout": "card"
           }
         },
         "plan_3": {
@@ -136,8 +388,11 @@
             "description": "<strong>Para atención prioritaria.</strong> [X] horas, informe y llamada cada mes.",
             "price_text": "[TU PRECIO]",
             "period": "/mes",
+            "cadence_note": "Soporte de 1, 3 o 6 meses",
+            "features": "Todo lo del plan Crecimiento|[X] horas prioritarias al mes|Informe y llamada mensual",
             "cta_label": "Quiero Pro",
-            "url": "/products/plan-pro"
+            "url": "/products/plan-pro",
+            "layout": "card"
           }
         },
         "plan_4": {
@@ -148,15 +403,90 @@
             "price_text": "[TU PRECIO]",
             "period": "/mes",
             "cta_label": "Hablar del plan Agencia",
-            "url": "#cotizar"
+            "url": "#cotizar",
+            "layout": "banner"
           }
         }
       },
       "block_order": ["plan_1", "plan_2", "plan_3", "plan_4"],
       "settings": {
+        "eyebrow": "PLANES MENSUALES",
         "heading": "¿Cuánto cuesta el mantenimiento de una web Shopify o WordPress?",
         "subtitle": "Precios en USD. Pagas cada mes con PayPal.",
-        "note": "Cada plan abre su ficha con qué incluye, proyectos afines y selector de 1, 3 o 6 meses de soporte y horas."
+        "note": "Cada plan abre su ficha con qué incluye, proyectos afines y selector de 1, 3 o 6 meses de soporte y horas.",
+        "show_comparison": true
+      }
+    },
+    "rd_services": {
+      "type": "rd-services",
+      "blocks": {
+        "svc_1": {
+          "type": "service",
+          "settings": {
+            "title": "Creación de páginas web",
+            "description": "Diseño y desarrollo en WordPress y Elementor a medida de tu marca, editable y rápido.",
+            "url": "/pages/creacion-de-paginas-web",
+            "cta_label": "Ver servicio"
+          }
+        },
+        "svc_2": {
+          "type": "service",
+          "settings": {
+            "title": "Desarrollo Shopify",
+            "description": "Tiendas online completas, migraciones, integraciones y mejoras pensadas para escalar.",
+            "url": "/pages/desarrollo-shopify",
+            "cta_label": "Ver servicio"
+          }
+        },
+        "svc_3": {
+          "type": "service",
+          "settings": {
+            "title": "Temas Shopify a medida",
+            "description": "Temas en Liquid OS 2.0 rápidos, limpios y flexibles, construidos desde cero sin plantillas pesadas.",
+            "url": "/pages/temas-shopify",
+            "cta_label": "Ver servicio"
+          }
+        },
+        "svc_4": {
+          "type": "service",
+          "settings": {
+            "title": "Tiendas Ecommerce",
+            "description": "Catálogos, variantes, carrito, suscripciones y flujo de compra diseñados para vender.",
+            "url": "/pages/ecommerce",
+            "cta_label": "Ver servicio"
+          }
+        },
+        "svc_5": {
+          "type": "service",
+          "settings": {
+            "title": "CRO y conversión",
+            "description": "Auditoría de embudo, mejoras en diseño, copy y experiencia de compra para destrabar pedidos.",
+            "url": "/pages/cro-optimizacion-de-conversion",
+            "cta_label": "Ver servicio"
+          }
+        },
+        "svc_6": {
+          "type": "service",
+          "settings": {
+            "title": "Mantenimiento web",
+            "description": "Seguridad, backups, actualizaciones y horas mensuales para mantener tu Shopify o WordPress al día.",
+            "url": "/pages/mantenimiento-web",
+            "cta_label": "Ver servicio"
+          }
+        },
+        "svc_7": {
+          "type": "service",
+          "settings": {
+            "title": "Gestión de redes sociales",
+            "description": "Calendario, diseño de piezas y publicación constante para que tu marca se vea y se recuerde.",
+            "url": "/pages/gestion-de-redes-sociales",
+            "cta_label": "Ver servicio"
+          }
+        }
+      },
+      "block_order": ["svc_1", "svc_2", "svc_3", "svc_4", "svc_5", "svc_6", "svc_7"],
+      "settings": {
+        "heading": "¿Qué servicios ofrece Ruiz Digital?"
       }
     },
     "rd_steps": {
@@ -186,7 +516,70 @@
       },
       "block_order": ["step_1", "step_2", "step_3"],
       "settings": {
+        "eyebrow": "CÓMO TRABAJAMOS",
         "heading": "¿Cómo trabajamos?"
+      }
+    },
+    "rd_proof": {
+      "type": "rd-proof",
+      "blocks": {
+        "stat_1": { "type": "stat", "settings": { "value": "96%", "label": "Job Success Score" } },
+        "stat_2": { "type": "stat", "settings": { "value": "15+", "label": "Sitios en portafolio" } },
+        "stat_3": { "type": "stat", "settings": { "value": "3+ años", "label": "Experiencia remota" } },
+        "stat_4": { "type": "stat", "settings": { "value": "1 a 6 meses", "label": "Planes y horas" } }
+      },
+      "block_order": ["stat_1", "stat_2", "stat_3", "stat_4"],
+      "settings": {
+        "ghost_number": "96%",
+        "lead": "Top Rated en Upwork. 96% Job Success.",
+        "body": "Trabajamos con agencias y marcas de EE. UU. y España desde Mérida, Venezuela. Desarrollo directo sin intermediarios.",
+        "tag": "Web, Shopify, CRO y soporte continuo."
+      }
+    },
+    "rd_why": {
+      "type": "rd-why",
+      "blocks": {
+        "tile_1": {
+          "type": "tile",
+          "settings": {
+            "style": "glass",
+            "number": "01",
+            "title": "Todo en un solo equipo",
+            "description": "Web, Shopify, CRO, mantenimiento y redes sociales coordinados con comunicación directa y sin intermediarios."
+          }
+        },
+        "tile_2": {
+          "type": "tile",
+          "settings": {
+            "style": "glass",
+            "number": "02",
+            "title": "Propuesta y link de pago claros",
+            "description": "Alcance cerrado desde el día uno y pago en dólares (USD) mediante PayPal o link directo."
+          }
+        },
+        "tile_3": {
+          "type": "tile",
+          "settings": {
+            "style": "glass",
+            "number": "03",
+            "title": "Informe y mejora continua",
+            "description": "Ves cada avance en producción y, en los planes mensuales, recibes un informe claro al cierre de cada mes."
+          }
+        },
+        "tile_4": {
+          "type": "tile",
+          "settings": {
+            "style": "photo",
+            "number": "04",
+            "title": "Código propio Shopify y WordPress",
+            "description": "Temas en Liquid OS 2.0 y sitios Elementor editables, ligeros y listos para crecer contigo.",
+            "asset_slug": "cucuyo"
+          }
+        }
+      },
+      "block_order": ["tile_1", "tile_2", "tile_3", "tile_4"],
+      "settings": {
+        "heading": "¿Por qué elegir Ruiz Digital?"
       }
     },
     "rd_faq": {
@@ -219,10 +612,16 @@
   },
   "order": [
     "rd_hero",
-    "rd_services",
+    "rd_built",
+    "rd_trusted",
+    "rd_intro",
+    "rd_pain",
     "rd_projects",
     "rd_plans",
+    "rd_services",
     "rd_steps",
+    "rd_proof",
+    "rd_why",
     "rd_faq",
     "rd_quote_band"
   ]

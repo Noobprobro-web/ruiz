@@ -1,0 +1,165 @@
+<section class="intro wrap" id="propuesta">
+  <div class="intro-grid">
+    <h2 class="statement">{{ section.settings.statement | escape }}</h2>
+    <div class="intro-side">
+      <p>{{ section.settings.body | escape }}</p>
+      <div class="text-links">
+        <a href="{{ section.settings.link_1_url | default: '#servicios' }}">
+          {{- section.settings.link_1_label | escape }} →
+        </a>
+        <a href="{{ section.settings.link_2_url | default: '#planes' }}">
+          {{- section.settings.link_2_label | escape }} →
+        </a>
+      </div>
+    </div>
+  </div>
+
+  {%- if section.blocks.size > 0 -%}
+    <div class="cells glass">
+      {%- for block in section.blocks -%}
+        <a class="cell" href="{{ block.settings.url | default: '#servicios' }}" {{ block.shopify_attributes }}>
+          <span class="tag">{{ block.settings.tag | escape }}</span>
+          <span class="arrow" aria-hidden="true">{% render 'rd-icon', name: 'arrow-right' %}</span>
+          <h3 class="cell-label">{{ block.settings.title | escape }}</h3>
+          <p class="cell-blurb">{{ block.settings.blurb | escape }}</p>
+        </a>
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.rd_intro.name",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "text",
+      "id": "statement",
+      "label": "Declaración principal",
+      "default": "Diseño estratégico, desarrollo a medida en Shopify y WordPress, y mantenimiento continuo cada mes."
+    },
+    {
+      "type": "textarea",
+      "id": "body",
+      "label": "Texto lateral",
+      "default": "Webs, temas Shopify OS 2.0, tiendas ecommerce, CRO y redes sociales coordinados desde un solo equipo."
+    },
+    {
+      "type": "text",
+      "id": "link_1_label",
+      "label": "Texto enlace 1",
+      "default": "Ver servicios"
+    },
+    {
+      "type": "url",
+      "id": "link_1_url",
+      "label": "Enlace 1"
+    },
+    {
+      "type": "text",
+      "id": "link_2_label",
+      "label": "Texto enlace 2",
+      "default": "Ver planes"
+    },
+    {
+      "type": "url",
+      "id": "link_2_url",
+      "label": "Enlace 2"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "cell",
+      "name": "Celda de capacidad",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "Etiqueta superior",
+          "default": "01 · WEBS"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Título",
+          "default": "Creación de páginas web"
+        },
+        {
+          "type": "text",
+          "id": "blurb",
+          "label": "Resumen",
+          "default": "Sitios en WordPress y Elementor a medida de tu marca."
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Página de destino"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.rd_intro.name",
+      "blocks": [
+        {
+          "type": "cell",
+          "settings": {
+            "tag": "01 · WEBS",
+            "title": "Creación de páginas web",
+            "blurb": "Sitios en WordPress y Elementor a medida de tu marca.",
+            "url": "/pages/creacion-de-paginas-web"
+          }
+        },
+        {
+          "type": "cell",
+          "settings": {
+            "tag": "02 · SHOPIFY",
+            "title": "Desarrollo Shopify",
+            "blurb": "Tiendas completas, migraciones, apps y flujos optimizados.",
+            "url": "/pages/desarrollo-shopify"
+          }
+        },
+        {
+          "type": "cell",
+          "settings": {
+            "tag": "03 · LIQUID",
+            "title": "Temas Shopify a medida",
+            "blurb": "Arquitectura OS 2.0 en Liquid sin plantillas pesadas.",
+            "url": "/pages/temas-shopify"
+          }
+        },
+        {
+          "type": "cell",
+          "settings": {
+            "tag": "04 · VENTAS",
+            "title": "Tiendas Ecommerce",
+            "blurb": "Catálogos, variantes, carrito y checkout pensados para vender.",
+            "url": "/pages/ecommerce"
+          }
+        },
+        {
+          "type": "cell",
+          "settings": {
+            "tag": "05 · CONVERSIÓN",
+            "title": "CRO y conversión",
+            "blurb": "Auditoría de embudo, diseño y pruebas para destrabar pedidos.",
+            "url": "/pages/cro-optimizacion-de-conversion"
+          }
+        },
+        {
+          "type": "cell",
+          "settings": {
+            "tag": "06 · SOPORTE",
+            "title": "Mantenimiento y redes",
+            "blurb": "Backups, mejoras mensuales y gestión constante de redes.",
+            "url": "/pages/mantenimiento-web"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

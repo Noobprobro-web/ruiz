@@ -39,9 +39,39 @@
             "detail": "Banners, secciones nuevas, ajustes de contenido o mejoras de conversión."
           }
         },
-        "rel_1": { "type": "related_project", "settings": { "title": "[Nombre del proyecto]", "category": "Shopify", "year": "[AÑO]" } },
-        "rel_2": { "type": "related_project", "settings": { "title": "[Nombre del proyecto]", "category": "Shopify", "year": "[AÑO]" } },
-        "rel_3": { "type": "related_project", "settings": { "title": "[Nombre del proyecto]", "category": "Mantenimiento", "year": "[AÑO]" } },
+        "rel_1": {
+          "type": "related_project",
+          "settings": {
+            "title": "Cucuyo Home",
+            "category": "Shopify",
+            "year": "2026",
+            "live_url": "cucuyohome.com",
+            "asset_image": "rd-work-cucuyo.webp",
+            "full_asset": "rd-full-cucuyo.webp"
+          }
+        },
+        "rel_2": {
+          "type": "related_project",
+          "settings": {
+            "title": "neo4ic",
+            "category": "Shopify",
+            "year": "2026",
+            "live_url": "neo4ic.com",
+            "asset_image": "rd-work-neo4ic.webp",
+            "full_asset": "rd-full-neo4ic.webp"
+          }
+        },
+        "rel_3": {
+          "type": "related_project",
+          "settings": {
+            "title": "Daily Melt",
+            "category": "Mantenimiento",
+            "year": "2026",
+            "live_url": "dailymelt.co",
+            "asset_image": "rd-work-dailymelt.webp",
+            "full_asset": "rd-full-dailymelt.webp"
+          }
+        },
         "st_1": { "type": "step", "settings": { "text": "Eliges tu plan." } },
         "st_2": { "type": "step", "settings": { "text": "Completas el onboarding con tus accesos y prioridades." } },
         "st_3": { "type": "step", "settings": { "text": "Pides cambios cuando quieras y ves tus horas del mes." } },

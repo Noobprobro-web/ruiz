@@ -1,0 +1,134 @@
+{%- liquid
+  assign row_1 = section.blocks | where: 'type', 'brand'
+  assign row_2_count = 0
+  for b in row_1
+    if b.settings.row == '2'
+      assign row_2_count = row_2_count | plus: 1
+    endif
+  endfor
+-%}
+
+<section class="trusted" aria-label="{{ section.settings.label | escape }}">
+  {%- if section.settings.label != blank -%}
+    <p class="trusted-label">{{ section.settings.label | escape }}</p>
+  {%- endif -%}
+
+  {%- if section.blocks.size > 0 -%}
+    <div class="marquee">
+      <div class="marquee-row">
+        <div class="marquee-track">
+          {%- for block in section.blocks -%}
+            {%- if block.settings.row == '1' or row_2_count == 0 -%}
+              <a class="name" href="{{ block.settings.url | default: '#proyectos' }}" {{ block.shopify_attributes }}>
+                {{- block.settings.name | escape -}}
+              </a>
+              <span class="sep" aria-hidden="true">·</span>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+        <div class="marquee-track dup" aria-hidden="true">
+          {%- for block in section.blocks -%}
+            {%- if block.settings.row == '1' or row_2_count == 0 -%}
+              <a class="name" href="{{ block.settings.url | default: '#proyectos' }}" tabindex="-1">
+                {{- block.settings.name | escape -}}
+              </a>
+              <span class="sep">·</span>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+
+      {%- if row_2_count > 0 -%}
+        <div class="marquee-row">
+          <div class="marquee-track">
+            {%- for block in section.blocks -%}
+              {%- if block.settings.row == '2' -%}
+                <a class="name" href="{{ block.settings.url | default: '#proyectos' }}" {{ block.shopify_attributes }}>
+                  {{- block.settings.name | escape -}}
+                </a>
+                <span class="sep" aria-hidden="true">·</span>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+          <div class="marquee-track dup" aria-hidden="true">
+            {%- for block in section.blocks -%}
+              {%- if block.settings.row == '2' -%}
+                <a class="name" href="{{ block.settings.url | default: '#proyectos' }}" tabindex="-1">
+                  {{- block.settings.name | escape -}}
+                </a>
+                <span class="sep">·</span>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        </div>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.rd_trusted.name",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Título superior",
+      "default": "Sitios reales que diseñamos, desarrollamos y cuidamos"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "brand",
+      "name": "Marca o proyecto",
+      "limit": 24,
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Nombre",
+          "default": "Cucuyo Home"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Enlace"
+        },
+        {
+          "type": "select",
+          "id": "row",
+          "label": "Fila de la marquesina",
+          "options": [
+            { "value": "1", "label": "Fila 1" },
+            { "value": "2", "label": "Fila 2" }
+          ],
+          "default": "1"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.rd_trusted.name",
+      "blocks": [
+        { "type": "brand", "settings": { "name": "Cucuyo Home", "url": "#proyectos", "row": "1" } },
+        { "type": "brand", "settings": { "name": "NEO4IC", "url": "#proyectos", "row": "1" } },
+        { "type": "brand", "settings": { "name": "Daily Melt", "url": "#proyectos", "row": "1" } },
+        { "type": "brand", "settings": { "name": "Dr. Schär México", "url": "#proyectos", "row": "1" } },
+        { "type": "brand", "settings": { "name": "Aiklo", "url": "#proyectos", "row": "1" } },
+        { "type": "brand", "settings": { "name": "Grupo Belleza", "url": "#proyectos", "row": "1" } },
+        { "type": "brand", "settings": { "name": "e-Finanzia", "url": "#proyectos", "row": "1" } },
+        { "type": "brand", "settings": { "name": "Alicia Psicología", "url": "#proyectos", "row": "1" } },
+        { "type": "brand", "settings": { "name": "Altea Educativa", "url": "#proyectos", "row": "2" } },
+        { "type": "brand", "settings": { "name": "AMH Growth", "url": "#proyectos", "row": "2" } },
+        { "type": "brand", "settings": { "name": "Cacaoastax", "url": "#proyectos", "row": "2" } },
+        { "type": "brand", "settings": { "name": "Dolmians Rentals", "url": "#proyectos", "row": "2" } },
+        { "type": "brand", "settings": { "name": "SOFE Interiorismo", "url": "#proyectos", "row": "2" } },
+        { "type": "brand", "settings": { "name": "Locos por el Golf", "url": "#proyectos", "row": "2" } },
+        { "type": "brand", "settings": { "name": "Centro Taiji", "url": "#proyectos", "row": "2" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

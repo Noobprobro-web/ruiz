@@ -1,0 +1,154 @@
+{%- liquid
+  assign slug = section.settings.asset_slug | default: 'neo4ic'
+  assign full_asset = 'rd-full-' | append: slug | append: '.webp'
+  assign full_src = full_asset | asset_url
+  assign preview_src = full_src
+  assign img_w = 1080
+  assign img_h = 4104
+  if section.settings.image != blank
+    assign preview_src = section.settings.image | image_url: width: 1200
+    assign full_src = section.settings.image | image_url: width: 1600
+    assign img_w = section.settings.image.width | default: 1080
+    assign img_h = section.settings.image.height | default: 4104
+  endif
+-%}
+
+<section class="built" id="ejemplo" aria-label="{{ section.settings.eyebrow | default: 'Proyecto en vivo' | escape }}">
+  <div class="built-head">
+    {%- if section.settings.eyebrow != blank -%}
+      <div class="chip glass">
+        <span>{{ section.settings.eyebrow | escape }}</span>
+      </div>
+    {%- endif -%}
+    <h2 class="display">
+      {{- section.settings.heading | escape -}}
+      {%- if section.settings.heading_accent != blank -%}
+        {{ ' ' }}<span class="chrome-acc">{{ section.settings.heading_accent | escape }}</span>
+      {%- endif -%}
+    </h2>
+  </div>
+
+  <div class="built-stage">
+    <a
+      href="#rd-project-modal"
+      role="button"
+      class="device glass built-device"
+      data-project-open
+      data-full-src="{{ full_src }}"
+      data-title="{{ section.settings.project_title | escape }}"
+      data-meta="{{ section.settings.project_meta | escape }}"
+      data-url="{{ section.settings.project_url | escape }}"
+      data-tags="{{ section.settings.project_tags | escape }}"
+      aria-label="Ver captura completa de {{ section.settings.project_title | escape }}"
+    >
+      <span class="device-bar">
+        <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="url glass"><em>https://</em>{{ section.settings.project_url | default: 'neo4ic.com' | escape }}</span>
+      </span>
+      <span class="device-screen built-screen">
+        <img
+          class="built-shot"
+          src="{{ preview_src }}"
+          width="{{ img_w }}"
+          height="{{ img_h }}"
+          alt="Captura completa de {{ section.settings.project_title | escape }}"
+          loading="lazy"
+        >
+      </span>
+    </a>
+  </div>
+
+  {%- if section.settings.subtitle != blank -%}
+    <p class="built-sub">{{ section.settings.subtitle | escape }}</p>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.rd_built.name",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Etiqueta superior",
+      "default": "PROYECTO REAL · NEO4IC SHOPIFY"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Titular (parte principal)",
+      "default": "Construido"
+    },
+    {
+      "type": "text",
+      "id": "heading_accent",
+      "label": "Titular (parte destacada)",
+      "default": "así."
+    },
+    {
+      "type": "select",
+      "id": "asset_slug",
+      "label": "Captura incluida del portafolio",
+      "options": [
+        { "value": "neo4ic", "label": "NEO4IC" },
+        { "value": "cucuyo", "label": "Cucuyo Home" },
+        { "value": "dailymelt", "label": "Daily Melt" },
+        { "value": "schar", "label": "Dr. Schär México" },
+        { "value": "aiklo", "label": "Aiklo" },
+        { "value": "grupobelleza", "label": "Grupo Belleza" },
+        { "value": "efinanzia", "label": "e-Finanzia" },
+        { "value": "alicia", "label": "Alicia Psicología" },
+        { "value": "altea", "label": "Altea Educativa" },
+        { "value": "amh", "label": "AMH Growth" },
+        { "value": "cacaoastax", "label": "Cacaoastax" },
+        { "value": "dolmians", "label": "Dolmians Rentals" },
+        { "value": "sofe", "label": "SOFE Interiorismo" },
+        { "value": "golf", "label": "Locos por el Golf" },
+        { "value": "taiji", "label": "Centro Taiji" }
+      ],
+      "default": "neo4ic"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Imagen personalizada (opcional)"
+    },
+    {
+      "type": "text",
+      "id": "project_title",
+      "label": "Nombre del proyecto",
+      "default": "NEO4IC"
+    },
+    {
+      "type": "text",
+      "id": "project_meta",
+      "label": "Metadatos del proyecto",
+      "default": "Shopify · Rediseño y CRO"
+    },
+    {
+      "type": "text",
+      "id": "project_url",
+      "label": "Dominio mostrado en barra",
+      "default": "neo4ic.com"
+    },
+    {
+      "type": "text",
+      "id": "project_tags",
+      "label": "Etiquetas para modal (separadas por coma)",
+      "default": "Shopify,Rediseño,CRO"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Bajada bajo el dispositivo",
+      "default": "Trabajo real para marcas y agencias. Tiendas Shopify a medida, WordPress y CRO construidos para convertir."
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.rd_built.name"
+    }
+  ]
+}
+{% endschema %}

@@ -5,7 +5,7 @@
 {% enddoc %}
 <div class="cart-backdrop" id="cart-backdrop" hidden></div>
 <aside
-  class="cart-drawer"
+  class="cart-drawer glass"
   id="cart-drawer"
   role="dialog"
   aria-modal="true"
@@ -14,7 +14,7 @@
 >
   <div class="cart-head">
     <h2 id="cart-drawer-title">{{ 'cart.title' | t }} <span class="tnum mut" data-cart-count>({{ cart.item_count }})</span></h2>
-    <button type="button" class="drawer-close" data-cart-close aria-label="{{ 'cart.close' | t }}">
+    <button type="button" class="g-close" data-cart-close aria-label="{{ 'cart.close' | t }}">
       {% render 'rd-icon', name: 'close' %}
     </button>
   </div>
@@ -23,7 +23,9 @@
     {%- if cart.empty? -%}
       <div class="cart-empty">
         <p class="mut">{{ 'cart.empty' | t }}</p>
-        <a class="btn p" href="{{ routes.root_url }}#planes">{{ 'cart.continue' | t }}</a>
+        <a class="btn btn-solid" href="{{ routes.root_url }}#planes">
+          <span>{{ 'cart.continue' | t }}</span>
+        </a>
       </div>
     {%- else -%}
       <ul class="cart-list">
@@ -113,9 +115,13 @@
       </div>
       <p class="mut cart-note">{{ 'cart.taxes_note' | t }}</p>
       <div class="cart-foot-actions">
-        <a class="btn p" href="{{ routes.cart_url }}">{{ 'cart.view_cart' | t }}</a>
+        <a class="btn btn-glass" href="{{ routes.cart_url }}">
+          <span>{{ 'cart.view_cart' | t }}</span>
+        </a>
         <form action="{{ routes.cart_url }}" method="post">
-          <button type="submit" name="checkout" class="btn p">{{ 'cart.checkout' | t }}</button>
+          <button type="submit" name="checkout" class="btn btn-solid">
+            <span>{{ 'cart.checkout' | t }}</span>
+          </button>
         </form>
       </div>
     </div>

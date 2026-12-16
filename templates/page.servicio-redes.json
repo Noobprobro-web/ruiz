@@ -18,7 +18,9 @@
         "primary_label": "Pedir mi cotización",
         "secondary_label": "Ver proyectos",
         "secondary_url": "/#proyectos",
-        "diagram_title": "Plano de redes · Contenido"
+        "diagram_title": "Plano de redes · Contenido",
+        "showcase_asset": "rd-full-grupobelleza.webp",
+        "showcase_url": "grupobelleza.com"
       }
     },
     "includes": {

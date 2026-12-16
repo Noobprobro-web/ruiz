@@ -1,372 +1,203 @@
-<section class="hs" id="proyectos" aria-label="Proyectos">
-  <div class="hs-in">
-    <div class="wrap hs-head">
-      <div>
-        <h2>{{ section.settings.heading | escape }}</h2>
-        <p class="mut">{{ section.settings.subtitle | escape }}</p>
-      </div>
-      <div class="hs-actions">
-        {%- liquid
-          assign cats = ''
-          for block in section.blocks
-            assign cat = block.settings.category | default: 'Shopify'
-            assign token = '|' | append: cat | append: '|'
-            unless cats contains token
-              assign cats = cats | append: token
-            endunless
-          endfor
-          assign cat_list = cats | remove_first: '|' | split: '||'
-        -%}
-        <div class="chips" role="group" aria-label="Filtrar proyectos">
-          <button class="chip" type="button" data-f="Todos" aria-pressed="true">Todos</button>
-          {%- for cat in cat_list -%}
-            {%- assign clean_cat = cat | remove: '|' -%}
-            {%- if clean_cat != blank -%}
-              <button class="chip" type="button" data-f="{{ clean_cat | escape }}" aria-pressed="false">{{ clean_cat | escape }}</button>
-            {%- endif -%}
-          {%- endfor -%}
-        </div>
-        <div class="hs-ctrls" aria-label="Desplazar proyectos">
-          <button type="button" class="hs-btn hs-prev" aria-label="Proyectos anteriores" disabled>
-            {% render 'rd-icon', name: 'arrow-left' %}
-          </button>
-          <button type="button" class="hs-btn hs-next" aria-label="Siguientes proyectos">
-            {% render 'rd-icon', name: 'arrow-right' %}
-          </button>
-        </div>
-      </div>
-    </div>
+{%- liquid
+  assign stack_count = 0
+  assign rail_count = 0
+  for b in section.blocks
+    if b.settings.placement == 'stack'
+      assign stack_count = stack_count | plus: 1
+    else
+      assign rail_count = rail_count | plus: 1
+    endif
+  endfor
+-%}
 
-    <div class="hs-vp">
-      <div class="hs-track">
-        {%- for block in section.blocks -%}
-          {%- assign num = forloop.index | prepend: '0' | slice: -2, 2 -%}
-          {%- if forloop.index >= 10 -%}{%- assign num = forloop.index -%}{%- endif -%}
-          <article
-            class="pj{% if block.settings.accent %} a{% endif %}"
-            data-c="{{ block.settings.category | default: 'Shopify' | escape }}"
-            style="grid-row: span {{ block.settings.rows | default: 6 }}; grid-column: span {{ block.settings.cols | default: 1 }};"
+<section class="work" id="proyectos" aria-label="{{ section.settings.eyebrow | default: 'Portafolio' | escape }}">
+  <div class="wrap work-head">
+    <div>
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      <h2 class="display">
+        {{- section.settings.heading | escape -}}
+        {%- if section.settings.heading_accent != blank -%}
+          <br><span class="chrome-acc">{{ section.settings.heading_accent | escape }}</span>
+        {%- endif -%}
+      </h2>
+    </div>
+    {%- if section.settings.see_all_label != blank -%}
+      <a class="see-all" href="{{ section.settings.see_all_url | default: '#cotizar' }}">
+        {{- section.settings.see_all_label | escape }} →
+      </a>
+    {%- endif -%}
+  </div>
+
+  {%- if stack_count > 0 or section.blocks.size > 0 -%}
+    <div class="stack wrap">
+      {%- for block in section.blocks -%}
+        {%- assign is_stack = false -%}
+        {%- if block.settings.placement == 'stack' -%}
+          {%- assign is_stack = true -%}
+        {%- elsif stack_count == 0 and forloop.index <= 3 -%}
+          {%- assign is_stack = true -%}
+        {%- endif -%}
+
+        {%- if is_stack -%}
+          {%- liquid
+            assign slug = block.settings.asset_slug | strip
+            assign card_src = ''
+            assign full_src = ''
+            if block.settings.image != blank
+              assign card_src = block.settings.image | image_url: width: 1280
+              assign full_src = block.settings.image | image_url: width: 1600
+            elsif slug != blank
+              assign work_asset = 'rd-work-' | append: slug | append: '.webp'
+              assign full_asset = 'rd-full-' | append: slug | append: '.webp'
+              assign card_src = work_asset | asset_url
+              assign full_src = full_asset | asset_url
+            endif
+            if block.settings.full_image != blank
+              assign full_src = block.settings.full_image | image_url: width: 1600
+            endif
+            assign meta_text = block.settings.meta | default: block.settings.category
+            assign tags_raw = block.settings.tags | default: block.settings.category
+            assign tag_list = tags_raw | split: ','
+          -%}
+          <a
+            href="#rd-project-modal"
+            role="button"
+            class="stack-card"
+            data-project-open
+            data-full-src="{{ full_src }}"
+            data-title="{{ block.settings.title | escape }}"
+            data-meta="{{ meta_text | escape }}"
+            data-url="{{ block.settings.url | escape }}"
+            data-tags="{{ tags_raw | escape }}"
+            aria-label="Abrir vista completa de {{ block.settings.title | escape }}"
             {{ block.shopify_attributes }}
           >
-            <span class="n">{{ num }}</span>
-            {%- if block.settings.image != blank -%}
-              <div class="pj-art">
-                {{ block.settings.image | image_url: width: 640 | image_tag: loading: 'lazy', alt: block.settings.title }}
+            <div class="stack-inner">
+              {%- if card_src != blank -%}
+                <img
+                  src="{{ card_src }}"
+                  width="1280"
+                  height="800"
+                  alt="{{ block.settings.title | escape }}"
+                  loading="lazy"
+                >
+              {%- else -%}
+                {% render 'rd-project-art', category: block.settings.category, variant: forloop.index %}
+              {%- endif -%}
+              <span class="live-badge glass">{{ 'projects.live_badge' | t }}</span>
+              <div class="stack-cap glass">
+                <p class="meta">{{ meta_text | escape }}</p>
+                <h3>{{ block.settings.title | escape }}</h3>
+                {%- if tag_list.size > 0 -%}
+                  <div class="pills">
+                    {%- for t in tag_list -%}
+                      {%- assign clean_t = t | strip -%}
+                      {%- if clean_t != blank -%}
+                        <span class="pill">{{ clean_t | escape }}</span>
+                      {%- endif -%}
+                    {%- endfor -%}
+                  </div>
+                {%- endif -%}
               </div>
-            {%- else -%}
-              {% render 'rd-project-art', category: block.settings.category, variant: forloop.index %}
-            {%- endif -%}
-            <div>
-              <h3>{{ block.settings.title | escape }}</h3>
-              <p>{{ block.settings.category | escape }} · {{ block.settings.year | escape }}</p>
+              <span class="stack-dim" aria-hidden="true"></span>
             </div>
-          </article>
+          </a>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+
+  {%- if rail_count > 0 -%}
+    <div class="rail-wrap">
+      <div class="rail-controls wrap">
+        <button type="button" class="round glass" data-rail="-1" aria-label="{{ 'projects.prev' | t }}">
+          {% render 'rd-icon', name: 'arrow-left' %}
+        </button>
+        <button type="button" class="round glass" data-rail="1" aria-label="{{ 'projects.next' | t }}">
+          {% render 'rd-icon', name: 'arrow-right' %}
+        </button>
+      </div>
+
+      <div class="rail">
+        {%- for block in section.blocks -%}
+          {%- assign is_stack = false -%}
+          {%- if block.settings.placement == 'stack' -%}
+            {%- assign is_stack = true -%}
+          {%- elsif stack_count == 0 and forloop.index <= 3 -%}
+            {%- assign is_stack = true -%}
+          {%- endif -%}
+
+          {%- unless is_stack -%}
+            {%- liquid
+              assign slug = block.settings.asset_slug | strip
+              assign card_src = ''
+              assign full_src = ''
+              if block.settings.image != blank
+                assign card_src = block.settings.image | image_url: width: 1280
+                assign full_src = block.settings.image | image_url: width: 1600
+              elsif slug != blank
+                assign work_asset = 'rd-work-' | append: slug | append: '.webp'
+                assign full_asset = 'rd-full-' | append: slug | append: '.webp'
+                assign card_src = work_asset | asset_url
+                assign full_src = full_asset | asset_url
+              endif
+              if block.settings.full_image != blank
+                assign full_src = block.settings.full_image | image_url: width: 1600
+              endif
+              assign meta_text = block.settings.meta | default: block.settings.category
+              assign tags_raw = block.settings.tags | default: block.settings.category
+              assign tag_list = tags_raw | split: ','
+            -%}
+            <a
+              href="#rd-project-modal"
+              role="button"
+              class="rail-card"
+              data-project-open
+              data-full-src="{{ full_src }}"
+              data-title="{{ block.settings.title | escape }}"
+              data-meta="{{ meta_text | escape }}"
+              data-url="{{ block.settings.url | escape }}"
+              data-tags="{{ tags_raw | escape }}"
+              aria-label="Abrir vista completa de {{ block.settings.title | escape }}"
+              {{ block.shopify_attributes }}
+            >
+              <div class="rail-media">
+                {%- if card_src != blank -%}
+                  <img
+                    src="{{ card_src }}"
+                    width="1280"
+                    height="800"
+                    alt="{{ block.settings.title | escape }}"
+                    loading="lazy"
+                  >
+                {%- else -%}
+                  {% render 'rd-project-art', category: block.settings.category, variant: forloop.index %}
+                {%- endif -%}
+                <span class="live-badge glass">{{ 'projects.live_badge' | t }}</span>
+              </div>
+              <div class="rail-cap">
+                <p class="meta">{{ meta_text | escape }}</p>
+                <h3>{{ block.settings.title | escape }}</h3>
+                {%- if tag_list.size > 0 -%}
+                  <div class="pills">
+                    {%- for t in tag_list -%}
+                      {%- assign clean_t = t | strip -%}
+                      {%- if clean_t != blank -%}
+                        <span class="pill">{{ clean_t | escape }}</span>
+                      {%- endif -%}
+                    {%- endfor -%}
+                  </div>
+                {%- endif -%}
+              </div>
+            </a>
+          {%- endunless -%}
         {%- endfor -%}
       </div>
     </div>
-
-    <div class="hs-prog" aria-hidden="true"><i class="hs-fill"></i></div>
-    <p class="hint">
-      <span>Desliza para ver más</span>
-      {% render 'rd-icon', name: 'arrow-right' %}
-    </p>
-  </div>
+  {%- endif -%}
 </section>
-
-{% stylesheet %}
-.hs {
-  position: relative;
-}
-
-.hs-in {
-  padding: 96px 0 40px;
-}
-
-.hs-head {
-  display: flex;
-  gap: 24px;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  margin-bottom: 28px;
-}
-
-.hs-head p {
-  margin-top: 12px;
-}
-
-.hs-actions {
-  display: flex;
-  gap: 12px 16px;
-  flex-wrap: wrap;
-  align-items: center;
-}
-
-.chips {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.chip {
-  background: none;
-  color: var(--fg);
-  border: 1px solid var(--bd2);
-  border-radius: 999px;
-  min-height: 44px;
-  padding: 10px 18px;
-  font-size: 14px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: border-color .2s var(--out), background-color .2s var(--out), color .2s var(--out);
-}
-
-.chip:hover {
-  border-color: var(--acc);
-}
-
-.chip[aria-pressed="true"] {
-  background: var(--acc);
-  border-color: var(--acc);
-  color: var(--ink);
-}
-
-.hs-ctrls {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-}
-
-.hs-btn {
-  width: 44px;
-  height: 44px;
-  border-radius: 999px;
-  border: 1px solid var(--bd2);
-  background: transparent;
-  color: var(--fg);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: border-color .2s var(--out), color .2s var(--out), opacity .2s var(--out);
-}
-
-.hs-btn:hover:not(:disabled) {
-  border-color: var(--acc);
-  color: var(--acc);
-}
-
-.hs-btn:disabled {
-  opacity: .38;
-  cursor: not-allowed;
-}
-
-.hs-btn svg {
-  width: 20px;
-  height: 20px;
-}
-
-.hs-vp {
-  height: clamp(420px, 68svh, 640px);
-  overflow-x: auto;
-  scroll-snap-type: x proximity;
-  scroll-padding-inline: var(--gut);
-  scrollbar-width: none;
-  overscroll-behavior-x: contain;
-}
-
-.hs-vp::-webkit-scrollbar {
-  display: none;
-}
-
-.hs-track {
-  display: grid;
-  grid-auto-flow: column dense;
-  grid-template-rows: repeat(12, 1fr);
-  grid-auto-columns: clamp(200px, 22vw, 300px);
-  gap: 14px;
-  height: 100%;
-  width: max-content;
-  padding: 0 var(--gut);
-}
-
-.hs-prog {
-  height: 2px;
-  background: var(--line);
-  margin: 24px var(--gut) 0;
-}
-
-.hs-fill {
-  display: block;
-  height: 100%;
-  background: var(--acc);
-  transform: scaleX(0);
-  transform-origin: 0 50%;
-}
-
-.hint {
-  display: none;
-  align-items: center;
-  gap: 8px;
-  margin: 16px var(--gut) 0;
-  font-size: 14px;
-  color: var(--mut);
-}
-
-.hint svg {
-  width: 18px;
-  height: 18px;
-  color: var(--acc);
-}
-
-.hs.is-pinned {
-  height: 100svh;
-  overflow: hidden;
-}
-
-.hs.is-pinned .hs-in {
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  padding: 96px 0 32px;
-}
-
-.hs.is-pinned .hs-vp {
-  flex: 1;
-  height: auto;
-  min-height: 0;
-  overflow: hidden;
-  scroll-snap-type: none;
-}
-
-@media (max-width: 899px) {
-  .hint {
-    display: inline-flex;
-  }
-  .hs-ctrls,
-  .hs-prog {
-    display: none;
-  }
-}
-{% endstylesheet %}
-
-{% javascript %}
-(() => {
-  function initProjects(sec) {
-    if (!sec || sec.dataset.rdProjReady === '1') return;
-    sec.dataset.rdProjReady = '1';
-
-    const motion = document.documentElement.classList.contains('motion') && document.body.dataset.scrollAnimations !== 'false';
-    const tr = sec.querySelector('.hs-track');
-    const vp = sec.querySelector('.hs-vp');
-    const chips = sec.querySelector('.chips');
-    const fill = sec.querySelector('.hs-fill');
-    const prevBtn = sec.querySelector('.hs-prev');
-    const nextBtn = sec.querySelector('.hs-next');
-    const items = [...sec.querySelectorAll('.pj')];
-    if (!tr || !vp) return;
-
-    let hsST = null;
-    const dist = () => Math.max(0, tr.scrollWidth - vp.clientWidth);
-
-    const updateCtrls = (prog) => {
-      if (!prevBtn || !nextBtn) return;
-      const dMax = dist();
-      if (dMax <= 2) {
-        prevBtn.disabled = true;
-        nextBtn.disabled = true;
-        return;
-      }
-      prevBtn.disabled = prog <= .01;
-      nextBtn.disabled = prog >= .99;
-    };
-
-    const stepProjects = (dir) => {
-      const step = Math.max(260, vp.clientWidth * .55);
-      if (hsST && window.RuizTheme) {
-        const span = Math.max(1, hsST.end - hsST.start);
-        const ratio = step / Math.max(1, dist());
-        const target = Math.max(hsST.start, Math.min(hsST.end, hsST.scroll() + dir * span * ratio));
-        window.RuizTheme.goTo(target, { duration: .75 });
-      } else {
-        vp.scrollBy({ left: dir * step, behavior: motion ? 'smooth' : 'auto' });
-      }
-    };
-
-    if (prevBtn) prevBtn.addEventListener('click', () => stepProjects(-1));
-    if (nextBtn) nextBtn.addEventListener('click', () => stepProjects(1));
-
-    if (!motion || !window.gsap) {
-      vp.addEventListener('scroll', () => {
-        const dMax = dist();
-        const p = dMax ? vp.scrollLeft / dMax : 0;
-        if (fill) fill.style.transform = `scaleX(${p})`;
-        updateCtrls(p);
-      }, { passive: true });
-      updateCtrls(0);
-    }
-
-    if (chips) {
-      chips.addEventListener('click', (e) => {
-        const b = e.target.closest('.chip');
-        if (!b) return;
-        chips.querySelectorAll('.chip').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-        items.forEach((el) => {
-          el.hidden = b.dataset.f !== 'Todos' && el.dataset.c !== b.dataset.f;
-        });
-        vp.scrollLeft = 0;
-        if (motion && window.gsap) {
-          gsap.from(items.filter((i) => !i.hidden), { y: 12, duration: .45, stagger: .03, ease: 'power3.out', clearProps: 'transform' });
-        }
-        if (window.ScrollTrigger) ScrollTrigger.refresh();
-        if (hsST && dist() > 0 && window.RuizTheme) window.RuizTheme.goTo(hsST.start, { duration: .45 });
-        updateCtrls(0);
-      });
-    }
-
-    if (motion && window.gsap && window.ScrollTrigger) {
-      gsap.registerPlugin(ScrollTrigger);
-      const mm = gsap.matchMedia();
-      mm.add('(min-width: 900px)', () => {
-        sec.classList.add('is-pinned');
-        vp.scrollLeft = 0;
-        const tween = gsap.to(tr, {
-          x: () => -dist(),
-          ease: 'none',
-          scrollTrigger: {
-            trigger: sec,
-            pin: true,
-            start: 'top top',
-            end: () => '+=' + dist(),
-            scrub: .6,
-            invalidateOnRefresh: true,
-            anticipatePin: 1,
-            onUpdate: (s) => {
-              if (fill) fill.style.transform = `scaleX(${s.progress})`;
-              updateCtrls(s.progress);
-            }
-          }
-        });
-        hsST = tween.scrollTrigger;
-        updateCtrls(0);
-        return () => {
-          hsST = null;
-          sec.classList.remove('is-pinned');
-          tr.style.transform = '';
-          if (fill) fill.style.transform = 'scaleX(0)';
-        };
-      });
-    }
-  }
-
-  document.addEventListener('DOMContentLoaded', () => {
-    document.querySelectorAll('.hs').forEach(initProjects);
-  });
-  document.addEventListener('shopify:section:load', (e) => {
-    e.target.querySelectorAll('.hs').forEach(initProjects);
-  });
-})();
-{% endjavascript %}
 
 {% schema %}
 {
@@ -375,28 +206,51 @@
   "settings": [
     {
       "type": "text",
-      "id": "heading",
-      "label": "Titular de sección",
-      "default": "¿Qué proyectos manejamos?"
+      "id": "eyebrow",
+      "label": "Etiqueta superior",
+      "default": "PORTAFOLIO REAL"
     },
     {
       "type": "text",
-      "id": "subtitle",
-      "label": "Subtítulo",
-      "default": "Algunos sitios que cuidamos y construimos."
+      "id": "heading",
+      "label": "Titular de sección",
+      "default": "De la idea a producción."
+    },
+    {
+      "type": "text",
+      "id": "heading_accent",
+      "label": "Segunda línea destacada",
+      "default": "Sitios que venden."
+    },
+    {
+      "type": "text",
+      "id": "see_all_label",
+      "label": "Texto enlace derecho",
+      "default": "Cotizar proyecto"
+    },
+    {
+      "type": "url",
+      "id": "see_all_url",
+      "label": "URL enlace derecho"
     }
   ],
   "blocks": [
     {
       "type": "project",
       "name": "Proyecto",
-      "limit": 16,
+      "limit": 20,
       "settings": [
         {
           "type": "text",
           "id": "title",
           "label": "Nombre del proyecto",
-          "default": "[Nombre del proyecto]"
+          "default": "Cucuyo Home"
+        },
+        {
+          "type": "text",
+          "id": "meta",
+          "label": "Subtítulo técnico",
+          "default": "Shopify · Ecommerce · Tema a medida"
         },
         {
           "type": "select",
@@ -405,47 +259,66 @@
           "options": [
             { "value": "Shopify", "label": "Shopify" },
             { "value": "WordPress", "label": "WordPress" },
+            { "value": "WooCommerce", "label": "WooCommerce" },
             { "value": "Mantenimiento", "label": "Mantenimiento" }
           ],
           "default": "Shopify"
         },
         {
           "type": "text",
-          "id": "year",
-          "label": "Año",
-          "default": "[AÑO]"
+          "id": "tags",
+          "label": "Etiquetas (separadas por coma)",
+          "default": "Shopify,Tema a medida,Ecommerce"
+        },
+        {
+          "type": "text",
+          "id": "url",
+          "label": "Dominio mostrado en modal",
+          "default": "cucuyohome.com"
         },
         {
           "type": "select",
-          "id": "rows",
-          "label": "Alto en filas (de 12)",
+          "id": "asset_slug",
+          "label": "Captura WebP incluida",
           "options": [
-            { "value": "4", "label": "4 filas" },
-            { "value": "6", "label": "6 filas" },
-            { "value": "8", "label": "8 filas" }
+            { "value": "", "label": "Ninguna (usar esquema SVG o imagen propia)" },
+            { "value": "cucuyo", "label": "Cucuyo Home" },
+            { "value": "neo4ic", "label": "NEO4IC" },
+            { "value": "dailymelt", "label": "Daily Melt" },
+            { "value": "schar", "label": "Dr. Schär México" },
+            { "value": "aiklo", "label": "Aiklo" },
+            { "value": "grupobelleza", "label": "Grupo Belleza" },
+            { "value": "efinanzia", "label": "e-Finanzia" },
+            { "value": "alicia", "label": "Alicia Psicología" },
+            { "value": "altea", "label": "Altea Educativa" },
+            { "value": "amh", "label": "AMH Growth" },
+            { "value": "cacaoastax", "label": "Cacaoastax" },
+            { "value": "dolmians", "label": "Dolmians Rentals" },
+            { "value": "sofe", "label": "SOFE Interiorismo" },
+            { "value": "golf", "label": "Locos por el Golf" },
+            { "value": "taiji", "label": "Centro Taiji" }
           ],
-          "default": "6"
+          "default": ""
         },
         {
           "type": "select",
-          "id": "cols",
-          "label": "Ancho en columnas",
+          "id": "placement",
+          "label": "Ubicación en sección",
           "options": [
-            { "value": "1", "label": "1 columna" },
-            { "value": "2", "label": "2 columnas" }
+            { "value": "stack", "label": "Tarjetas destacadas (Stack)" },
+            { "value": "rail", "label": "Carrusel horizontal (Rail)" }
           ],
-          "default": "1"
-        },
-        {
-          "type": "checkbox",
-          "id": "accent",
-          "label": "Destacar en fondo lima",
-          "default": false
+          "default": "rail"
         },
         {
           "type": "image_picker",
           "id": "image",
-          "label": "Imagen opcional (si queda vacía se muestra esquema SVG)"
+          "label": "Imagen de portada opcional"
+        },
+        {
+          "type": "image_picker",
+          "id": "full_image",
+          "label": "Captura completa opcional para modal"
         }
       ]
     }
@@ -454,17 +327,21 @@
     {
       "name": "t:sections.rd_projects.name",
       "blocks": [
-        { "type": "project", "settings": { "category": "Shopify", "rows": "8", "cols": "1", "accent": true } },
-        { "type": "project", "settings": { "category": "WordPress", "rows": "4", "cols": "1" } },
-        { "type": "project", "settings": { "category": "Mantenimiento", "rows": "6", "cols": "1" } },
-        { "type": "project", "settings": { "category": "Shopify", "rows": "6", "cols": "1" } },
-        { "type": "project", "settings": { "category": "WordPress", "rows": "6", "cols": "2" } },
-        { "type": "project", "settings": { "category": "Shopify", "rows": "6", "cols": "2" } },
-        { "type": "project", "settings": { "category": "Mantenimiento", "rows": "4", "cols": "1" } },
-        { "type": "project", "settings": { "category": "WordPress", "rows": "4", "cols": "1" } },
-        { "type": "project", "settings": { "category": "Shopify", "rows": "4", "cols": "1" } },
-        { "type": "project", "settings": { "category": "Shopify", "rows": "8", "cols": "1" } },
-        { "type": "project", "settings": { "category": "Mantenimiento", "rows": "4", "cols": "1", "accent": true } }
+        { "type": "project", "settings": { "title": "Cucuyo Home", "meta": "Shopify · Ecommerce · Tema a medida", "category": "Shopify", "tags": "Shopify,Tema a medida,Ecommerce", "url": "cucuyohome.com", "asset_slug": "cucuyo", "placement": "stack" } },
+        { "type": "project", "settings": { "title": "NEO4IC", "meta": "Shopify · Rediseño y CRO", "category": "Shopify", "tags": "Shopify,Rediseño,CRO", "url": "neo4ic.com", "asset_slug": "neo4ic", "placement": "stack" } },
+        { "type": "project", "settings": { "title": "Daily Melt", "meta": "Shopify · Producto de suscripción", "category": "Shopify", "tags": "Shopify,Suscripciones,CRO", "url": "dailymelt.com", "asset_slug": "dailymelt", "placement": "stack" } },
+        { "type": "project", "settings": { "title": "Dr. Schär México", "meta": "Shopify · Catálogo y SEO", "category": "Shopify", "tags": "Shopify,Catálogo,SEO", "url": "schar.mx", "asset_slug": "schar", "placement": "rail" } },
+        { "type": "project", "settings": { "title": "Aiklo", "meta": "Shopify · Tienda DTC", "category": "Shopify", "tags": "Shopify,Tienda DTC,Liquid", "url": "aiklo.com", "asset_slug": "aiklo", "placement": "rail" } },
+        { "type": "project", "settings": { "title": "Grupo Belleza", "meta": "Shopify · Catálogo B2B", "category": "Shopify", "tags": "Shopify,Catálogo B2B,Ecommerce", "url": "grupobelleza.com", "asset_slug": "grupobelleza", "placement": "rail" } },
+        { "type": "project", "settings": { "title": "Alicia Psicología", "meta": "WordPress · Elementor", "category": "WordPress", "tags": "WordPress,Elementor,Web a medida", "url": "aliciapsicologia.com", "asset_slug": "alicia", "placement": "rail" } },
+        { "type": "project", "settings": { "title": "Altea Educativa", "meta": "WordPress · Elementor", "category": "WordPress", "tags": "WordPress,Elementor,Web corporativa", "url": "alteaeducativa.com", "asset_slug": "altea", "placement": "rail" } },
+        { "type": "project", "settings": { "title": "e-Finanzia", "meta": "WordPress · Elementor", "category": "WordPress", "tags": "WordPress,Elementor,Fintech", "url": "efinanzia.com", "asset_slug": "efinanzia", "placement": "rail" } },
+        { "type": "project", "settings": { "title": "AMH Growth", "meta": "WordPress · Elementor", "category": "WordPress", "tags": "WordPress,Elementor,B2B", "url": "amhgrowth.com", "asset_slug": "amh", "placement": "rail" } },
+        { "type": "project", "settings": { "title": "Cacaoastax", "meta": "WooCommerce · CRO", "category": "WooCommerce", "tags": "WooCommerce,CRO,Ecommerce", "url": "cacaoastax.com", "asset_slug": "cacaoastax", "placement": "rail" } },
+        { "type": "project", "settings": { "title": "Dolmians Rentals", "meta": "WordPress · Elementor", "category": "WordPress", "tags": "WordPress,Elementor,Reservas", "url": "dolmiansrentals.com", "asset_slug": "dolmians", "placement": "rail" } },
+        { "type": "project", "settings": { "title": "SOFE Interiorismo", "meta": "WordPress · Elementor", "category": "WordPress", "tags": "WordPress,Elementor,Interiorismo", "url": "sofeinteriorismo.com", "asset_slug": "sofe", "placement": "rail" } },
+        { "type": "project", "settings": { "title": "Locos por el Golf", "meta": "WordPress · Elementor", "category": "WordPress", "tags": "WordPress,Elementor,Comunidad", "url": "locosporelgolf.com", "asset_slug": "golf", "placement": "rail" } },
+        { "type": "project", "settings": { "title": "Centro Taiji", "meta": "WordPress · Elementor", "category": "WordPress", "tags": "WordPress,Elementor,Web a medida", "url": "centrotaiji.com", "asset_slug": "taiji", "placement": "rail" } }
       ]
     }
   ]

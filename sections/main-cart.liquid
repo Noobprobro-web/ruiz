@@ -3,14 +3,16 @@
     <h1>{{ 'cart.title' | t }}</h1>
 
     {%- if cart.empty? -%}
-      <div class="cart-page-empty">
+      <div class="cart-page-empty glass-lite">
         <p class="mut">{{ 'cart.empty' | t }}</p>
-        <a class="btn p" href="{{ routes.root_url }}#planes">{{ 'cart.continue' | t }}</a>
+        <a class="btn btn-solid" href="{{ routes.root_url }}#planes">
+          <span>{{ 'cart.continue' | t }}</span>
+        </a>
       </div>
     {%- else -%}
       <form action="{{ routes.cart_url }}" method="post" class="cart-page-form" id="main-cart-form">
         <div class="cart-page-grid">
-          <div class="cart-page-items">
+          <div class="cart-page-items glass-lite">
             {%- for line_item in cart.items -%}
               <article class="cart-page-row" data-line="{{ forloop.index }}">
                 <div>
@@ -69,15 +71,19 @@
             {%- endfor -%}
           </div>
 
-          <aside class="cart-page-summary">
+          <aside class="cart-page-summary glass">
             <div class="cart-sub">
               <span>{{ 'cart.subtotal' | t }}</span>
               <strong class="tnum">{{ cart.total_price | money }}</strong>
             </div>
             <p class="mut cart-note">{{ 'cart.taxes_note' | t }}</p>
             <div class="cart-page-actions">
-              <button type="submit" name="update" class="btn">Actualizar</button>
-              <button type="submit" name="checkout" class="btn p">{{ 'cart.checkout' | t }}</button>
+              <button type="submit" name="update" class="btn btn-glass">
+                <span>Actualizar</span>
+              </button>
+              <button type="submit" name="checkout" class="btn btn-solid">
+                <span>{{ 'cart.checkout' | t }}</span>
+              </button>
             </div>
           </aside>
         </div>
@@ -85,111 +91,6 @@
     {%- endif -%}
   </div>
 </section>
-
-{% stylesheet %}
-.main-cart {
-  padding-top: 132px;
-}
-
-.main-cart h1 {
-  font-size: clamp(32px, 4.5vw, 54px);
-  margin-bottom: 32px;
-}
-
-.cart-page-empty {
-  display: grid;
-  gap: 20px;
-  justify-items: start;
-  padding: 24px 0;
-}
-
-.cart-page-grid {
-  display: grid;
-  grid-template-columns: 1.3fr .7fr;
-  gap: 40px;
-  align-items: start;
-}
-
-.cart-page-items {
-  border-top: 1px solid var(--line);
-}
-
-.cart-page-row {
-  display: grid;
-  grid-template-columns: 1.2fr 1fr auto auto;
-  gap: 20px;
-  align-items: center;
-  padding: 22px 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.cart-qty-input {
-  width: 72px;
-  min-height: 44px;
-  padding: 8px 12px;
-  border-radius: 10px;
-  border: 1px solid var(--bd2);
-  background: var(--card);
-  color: var(--fg);
-  text-align: center;
-}
-
-.cart-page-line-price {
-  font-family: var(--hd);
-  font-weight: 700;
-  font-size: 20px;
-  white-space: nowrap;
-}
-
-.cart-page-summary {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  padding: 24px;
-  display: grid;
-  gap: 16px;
-}
-
-.cart-page-actions {
-  display: grid;
-  gap: 10px;
-}
-
-.cart-page-actions .btn {
-  width: 100%;
-}
-
-@media (max-width: 899px) {
-  .cart-page-grid {
-    grid-template-columns: 1fr;
-  }
-  .cart-page-row {
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
-}
-{% endstylesheet %}
-
-{% javascript %}
-(() => {
-  document.addEventListener('DOMContentLoaded', () => {
-    document.querySelectorAll('[data-page-selling-plan]').forEach((sel) => {
-      sel.addEventListener('change', async () => {
-        const res = await fetch(window.RuizRoutes.cartChange + '.js', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({
-            line: Number(sel.dataset.line),
-            quantity: Number(sel.dataset.quantity),
-            selling_plan: sel.value || null
-          })
-        });
-        if (res.ok) window.location.reload();
-      });
-    });
-  });
-})();
-{% endjavascript %}
 
 {% schema %}
 {

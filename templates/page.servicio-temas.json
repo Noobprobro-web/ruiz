@@ -18,7 +18,9 @@
         "primary_label": "Pedir mi cotización",
         "secondary_label": "Ver proyectos",
         "secondary_url": "/#proyectos",
-        "diagram_title": "Plano de tema · Liquid OS 2.0"
+        "diagram_title": "Plano de tema · Liquid OS 2.0",
+        "showcase_asset": "rd-full-cucuyo.webp",
+        "showcase_url": "cucuyohome.com"
       }
     },
     "includes": {

@@ -1,0 +1,56 @@
+{% doc %}
+  Fullscreen dark-glass lightbox modal for browsing complete scrollable client site captures.
+  @example
+  {% render 'rd-project-modal' %}
+{% enddoc %}
+<div
+  class="g-modal-wrap"
+  id="rd-project-modal"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="rd-pm-title"
+  hidden
+>
+  <div class="g-scrim" data-pm-close></div>
+  <div class="g-modal g-pm-box">
+    <div class="g-modal-head g-pm-head">
+      <div class="device-bar g-pm-bar">
+        <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="url glass" data-pm-url><em>https://</em>ruizdigital.io</span>
+        <button
+          type="button"
+          class="g-close"
+          data-pm-close
+          aria-label="{{ 'projects.preview_close' | t }}"
+        >
+          {% render 'rd-icon', name: 'close' %}
+        </button>
+      </div>
+      <div class="g-pm-meta">
+        <div>
+          <p class="meta" data-pm-meta></p>
+          <h3 class="g-modal-title" id="rd-pm-title" data-pm-title></h3>
+        </div>
+        <div class="pills" data-pm-pills></div>
+      </div>
+    </div>
+
+    <div class="aw-device-scroll g-pm-scroll" tabindex="0">
+      <img
+        src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+        alt=""
+        width="1080"
+        height="4104"
+        class="g-pm-img"
+        data-pm-img
+      >
+    </div>
+
+    <div class="g-modal-foot g-pm-foot">
+      <span class="g-muted">{{ 'projects.scroll_hint' | t }}</span>
+      <a class="btn btn-solid btn-sm" href="{{ routes.root_url }}#cotizar" data-pm-quote>
+        <span>Pedir cotización similar</span>
+      </a>
+    </div>
+  </div>
+</div>

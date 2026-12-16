@@ -1,12 +1,144 @@
-<footer class="foot">
+{%- liquid
+  assign brand_name = section.settings.brand_name | default: shop.name
+  assign cta_label = section.settings.cta_label | default: 'Pedir mi cotización'
+  assign cta_url = section.settings.cta_url | default: '#cotizar'
+  assign agency_location = settings.agency_location | default: 'Mérida, Venezuela'
+  assign agency_email = settings.agency_email | default: '[CORREO]'
+  assign agency_social = settings.agency_social | default: '[REDES]'
+  assign has_social_url = false
+  if agency_social contains 'http'
+    assign has_social_url = true
+  endif
+-%}
+
+<footer class="footer">
   <div class="wrap">
-    <h2>{{ section.settings.heading | default: 'Construyamos algo que valga la pena.' | escape }}</h2>
-    <a class="btn p" href="{{ section.settings.cta_url | default: '#cotizar' }}">
-      {{- section.settings.cta_label | default: 'Pedir mi cotización' | escape -}}
-    </a>
-    <div class="fl">
-      <span>{{ section.settings.brand_name | default: shop.name | escape }} · {{ settings.agency_location | default: 'Mérida, Venezuela' | escape }}</span>
-      <span>{{ settings.agency_email | default: '[CORREO]' | escape }} · {{ settings.agency_social | default: '[REDES]' | escape }}</span>
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="foot-brand-link" href="{{ routes.root_url }}" aria-label="{{ brand_name | escape }}">
+          <svg class="nav-logo-mark" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <rect x="1" y="1" width="26" height="26" rx="8" fill="#17171A" stroke="rgba(242,242,238,0.18)"/>
+            <path d="M8 19.5V8.5h4.2c2.1 0 3.3 1.05 3.3 2.85 0 1.45-.85 2.4-2.1 2.75l2.45 5.4h-2.3l-2.15-5H10.1v5H8zm2.1-6.8h1.95c.95 0 1.45-.5 1.45-1.35 0-.82-.5-1.32-1.45-1.32H10.1v2.67z" fill="#F2F2EE"/>
+            <circle cx="19.5" cy="18" r="2.5" fill="#C6F432"/>
+          </svg>
+          <span class="nav-logo-text">{{ brand_name | escape }}<span class="acc">.</span></span>
+        </a>
+
+        <p class="foot-name">
+          {{- brand_name | escape -}}
+          <span>· {{ agency_location | escape }}</span>
+        </p>
+
+        <p class="foot-line">
+          {{- section.settings.tagline | default: 'Webs, temas Shopify, CRO, mantenimiento y redes sociales en un solo equipo.' | escape -}}
+        </p>
+
+        <div class="socials">
+          {%- if has_social_url -%}
+            <a class="round glass" href="{{ agency_social | escape }}" target="_blank" rel="noopener noreferrer" aria-label="Instagram · {{ agency_social | escape }}">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="5"/>
+                <circle cx="12" cy="12" r="4"/>
+                <circle class="fill" cx="17.5" cy="6.5" r="1"/>
+              </svg>
+            </a>
+            <a class="round glass" href="{{ agency_social | escape }}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn · {{ agency_social | escape }}">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/>
+                <rect x="2" y="9" width="4" height="12"/>
+                <circle cx="4" cy="4" r="2"/>
+              </svg>
+            </a>
+          {%- else -%}
+            <a class="round glass" href="{{ cta_url }}" aria-label="Redes sociales: {{ agency_social | escape }}">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="5"/>
+                <circle cx="12" cy="12" r="4"/>
+                <circle class="fill" cx="17.5" cy="6.5" r="1"/>
+              </svg>
+            </a>
+            <a class="round glass" href="{{ cta_url }}" aria-label="Contacto directo: {{ agency_social | escape }}">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/>
+                <rect x="2" y="9" width="4" height="12"/>
+                <circle cx="4" cy="4" r="2"/>
+              </svg>
+            </a>
+          {%- endif -%}
+          <span class="socials-handle">{{ agency_social | escape }}</span>
+        </div>
+      </div>
+
+      <div class="foot-cols">
+        <div>
+          <h4>Servicios</h4>
+          <a href="/pages/creacion-de-paginas-web">Creación de páginas web</a>
+          <a href="/pages/desarrollo-shopify">Desarrollo Shopify</a>
+          <a href="/pages/temas-shopify">Temas Shopify a medida</a>
+          <a href="/pages/ecommerce">Ecommerce</a>
+          <a href="/pages/cro-optimizacion-de-conversion">CRO (Conversión)</a>
+          <a href="/pages/mantenimiento-web">Mantenimiento web</a>
+          <a href="/pages/gestion-de-redes-sociales">Gestión de redes sociales</a>
+        </div>
+
+        <div>
+          <h4>Planes mensuales</h4>
+          <a href="/products/plan-esencial">Plan Esencial</a>
+          <a href="/products/plan-crecimiento">Plan Crecimiento</a>
+          <a href="/products/plan-pro">Plan Pro</a>
+          <a href="{{ routes.root_url }}#planes">Plan Agencia</a>
+          <a href="{{ routes.cart_url }}">Tu selección</a>
+        </div>
+
+        <div>
+          <h4>Navegación</h4>
+          <a href="{{ routes.root_url }}#proyectos">Proyectos</a>
+          <a href="{{ routes.root_url }}#servicios">Servicios</a>
+          <a href="{{ routes.root_url }}#proceso">Proceso</a>
+          <a href="{{ routes.root_url }}#faq">Preguntas frecuentes</a>
+          <a href="{{ cta_url }}">{{ cta_label | escape }}</a>
+        </div>
+
+        <div>
+          <h4>Contacto</h4>
+          {%- if agency_email contains '@' -%}
+            <a href="mailto:{{ agency_email | escape }}">{{ agency_email | escape }}</a>
+          {%- else -%}
+            <span class="addr">{{ agency_email | escape }}</span>
+          {%- endif -%}
+          {%- if has_social_url -%}
+            <a href="{{ agency_social | escape }}" target="_blank" rel="noopener noreferrer">{{ agency_social | escape }}</a>
+          {%- else -%}
+            <span class="addr">{{ agency_social | escape }}</span>
+          {%- endif -%}
+          <span class="addr">{{ agency_location | escape }}</span>
+          <a href="{{ cta_url }}">{{ cta_label | escape }} →</a>
+        </div>
+      </div>
+    </div>
+
+    <details class="areas glass">
+      <summary>
+        <span>Todas nuestras áreas de servicio</span>
+        <i aria-hidden="true"></i>
+      </summary>
+      <div class="areas-links">
+        <a href="/pages/creacion-de-paginas-web">Creación de páginas web</a>
+        <a href="/pages/desarrollo-shopify">Desarrollo Shopify</a>
+        <a href="/pages/temas-shopify">Temas Shopify a medida</a>
+        <a href="/pages/ecommerce">Ecommerce</a>
+        <a href="/pages/cro-optimizacion-de-conversion">CRO (optimización de conversión)</a>
+        <a href="/pages/mantenimiento-web">Mantenimiento web</a>
+        <a href="/pages/gestion-de-redes-sociales">Gestión de redes sociales</a>
+      </div>
+    </details>
+
+    <div class="foot-base">
+      <span>© {{ 'now' | date: '%Y' }} {{ brand_name | escape }}. {{ agency_location | escape }}.</span>
+      <span class="foot-legal">
+        <a href="{{ routes.root_url }}#planes">Planes</a>
+        <a href="{{ cta_url }}">Cotizar</a>
+      </span>
     </div>
   </div>
 </footer>
@@ -21,6 +153,12 @@
       "id": "heading",
       "label": "Titular de cierre",
       "default": "Construyamos algo que valga la pena."
+    },
+    {
+      "type": "text",
+      "id": "tagline",
+      "label": "Descripción bajo marca",
+      "default": "Webs, temas Shopify, CRO, mantenimiento y redes sociales en un solo equipo."
     },
     {
       "type": "text",

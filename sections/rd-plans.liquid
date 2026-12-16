@@ -1,160 +1,177 @@
 <section class="sec" id="planes">
   <div class="wrap">
-    <h2 class="pl-title">{{ section.settings.heading | escape }}</h2>
-    <p class="mut">{{ section.settings.subtitle | escape }}</p>
+    <div class="lanes-head">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      <h2 class="display">{{ section.settings.heading | escape }}</h2>
+      {%- if section.settings.subtitle != blank -%}
+        <p class="lede">{{ section.settings.subtitle | escape }}</p>
+      {%- endif -%}
+    </div>
 
-    <div class="led">
+    <div class="tiers">
       {%- for block in section.blocks -%}
-        {%- assign target_url = block.settings.url -%}
-        {%- if block.settings.product != blank -%}
-          {%- assign target_url = block.settings.product.url -%}
+        {%- assign pname = block.settings.name | downcase | strip -%}
+        {%- assign is_banner = false -%}
+        {%- if block.settings.layout == 'banner' or pname == 'agencia' -%}
+          {%- assign is_banner = true -%}
         {%- endif -%}
-        <div class="pl{% if block.settings.featured %} f{% endif %}" {{ block.shopify_attributes }}>
-          <div>
-            <h3>{{ block.settings.name | escape }}</h3>
+
+        {%- unless is_banner -%}
+          {%- liquid
+            assign target_url = block.settings.url
+            if block.settings.product != blank
+              assign target_url = block.settings.product.url
+            endif
+            assign features_raw = block.settings.features
+            if features_raw == blank
+              if pname contains 'esencial'
+                assign features_raw = 'Seguridad y monitoreo activo|Backups periódicos verificados|[X] horas de cambios menores'
+              elsif pname contains 'crecimiento'
+                assign features_raw = 'Todo lo del plan Esencial|[X] horas de mejoras cada mes|Velocidad y SEO técnico al día'
+              elsif pname contains 'pro'
+                assign features_raw = 'Todo lo del plan Crecimiento|[X] horas prioritarias al mes|Informe y llamada mensual'
+              endif
+            endif
+            assign feature_list = features_raw | split: '|'
+          -%}
+          <article class="tier glass{% if block.settings.featured %} tier-hi{% endif %}" {{ block.shopify_attributes }}>
             {%- if block.settings.badge != blank -%}
-              <span class="bdg">{{ block.settings.badge | escape }}</span>
+              <span class="tier-badge">{{ block.settings.badge | escape }}</span>
             {%- endif -%}
-          </div>
-          <div class="d">{{ block.settings.description }}</div>
-          <div class="price">
-            {%- if block.settings.product != blank and block.settings.use_product_price -%}
-              {{ block.settings.product.price_min | money }}<small> {{ block.settings.period | escape }}</small>
-            {%- else -%}
-              {{ block.settings.price_text | escape }}<small> {{ block.settings.period | escape }}</small>
+
+            <div class="tier-head">
+              <h3>{{ block.settings.name | escape }}</h3>
+              <p class="tier-desc">{{ block.settings.description }}</p>
+            </div>
+
+            <div class="tier-pricing">
+              <div class="tier-price tnum">
+                {%- if block.settings.product != blank and block.settings.use_product_price -%}
+                  {{ block.settings.product.price_min | money }}
+                {%- else -%}
+                  {{ block.settings.price_text | escape }}
+                {%- endif -%}
+              </div>
+              <p class="tier-cad">
+                {{- block.settings.period | default: '/mes' | escape -}}
+                {%- if block.settings.cadence_note != blank -%}
+                  {{ ' ' }}· {{ block.settings.cadence_note | escape }}
+                {%- endif -%}
+              </p>
+            </div>
+
+            {%- if features_raw != blank -%}
+              <ul class="ticks-sm">
+                {%- for feat in feature_list -%}
+                  {%- assign clean_feat = feat | strip -%}
+                  {%- if clean_feat != blank -%}
+                    <li>
+                      {% render 'rd-icon', name: 'check' %}
+                      <span>{{ clean_feat | escape }}</span>
+                    </li>
+                  {%- endif -%}
+                {%- endfor -%}
+              </ul>
             {%- endif -%}
-          </div>
-          <a class="btn" href="{{ target_url | default: '#cotizar' }}">{{ block.settings.cta_label | escape }}</a>
-        </div>
+
+            <a
+              class="btn {% if block.settings.featured %}btn-solid{% else %}btn-glass{% endif %}"
+              href="{{ target_url | default: '#cotizar' }}"
+            >
+              {{- block.settings.cta_label | escape -}}
+            </a>
+          </article>
+        {%- endunless -%}
       {%- endfor -%}
     </div>
 
+    {%- for block in section.blocks -%}
+      {%- assign pname = block.settings.name | downcase | strip -%}
+      {%- if block.settings.layout == 'banner' or pname == 'agencia' -%}
+        {%- liquid
+          assign target_url = block.settings.url
+          if block.settings.product != blank
+            assign target_url = block.settings.product.url
+          endif
+        -%}
+        <div class="sub-flex glass" {{ block.shopify_attributes }}>
+          <div class="sub-flex-copy">
+            <h3>{{ block.settings.name | escape }}</h3>
+            <p>{{ block.settings.description }}</p>
+          </div>
+          <div class="sub-flex-price">
+            <span class="tier-price tnum">
+              {%- if block.settings.product != blank and block.settings.use_product_price -%}
+                {{ block.settings.product.price_min | money }}
+              {%- else -%}
+                {{ block.settings.price_text | escape }}
+              {%- endif -%}
+            </span>
+            <span class="tier-cad">{{ block.settings.period | default: '/mes' | escape }}</span>
+          </div>
+          <a class="btn btn-glass" href="{{ target_url | default: '#cotizar' }}">
+            {{- block.settings.cta_label | escape -}}
+          </a>
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+
+    {%- if section.settings.show_comparison != false -%}
+      <div class="lanes-panel glass">
+        <table class="lanes-table">
+          <caption class="sr-only">Comparativa entre proyectos a medida y planes mensuales</caption>
+          <thead>
+            <tr>
+              <th scope="col">Criterio</th>
+              <th scope="col">{{ section.settings.col_custom_label | default: 'Proyectos a medida' | escape }}</th>
+              <th scope="col">{{ section.settings.col_plans_label | default: 'Planes mensuales' | escape }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Alcance</th>
+              <td>{{ section.settings.cmp_scope_custom | escape }}</td>
+              <td>{{ section.settings.cmp_scope_plans | escape }}</td>
+            </tr>
+            <tr>
+              <th scope="row">Pago</th>
+              <td>{{ section.settings.cmp_pay_custom | escape }}</td>
+              <td>{{ section.settings.cmp_pay_plans | escape }}</td>
+            </tr>
+            <tr>
+              <th scope="row">Ideal para</th>
+              <td>{{ section.settings.cmp_fit_custom | escape }}</td>
+              <td>{{ section.settings.cmp_fit_plans | escape }}</td>
+            </tr>
+            <tr>
+              <th scope="row">Entregables</th>
+              <td>{{ section.settings.cmp_del_custom | escape }}</td>
+              <td>{{ section.settings.cmp_del_plans | escape }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    {%- endif -%}
+
     {%- if section.settings.note != blank -%}
-      <p class="mut pl-note">{{ section.settings.note | escape }}</p>
+      <p class="sub-note">{{ section.settings.note | escape }}</p>
     {%- endif -%}
   </div>
 </section>
-
-{% stylesheet %}
-.pl-title {
-  max-width: 820px;
-  margin-bottom: 12px;
-}
-
-.led {
-  margin-top: 40px;
-  border-top: 1px solid var(--line);
-}
-
-.pl {
-  display: grid;
-  grid-template-columns: minmax(220px, .9fr) 1.45fr .7fr auto;
-  gap: 24px 32px;
-  align-items: center;
-  padding: 32px 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.pl > * {
-  min-width: 0;
-}
-
-.pl h3 {
-  font-size: calc(clamp(24px, 3vw, 36px) * var(--hd-scale, 1));
-}
-
-.pl .d {
-  color: var(--mut);
-  max-width: 44ch;
-}
-
-.pl .d strong {
-  color: var(--fg);
-}
-
-.price {
-  font-family: var(--hd);
-  font-size: 28px;
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-}
-
-.price small {
-  font-family: var(--ui);
-  font-size: 15px;
-  color: var(--mut);
-}
-
-.pl .btn {
-  padding: 14px 24px;
-  white-space: nowrap;
-}
-
-.bdg {
-  display: inline-block;
-  margin-top: 10px;
-  background: var(--ink);
-  color: var(--acc);
-  border-radius: 999px;
-  padding: 4px 12px;
-  font-size: 13px;
-  font-weight: 500;
-}
-
-.pl.f {
-  background: var(--acc);
-  color: var(--ink);
-  border: 0;
-  border-radius: 20px;
-  padding: 32px 28px;
-  margin: 12px -28px;
-}
-
-.pl.f .d,
-.pl.f .d strong,
-.pl.f .price small {
-  color: var(--ink);
-}
-
-.pl.f .btn {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--acc);
-}
-
-.pl.f .btn:hover {
-  filter: brightness(1.3);
-  color: var(--acc);
-}
-
-.pl.f :focus-visible {
-  outline-color: var(--ink);
-}
-
-.pl-note {
-  margin-top: 20px;
-  font-size: 15px;
-  max-width: 65ch;
-}
-
-@media (max-width: 899px) {
-  .pl {
-    grid-template-columns: 1fr;
-    gap: 12px;
-    align-items: start;
-  }
-  .pl.f {
-    margin: 12px 0;
-    padding: 28px 24px;
-  }
-}
-{% endstylesheet %}
 
 {% schema %}
 {
   "name": "t:sections.rd_plans.name",
   "tag": "div",
   "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Etiqueta superior",
+      "default": "PLANES MENSUALES"
+    },
     {
       "type": "text",
       "id": "heading",
@@ -172,6 +189,72 @@
       "id": "note",
       "label": "Nota aclaratoria debajo de los planes",
       "default": "Cada plan abre su ficha con qué incluye, proyectos afines y selector de 1, 3 o 6 meses de soporte y horas."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_comparison",
+      "label": "Mostrar tabla comparativa Proyectos vs Planes",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "col_custom_label",
+      "label": "Columna 1 comparativa",
+      "default": "Proyectos a medida"
+    },
+    {
+      "type": "text",
+      "id": "col_plans_label",
+      "label": "Columna 2 comparativa",
+      "default": "Planes mensuales"
+    },
+    {
+      "type": "text",
+      "id": "cmp_scope_custom",
+      "label": "Alcance · Proyectos a medida",
+      "default": "Webs, temas Shopify OS 2.0, tiendas ecommerce, CRO o apps nuevas desde cero."
+    },
+    {
+      "type": "text",
+      "id": "cmp_scope_plans",
+      "label": "Alcance · Planes mensuales",
+      "default": "Seguridad, backups, actualizaciones, velocidad, SEO técnico y horas cada mes."
+    },
+    {
+      "type": "text",
+      "id": "cmp_pay_custom",
+      "label": "Pago · Proyectos a medida",
+      "default": "Propuesta con alcance claro y link de pago en USD."
+    },
+    {
+      "type": "text",
+      "id": "cmp_pay_plans",
+      "label": "Pago · Planes mensuales",
+      "default": "Pago mensual en USD con PayPal (soporte de 1, 3 o 6 meses)."
+    },
+    {
+      "type": "text",
+      "id": "cmp_fit_custom",
+      "label": "Ideal para · Proyectos a medida",
+      "default": "Lanzar, migrar o rediseñar tu web o tienda online para vender más."
+    },
+    {
+      "type": "text",
+      "id": "cmp_fit_plans",
+      "label": "Ideal para · Planes mensuales",
+      "default": "Mantener tu Shopify o WordPress sano, rápido y mejorando mes a mes."
+    },
+    {
+      "type": "text",
+      "id": "cmp_del_custom",
+      "label": "Entregables · Proyectos a medida",
+      "default": "Sitio publicado, código propio editable y flujos listos para convertir."
+    },
+    {
+      "type": "text",
+      "id": "cmp_del_plans",
+      "label": "Entregables · Planes mensuales",
+      "default": "Cambios descontados de tus horas, respaldos e informe de avance."
     }
   ],
   "blocks": [
@@ -210,6 +293,17 @@
           "default": "/mes"
         },
         {
+          "type": "text",
+          "id": "cadence_note",
+          "label": "Detalle bajo precio",
+          "default": "Soporte de 1, 3 o 6 meses"
+        },
+        {
+          "type": "text",
+          "id": "features",
+          "label": "Puntos clave (separados por |)"
+        },
+        {
           "type": "product",
           "id": "product",
           "label": "Producto Shopify del plan"
@@ -234,8 +328,18 @@
         {
           "type": "checkbox",
           "id": "featured",
-          "label": "Destacar fila en lima",
+          "label": "Destacar tarjeta (Más elegido)",
           "default": false
+        },
+        {
+          "type": "select",
+          "id": "layout",
+          "label": "Formato de bloque",
+          "options": [
+            { "value": "card", "label": "Tarjeta en grilla" },
+            { "value": "banner", "label": "Franja inferior (Agencia)" }
+          ],
+          "default": "card"
         }
       ]
     }
@@ -250,8 +354,12 @@
             "name": "Esencial",
             "description": "<strong>Para mantener tu web sana.</strong> Seguridad, backups y [X] horas de cambios menores.",
             "price_text": "[TU PRECIO]",
+            "period": "/mes",
+            "cadence_note": "Soporte de 1, 3 o 6 meses",
+            "features": "Seguridad y monitoreo activo|Backups periódicos verificados|[X] horas de cambios menores",
             "cta_label": "Empezar con Esencial",
-            "url": "/products/plan-esencial"
+            "url": "/products/plan-esencial",
+            "layout": "card"
           }
         },
         {
@@ -261,9 +369,13 @@
             "badge": "Más elegido",
             "description": "<strong>Para que tu web mejore.</strong> Todo lo anterior, [X] horas, velocidad y SEO técnico.",
             "price_text": "[TU PRECIO]",
+            "period": "/mes",
+            "cadence_note": "Soporte de 1, 3 o 6 meses",
+            "features": "Todo lo del plan Esencial|[X] horas de mejoras cada mes|Velocidad y SEO técnico al día",
             "cta_label": "Quiero Crecimiento",
             "url": "/products/plan-crecimiento",
-            "featured": true
+            "featured": true,
+            "layout": "card"
           }
         },
         {
@@ -272,8 +384,12 @@
             "name": "Pro",
             "description": "<strong>Para atención prioritaria.</strong> [X] horas, informe y llamada cada mes.",
             "price_text": "[TU PRECIO]",
+            "period": "/mes",
+            "cadence_note": "Soporte de 1, 3 o 6 meses",
+            "features": "Todo lo del plan Crecimiento|[X] horas prioritarias al mes|Informe y llamada mensual",
             "cta_label": "Quiero Pro",
-            "url": "/products/plan-pro"
+            "url": "/products/plan-pro",
+            "layout": "card"
           }
         },
         {
@@ -282,8 +398,10 @@
             "name": "Agencia",
             "description": "<strong>Para agencias.</strong> White-label: horas en bloque y varios sitios bajo tu marca.",
             "price_text": "[TU PRECIO]",
+            "period": "/mes",
             "cta_label": "Hablar del plan Agencia",
-            "url": "#cotizar"
+            "url": "#cotizar",
+            "layout": "banner"
           }
         }
       ]

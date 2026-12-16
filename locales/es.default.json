@@ -53,5 +53,12 @@
     "title": "No encontramos esta página",
     "description": "El enlace pudo cambiar de ruta o todavía no está publicado.",
     "cta": "Volver al inicio"
+  },
+  "projects": {
+    "live_badge": "En vivo",
+    "preview_close": "Cerrar vista completa",
+    "scroll_hint": "Desplaza dentro del marco para ver el diseño completo.",
+    "prev": "Proyectos anteriores",
+    "next": "Siguientes proyectos"
   }
 }

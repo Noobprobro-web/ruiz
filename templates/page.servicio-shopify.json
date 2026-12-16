@@ -18,7 +18,9 @@
         "primary_label": "Pedir mi cotización",
         "secondary_label": "Ver proyectos",
         "secondary_url": "/#proyectos",
-        "diagram_title": "Plano de tienda · Shopify"
+        "diagram_title": "Plano de tienda · Shopify",
+        "showcase_asset": "rd-full-aiklo.webp",
+        "showcase_url": "aiklo.es"
       }
     },
     "includes": {

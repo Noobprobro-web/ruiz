@@ -1,25 +1,30 @@
 <section class="sec main-col">
   <div class="wrap">
-    <h1>{{ collection.title | escape }}</h1>
-    {%- if collection.description != blank -%}
-      <div class="mut col-desc">{{ collection.description }}</div>
-    {%- endif -%}
+    <div class="sec-head">
+      <span class="eyebrow">Planes</span>
+      <h1>{{ collection.title | escape }}</h1>
+      {%- if collection.description != blank -%}
+        <div class="lede col-desc">{{ collection.description }}</div>
+      {%- endif -%}
+    </div>
 
     {%- paginate collection.products by 12 -%}
-      <div class="col-grid">
+      <div class="g-grid-3 col-grid">
         {%- for product in collection.products -%}
-          <a class="pj" href="{{ product.url }}">
+          <a class="g-card glass" href="{{ product.url }}">
+            <span class="arrow" aria-hidden="true"></span>
             {%- if product.featured_image != blank -%}
               <div class="pj-art">
-                {{ product.featured_image | image_url: width: 640 | image_tag: loading: 'lazy', alt: product.title }}
+                {{ product.featured_image | image_url: width: 800 | image_tag: loading: 'lazy', decoding: 'async', alt: product.title }}
               </div>
             {%- else -%}
               {% render 'rd-project-art', category: 'Shopify', variant: forloop.index %}
             {%- endif -%}
-            <div>
-              <h3>{{ product.title | escape }}</h3>
-              <p class="tnum">{{ product.price | money }}</p>
-            </div>
+            <span class="tag tnum">{{ product.price | money }}</span>
+            <h3>{{ product.title | escape }}</h3>
+            {%- if product.description != blank -%}
+              <p>{{ product.description | strip_html | truncatewords: 18 | escape }}</p>
+            {%- endif -%}
           </a>
         {%- endfor -%}
       </div>
@@ -29,13 +34,6 @@
     {%- endpaginate -%}
   </div>
 </section>
-
-{% stylesheet %}
-.col-desc {
-  max-width: 60ch;
-  margin-bottom: 36px;
-}
-{% endstylesheet %}
 
 {% schema %}
 {

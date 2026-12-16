@@ -23,35 +23,41 @@
     --line: {% if settings.color_border != blank %}{{ settings.color_border }}{% else %}#2E2E32{% endif %};
     --bd2: #3A3A40;
     --acc: {% if settings.color_accent != blank %}{{ settings.color_accent }}{% else %}#C6F432{% endif %};
-    --ink: {% if settings.color_on_accent != blank %}{{ settings.color_on_accent }}{% else %}#0E0E10{% endif %};
+    --ink-on-acc: {% if settings.color_on_accent != blank %}{{ settings.color_on_accent }}{% else %}#0E0E10{% endif %};
     --err: {% if settings.color_error != blank %}{{ settings.color_error }}{% else %}#FF7B72{% endif %};
+
+    --ink: var(--fg);
+    --ink-2: rgba(242, 242, 238, 0.72);
+    --ink-3: rgba(185, 185, 178, 0.72);
+    --glass-line: rgba(242, 242, 238, 0.11);
 
     --hd: 'Syne', sans-serif;
     {% if settings.body_font != blank %}
       --ui: {{ settings.body_font.family }}, {{ settings.body_font.fallback_families }};
       --ui-weight: {{ settings.body_font.weight }};
     {% else %}
-      --ui: 'Inter', system-ui, -apple-system, sans-serif;
+      --ui: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
       --ui-weight: 400;
     {% endif %}
 
-    --max-w: {{ settings.page_width | default: 1200 }}px;
+    --maxw: {{ settings.page_width | default: 1280 }}px;
+    --max-w: var(--maxw);
     --pad: {{ settings.page_padding | default: 48 }}px;
     --hd-scale: {{ settings.heading_scale | default: 100 | divided_by: 100.0 }};
     --ui-scale: {{ settings.body_scale | default: 100 | divided_by: 100.0 }};
-    --out: cubic-bezier(.16, 1, .3, 1);
-    --gut: max(var(--pad), calc((100vw - var(--max-w)) / 2 + var(--pad)));
-  }
-
-  @media (max-width: 960px) {
-    :root {
-      --pad: 24px;
-    }
-  }
-
-  @media (max-width: 700px) {
-    :root {
-      --pad: 20px;
-    }
+    --ease: cubic-bezier(.16, 1, .3, 1);
+    --out: var(--ease);
+    --r-xl: 32px;
+    --r-lg: 26px;
+    --nav-h: 64px;
+    --z: 1;
+    --zvw: calc(1vw / var(--z));
+    --zvh: calc(1vh / var(--z));
+    --zsvh: calc(1svh / var(--z));
+    --zdvh: calc(1dvh / var(--z));
+    --zvmax: calc(1vmax / var(--z));
+    --zvmin: calc(1vmin / var(--z));
+    --gutter: clamp(20px, calc(4.6 * var(--zvw)), 64px);
+    --gut: var(--gutter);
   }
 {% endstyle %}

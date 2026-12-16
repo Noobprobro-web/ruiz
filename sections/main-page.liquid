@@ -1,31 +1,16 @@
-<section class="sec main-page">
-  <div class="wrap">
-    <h1>{{ page.title | escape }}</h1>
-    <div class="rte mut">{{ page.content }}</div>
+<section class="svc-hero page-hero main-page">
+  <div class="wrap svc-hero-inner">
+    <h1 class="svc-title"><span class="chrome">{{ page.title | escape }}</span></h1>
   </div>
 </section>
 
-{% stylesheet %}
-.main-page {
-  padding-top: 132px;
-}
-
-.main-page h1 {
-  font-size: clamp(32px, 4.5vw, 56px);
-  margin-bottom: 28px;
-}
-
-.rte {
-  max-width: 68ch;
-  display: grid;
-  gap: 16px;
-}
-
-.rte a {
-  color: var(--acc);
-  text-decoration: underline;
-}
-{% endstylesheet %}
+<section class="sec-tight">
+  <div class="wrap">
+    <div class="g-panel glass">
+      <div class="prose-glass">{{ page.content }}</div>
+    </div>
+  </div>
+</section>
 
 {% schema %}
 {

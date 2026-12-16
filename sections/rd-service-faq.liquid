@@ -1,17 +1,17 @@
-<section class="sec" id="faq">
-  <div class="wrap">
-    <h2>{{ section.settings.heading | escape }}</h2>
-    <div class="faq">
-      {%- for block in section.blocks -%}
-        <details {{ block.shopify_attributes }}>
-          <summary>
-            <h3>{{ block.settings.question | escape }}</h3>
-            {% render 'rd-icon', name: 'chevron', class: 'ch' %}
-          </summary>
-          <p class="mut">{{ block.settings.answer | escape }}</p>
-        </details>
-      {%- endfor -%}
-    </div>
+<section class="faq wrap" id="faq">
+  <h2>{{ section.settings.heading | escape }}</h2>
+  <div class="faq-list">
+    {%- for block in section.blocks -%}
+      <details class="qa glass" {{ block.shopify_attributes }}>
+        <summary>
+          <span>{{ block.settings.question | escape }}</span>
+          <i aria-hidden="true"></i>
+        </summary>
+        <div class="qa-body">
+          <p>{{ block.settings.answer | escape }}</p>
+        </div>
+      </details>
+    {%- endfor -%}
   </div>
 </section>
 

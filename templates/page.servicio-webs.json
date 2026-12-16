@@ -18,7 +18,9 @@
         "primary_label": "Pedir mi cotización",
         "secondary_label": "Ver proyectos",
         "secondary_url": "/#proyectos",
-        "diagram_title": "Plano de web · WordPress"
+        "diagram_title": "Plano de web · WordPress",
+        "showcase_asset": "rd-full-efinanzia.webp",
+        "showcase_url": "efinanzia.com"
       }
     },
     "includes": {

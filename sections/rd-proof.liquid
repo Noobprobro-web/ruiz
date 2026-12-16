@@ -1,0 +1,91 @@
+<section class="proof" id="resultados" aria-label="{{ section.settings.lead | escape }}">
+  {%- if section.settings.ghost_number != blank -%}
+    <div class="proof-ghost" aria-hidden="true">{{ section.settings.ghost_number | escape }}</div>
+  {%- endif -%}
+
+  <div class="wrap-narrow proof-copy">
+    <p class="proof-lead">{{ section.settings.lead | escape }}</p>
+    <p class="proof-body">{{ section.settings.body | escape }}</p>
+    {%- if section.settings.tag != blank -%}
+      <p class="proof-tag">{{ section.settings.tag | escape }}</p>
+    {%- endif -%}
+  </div>
+
+  {%- if section.blocks.size > 0 -%}
+    <div class="wrap">
+      <div class="stats glass">
+        {%- for block in section.blocks -%}
+          <div class="stat" {{ block.shopify_attributes }}>
+            <strong class="stat-val tnum">{{ block.settings.value | escape }}</strong>
+            <span class="stat-label">{{ block.settings.label | escape }}</span>
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.rd_proof.name",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "text",
+      "id": "ghost_number",
+      "label": "Cifra de fondo",
+      "default": "96%"
+    },
+    {
+      "type": "text",
+      "id": "lead",
+      "label": "Titular destacado",
+      "default": "Top Rated en Upwork. 96% Job Success."
+    },
+    {
+      "type": "textarea",
+      "id": "body",
+      "label": "Descripción principal",
+      "default": "Trabajamos con agencias y marcas de EE. UU. y España desde Mérida, Venezuela. Desarrollo directo sin intermediarios."
+    },
+    {
+      "type": "text",
+      "id": "tag",
+      "label": "Línea de cierre",
+      "default": "Web, Shopify, CRO y soporte continuo."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Métrica",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "text",
+          "id": "value",
+          "label": "Valor",
+          "default": "96%"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Etiqueta",
+          "default": "Job Success Score"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.rd_proof.name",
+      "blocks": [
+        { "type": "stat", "settings": { "value": "96%", "label": "Job Success Score" } },
+        { "type": "stat", "settings": { "value": "15+", "label": "Sitios en portafolio" } },
+        { "type": "stat", "settings": { "value": "3+ años", "label": "Experiencia remota" } },
+        { "type": "stat", "settings": { "value": "1 a 6 meses", "label": "Planes y horas" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

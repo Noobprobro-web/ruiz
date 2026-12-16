@@ -1,50 +1,34 @@
 <section class="sec srv-links" id="otros-servicios">
   <div class="wrap">
-    <h2>{{ section.settings.heading | escape }}</h2>
-    <ul class="srv-links-list">
+    <div class="sec-head">
+      <span class="eyebrow">Explorar</span>
+      <h2>{{ section.settings.heading | escape }}</h2>
+    </div>
+    <div class="g-grid-3">
       {%- if section.settings.menu != blank and linklists[section.settings.menu].links.size > 0 -%}
         {%- for link in linklists[section.settings.menu].links -%}
           {%- unless link.current -%}
-            <li>
-              <a class="srv-a" href="{{ link.url }}">
-                <span>{{ link.title | escape }}</span>
-                {% render 'rd-icon', name: 'arrow-right', class: 'ar' %}
-              </a>
-            </li>
+            <a class="g-card glass" href="{{ link.url }}">
+              <span class="tag">Servicio</span>
+              <span class="arrow" aria-hidden="true"></span>
+              <h3>{{ link.title | escape }}</h3>
+            </a>
           {%- endunless -%}
         {%- endfor -%}
       {%- else -%}
         {%- for block in section.blocks -%}
           {%- unless block.settings.url == page.url -%}
-            <li {{ block.shopify_attributes }}>
-              <a class="srv-a" href="{{ block.settings.url | default: '#' }}">
-                <span>{{ block.settings.title | escape }}</span>
-                {% render 'rd-icon', name: 'arrow-right', class: 'ar' %}
-              </a>
-            </li>
+            <a class="g-card glass" href="{{ block.settings.url | default: '#' }}" {{ block.shopify_attributes }}>
+              <span class="tag">Servicio</span>
+              <span class="arrow" aria-hidden="true"></span>
+              <h3>{{ block.settings.title | escape }}</h3>
+            </a>
           {%- endunless -%}
         {%- endfor -%}
       {%- endif -%}
-    </ul>
+    </div>
   </div>
 </section>
-
-{% stylesheet %}
-.srv-links h2 {
-  margin-bottom: 32px;
-}
-
-.srv-links-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  border-top: 1px solid var(--line);
-}
-
-.srv-links-list li {
-  border-bottom: 1px solid var(--line);
-}
-{% endstylesheet %}
 
 {% schema %}
 {

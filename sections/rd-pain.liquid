@@ -1,0 +1,46 @@
+<section class="pain wrap-narrow" id="valor">
+  <p class="pain-big">{{ section.settings.headline }}</p>
+  {%- if section.settings.subtext != blank -%}
+    <p class="pain-small">{{ section.settings.subtext | escape }}</p>
+  {%- endif -%}
+  <a class="btn btn-glass" href="{{ section.settings.cta_url | default: '#cotizar' }}">
+    {{- section.settings.cta_label | escape -}}
+  </a>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.rd_pain.name",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "headline",
+      "label": "Frase principal",
+      "default": "Tienes un negocio que atender, <strong>clientes que fidelizar</strong> y ventas que hacer crecer."
+    },
+    {
+      "type": "textarea",
+      "id": "subtext",
+      "label": "Frase de cierre",
+      "default": "Lo último que necesitas es una web lenta, desactualizada o sin estrategia que deje pedidos sobre la mesa."
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Texto del botón",
+      "default": "Pedir mi cotización"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "Enlace del botón"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.rd_pain.name"
+    }
+  ]
+}
+{% endschema %}

@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "rd_hero": {
@@ -5,19 +14,27 @@
       "blocks": {
         "trust_1": {
           "type": "trust",
-          "settings": { "text": "Un solo equipo para web, CRO y redes" }
+          "settings": {
+            "text": "Un solo equipo para web, CRO y redes"
+          }
         },
         "trust_2": {
           "type": "trust",
-          "settings": { "text": "Planes mensuales o proyectos a medida" }
+          "settings": {
+            "text": "Planes mensuales o proyectos a medida"
+          }
         },
         "trust_3": {
           "type": "trust",
-          "settings": { "text": "Top Rated en Upwork · 96% JSS" }
+          "settings": {
+            "text": "Top Rated en Upwork · 96% JSS"
+          }
         },
         "trust_4": {
           "type": "trust",
-          "settings": { "text": "EE. UU. y España" }
+          "settings": {
+            "text": "EE. UU. y España"
+          }
         },
         "card_1": {
           "type": "showcase_card",
@@ -26,7 +43,10 @@
             "card_type": "ecommerce",
             "row": "1",
             "asset_slug": "cucuyo",
-            "show_tag": true
+            "url": "",
+            "show_tag": true,
+            "meta": "",
+            "tags": ""
           }
         },
         "card_2": {
@@ -36,7 +56,10 @@
             "card_type": "ecommerce",
             "row": "1",
             "asset_slug": "neo4ic",
-            "show_tag": true
+            "url": "",
+            "show_tag": true,
+            "meta": "",
+            "tags": ""
           }
         },
         "card_3": {
@@ -46,7 +69,10 @@
             "card_type": "producto",
             "row": "1",
             "asset_slug": "dailymelt",
-            "show_tag": true
+            "url": "",
+            "show_tag": true,
+            "meta": "",
+            "tags": ""
           }
         },
         "card_4": {
@@ -56,7 +82,10 @@
             "card_type": "ecommerce",
             "row": "1",
             "asset_slug": "schar",
-            "show_tag": true
+            "url": "",
+            "show_tag": true,
+            "meta": "",
+            "tags": ""
           }
         },
         "card_5": {
@@ -66,7 +95,10 @@
             "card_type": "producto",
             "row": "1",
             "asset_slug": "aiklo",
-            "show_tag": true
+            "url": "",
+            "show_tag": true,
+            "meta": "",
+            "tags": ""
           }
         },
         "card_6": {
@@ -76,7 +108,10 @@
             "card_type": "ecommerce",
             "row": "1",
             "asset_slug": "grupobelleza",
-            "show_tag": true
+            "url": "",
+            "show_tag": true,
+            "meta": "",
+            "tags": ""
           }
         },
         "card_7": {
@@ -86,7 +121,10 @@
             "card_type": "corporativo",
             "row": "2",
             "asset_slug": "efinanzia",
-            "show_tag": true
+            "url": "",
+            "show_tag": true,
+            "meta": "",
+            "tags": ""
           }
         },
         "card_8": {
@@ -96,7 +134,10 @@
             "card_type": "web",
             "row": "2",
             "asset_slug": "alicia",
-            "show_tag": true
+            "url": "",
+            "show_tag": true,
+            "meta": "",
+            "tags": ""
           }
         },
         "card_9": {
@@ -106,7 +147,10 @@
             "card_type": "corporativo",
             "row": "2",
             "asset_slug": "altea",
-            "show_tag": true
+            "url": "",
+            "show_tag": true,
+            "meta": "",
+            "tags": ""
           }
         },
         "card_10": {
@@ -116,7 +160,10 @@
             "card_type": "corporativo",
             "row": "2",
             "asset_slug": "amh",
-            "show_tag": true
+            "url": "",
+            "show_tag": true,
+            "meta": "",
+            "tags": ""
           }
         },
         "card_11": {
@@ -126,7 +173,10 @@
             "card_type": "producto",
             "row": "2",
             "asset_slug": "cacaoastax",
-            "show_tag": true
+            "url": "",
+            "show_tag": true,
+            "meta": "",
+            "tags": ""
           }
         },
         "card_12": {
@@ -136,16 +186,33 @@
             "card_type": "web",
             "row": "2",
             "asset_slug": "sofe",
-            "show_tag": true
+            "url": "",
+            "show_tag": true,
+            "meta": "",
+            "tags": ""
           }
         }
       },
       "block_order": [
-        "trust_1", "trust_2", "trust_3", "trust_4",
-        "card_1", "card_2", "card_3", "card_4", "card_5", "card_6",
-        "card_7", "card_8", "card_9", "card_10", "card_11", "card_12"
+        "trust_1",
+        "trust_2",
+        "trust_3",
+        "trust_4",
+        "card_1",
+        "card_2",
+        "card_3",
+        "card_4",
+        "card_5",
+        "card_6",
+        "card_7",
+        "card_8",
+        "card_9",
+        "card_10",
+        "card_11",
+        "card_12"
       ],
       "settings": {
+        "color_scheme": "",
         "status_text": "Cupos abiertos este mes · Ruiz Digital",
         "headline": "Creamos, optimizamos y cuidamos tu tienda online para que venda más.",
         "accent_words": "venda|más.",
@@ -153,48 +220,232 @@
         "primary_label": "Pedir mi cotización",
         "primary_url": "#cotizar",
         "secondary_label": "Ver planes de mantenimiento",
-        "secondary_url": "#planes"
+        "secondary_url": "#planes",
+        "font_h1": "inherit",
+        "font_h2": "inherit",
+        "font_h3": "inherit",
+        "font_h4": "inherit",
+        "font_h5": "inherit",
+        "font_h6": "inherit",
+        "font_p": "inherit",
+        "font_span": "inherit",
+        "size_h1": 0,
+        "size_h2": 0,
+        "size_h3": 0,
+        "size_h4": 0,
+        "size_h5": 0,
+        "size_h6": 0,
+        "size_p": 0,
+        "size_span": 0
       }
     },
     "rd_built": {
       "type": "rd-built",
       "settings": {
+        "color_scheme": "scheme-1",
         "heading": "Así se ve un proyecto",
         "heading_accent": "en producción.",
         "asset_slug": "cucuyo",
-        "project_title": "Cucuyo Home",
-        "project_meta": "Shopify · Ecommerce · Tema a medida",
+        "project_title": "NEO4IC",
+        "project_meta": "Shopify · Rediseño y CRO",
         "project_url": "cucuyohome.com",
-        "project_tags": "Shopify,Tema a medida,Ecommerce",
-        "subtitle": "Trabajo real para marcas y agencias en Shopify, WordPress y CRO."
+        "project_tags": "Shopify,Rediseño,CRO",
+        "subtitle": "Trabajo real para marcas y agencias en Shopify, WordPress y CRO.",
+        "enable_scroll_anim": true,
+        "scroll_mode": "scrub_slow",
+        "scroll_travel": 55,
+        "scroll_distance": 180,
+        "scroll_scrub": 30,
+        "scroll_start": "top 70%",
+        "tilt_angle": 10,
+        "initial_scale": 94,
+        "auto_duration": 26,
+        "font_h1": "inherit",
+        "font_h2": "inherit",
+        "font_h3": "inherit",
+        "font_h4": "inherit",
+        "font_h5": "inherit",
+        "font_h6": "inherit",
+        "font_p": "inherit",
+        "font_span": "inherit",
+        "size_h1": 0,
+        "size_h2": 0,
+        "size_h3": 0,
+        "size_h4": 0,
+        "size_h5": 0,
+        "size_h6": 0,
+        "size_p": 0,
+        "size_span": 0
       }
     },
     "rd_trusted": {
       "type": "rd-trusted",
       "blocks": {
-        "brand_1": { "type": "brand", "settings": { "name": "Cucuyo Home", "url": "#proyectos", "row": "1" } },
-        "brand_2": { "type": "brand", "settings": { "name": "NEO4IC", "url": "#proyectos", "row": "1" } },
-        "brand_3": { "type": "brand", "settings": { "name": "Daily Melt", "url": "#proyectos", "row": "1" } },
-        "brand_4": { "type": "brand", "settings": { "name": "Dr. Schär México", "url": "#proyectos", "row": "1" } },
-        "brand_5": { "type": "brand", "settings": { "name": "Aiklo", "url": "#proyectos", "row": "1" } },
-        "brand_6": { "type": "brand", "settings": { "name": "Grupo Belleza", "url": "#proyectos", "row": "1" } },
-        "brand_7": { "type": "brand", "settings": { "name": "e-Finanzia", "url": "#proyectos", "row": "1" } },
-        "brand_8": { "type": "brand", "settings": { "name": "Alicia Psicología", "url": "#proyectos", "row": "1" } },
-        "brand_9": { "type": "brand", "settings": { "name": "Altea Educativa", "url": "#proyectos", "row": "2" } },
-        "brand_10": { "type": "brand", "settings": { "name": "AMH Growth", "url": "#proyectos", "row": "2" } },
-        "brand_11": { "type": "brand", "settings": { "name": "Cacaoastax", "url": "#proyectos", "row": "2" } },
-        "brand_12": { "type": "brand", "settings": { "name": "Dolmians Rentals", "url": "#proyectos", "row": "2" } },
-        "brand_13": { "type": "brand", "settings": { "name": "SOFE Interiorismo", "url": "#proyectos", "row": "2" } },
-        "brand_14": { "type": "brand", "settings": { "name": "Locos por el Golf", "url": "#proyectos", "row": "2" } },
-        "brand_15": { "type": "brand", "settings": { "name": "Centro Taiji", "url": "#proyectos", "row": "2" } }
+        "brand_1": {
+          "type": "brand",
+          "settings": {
+            "name": "Cucuyo Home",
+            "url": "#proyectos",
+            "row": "1"
+          }
+        },
+        "brand_2": {
+          "type": "brand",
+          "settings": {
+            "name": "NEO4IC",
+            "url": "#proyectos",
+            "row": "1"
+          }
+        },
+        "brand_3": {
+          "type": "brand",
+          "settings": {
+            "name": "Daily Melt",
+            "url": "#proyectos",
+            "row": "1"
+          }
+        },
+        "brand_4": {
+          "type": "brand",
+          "settings": {
+            "name": "Dr. Schär México",
+            "url": "#proyectos",
+            "row": "1"
+          }
+        },
+        "brand_5": {
+          "type": "brand",
+          "settings": {
+            "name": "Aiklo",
+            "url": "#proyectos",
+            "row": "1"
+          }
+        },
+        "brand_6": {
+          "type": "brand",
+          "settings": {
+            "name": "Grupo Belleza",
+            "url": "#proyectos",
+            "row": "1"
+          }
+        },
+        "brand_7": {
+          "type": "brand",
+          "settings": {
+            "name": "e-Finanzia",
+            "url": "#proyectos",
+            "row": "1"
+          }
+        },
+        "brand_8": {
+          "type": "brand",
+          "settings": {
+            "name": "Alicia Psicología",
+            "url": "#proyectos",
+            "row": "1"
+          }
+        },
+        "brand_9": {
+          "type": "brand",
+          "settings": {
+            "name": "Altea Educativa",
+            "url": "#proyectos",
+            "row": "2"
+          }
+        },
+        "brand_10": {
+          "type": "brand",
+          "settings": {
+            "name": "AMH Growth",
+            "url": "#proyectos",
+            "row": "2"
+          }
+        },
+        "brand_11": {
+          "type": "brand",
+          "settings": {
+            "name": "Cacaoastax",
+            "url": "#proyectos",
+            "row": "2"
+          }
+        },
+        "brand_12": {
+          "type": "brand",
+          "settings": {
+            "name": "Dolmians Rentals",
+            "url": "#proyectos",
+            "row": "2"
+          }
+        },
+        "brand_13": {
+          "type": "brand",
+          "settings": {
+            "name": "SOFE Interiorismo",
+            "url": "#proyectos",
+            "row": "2"
+          }
+        },
+        "brand_14": {
+          "type": "brand",
+          "settings": {
+            "name": "Locos por el Golf",
+            "url": "#proyectos",
+            "row": "2"
+          }
+        },
+        "brand_15": {
+          "type": "brand",
+          "settings": {
+            "name": "Centro Taiji",
+            "url": "#proyectos",
+            "row": "2"
+          }
+        }
       },
       "block_order": [
-        "brand_1", "brand_2", "brand_3", "brand_4", "brand_5",
-        "brand_6", "brand_7", "brand_8", "brand_9", "brand_10",
-        "brand_11", "brand_12", "brand_13", "brand_14", "brand_15"
+        "brand_1",
+        "brand_2",
+        "brand_3",
+        "brand_4",
+        "brand_5",
+        "brand_6",
+        "brand_7",
+        "brand_8",
+        "brand_9",
+        "brand_10",
+        "brand_11",
+        "brand_12",
+        "brand_13",
+        "brand_14",
+        "brand_15"
       ],
       "settings": {
-        "label": "Sitios reales que diseñamos, desarrollamos y cuidamos"
+        "color_scheme": "",
+        "label": "Sitios reales que diseñamos, desarrollamos y cuidamos",
+        "enable_marquee": true,
+        "speed_row_1": 36,
+        "speed_row_2": 44,
+        "direction_row_1": "normal",
+        "direction_row_2": "reverse",
+        "hover_behavior": "slow",
+        "hover_speed_ratio": 25,
+        "hover_scope": "row",
+        "font_h1": "inherit",
+        "font_h2": "inherit",
+        "font_h3": "inherit",
+        "font_h4": "inherit",
+        "font_h5": "inherit",
+        "font_h6": "inherit",
+        "font_p": "inherit",
+        "font_span": "inherit",
+        "size_h1": 0,
+        "size_h2": 0,
+        "size_h3": 0,
+        "size_h4": 0,
+        "size_h5": 0,
+        "size_h6": 0,
+        "size_p": 0,
+        "size_span": 0
       }
     },
     "rd_intro": {
@@ -255,69 +506,64 @@
           }
         }
       },
-      "block_order": ["cell_1", "cell_2", "cell_3", "cell_4", "cell_5", "cell_6"],
+      "block_order": [
+        "cell_1",
+        "cell_2",
+        "cell_3",
+        "cell_4",
+        "cell_5",
+        "cell_6"
+      ],
       "settings": {
+        "color_scheme": "scheme-2",
         "statement": "Diseño y código en Shopify y WordPress, más el mantenimiento que tu sitio necesita cada mes.",
         "body": "Un solo equipo para construir tu tienda, ajustar lo que frena ventas y mantener todo funcionando.",
         "link_1_label": "Ver servicios",
         "link_1_url": "#servicios",
         "link_2_label": "Ver planes",
-        "link_2_url": "#planes"
+        "link_2_url": "#planes",
+        "font_h1": "inherit",
+        "font_h2": "inherit",
+        "font_h3": "inherit",
+        "font_h4": "inherit",
+        "font_h5": "inherit",
+        "font_h6": "inherit",
+        "font_p": "inherit",
+        "font_span": "inherit",
+        "size_h1": 0,
+        "size_h2": 0,
+        "size_h3": 0,
+        "size_h4": 0,
+        "size_h5": 0,
+        "size_h6": 0,
+        "size_p": 0,
+        "size_span": 0
       }
     },
     "rd_pain": {
       "type": "rd-pain",
       "settings": {
+        "color_scheme": "",
         "headline": "Un solo equipo para tu web, <strong>tu tienda y tu soporte</strong> mensual.",
         "subtext": "Sin coordinar diseñadores, programadores y agencias distintas cada vez que necesitas un cambio.",
         "cta_label": "Pedir mi cotización",
-        "cta_url": "#cotizar"
-      }
-    },
-    "rd_featured_projects": {
-      "type": "rd-featured-projects",
-      "blocks": {
-        "feat_1": {
-          "type": "project",
-          "settings": {
-            "title": "Cucuyo Home",
-            "meta": "Shopify · Ecommerce · Tema a medida",
-            "category": "Shopify",
-            "tags": "Shopify,Tema a medida,Ecommerce",
-            "url": "cucuyohome.com",
-            "asset_slug": "cucuyo"
-          }
-        },
-        "feat_2": {
-          "type": "project",
-          "settings": {
-            "title": "NEO4IC",
-            "meta": "Shopify · Rediseño y CRO",
-            "category": "Shopify",
-            "tags": "Shopify,Rediseño,CRO",
-            "url": "neo4ic.com",
-            "asset_slug": "neo4ic"
-          }
-        },
-        "feat_3": {
-          "type": "project",
-          "settings": {
-            "title": "Daily Melt",
-            "meta": "Shopify · Producto de suscripción",
-            "category": "Shopify",
-            "tags": "Shopify,Suscripciones,CRO",
-            "url": "dailymelt.com",
-            "asset_slug": "dailymelt"
-          }
-        }
-      },
-      "block_order": ["feat_1", "feat_2", "feat_3"],
-      "settings": {
-        "heading": "Proyectos destacados",
-        "heading_accent": "",
-        "subtitle": "Casos principales construidos y cuidados en Shopify y WordPress.",
-        "see_all_label": "Ver todos los proyectos",
-        "see_all_url": "#proyectos"
+        "cta_url": "#cotizar",
+        "font_h1": "inherit",
+        "font_h2": "inherit",
+        "font_h3": "inherit",
+        "font_h4": "inherit",
+        "font_h5": "inherit",
+        "font_h6": "inherit",
+        "font_p": "inherit",
+        "font_span": "inherit",
+        "size_h1": 0,
+        "size_h2": 0,
+        "size_h3": 0,
+        "size_h4": 0,
+        "size_h5": 0,
+        "size_h6": 0,
+        "size_p": 0,
+        "size_span": 0
       }
     },
     "rd_projects": {
@@ -326,15 +572,52 @@
         "proj_1": {
           "type": "project",
           "settings": {
+            "title": "Cucuyo Home",
+            "meta": "Shopify · Ecommerce · Tema a medida",
+            "category": "Shopify",
+            "tags": "Shopify,Tema a medida,Ecommerce",
+            "url": "cucuyohome.com",
+            "asset_slug": "cucuyo",
+            "placement": "stack"
+          }
+        },
+        "proj_2": {
+          "type": "project",
+          "settings": {
+            "title": "NEO4IC",
+            "meta": "Shopify · Rediseño y CRO",
+            "category": "Shopify",
+            "tags": "Shopify,Rediseño,CRO",
+            "url": "neo4ic.com",
+            "asset_slug": "neo4ic",
+            "placement": "stack"
+          }
+        },
+        "proj_3": {
+          "type": "project",
+          "settings": {
+            "title": "Daily Melt",
+            "meta": "Shopify · Producto de suscripción",
+            "category": "Shopify",
+            "tags": "Shopify,Suscripciones,CRO",
+            "url": "dailymelt.com",
+            "asset_slug": "dailymelt",
+            "placement": "stack"
+          }
+        },
+        "proj_4": {
+          "type": "project",
+          "settings": {
             "title": "Dr. Schär México",
             "meta": "Shopify · Catálogo y SEO",
             "category": "Shopify",
             "tags": "Shopify,Catálogo,SEO",
             "url": "schar.mx",
-            "asset_slug": "schar"
+            "asset_slug": "schar",
+            "placement": "rail"
           }
         },
-        "proj_2": {
+        "proj_5": {
           "type": "project",
           "settings": {
             "title": "Aiklo",
@@ -342,10 +625,11 @@
             "category": "Shopify",
             "tags": "Shopify,Tienda DTC,Liquid",
             "url": "aiklo.com",
-            "asset_slug": "aiklo"
+            "asset_slug": "aiklo",
+            "placement": "rail"
           }
         },
-        "proj_3": {
+        "proj_6": {
           "type": "project",
           "settings": {
             "title": "Grupo Belleza",
@@ -353,10 +637,11 @@
             "category": "Shopify",
             "tags": "Shopify,Catálogo B2B,Ecommerce",
             "url": "grupobelleza.com",
-            "asset_slug": "grupobelleza"
+            "asset_slug": "grupobelleza",
+            "placement": "rail"
           }
         },
-        "proj_4": {
+        "proj_7": {
           "type": "project",
           "settings": {
             "title": "Alicia Psicología",
@@ -364,10 +649,11 @@
             "category": "WordPress",
             "tags": "WordPress,Elementor,Web a medida",
             "url": "aliciapsicologia.com",
-            "asset_slug": "alicia"
+            "asset_slug": "alicia",
+            "placement": "rail"
           }
         },
-        "proj_5": {
+        "proj_8": {
           "type": "project",
           "settings": {
             "title": "Altea Educativa",
@@ -375,10 +661,11 @@
             "category": "WordPress",
             "tags": "WordPress,Elementor,Web corporativa",
             "url": "alteaeducativa.com",
-            "asset_slug": "altea"
+            "asset_slug": "altea",
+            "placement": "rail"
           }
         },
-        "proj_6": {
+        "proj_9": {
           "type": "project",
           "settings": {
             "title": "e-Finanzia",
@@ -386,10 +673,11 @@
             "category": "WordPress",
             "tags": "WordPress,Elementor,Fintech",
             "url": "efinanzia.com",
-            "asset_slug": "efinanzia"
+            "asset_slug": "efinanzia",
+            "placement": "rail"
           }
         },
-        "proj_7": {
+        "proj_10": {
           "type": "project",
           "settings": {
             "title": "AMH Growth",
@@ -397,10 +685,11 @@
             "category": "WordPress",
             "tags": "WordPress,Elementor,B2B",
             "url": "amhgrowth.com",
-            "asset_slug": "amh"
+            "asset_slug": "amh",
+            "placement": "rail"
           }
         },
-        "proj_8": {
+        "proj_11": {
           "type": "project",
           "settings": {
             "title": "Cacaoastax",
@@ -408,10 +697,11 @@
             "category": "WooCommerce",
             "tags": "WooCommerce,CRO,Ecommerce",
             "url": "cacaoastax.com",
-            "asset_slug": "cacaoastax"
+            "asset_slug": "cacaoastax",
+            "placement": "rail"
           }
         },
-        "proj_9": {
+        "proj_12": {
           "type": "project",
           "settings": {
             "title": "Dolmians Rentals",
@@ -419,10 +709,11 @@
             "category": "WordPress",
             "tags": "WordPress,Elementor,Reservas",
             "url": "dolmiansrentals.com",
-            "asset_slug": "dolmians"
+            "asset_slug": "dolmians",
+            "placement": "rail"
           }
         },
-        "proj_10": {
+        "proj_13": {
           "type": "project",
           "settings": {
             "title": "SOFE Interiorismo",
@@ -430,10 +721,11 @@
             "category": "WordPress",
             "tags": "WordPress,Elementor,Interiorismo",
             "url": "sofeinteriorismo.com",
-            "asset_slug": "sofe"
+            "asset_slug": "sofe",
+            "placement": "rail"
           }
         },
-        "proj_11": {
+        "proj_14": {
           "type": "project",
           "settings": {
             "title": "Locos por el Golf",
@@ -441,10 +733,11 @@
             "category": "WordPress",
             "tags": "WordPress,Elementor,Comunidad",
             "url": "locosporelgolf.com",
-            "asset_slug": "golf"
+            "asset_slug": "golf",
+            "placement": "rail"
           }
         },
-        "proj_12": {
+        "proj_15": {
           "type": "project",
           "settings": {
             "title": "Centro Taiji",
@@ -452,18 +745,32 @@
             "category": "WordPress",
             "tags": "WordPress,Elementor,Web a medida",
             "url": "centrotaiji.com",
-            "asset_slug": "taiji"
+            "asset_slug": "taiji",
+            "placement": "rail"
           }
         }
       },
       "block_order": [
-        "proj_1", "proj_2", "proj_3", "proj_4", "proj_5", "proj_6",
-        "proj_7", "proj_8", "proj_9", "proj_10", "proj_11", "proj_12"
+        "proj_1",
+        "proj_2",
+        "proj_3",
+        "proj_4",
+        "proj_5",
+        "proj_6",
+        "proj_7",
+        "proj_8",
+        "proj_9",
+        "proj_10",
+        "proj_11",
+        "proj_12",
+        "proj_13",
+        "proj_14",
+        "proj_15"
       ],
       "settings": {
+        "eyebrow": "PORTAFOLIO REAL",
         "heading": "¿Qué proyectos manejamos?",
         "heading_accent": "",
-        "subtitle": "Algunos sitios que construimos y cuidamos.",
         "see_all_label": "Cotizar proyecto",
         "see_all_url": "#cotizar"
       }
@@ -475,13 +782,17 @@
           "type": "plan",
           "settings": {
             "name": "Esencial",
+            "badge": "",
             "description": "<strong>Para mantener tu web sana.</strong> Seguridad, backups y [X] horas de cambios menores.",
             "price_text": "[TU PRECIO]",
             "period": "/mes",
             "cadence_note": "Soporte de 1, 3 o 6 meses",
             "features": "Seguridad y monitoreo activo|Backups periódicos verificados|[X] horas de cambios menores",
+            "product": "",
+            "use_product_price": false,
             "cta_label": "Empezar con Esencial",
             "url": "/products/plan-esencial",
+            "featured": false,
             "layout": "card"
           }
         },
@@ -495,6 +806,8 @@
             "period": "/mes",
             "cadence_note": "Soporte de 1, 3 o 6 meses",
             "features": "Todo lo del plan Esencial|[X] horas de mejoras cada mes|Velocidad y SEO técnico al día",
+            "product": "",
+            "use_product_price": false,
             "cta_label": "Quiero Crecimiento",
             "url": "/products/plan-crecimiento",
             "featured": true,
@@ -505,13 +818,17 @@
           "type": "plan",
           "settings": {
             "name": "Pro",
+            "badge": "",
             "description": "<strong>Para atención prioritaria.</strong> [X] horas, informe y llamada cada mes.",
             "price_text": "[TU PRECIO]",
             "period": "/mes",
             "cadence_note": "Soporte de 1, 3 o 6 meses",
             "features": "Todo lo del plan Crecimiento|[X] horas prioritarias al mes|Informe y llamada mensual",
+            "product": "",
+            "use_product_price": false,
             "cta_label": "Quiero Pro",
             "url": "/products/plan-pro",
+            "featured": false,
             "layout": "card"
           }
         },
@@ -519,21 +836,59 @@
           "type": "plan",
           "settings": {
             "name": "Agencia",
+            "badge": "",
             "description": "<strong>Para agencias.</strong> White-label: horas en bloque y varios sitios bajo tu marca.",
             "price_text": "[TU PRECIO]",
             "period": "/mes",
+            "cadence_note": "Soporte de 1, 3 o 6 meses",
+            "features": "",
+            "product": "",
+            "use_product_price": false,
             "cta_label": "Hablar del plan Agencia",
             "url": "#cotizar",
+            "featured": false,
             "layout": "banner"
           }
         }
       },
-      "block_order": ["plan_1", "plan_2", "plan_3", "plan_4"],
+      "block_order": [
+        "plan_1",
+        "plan_2",
+        "plan_3",
+        "plan_4"
+      ],
       "settings": {
+        "color_scheme": "",
         "heading": "¿Cuánto cuesta el mantenimiento de una web Shopify o WordPress?",
         "subtitle": "Precios en USD. Pagas cada mes con PayPal.",
         "note": "Cada plan abre su ficha con qué incluye, proyectos afines y selector de 1, 3 o 6 meses de soporte y horas.",
-        "show_comparison": true
+        "show_comparison": true,
+        "col_custom_label": "Proyectos a medida",
+        "col_plans_label": "Planes mensuales",
+        "cmp_scope_custom": "Webs, temas Shopify OS 2.0, tiendas ecommerce, CRO o apps nuevas desde cero.",
+        "cmp_scope_plans": "Seguridad, backups, actualizaciones, velocidad, SEO técnico y horas cada mes.",
+        "cmp_pay_custom": "Propuesta con alcance claro y link de pago en USD.",
+        "cmp_pay_plans": "Pago mensual en USD con PayPal (soporte de 1, 3 o 6 meses).",
+        "cmp_fit_custom": "Lanzar, migrar o rediseñar tu web o tienda online para vender más.",
+        "cmp_fit_plans": "Mantener tu Shopify o WordPress sano, rápido y mejorando mes a mes.",
+        "cmp_del_custom": "Sitio publicado, código propio editable y flujos listos para convertir.",
+        "cmp_del_plans": "Cambios descontados de tus horas, respaldos e informe de avance.",
+        "font_h1": "inherit",
+        "font_h2": "inherit",
+        "font_h3": "inherit",
+        "font_h4": "inherit",
+        "font_h5": "inherit",
+        "font_h6": "inherit",
+        "font_p": "inherit",
+        "font_span": "inherit",
+        "size_h1": 0,
+        "size_h2": 0,
+        "size_h3": 0,
+        "size_h4": 0,
+        "size_h5": 0,
+        "size_h6": 0,
+        "size_p": 0,
+        "size_span": 0
       }
     },
     "rd_services": {
@@ -603,9 +958,34 @@
           }
         }
       },
-      "block_order": ["svc_1", "svc_2", "svc_3", "svc_4", "svc_5", "svc_6", "svc_7"],
+      "block_order": [
+        "svc_1",
+        "svc_2",
+        "svc_3",
+        "svc_4",
+        "svc_5",
+        "svc_6",
+        "svc_7"
+      ],
       "settings": {
-        "heading": "¿Qué servicios ofrece Ruiz Digital?"
+        "color_scheme": "",
+        "heading": "¿Qué servicios ofrece Ruiz Digital?",
+        "font_h1": "inherit",
+        "font_h2": "inherit",
+        "font_h3": "inherit",
+        "font_h4": "inherit",
+        "font_h5": "inherit",
+        "font_h6": "inherit",
+        "font_p": "inherit",
+        "font_span": "inherit",
+        "size_h1": 0,
+        "size_h2": 0,
+        "size_h3": 0,
+        "size_h4": 0,
+        "size_h5": 0,
+        "size_h6": 0,
+        "size_p": 0,
+        "size_span": 0
       }
     },
     "rd_steps": {
@@ -633,24 +1013,91 @@
           }
         }
       },
-      "block_order": ["step_1", "step_2", "step_3"],
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3"
+      ],
       "settings": {
-        "heading": "¿Cómo trabajamos?"
+        "color_scheme": "",
+        "heading": "¿Cómo trabajamos?",
+        "font_h1": "inherit",
+        "font_h2": "inherit",
+        "font_h3": "inherit",
+        "font_h4": "inherit",
+        "font_h5": "inherit",
+        "font_h6": "inherit",
+        "font_p": "inherit",
+        "font_span": "inherit",
+        "size_h1": 0,
+        "size_h2": 0,
+        "size_h3": 0,
+        "size_h4": 0,
+        "size_h5": 0,
+        "size_h6": 0,
+        "size_p": 0,
+        "size_span": 0
       }
     },
     "rd_proof": {
       "type": "rd-proof",
       "blocks": {
-        "stat_1": { "type": "stat", "settings": { "value": "96%", "label": "Job Success Score" } },
-        "stat_2": { "type": "stat", "settings": { "value": "15+", "label": "Sitios en portafolio" } },
-        "stat_3": { "type": "stat", "settings": { "value": "3+ años", "label": "Experiencia remota" } },
-        "stat_4": { "type": "stat", "settings": { "value": "1 a 6 meses", "label": "Planes y horas" } }
+        "stat_1": {
+          "type": "stat",
+          "settings": {
+            "value": "96%",
+            "label": "Job Success Score"
+          }
+        },
+        "stat_2": {
+          "type": "stat",
+          "settings": {
+            "value": "15+",
+            "label": "Sitios en portafolio"
+          }
+        },
+        "stat_3": {
+          "type": "stat",
+          "settings": {
+            "value": "3+ años",
+            "label": "Experiencia remota"
+          }
+        },
+        "stat_4": {
+          "type": "stat",
+          "settings": {
+            "value": "1 a 6 meses",
+            "label": "Planes y horas"
+          }
+        }
       },
-      "block_order": ["stat_1", "stat_2", "stat_3", "stat_4"],
+      "block_order": [
+        "stat_1",
+        "stat_2",
+        "stat_3",
+        "stat_4"
+      ],
       "settings": {
+        "color_scheme": "",
         "lead": "Top Rated en Upwork · 96% Job Success.",
         "body": "Trabajamos con marcas y agencias en EE. UU. y España desde Mérida, Venezuela.",
-        "tag": "Shopify, WordPress, CRO y mantenimiento."
+        "tag": "Shopify, WordPress, CRO y mantenimiento.",
+        "font_h1": "inherit",
+        "font_h2": "inherit",
+        "font_h3": "inherit",
+        "font_h4": "inherit",
+        "font_h5": "inherit",
+        "font_h6": "inherit",
+        "font_p": "inherit",
+        "font_span": "inherit",
+        "size_h1": 0,
+        "size_h2": 0,
+        "size_h3": 0,
+        "size_h4": 0,
+        "size_h5": 0,
+        "size_h6": 0,
+        "size_p": 0,
+        "size_span": 0
       }
     },
     "rd_why": {
@@ -661,7 +1108,8 @@
           "settings": {
             "style": "glass",
             "title": "Un equipo, no tres proveedores",
-            "description": "Web, Shopify, CRO, mantenimiento y redes sociales en un mismo lugar, hablando directo con quien ejecuta."
+            "description": "Web, Shopify, CRO, mantenimiento y redes sociales en un mismo lugar, hablando directo con quien ejecuta.",
+            "asset_slug": "cucuyo"
           }
         },
         "tile_2": {
@@ -669,7 +1117,8 @@
           "settings": {
             "style": "glass",
             "title": "Alcance y pagos claros",
-            "description": "Definimos qué entra antes de arrancar y pagas en dólares (USD) por PayPal o link de pago."
+            "description": "Definimos qué entra antes de arrancar y pagas en dólares (USD) por PayPal o link de pago.",
+            "asset_slug": "cucuyo"
           }
         },
         "tile_3": {
@@ -677,7 +1126,8 @@
           "settings": {
             "style": "glass",
             "title": "Avances visibles cada mes",
-            "description": "Ves cada cambio en tu sitio y, en los planes mensuales, recibes un resumen de horas al cierre de mes."
+            "description": "Ves cada cambio en tu sitio y, en los planes mensuales, recibes un resumen de horas al cierre de mes.",
+            "asset_slug": "cucuyo"
           }
         },
         "tile_4": {
@@ -690,36 +1140,142 @@
           }
         }
       },
-      "block_order": ["tile_1", "tile_2", "tile_3", "tile_4"],
+      "block_order": [
+        "tile_1",
+        "tile_2",
+        "tile_3",
+        "tile_4"
+      ],
       "settings": {
-        "heading": "Cómo trabajamos contigo"
+        "color_scheme": "",
+        "heading": "Cómo trabajamos contigo",
+        "font_h1": "inherit",
+        "font_h2": "inherit",
+        "font_h3": "inherit",
+        "font_h4": "inherit",
+        "font_h5": "inherit",
+        "font_h6": "inherit",
+        "font_p": "inherit",
+        "font_span": "inherit",
+        "size_h1": 0,
+        "size_h2": 0,
+        "size_h3": 0,
+        "size_h4": 0,
+        "size_h5": 0,
+        "size_h6": 0,
+        "size_p": 0,
+        "size_span": 0
       }
     },
     "rd_faq": {
       "type": "rd-faq",
       "blocks": {
-        "faq_1": { "type": "question", "settings": { "question": "¿Qué servicios ofrece Ruiz Digital?", "answer": "Creación de webs y temas Shopify, ecommerce, CRO, mantenimiento web y gestión de redes sociales." } },
-        "faq_2": { "type": "question", "settings": { "question": "¿Hacen webs y tiendas desde cero?", "answer": "Sí. Desarrollamos webs en WordPress y tiendas en Shopify, con temas a medida." } },
-        "faq_3": { "type": "question", "settings": { "question": "¿Cómo pago el mantenimiento?", "answer": "Con PayPal, en dólares (USD), cada mes." } },
-        "faq_4": { "type": "question", "settings": { "question": "¿Qué pasa si me quedo sin horas?", "answer": "Compras una bolsa de horas extra solo cuando la necesites." } },
-        "faq_5": { "type": "question", "settings": { "question": "¿Una web o app nueva está incluida en el plan mensual?", "answer": "No. Los proyectos nuevos se cotizan aparte, con propuesta y link de pago." } },
-        "faq_6": { "type": "question", "settings": { "question": "¿Puedo cancelar cuando quiera?", "answer": "[CONFIRMA TU POLÍTICA DE CANCELACIÓN]" } },
-        "faq_7": { "type": "question", "settings": { "question": "¿Trabajan con agencias?", "answer": "Sí. El plan Agencia es white-label y cubre varios sitios." } }
+        "faq_1": {
+          "type": "question",
+          "settings": {
+            "question": "¿Qué servicios ofrece Ruiz Digital?",
+            "answer": "Creación de webs y temas Shopify, ecommerce, CRO, mantenimiento web y gestión de redes sociales."
+          }
+        },
+        "faq_2": {
+          "type": "question",
+          "settings": {
+            "question": "¿Hacen webs y tiendas desde cero?",
+            "answer": "Sí. Desarrollamos webs en WordPress y tiendas en Shopify, con temas a medida."
+          }
+        },
+        "faq_3": {
+          "type": "question",
+          "settings": {
+            "question": "¿Cómo pago el mantenimiento?",
+            "answer": "Con PayPal, en dólares (USD), cada mes."
+          }
+        },
+        "faq_4": {
+          "type": "question",
+          "settings": {
+            "question": "¿Qué pasa si me quedo sin horas?",
+            "answer": "Compras una bolsa de horas extra solo cuando la necesites."
+          }
+        },
+        "faq_5": {
+          "type": "question",
+          "settings": {
+            "question": "¿Una web o app nueva está incluida en el plan mensual?",
+            "answer": "No. Los proyectos nuevos se cotizan aparte, con propuesta y link de pago."
+          }
+        },
+        "faq_6": {
+          "type": "question",
+          "settings": {
+            "question": "¿Puedo cancelar cuando quiera?",
+            "answer": "[CONFIRMA TU POLÍTICA DE CANCELACIÓN]"
+          }
+        },
+        "faq_7": {
+          "type": "question",
+          "settings": {
+            "question": "¿Trabajan con agencias?",
+            "answer": "Sí. El plan Agencia es white-label y cubre varios sitios."
+          }
+        }
       },
-      "block_order": ["faq_1", "faq_2", "faq_3", "faq_4", "faq_5", "faq_6", "faq_7"],
+      "block_order": [
+        "faq_1",
+        "faq_2",
+        "faq_3",
+        "faq_4",
+        "faq_5",
+        "faq_6",
+        "faq_7"
+      ],
       "settings": {
-        "heading": "Preguntas frecuentes"
+        "color_scheme": "",
+        "heading": "Preguntas frecuentes",
+        "font_h1": "inherit",
+        "font_h2": "inherit",
+        "font_h3": "inherit",
+        "font_h4": "inherit",
+        "font_h5": "inherit",
+        "font_h6": "inherit",
+        "font_p": "inherit",
+        "font_span": "inherit",
+        "size_h1": 0,
+        "size_h2": 0,
+        "size_h3": 0,
+        "size_h4": 0,
+        "size_h5": 0,
+        "size_h6": 0,
+        "size_p": 0,
+        "size_span": 0
       }
     },
     "rd_quote_band": {
       "type": "rd-quote-band",
       "settings": {
+        "color_scheme": "",
         "heading": "¿Necesitas una web, tienda o app nueva?",
         "subtitle": "Se cotiza aparte. Cuéntanos qué necesitas y te enviamos la propuesta con link de pago.",
         "cta_label": "Pedir mi cotización",
         "form_title": "Cuéntanos qué necesitas",
         "form_subtitle": "Te respondemos con una propuesta clara y link de pago.",
-        "success_title": "Solicitud enviada."
+        "success_title": "Solicitud enviada.",
+        "font_h1": "inherit",
+        "font_h2": "inherit",
+        "font_h3": "inherit",
+        "font_h4": "inherit",
+        "font_h5": "inherit",
+        "font_h6": "inherit",
+        "font_p": "inherit",
+        "font_span": "inherit",
+        "size_h1": 0,
+        "size_h2": 0,
+        "size_h3": 0,
+        "size_h4": 0,
+        "size_h5": 0,
+        "size_h6": 0,
+        "size_p": 0,
+        "size_span": 0
       }
     }
   },
@@ -729,7 +1285,6 @@
     "rd_trusted",
     "rd_intro",
     "rd_pain",
-    "rd_featured_projects",
     "rd_projects",
     "rd_plans",
     "rd_services",

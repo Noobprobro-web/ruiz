@@ -1,3 +1,7 @@
+{%- liquid
+  assign fallback_url = routes.root_url | append: '#servicios'
+  assign page_path = '/pages/' | append: page.handle
+-%}
 <section class="sec srv-links" id="otros-servicios">
   <div class="wrap">
     <div class="sec-head">
@@ -17,8 +21,8 @@
         {%- endfor -%}
       {%- else -%}
         {%- for block in section.blocks -%}
-          {%- unless block.settings.url == page.url -%}
-            <a class="g-card glass" href="{{ block.settings.url | default: '#' }}" {{ block.shopify_attributes }}>
+          {%- unless block.settings.url == page.url or block.settings.url == page_path -%}
+            <a class="g-card glass" href="{{ block.settings.url | default: fallback_url }}" {{ block.shopify_attributes }}>
               <span class="tag">Servicio</span>
               <span class="arrow" aria-hidden="true"></span>
               <h3>{{ block.settings.title | escape }}</h3>

@@ -4,13 +4,29 @@
   assign full_src = full_asset | asset_url
   assign preview_src = full_src
   assign img_w = 1080
-  assign img_h = 4104
+  case slug
+    when 'amh'
+      assign img_h = 2733
+    when 'dolmians'
+      assign img_h = 3055
+    when 'efinanzia'
+      assign img_h = 3015
+    when 'golf'
+      assign img_h = 2865
+    when 'sofe'
+      assign img_h = 3834
+    when 'taiji'
+      assign img_h = 3385
+    else
+      assign img_h = 4104
+  endcase
   if section.settings.image != blank
     assign preview_src = section.settings.image | image_url: width: 1200
     assign full_src = section.settings.image | image_url: width: 1600
     assign img_w = section.settings.image.width | default: 1080
     assign img_h = section.settings.image.height | default: 4104
   endif
+  assign display_url = section.settings.project_url | default: 'neo4ic.com'
 -%}
 
 <section class="built" id="ejemplo" aria-label="{{ section.settings.eyebrow | default: 'Proyecto en vivo' | escape }}">
@@ -37,13 +53,15 @@
       data-full-src="{{ full_src }}"
       data-title="{{ section.settings.project_title | escape }}"
       data-meta="{{ section.settings.project_meta | escape }}"
-      data-url="{{ section.settings.project_url | escape }}"
+      data-url="{{ display_url | escape }}"
       data-tags="{{ section.settings.project_tags | escape }}"
+      data-pills="{{ section.settings.project_tags | escape }}"
       aria-label="Ver captura completa de {{ section.settings.project_title | escape }}"
     >
       <span class="device-bar">
         <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span class="url glass"><em>https://</em>{{ section.settings.project_url | default: 'neo4ic.com' | escape }}</span>
+        <span class="url glass"><em>https://</em>{{ display_url | escape }}</span>
+        <span class="bar-end" aria-hidden="true"></span>
       </span>
       <span class="device-screen built-screen">
         <img

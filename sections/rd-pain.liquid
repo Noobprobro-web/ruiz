@@ -3,9 +3,11 @@
   {%- if section.settings.subtext != blank -%}
     <p class="pain-small">{{ section.settings.subtext | escape }}</p>
   {%- endif -%}
-  <a class="btn btn-glass" href="{{ section.settings.cta_url | default: '#cotizar' }}">
-    {{- section.settings.cta_label | escape -}}
-  </a>
+  {%- if section.settings.cta_label != blank -%}
+    <a class="btn btn-glass" href="{{ section.settings.cta_url | default: '#cotizar' }}">
+      <span>{{ section.settings.cta_label | escape }}</span>
+    </a>
+  {%- endif -%}
 </section>
 
 {% schema %}

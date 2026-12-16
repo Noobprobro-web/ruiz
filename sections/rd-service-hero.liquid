@@ -2,11 +2,28 @@
   assign showcase_file = section.settings.showcase_asset | default: 'rd-full-aiklo.webp'
   assign showcase_url = section.settings.showcase_url | default: 'aiklo.es'
   assign showcase_src = showcase_file | asset_url
+  assign showcase_h = 4104
+  case showcase_file
+    when 'rd-full-amh.webp'
+      assign showcase_h = 2733
+    when 'rd-full-dolmians.webp'
+      assign showcase_h = 3055
+    when 'rd-full-efinanzia.webp'
+      assign showcase_h = 3015
+    when 'rd-full-golf.webp'
+      assign showcase_h = 2865
+    when 'rd-full-sofe.webp'
+      assign showcase_h = 3834
+    when 'rd-full-taiji.webp'
+      assign showcase_h = 3385
+  endcase
   if section.settings.showcase_image != blank
     assign showcase_src = section.settings.showcase_image | image_url: width: 1440
   endif
   assign heading_text = section.settings.heading | default: page.title
   assign h_words = heading_text | split: ' '
+  assign fallback_sec_url = routes.root_url | append: '#proyectos'
+  assign shot_alt = section.settings.showcase_image.alt | default: showcase_url | escape
 -%}
 
 <section class="svc-hero" id="srv-hero-{{ section.id }}">
@@ -36,7 +53,7 @@
       <a class="btn btn-solid" href="#cotizar">
         <span>{{ section.settings.primary_label | default: 'Pedir mi cotización' | escape }}</span>
       </a>
-      <a class="btn btn-glass" href="{{ section.settings.secondary_url | default: '/#proyectos' }}">
+      <a class="btn btn-glass" href="{{ section.settings.secondary_url | default: fallback_sec_url }}">
         <span>{{ section.settings.secondary_label | default: 'Ver proyectos' | escape }}</span>
       </a>
     </div>
@@ -45,6 +62,7 @@
   <div class="svc-stage">
     <a
       href="#rd-project-modal"
+      role="button"
       class="device glass svc-device"
       data-project-open
       data-full-src="{{ showcase_src }}"
@@ -52,29 +70,30 @@
       data-meta="{{ section.settings.diagram_title | escape }}"
       data-url="{{ showcase_url | escape }}"
       data-pills="{{ section.settings.breadcrumb_label | default: page.title | escape }}"
+      data-tags="{{ section.settings.breadcrumb_label | default: page.title | escape }}"
       aria-label="Abrir vista completa de {{ showcase_url | escape }}"
     >
-      <div class="device-bar">
+      <span class="device-bar">
         <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
         <span class="url glass"><em>https://</em>{{ showcase_url | escape }}</span>
-        <span class="bar-end"></span>
-      </div>
-      <div class="device-screen svc-screen">
+        <span class="bar-end" aria-hidden="true"></span>
+      </span>
+      <span class="device-screen svc-screen">
         {%- if section.settings.showcase_image != blank -%}
-          {{ section.settings.showcase_image | image_url: width: 1440 | image_tag: class: 'svc-shot', loading: 'eager', decoding: 'async', alt: showcase_url }}
+          {{ section.settings.showcase_image | image_url: width: 1440 | image_tag: class: 'svc-shot', loading: 'eager', decoding: 'async', alt: shot_alt }}
         {%- else -%}
           <img
             class="svc-shot"
             src="{{ showcase_src }}"
             alt="{{ section.settings.service_name | default: page.title | escape }} · {{ showcase_url | escape }}"
             width="1080"
-            height="4104"
+            height="{{ showcase_h }}"
             loading="eager"
             decoding="async"
           >
         {%- endif -%}
         <span class="live-badge glass">{{ 'projects.live_badge' | t }}</span>
-      </div>
+      </span>
     </a>
   </div>
 
@@ -117,6 +136,39 @@
     </div>
   {%- endif -%}
 </section>
+
+<style>
+  #srv-hero-{{ section.id }} .bp-bar {
+    flex-wrap: wrap;
+  }
+  #srv-hero-{{ section.id }} .bp-layer {
+    grid-template-columns: 28px 20px minmax(0, 1fr) 16px;
+  }
+  #srv-hero-{{ section.id }} .bp-name {
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+  @media (max-width: 760px) {
+    #srv-hero-{{ section.id }} .g-panel.bp {
+      padding: 24px 18px;
+      border-radius: 22px;
+    }
+    #srv-hero-{{ section.id }} .bp-stack {
+      padding-left: 20px;
+    }
+    #srv-hero-{{ section.id }} .bp-node {
+      left: -20px;
+    }
+    #srv-hero-{{ section.id }} .bp-node::after {
+      width: 7px;
+    }
+    #srv-hero-{{ section.id }} .bp-layer {
+      padding: 12px 10px;
+      gap: 8px;
+      grid-template-columns: 24px 18px minmax(0, 1fr) 14px;
+    }
+  }
+</style>
 
 <script type="application/ld+json">
   {

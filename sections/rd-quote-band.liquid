@@ -1,3 +1,120 @@
+{%- liquid
+  assign panel_open = false
+-%}
+{%- capture quote_form_html -%}
+  {%- form 'contact', id: 'quote-form', class: 'q-form' -%}
+    {%- if form.posted_successfully? -%}
+      {%- assign panel_open = true -%}
+      <div class="q-success" role="status" aria-live="polite" data-posted-ok="true">
+        <span class="q-success-mark" aria-hidden="true">{% render 'rd-icon', name: 'check' %}</span>
+        <h3>{{ section.settings.success_title | escape }}</h3>
+        <p>{{ 'contact.success' | t }}</p>
+      </div>
+    {%- else -%}
+      {%- if form.errors -%}
+        {%- assign panel_open = true -%}
+      {%- endif -%}
+      <div class="q-head">
+        <h3>{{ section.settings.form_title | escape }}</h3>
+        <p>{{ section.settings.form_subtitle | escape }}</p>
+      </div>
+
+      {%- if form.errors -%}
+        <div class="q-err" role="alert" data-server-errors="true">
+          {{ form.errors | default_errors }}
+        </div>
+      {%- endif -%}
+
+      <fieldset class="q-fs" aria-describedby="err-svc-{{ section.id }}">
+        <legend>Servicios que te interesan (elige uno o más)</legend>
+        <div class="q-chips">
+          {%- assign service_opts = 'Webs y tiendas|Temas Shopify|Ecommerce|CRO|Redes sociales|Mantenimiento' | split: '|' -%}
+          {%- for svc in service_opts -%}
+            <label class="q-chip-opt">
+              <input type="checkbox" class="sr-only q-svc-chk" value="{{ svc | escape }}">
+              <span class="q-chip">{{ svc | escape }}</span>
+            </label>
+          {%- endfor -%}
+        </div>
+        <input type="hidden" name="contact[servicios]" class="q-svc-hidden" value="">
+        <span class="q-err q-err-svc" id="err-svc-{{ section.id }}" aria-live="polite" hidden></span>
+      </fieldset>
+
+      <fieldset class="q-fs">
+        <legend>Punto de partida (opcional)</legend>
+        <div class="q-chips">
+          <label class="q-chip-opt">
+            <input type="radio" class="sr-only" name="contact[punto_de_partida]" value="Desde cero">
+            <span class="q-chip">Desde cero</span>
+          </label>
+          <label class="q-chip-opt">
+            <input type="radio" class="sr-only" name="contact[punto_de_partida]" value="Rediseño">
+            <span class="q-chip">Rediseño</span>
+          </label>
+          <label class="q-chip-opt">
+            <input type="radio" class="sr-only" name="contact[punto_de_partida]" value="Ya tengo web">
+            <span class="q-chip">Ya tengo web</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="q-grid">
+        <div class="q-field">
+          <label for="q-name-{{ section.id }}">Tu nombre</label>
+          <input
+            class="q-input"
+            id="q-name-{{ section.id }}"
+            name="contact[name]"
+            type="text"
+            autocomplete="name"
+            value="{% if form.name %}{{ form.name | escape }}{% elsif customer %}{{ customer.name | escape }}{% endif %}"
+            aria-describedby="err-name-{{ section.id }}"
+            required
+          >
+          <span class="q-err q-err-name" id="err-name-{{ section.id }}" aria-live="polite" hidden></span>
+        </div>
+
+        <div class="q-field">
+          <label for="q-email-{{ section.id }}">Tu correo</label>
+          <input
+            class="q-input"
+            id="q-email-{{ section.id }}"
+            name="contact[email]"
+            type="email"
+            autocomplete="email"
+            value="{% if form.email %}{{ form.email | escape }}{% elsif customer %}{{ customer.email | escape }}{% endif %}"
+            aria-describedby="err-email-{{ section.id }}"
+            required
+          >
+          <span class="q-err q-err-email" id="err-email-{{ section.id }}" aria-live="polite" hidden></span>
+        </div>
+      </div>
+
+      <div class="q-field">
+        <label for="q-msg-{{ section.id }}">Cuéntanos brevemente tu proyecto</label>
+        <textarea
+          class="q-input"
+          id="q-msg-{{ section.id }}"
+          name="contact[body]"
+          aria-describedby="help-msg-{{ section.id }} err-msg-{{ section.id }}"
+          required
+        >{%- if form.body -%}{{ form.body | escape }}{%- endif -%}</textarea>
+        <span class="q-help" id="help-msg-{{ section.id }}">Incluye enlace actual o plataforma si ya tienes una web.</span>
+        <span class="q-err q-err-msg" id="err-msg-{{ section.id }}" aria-live="polite" hidden></span>
+      </div>
+
+      <div class="q-actions">
+        <button type="submit" class="btn btn-solid q-submit">
+          <span>Enviar solicitud</span>
+        </button>
+        <button type="button" class="btn btn-glass q-close">
+          <span>Cerrar</span>
+        </button>
+      </div>
+    {%- endif -%}
+  {%- endform -%}
+{%- endcapture -%}
+
 <section class="cta rd-quote-sec" id="cotizar">
   <div class="cta-lens liquid-on" aria-hidden="true"></div>
 
@@ -9,116 +126,14 @@
       type="button"
       class="btn btn-solid btn-lg rd-quote-toggle"
       id="quote-toggle-{{ section.id }}"
-      aria-expanded="false"
+      aria-expanded="{% if panel_open %}true{% else %}false{% endif %}"
       aria-controls="quote-panel-{{ section.id }}"
     >
-      {{- section.settings.cta_label | default: 'Pedir mi cotización' | escape -}}
+      <span>{{ section.settings.cta_label | default: 'Pedir mi cotización' | escape }}</span>
     </button>
 
-    <div class="form-card glass quote-panel" id="quote-panel-{{ section.id }}" hidden>
-      {%- form 'contact', id: 'quote-form', class: 'q-form' -%}
-        {%- if form.posted_successfully? -%}
-          <div class="q-success" role="status" aria-live="polite" data-posted-ok="true">
-            <span class="q-success-mark" aria-hidden="true">{% render 'rd-icon', name: 'check' %}</span>
-            <h3>{{ section.settings.success_title | escape }}</h3>
-            <p>{{ 'contact.success' | t }}</p>
-          </div>
-        {%- else -%}
-          <div class="q-head">
-            <h3>{{ section.settings.form_title | escape }}</h3>
-            <p>{{ section.settings.form_subtitle | escape }}</p>
-          </div>
-
-          {%- if form.errors -%}
-            <p class="q-err" role="alert" data-server-errors="true">
-              {{ form.errors | default_errors }}
-            </p>
-          {%- endif -%}
-
-          <fieldset class="q-fs">
-            <legend>Servicios que te interesan (elige uno o más)</legend>
-            <div class="q-chips">
-              {%- assign service_opts = 'Webs y tiendas|Temas Shopify|Ecommerce|CRO|Redes sociales|Mantenimiento' | split: '|' -%}
-              {%- for svc in service_opts -%}
-                <label class="q-chip-opt">
-                  <input type="checkbox" class="sr-only q-svc-chk" value="{{ svc | escape }}">
-                  <span class="q-chip">{{ svc | escape }}</span>
-                </label>
-              {%- endfor -%}
-            </div>
-            <input type="hidden" name="contact[servicios]" class="q-svc-hidden" value="">
-            <span class="q-err q-err-svc" id="err-svc-{{ section.id }}" aria-live="polite" hidden></span>
-          </fieldset>
-
-          <fieldset class="q-fs">
-            <legend>Punto de partida (opcional)</legend>
-            <div class="q-chips">
-              <label class="q-chip-opt">
-                <input type="radio" class="sr-only" name="contact[punto_de_partida]" value="Desde cero">
-                <span class="q-chip">Desde cero</span>
-              </label>
-              <label class="q-chip-opt">
-                <input type="radio" class="sr-only" name="contact[punto_de_partida]" value="Rediseño">
-                <span class="q-chip">Rediseño</span>
-              </label>
-              <label class="q-chip-opt">
-                <input type="radio" class="sr-only" name="contact[punto_de_partida]" value="Ya tengo web">
-                <span class="q-chip">Ya tengo web</span>
-              </label>
-            </div>
-          </fieldset>
-
-          <div class="q-grid">
-            <div class="q-field">
-              <label for="q-name-{{ section.id }}">Tu nombre</label>
-              <input
-                class="q-input"
-                id="q-name-{{ section.id }}"
-                name="contact[name]"
-                type="text"
-                autocomplete="name"
-                value="{% if form.name %}{{ form.name | escape }}{% elsif customer %}{{ customer.name | escape }}{% endif %}"
-                aria-describedby="err-name-{{ section.id }}"
-                required
-              >
-              <span class="q-err q-err-name" id="err-name-{{ section.id }}" aria-live="polite" hidden></span>
-            </div>
-
-            <div class="q-field">
-              <label for="q-email-{{ section.id }}">Tu correo</label>
-              <input
-                class="q-input"
-                id="q-email-{{ section.id }}"
-                name="contact[email]"
-                type="email"
-                autocomplete="email"
-                value="{% if form.email %}{{ form.email | escape }}{% elsif customer %}{{ customer.email | escape }}{% endif %}"
-                aria-describedby="err-email-{{ section.id }}"
-                required
-              >
-              <span class="q-err q-err-email" id="err-email-{{ section.id }}" aria-live="polite" hidden></span>
-            </div>
-          </div>
-
-          <div class="q-field">
-            <label for="q-msg-{{ section.id }}">Cuéntanos brevemente tu proyecto</label>
-            <textarea
-              class="q-input"
-              id="q-msg-{{ section.id }}"
-              name="contact[body]"
-              aria-describedby="help-msg-{{ section.id }} err-msg-{{ section.id }}"
-              required
-            >{%- if form.body -%}{{ form.body | escape }}{%- endif -%}</textarea>
-            <span class="q-help" id="help-msg-{{ section.id }}">Incluye enlace actual o plataforma si ya tienes una web.</span>
-            <span class="q-err q-err-msg" id="err-msg-{{ section.id }}" aria-live="polite" hidden></span>
-          </div>
-
-          <div class="q-actions">
-            <button type="submit" class="btn btn-solid q-submit">Enviar solicitud</button>
-            <button type="button" class="btn btn-glass q-close">Cerrar</button>
-          </div>
-        {%- endif -%}
-      {%- endform -%}
+    <div class="form-card glass quote-panel" id="quote-panel-{{ section.id }}" {% unless panel_open %}hidden{% endunless %}>
+      {{ quote_form_html }}
     </div>
   </div>
 </section>
@@ -157,22 +172,18 @@
     }
 
     document.querySelectorAll('a[href="#cotizar"], a[href$="#cotizar"]').forEach((a) => {
-      a.addEventListener('click', () => setOpen(true, { focus: true }));
+      a.addEventListener('click', () => setOpen(true));
     });
 
-    if (window.location.hash === '#cotizar' || sec.querySelector('[data-posted-ok], [data-server-errors]')) {
+    if (window.location.hash === '#cotizar' || window.location.hash === '#quote-form' || sec.querySelector('[data-posted-ok], [data-server-errors]')) {
       setOpen(true);
     }
 
     if (!form) return;
+    form.noValidate = true;
 
     const svcHidden = form.querySelector('.q-svc-hidden');
     const svcChecks = [...form.querySelectorAll('.q-svc-chk')];
-    const syncServices = () => {
-      if (svcHidden) svcHidden.value = svcChecks.filter((c) => c.checked).map((c) => c.value).join(', ');
-    };
-    svcChecks.forEach((c) => c.addEventListener('change', syncServices));
-
     const nameIn = form.querySelector('.q-field input[type="text"]');
     const emailIn = form.querySelector('.q-field input[type="email"]');
     const msgIn = form.querySelector('textarea');
@@ -191,6 +202,17 @@
         else input.removeAttribute('aria-invalid');
       }
     };
+
+    const syncServices = () => {
+      if (svcHidden) svcHidden.value = svcChecks.filter((c) => c.checked).map((c) => c.value).join(', ');
+      if (svcChecks.some((c) => c.checked)) showErr(errSvc, null, '');
+    };
+    svcChecks.forEach((c) => c.addEventListener('change', syncServices));
+    if (nameIn) nameIn.addEventListener('input', () => { if (nameIn.value.trim()) showErr(errName, nameIn, ''); });
+    if (emailIn) emailIn.addEventListener('input', () => {
+      if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailIn.value.trim())) showErr(errEmail, emailIn, '');
+    });
+    if (msgIn) msgIn.addEventListener('input', () => { if (msgIn.value.trim().length >= 10) showErr(errMsg, msgIn, ''); });
 
     form.addEventListener('submit', (e) => {
       syncServices();

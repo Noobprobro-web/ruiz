@@ -19,7 +19,7 @@
     </button>
   </div>
 
-  <div class="cart-body" data-cart-body>
+  <div class="cart-body" data-cart-body data-lenis-prevent>
     {%- if cart.empty? -%}
       <div class="cart-empty">
         <p class="mut">{{ 'cart.empty' | t }}</p>
@@ -81,7 +81,7 @@
                   data-cart-qty
                   data-line="{{ forloop.index }}"
                   data-quantity="{{ line_item.quantity | minus: 1 }}"
-                  aria-label="Restar cantidad"
+                  aria-label="Restar cantidad de {{ line_item.product.title | escape }}"
                 >-</button>
                 <span class="tnum" aria-label="{{ 'cart.quantity' | t }}">{{ line_item.quantity }}</span>
                 <button
@@ -90,7 +90,7 @@
                   data-cart-qty
                   data-line="{{ forloop.index }}"
                   data-quantity="{{ line_item.quantity | plus: 1 }}"
-                  aria-label="Sumar cantidad"
+                  aria-label="Sumar cantidad de {{ line_item.product.title | escape }}"
                 >+</button>
               </div>
               <button
@@ -99,6 +99,7 @@
                 data-cart-qty
                 data-line="{{ forloop.index }}"
                 data-quantity="0"
+                aria-label="{{ 'cart.remove' | t }} {{ line_item.product.title | escape }}"
               >{{ 'cart.remove' | t }}</button>
             </div>
           </li>

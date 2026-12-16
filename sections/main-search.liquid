@@ -1,4 +1,4 @@
-<section class="sec main-search">
+<section class="sec main-search" id="search-{{ section.id }}">
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow">Búsqueda</span>
@@ -7,9 +7,9 @@
 
     <div class="g-panel glass srch-panel">
       <form action="{{ routes.search_url }}" method="get" class="srch-form" role="search">
-        <label class="sr-only" for="Search-In">{{ 'search.placeholder' | t }}</label>
+        <label class="sr-only" for="Search-In-{{ section.id }}">{{ 'search.placeholder' | t }}</label>
         <input
-          id="Search-In"
+          id="Search-In-{{ section.id }}"
           class="g-input"
           type="search"
           name="q"
@@ -25,19 +25,36 @@
     {%- if search.performed -%}
       {%- paginate search.results by 12 -%}
         {%- if search.results_count == 0 -%}
-          <p class="g-muted srch-empty">{{ 'search.no_results' | t: terms: search.terms }}</p>
+          <p class="g-muted srch-empty" role="status">{{ 'search.no_results' | t: terms: search.terms }}</p>
         {%- else -%}
+          <p class="g-muted srch-empty sr-only" role="status">{{ search.results_count }} resultados</p>
           <div class="g-grid-3 srch-list">
             {%- for item in search.results -%}
+              {%- liquid
+                case item.object_type
+                  when 'product'
+                    assign type_label = 'Plan'
+                  when 'page'
+                    assign type_label = 'Servicio'
+                  when 'article'
+                    assign type_label = 'Artículo'
+                  else
+                    assign type_label = item.object_type
+                endcase
+              -%}
               <a class="g-card glass" href="{{ item.url }}">
-                <span class="tag">{{ item.object_type | escape }}</span>
+                <span class="tag">{{ type_label | escape }}</span>
                 <span class="arrow" aria-hidden="true"></span>
                 <h3>{{ item.title | escape }}</h3>
+                {%- assign item_excerpt = item.content | default: item.description | strip_html | truncatewords: 16 -%}
+                {%- if item_excerpt != blank -%}
+                  <p>{{ item_excerpt | escape }}</p>
+                {%- endif -%}
               </a>
             {%- endfor -%}
           </div>
           {%- if paginate.pages > 1 -%}
-            <div class="col-pag">{{ paginate | default_pagination }}</div>
+            <nav class="col-pag" aria-label="Paginación">{{ paginate | default_pagination }}</nav>
           {%- endif -%}
         {%- endif -%}
       {%- endpaginate -%}
@@ -46,6 +63,28 @@
     {%- endif -%}
   </div>
 </section>
+
+<style>
+  #search-{{ section.id }} .srch-form {
+    flex-wrap: wrap;
+  }
+  #search-{{ section.id }} .srch-form .g-input {
+    flex: 1 1 180px;
+    min-width: 0;
+  }
+  #search-{{ section.id }} .srch-form .btn {
+    flex: 0 0 auto;
+  }
+  @media (max-width: 480px) {
+    #search-{{ section.id }} .srch-panel {
+      padding: 24px 20px;
+      border-radius: 22px;
+    }
+    #search-{{ section.id }} .srch-form .btn {
+      width: 100%;
+    }
+  }
+</style>
 
 {% schema %}
 {

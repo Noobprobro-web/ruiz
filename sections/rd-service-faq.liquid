@@ -1,18 +1,20 @@
 <section class="faq wrap" id="faq">
   <h2>{{ section.settings.heading | escape }}</h2>
-  <div class="faq-list">
-    {%- for block in section.blocks -%}
-      <details class="qa glass" {{ block.shopify_attributes }}>
-        <summary>
-          <span>{{ block.settings.question | escape }}</span>
-          <i aria-hidden="true"></i>
-        </summary>
-        <div class="qa-body">
-          <p>{{ block.settings.answer | escape }}</p>
-        </div>
-      </details>
-    {%- endfor -%}
-  </div>
+  {%- if section.blocks.size > 0 -%}
+    <div class="faq-list">
+      {%- for block in section.blocks -%}
+        <details class="qa glass" {{ block.shopify_attributes }}>
+          <summary>
+            <span>{{ block.settings.question | escape }}</span>
+            <i aria-hidden="true"></i>
+          </summary>
+          <div class="qa-body">
+            <p>{{ block.settings.answer | escape }}</p>
+          </div>
+        </details>
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
 </section>
 
 {% schema %}

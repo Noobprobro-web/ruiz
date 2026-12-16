@@ -1,4 +1,4 @@
-<section class="sec main-col">
+<section class="sec main-col" id="col-{{ section.id }}">
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow">Planes</span>
@@ -8,30 +8,47 @@
       {%- endif -%}
     </div>
 
-    {%- paginate collection.products by 12 -%}
-      <div class="g-grid-3 col-grid">
-        {%- for product in collection.products -%}
-          <a class="g-card glass" href="{{ product.url }}">
-            <span class="arrow" aria-hidden="true"></span>
-            {%- if product.featured_image != blank -%}
-              <div class="pj-art">
-                {{ product.featured_image | image_url: width: 800 | image_tag: loading: 'lazy', decoding: 'async', alt: product.title }}
-              </div>
-            {%- else -%}
-              {% render 'rd-project-art', category: 'Shopify', variant: forloop.index %}
-            {%- endif -%}
-            <span class="tag tnum">{{ product.price | money }}</span>
-            <h3>{{ product.title | escape }}</h3>
-            {%- if product.description != blank -%}
-              <p>{{ product.description | strip_html | truncatewords: 18 | escape }}</p>
-            {%- endif -%}
-          </a>
-        {%- endfor -%}
+    {%- if collection.products_count == 0 -%}
+      <div class="g-panel glass">
+        <p class="g-muted">Todavía no hay planes publicados en esta colección.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-solid" href="{{ routes.root_url }}#planes"><span>Ver planes</span></a>
+          <a class="btn btn-glass" href="{{ routes.root_url }}#cotizar"><span>Pedir cotización</span></a>
+        </div>
       </div>
-      {%- if paginate.pages > 1 -%}
-        <div class="col-pag">{{ paginate | default_pagination }}</div>
-      {%- endif -%}
-    {%- endpaginate -%}
+    {%- else -%}
+      {%- paginate collection.products by 12 -%}
+        <div class="g-grid-3 col-grid">
+          {%- for product in collection.products -%}
+            <a class="g-card glass" href="{{ product.url }}">
+              <span class="arrow" aria-hidden="true"></span>
+              {%- if product.featured_image != blank -%}
+                {%- assign prod_alt = product.featured_image.alt | default: product.title | escape -%}
+                <div class="pj-art">
+                  {{ product.featured_image | image_url: width: 800 | image_tag: loading: 'lazy', decoding: 'async', alt: prod_alt }}
+                </div>
+              {%- else -%}
+                {% render 'rd-project-art', category: 'Shopify', variant: forloop.index %}
+              {%- endif -%}
+              <span class="tag tnum">
+                {%- if product.price_varies -%}
+                  Desde {{ product.price_min | money }}
+                {%- else -%}
+                  {{ product.price | money }}
+                {%- endif -%}
+              </span>
+              <h3>{{ product.title | escape }}</h3>
+              {%- if product.description != blank -%}
+                <p>{{ product.description | strip_html | truncatewords: 18 | escape }}</p>
+              {%- endif -%}
+            </a>
+          {%- endfor -%}
+        </div>
+        {%- if paginate.pages > 1 -%}
+          <nav class="col-pag" aria-label="Paginación">{{ paginate | default_pagination }}</nav>
+        {%- endif -%}
+      {%- endpaginate -%}
+    {%- endif -%}
   </div>
 </section>
 

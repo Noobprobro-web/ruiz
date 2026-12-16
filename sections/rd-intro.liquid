@@ -3,14 +3,20 @@
     <h2 class="statement">{{ section.settings.statement | escape }}</h2>
     <div class="intro-side">
       <p>{{ section.settings.body | escape }}</p>
-      <div class="text-links">
-        <a href="{{ section.settings.link_1_url | default: '#servicios' }}">
-          {{- section.settings.link_1_label | escape }} →
-        </a>
-        <a href="{{ section.settings.link_2_url | default: '#planes' }}">
-          {{- section.settings.link_2_label | escape }} →
-        </a>
-      </div>
+      {%- if section.settings.link_1_label != blank or section.settings.link_2_label != blank -%}
+        <div class="text-links">
+          {%- if section.settings.link_1_label != blank -%}
+            <a href="{{ section.settings.link_1_url | default: '#servicios' }}">
+              {{- section.settings.link_1_label | escape }} →
+            </a>
+          {%- endif -%}
+          {%- if section.settings.link_2_label != blank -%}
+            <a href="{{ section.settings.link_2_url | default: '#planes' }}">
+              {{- section.settings.link_2_label | escape }} →
+            </a>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
     </div>
   </div>
 

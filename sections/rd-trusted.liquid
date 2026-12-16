@@ -1,64 +1,69 @@
 {%- liquid
-  assign row_1 = section.blocks | where: 'type', 'brand'
+  assign row_1_count = 0
   assign row_2_count = 0
-  for b in row_1
+  for b in section.blocks
     if b.settings.row == '2'
       assign row_2_count = row_2_count | plus: 1
+    else
+      assign row_1_count = row_1_count | plus: 1
     endif
   endfor
+  assign fallback_url = routes.root_url | append: '#proyectos'
 -%}
 
-<section class="trusted" aria-label="{{ section.settings.label | escape }}">
+<section class="trusted" aria-label="{{ section.settings.label | default: 'Marcas y clientes' | escape }}">
   {%- if section.settings.label != blank -%}
     <p class="trusted-label">{{ section.settings.label | escape }}</p>
   {%- endif -%}
 
   {%- if section.blocks.size > 0 -%}
     <div class="marquee">
-      <div class="marquee-row">
-        <div class="marquee-track">
-          {%- for block in section.blocks -%}
-            {%- if block.settings.row == '1' or row_2_count == 0 -%}
-              <a class="name" href="{{ block.settings.url | default: '#proyectos' }}" {{ block.shopify_attributes }}>
-                {{- block.settings.name | escape -}}
-              </a>
-              <span class="sep" aria-hidden="true">·</span>
-            {%- endif -%}
-          {%- endfor -%}
+      {%- if row_1_count > 0 -%}
+        <div class="marquee-row">
+          <div class="marquee-track">
+            {%- for block in section.blocks -%}
+              {%- if block.settings.row != '2' -%}
+                <a class="name" href="{{ block.settings.url | default: fallback_url }}" {{ block.shopify_attributes }}>
+                  {{- block.settings.name | escape -}}
+                </a>
+                <span class="sep" aria-hidden="true"></span>
+              {%- endif -%}
+            {%- endfor -%}
+            <div class="dup" aria-hidden="true">
+              {%- for block in section.blocks -%}
+                {%- if block.settings.row != '2' -%}
+                  <a class="name" href="{{ block.settings.url | default: fallback_url }}" tabindex="-1">
+                    {{- block.settings.name | escape -}}
+                  </a>
+                  <span class="sep"></span>
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+          </div>
         </div>
-        <div class="marquee-track dup" aria-hidden="true">
-          {%- for block in section.blocks -%}
-            {%- if block.settings.row == '1' or row_2_count == 0 -%}
-              <a class="name" href="{{ block.settings.url | default: '#proyectos' }}" tabindex="-1">
-                {{- block.settings.name | escape -}}
-              </a>
-              <span class="sep">·</span>
-            {%- endif -%}
-          {%- endfor -%}
-        </div>
-      </div>
+      {%- endif -%}
 
       {%- if row_2_count > 0 -%}
         <div class="marquee-row">
           <div class="marquee-track">
             {%- for block in section.blocks -%}
               {%- if block.settings.row == '2' -%}
-                <a class="name" href="{{ block.settings.url | default: '#proyectos' }}" {{ block.shopify_attributes }}>
+                <a class="name" href="{{ block.settings.url | default: fallback_url }}" {{ block.shopify_attributes }}>
                   {{- block.settings.name | escape -}}
                 </a>
-                <span class="sep" aria-hidden="true">·</span>
+                <span class="sep" aria-hidden="true"></span>
               {%- endif -%}
             {%- endfor -%}
-          </div>
-          <div class="marquee-track dup" aria-hidden="true">
-            {%- for block in section.blocks -%}
-              {%- if block.settings.row == '2' -%}
-                <a class="name" href="{{ block.settings.url | default: '#proyectos' }}" tabindex="-1">
-                  {{- block.settings.name | escape -}}
-                </a>
-                <span class="sep">·</span>
-              {%- endif -%}
-            {%- endfor -%}
+            <div class="dup" aria-hidden="true">
+              {%- for block in section.blocks -%}
+                {%- if block.settings.row == '2' -%}
+                  <a class="name" href="{{ block.settings.url | default: fallback_url }}" tabindex="-1">
+                    {{- block.settings.name | escape -}}
+                  </a>
+                  <span class="sep"></span>
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
           </div>
         </div>
       {%- endif -%}

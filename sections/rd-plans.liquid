@@ -1,3 +1,13 @@
+{%- liquid
+  assign card_count = 0
+  for b in section.blocks
+    assign b_name = b.settings.name | downcase | strip
+    unless b.settings.layout == 'banner' or b_name == 'agencia'
+      assign card_count = card_count | plus: 1
+    endunless
+  endfor
+-%}
+
 <section class="sec" id="planes">
   <div class="wrap">
     <div class="lanes-head">
@@ -10,82 +20,86 @@
       {%- endif -%}
     </div>
 
-    <div class="tiers">
-      {%- for block in section.blocks -%}
-        {%- assign pname = block.settings.name | downcase | strip -%}
-        {%- assign is_banner = false -%}
-        {%- if block.settings.layout == 'banner' or pname == 'agencia' -%}
-          {%- assign is_banner = true -%}
-        {%- endif -%}
+    {%- if card_count > 0 -%}
+      <div class="tiers">
+        {%- for block in section.blocks -%}
+          {%- assign pname = block.settings.name | downcase | strip -%}
+          {%- assign is_banner = false -%}
+          {%- if block.settings.layout == 'banner' or pname == 'agencia' -%}
+            {%- assign is_banner = true -%}
+          {%- endif -%}
 
-        {%- unless is_banner -%}
-          {%- liquid
-            assign target_url = block.settings.url
-            if block.settings.product != blank
-              assign target_url = block.settings.product.url
-            endif
-            assign features_raw = block.settings.features
-            if features_raw == blank
-              if pname contains 'esencial'
-                assign features_raw = 'Seguridad y monitoreo activo|Backups periódicos verificados|[X] horas de cambios menores'
-              elsif pname contains 'crecimiento'
-                assign features_raw = 'Todo lo del plan Esencial|[X] horas de mejoras cada mes|Velocidad y SEO técnico al día'
-              elsif pname contains 'pro'
-                assign features_raw = 'Todo lo del plan Crecimiento|[X] horas prioritarias al mes|Informe y llamada mensual'
+          {%- unless is_banner -%}
+            {%- liquid
+              assign target_url = block.settings.url
+              if block.settings.product != blank
+                assign target_url = block.settings.product.url
               endif
-            endif
-            assign feature_list = features_raw | split: '|'
-          -%}
-          <article class="tier glass{% if block.settings.featured %} tier-hi{% endif %}" {{ block.shopify_attributes }}>
-            {%- if block.settings.badge != blank -%}
-              <span class="tier-badge">{{ block.settings.badge | escape }}</span>
-            {%- endif -%}
+              assign features_raw = block.settings.features
+              if features_raw == blank
+                if pname contains 'esencial'
+                  assign features_raw = 'Seguridad y monitoreo activo|Backups periódicos verificados|[X] horas de cambios menores'
+                elsif pname contains 'crecimiento'
+                  assign features_raw = 'Todo lo del plan Esencial|[X] horas de mejoras cada mes|Velocidad y SEO técnico al día'
+                elsif pname contains 'pro'
+                  assign features_raw = 'Todo lo del plan Crecimiento|[X] horas prioritarias al mes|Informe y llamada mensual'
+                endif
+              endif
+              assign feature_list = features_raw | split: '|'
+            -%}
+            <article class="tier glass{% if block.settings.featured %} tier-hi{% endif %}" {{ block.shopify_attributes }}>
+              {%- if block.settings.badge != blank -%}
+                <span class="tier-badge">{{ block.settings.badge | escape }}</span>
+              {%- endif -%}
 
-            <div class="tier-head">
-              <h3>{{ block.settings.name | escape }}</h3>
-              <p class="tier-desc">{{ block.settings.description }}</p>
-            </div>
-
-            <div class="tier-pricing">
-              <div class="tier-price tnum">
-                {%- if block.settings.product != blank and block.settings.use_product_price -%}
-                  {{ block.settings.product.price_min | money }}
-                {%- else -%}
-                  {{ block.settings.price_text | escape }}
+              <div class="tier-head">
+                <h3>{{ block.settings.name | escape }}</h3>
+                {%- if block.settings.description != blank -%}
+                  <p class="tier-desc">{{ block.settings.description }}</p>
                 {%- endif -%}
               </div>
-              <p class="tier-cad">
-                {{- block.settings.period | default: '/mes' | escape -}}
-                {%- if block.settings.cadence_note != blank -%}
-                  {{ ' ' }}· {{ block.settings.cadence_note | escape }}
-                {%- endif -%}
-              </p>
-            </div>
 
-            {%- if features_raw != blank -%}
-              <ul class="ticks-sm">
-                {%- for feat in feature_list -%}
-                  {%- assign clean_feat = feat | strip -%}
-                  {%- if clean_feat != blank -%}
-                    <li>
-                      {% render 'rd-icon', name: 'check' %}
-                      <span>{{ clean_feat | escape }}</span>
-                    </li>
+              <div class="tier-pricing">
+                <div class="tier-price tnum">
+                  {%- if block.settings.product != blank and block.settings.use_product_price -%}
+                    {{ block.settings.product.price_min | money }}
+                  {%- else -%}
+                    {{ block.settings.price_text | escape }}
                   {%- endif -%}
-                {%- endfor -%}
-              </ul>
-            {%- endif -%}
+                </div>
+                <p class="tier-cad">
+                  {{- block.settings.period | default: '/mes' | escape -}}
+                  {%- if block.settings.cadence_note != blank -%}
+                    {{ ' ' }}· {{ block.settings.cadence_note | escape }}
+                  {%- endif -%}
+                </p>
+              </div>
 
-            <a
-              class="btn {% if block.settings.featured %}btn-solid{% else %}btn-glass{% endif %}"
-              href="{{ target_url | default: '#cotizar' }}"
-            >
-              {{- block.settings.cta_label | escape -}}
-            </a>
-          </article>
-        {%- endunless -%}
-      {%- endfor -%}
-    </div>
+              {%- if features_raw != blank -%}
+                <ul class="ticks-sm">
+                  {%- for feat in feature_list -%}
+                    {%- assign clean_feat = feat | strip -%}
+                    {%- if clean_feat != blank -%}
+                      <li>
+                        {% render 'rd-icon', name: 'check' %}
+                        <span>{{ clean_feat | escape }}</span>
+                      </li>
+                    {%- endif -%}
+                  {%- endfor -%}
+                </ul>
+              {%- endif -%}
+
+              <a
+                class="btn {% if block.settings.featured %}btn-solid{% else %}btn-glass{% endif %}"
+                href="{{ target_url | default: '#cotizar' }}"
+              >
+                <span>{{ block.settings.cta_label | escape }}</span>
+              </a>
+            </article>
+          {%- endunless -%}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
 
     {%- for block in section.blocks -%}
       {%- assign pname = block.settings.name | downcase | strip -%}
@@ -99,7 +113,9 @@
         <div class="sub-flex glass" {{ block.shopify_attributes }}>
           <div class="sub-flex-copy">
             <h3>{{ block.settings.name | escape }}</h3>
-            <p>{{ block.settings.description }}</p>
+            {%- if block.settings.description != blank -%}
+              <p>{{ block.settings.description }}</p>
+            {%- endif -%}
           </div>
           <div class="sub-flex-price">
             <span class="tier-price tnum">
@@ -112,7 +128,7 @@
             <span class="tier-cad">{{ block.settings.period | default: '/mes' | escape }}</span>
           </div>
           <a class="btn btn-glass" href="{{ target_url | default: '#cotizar' }}">
-            {{- block.settings.cta_label | escape -}}
+            <span>{{ block.settings.cta_label | escape }}</span>
           </a>
         </div>
       {%- endif -%}

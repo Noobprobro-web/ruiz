@@ -3,6 +3,13 @@
   @example
   {% render 'rd-project-modal' %}
 {% enddoc %}
+{%- liquid
+  assign root_prefix = routes.root_url | append: '/' | replace: '//', '/'
+  assign pm_quote_url = root_prefix | append: '#cotizar'
+  if request.page_type == 'index' or request.page_type == 'page'
+    assign pm_quote_url = '#cotizar'
+  endif
+-%}
 <div
   class="g-modal-wrap"
   id="rd-project-modal"
@@ -35,12 +42,19 @@
       </div>
     </div>
 
-    <div class="aw-device-scroll g-pm-scroll" tabindex="0">
+    <div
+      class="aw-device-scroll g-pm-scroll"
+      tabindex="0"
+      role="region"
+      aria-label="{{ 'projects.scroll_hint' | t }}"
+      data-lenis-prevent
+    >
       <img
         src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
         alt=""
         width="1080"
         height="4104"
+        decoding="async"
         class="g-pm-img"
         data-pm-img
       >
@@ -48,7 +62,7 @@
 
     <div class="g-modal-foot g-pm-foot">
       <span class="g-muted">{{ 'projects.scroll_hint' | t }}</span>
-      <a class="btn btn-solid btn-sm" href="{{ routes.root_url }}#cotizar" data-pm-quote>
+      <a class="btn btn-solid btn-sm" href="{{ pm_quote_url }}" data-pm-quote>
         <span>Pedir cotización similar</span>
       </a>
     </div>

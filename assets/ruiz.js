@@ -13,19 +13,37 @@
   const isSmoothAllowed = () =>
     isMotionAllowed() && body.dataset.smoothScroll !== 'false';
 
+  const BLANK_GIF = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
   let lenis = null;
   let globalScrollBound = false;
   let pointerBound = false;
   let docEscBound = false;
+  let resizeBound = false;
   let projectModalBound = false;
   let activeModalRelease = null;
 
   function lockScroll(locked) {
+    root.classList.toggle('rd-scroll-locked', locked);
     body.style.overflow = locked ? 'hidden' : '';
     if (lenis) {
       if (locked) lenis.stop();
       else lenis.start();
     }
+  }
+
+  function focusEl(el, preventScroll = false) {
+    if (!el || typeof el.focus !== 'function') return;
+    try {
+      el.focus(preventScroll ? { preventScroll: true } : undefined);
+    } catch {
+      el.focus();
+    }
+  }
+
+  function captureFocused(fallback = null) {
+    const active = d.activeElement;
+    if (active && active !== body && active !== root) return active;
+    return fallback;
   }
 
   function anyOverlayOpen() {
@@ -252,11 +270,11 @@
         lockScroll(open || anyOverlayOpen());
         if (open) {
           if (header) header.classList.remove('hide');
-          lastFocused = d.activeElement;
+          lastFocused = captureFocused(menuBtn);
           const firstTarget = $('.sheet-drop, a, button', drawer);
-          if (firstTarget) setTimeout(() => firstTarget.focus(), 40);
+          if (firstTarget) setTimeout(() => focusEl(firstTarget, true), 40);
         } else if (restoreFocus && lastFocused) {
-          lastFocused.focus();
+          focusEl(lastFocused, true);
           lastFocused = null;
         }
       };
@@ -397,12 +415,22 @@
       if (hero.dataset.rdHeroAnim === '1') return;
       hero.dataset.rdHeroAnim = '1';
 
+      const isBoxed = hero.classList.contains('hero-boxed');
       const media = $('.hero-media', hero);
       const inner = $('.hero-inner', hero);
       const cue = $('.scroll-cue', hero);
+      const box = $('.hero-box', hero);
       const lineIns = $$('.hero-title .line-in', hero);
       const items = $$('.chip, .hero-sub, .hero-ctas, .hero-proof', hero);
 
+      if (isBoxed && box) {
+        gsap.from(box, {
+          y: 14,
+          duration: 0.75,
+          ease: 'power3.out',
+          clearProps: 'transform'
+        });
+      }
       if (lineIns.length) {
         gsap.from(lineIns, {
           yPercent: 108,
@@ -422,6 +450,8 @@
           clearProps: 'transform'
         });
       }
+
+      if (isBoxed) return;
 
       if (media) {
         gsap.to(media, {
@@ -756,9 +786,17 @@
     const closeModal = ({ restoreFocus = true } = {}) => {
       if (modal.hidden) return;
       modal.hidden = true;
+      if (imgEl) {
+        imgEl.onload = null;
+        imgEl.onerror = null;
+        imgEl.src = BLANK_GIF;
+        imgEl.alt = '';
+        imgEl.setAttribute('width', '1080');
+        imgEl.setAttribute('height', '4104');
+      }
       lockScroll(anyOverlayOpen());
       if (restoreFocus && lastFocused) {
-        lastFocused.focus();
+        focusEl(lastFocused, true);
       }
       lastFocused = null;
     };
@@ -766,19 +804,27 @@
     activeModalRelease = closeModal;
 
     const openModal = (trigger) => {
-      const fullSrc = trigger.dataset.fullSrc || '';
+      const cardImg = $('img', trigger);
+      const fallbackSrc = cardImg ? (cardImg.currentSrc || cardImg.getAttribute('src') || '') : '';
+      const fullSrc =
+        trigger.dataset.fullSrc ||
+        trigger.dataset.fullImage ||
+        trigger.dataset.src ||
+        fallbackSrc;
       if (!fullSrc) return;
 
-      lastFocused = d.activeElement || trigger;
+      lastFocused = captureFocused(trigger);
 
       const title =
         trigger.dataset.title ||
         trigger.dataset.projectTitle ||
-        ($('h3', trigger) ? $('h3', trigger).textContent.trim() : '');
+        ($('h3', trigger) ? $('h3', trigger).textContent.trim() : '') ||
+        ($('.hero-card-name', trigger) ? $('.hero-card-name', trigger).textContent.trim() : '');
       const meta =
         trigger.dataset.meta ||
         trigger.dataset.projectMeta ||
-        ($('.meta', trigger) ? $('.meta', trigger).textContent.trim() : '');
+        ($('.meta', trigger) ? $('.meta', trigger).textContent.trim() : '') ||
+        ($('.hero-card-tag', trigger) ? $('.hero-card-tag', trigger).textContent.trim() : '');
       const rawUrl =
         trigger.dataset.url ||
         trigger.dataset.projectUrl ||
@@ -790,8 +836,23 @@
         .split('#')[0] || 'ruizdigital.io';
 
       if (imgEl) {
+        imgEl.onload = () => {
+          if (imgEl.naturalWidth > 0 && imgEl.naturalHeight > 0) {
+            imgEl.setAttribute('width', String(imgEl.naturalWidth));
+            imgEl.setAttribute('height', String(imgEl.naturalHeight));
+          }
+        };
+        imgEl.onerror = () => {
+          if (fallbackSrc && imgEl.src !== fallbackSrc) {
+            imgEl.onerror = null;
+            imgEl.src = fallbackSrc;
+          }
+        };
+        imgEl.setAttribute('width', trigger.dataset.fullWidth || '1080');
+        imgEl.setAttribute('height', trigger.dataset.fullHeight || '1600');
+        imgEl.src = BLANK_GIF;
         imgEl.src = fullSrc;
-        imgEl.alt = title;
+        imgEl.alt = title ? `Captura completa de ${title}` : 'Captura completa del proyecto';
       }
       if (titleEl) titleEl.textContent = title;
       if (metaEl) metaEl.textContent = meta;
@@ -804,14 +865,22 @@
       }
       if (pillsEl) {
         pillsEl.textContent = '';
-        const rawPillsAttr =
-          trigger.dataset.pills ||
-          trigger.dataset.projectPills ||
-          trigger.dataset.tags ||
-          '';
-        const rawPills = rawPillsAttr
-          ? rawPillsAttr.split(/[|,]/).map((s) => s.trim()).filter(Boolean)
-          : $$('.pill', trigger).map((p) => p.textContent.trim()).filter(Boolean);
+        const combinedPills = [
+          trigger.dataset.pills,
+          trigger.dataset.projectPills,
+          trigger.dataset.tags
+        ].filter(Boolean).join(',');
+        const seen = new Set();
+        const rawPills = (combinedPills
+          ? combinedPills.split(/[|,]/).map((s) => s.trim())
+          : $$('.pill', trigger).map((p) => p.textContent.trim())
+        ).filter((txt) => {
+          if (!txt) return false;
+          const key = txt.toLowerCase();
+          if (seen.has(key)) return false;
+          seen.add(key);
+          return true;
+        });
         rawPills.forEach((txt) => {
           const span = d.createElement('span');
           span.className = 'pill';
@@ -824,7 +893,7 @@
       modal.hidden = false;
       lockScroll(true);
       const firstClose = $('.g-close', modal) || closeBtns[0];
-      if (firstClose) firstClose.focus();
+      focusEl(firstClose || modal, true);
     };
 
     if (!projectModalBound) {
@@ -839,14 +908,20 @@
       }
 
       d.addEventListener('click', (e) => {
-        const trigger = e.target.closest('[data-project-open], .stack-card[data-full-src], .rail-card[data-full-src]');
+        const trigger = e.target.closest('[data-project-open], .stack-card[data-full-src], .rail-card[data-full-src], .hero-card[data-full-src]');
         if (!trigger) return;
         const rail = trigger.closest('.rail');
         if (rail && rail.dataset.justDragged === '1') {
           e.preventDefault();
           return;
         }
-        if (trigger.dataset.fullSrc) {
+        const hasSrc = Boolean(
+          trigger.dataset.fullSrc ||
+          trigger.dataset.fullImage ||
+          trigger.dataset.src ||
+          (trigger.hasAttribute('data-project-open') && $('img', trigger))
+        );
+        if (hasSrc) {
           e.preventDefault();
           openModal(trigger);
         }
@@ -912,23 +987,46 @@
         }
       }
 
-      if (sec.dataset.rdQuoteReady === '1' || sec.dataset.rdQuoteBound === '1') return;
-      sec.dataset.rdQuoteBound = '1';
-
       const toggleBtn = $('.rd-quote-toggle, [data-quote-toggle]', sec);
-      const panel = $('.quote-panel, .form-card[data-quote-panel]', sec);
+      const panelId = toggleBtn && toggleBtn.getAttribute('aria-controls');
+      const panel = (panelId && d.getElementById(panelId)) || $('.quote-panel, .form-card[data-quote-panel]', sec);
       const closeBtn = $('.q-close', sec);
       const form = $('#quote-form', sec) || $('.q-form', sec);
+      if (form) form.noValidate = true;
 
       const setOpen = (open, { focus = false } = {}) => {
         if (panel) panel.hidden = !open;
         if (toggleBtn) toggleBtn.setAttribute('aria-expanded', String(open));
         if (open && focus && panel) {
-          const first = $('input:not([type="hidden"]), textarea, button', panel);
-          if (first) setTimeout(() => first.focus(), 60);
+          const successBox = $('[data-posted-ok], .q-success', panel);
+          if (successBox) {
+            if (!successBox.hasAttribute('tabindex')) successBox.setAttribute('tabindex', '-1');
+            setTimeout(() => focusEl(successBox, true), 60);
+          } else {
+            const first = $('input:not([type="hidden"]), textarea, button', panel);
+            if (first) setTimeout(() => focusEl(first, true), 60);
+          }
         }
         if (window.ScrollTrigger) ScrollTrigger.refresh();
       };
+
+      const postedOk = $('[data-posted-ok]', sec);
+      const serverErrs = $('[data-server-errors]', sec);
+      const wantsQuoteOpen =
+        window.location.hash === '#cotizar' ||
+        window.location.hash === '#quote-form' ||
+        window.location.search.indexOf('contact_posted=true') !== -1 ||
+        Boolean(postedOk || serverErrs);
+
+      if (sec.dataset.rdQuoteReady === '1' || sec.dataset.rdQuoteBound === '1') {
+        if (panel && panel.hidden && wantsQuoteOpen) {
+          setOpen(true, { focus: Boolean(postedOk || serverErrs) });
+        }
+        return;
+      }
+
+      sec.dataset.rdQuoteReady = '1';
+      sec.dataset.rdQuoteBound = '1';
 
       if (toggleBtn && panel) {
         toggleBtn.addEventListener('click', () => setOpen(panel.hidden, { focus: panel.hidden }));
@@ -936,25 +1034,18 @@
       if (closeBtn && panel) {
         closeBtn.addEventListener('click', () => {
           setOpen(false);
-          if (toggleBtn) toggleBtn.focus();
+          focusEl(toggleBtn, true);
         });
       }
 
-      if (panel && (window.location.hash === '#cotizar' || $('[data-posted-ok], [data-server-errors]', sec))) {
-        setOpen(true);
+      if (panel && wantsQuoteOpen) {
+        setOpen(true, { focus: Boolean(postedOk || serverErrs) });
       }
 
       if (!form) return;
 
       const svcHidden = $('.q-svc-hidden', form);
       const svcChecks = $$('.q-svc-chk', form);
-      const syncServices = () => {
-        if (svcHidden) {
-          svcHidden.value = svcChecks.filter((c) => c.checked).map((c) => c.value).join(', ');
-        }
-      };
-      svcChecks.forEach((c) => c.addEventListener('change', syncServices));
-
       const nameIn = $('input[name="contact[name]"], .q-field input[type="text"]', form);
       const emailIn = $('input[name="contact[email]"], .q-field input[type="email"]', form);
       const msgIn = $('textarea[name="contact[body]"], textarea', form);
@@ -962,6 +1053,7 @@
       const errName = $('.q-err-name', form);
       const errEmail = $('.q-err-email', form);
       const errMsg = $('.q-err-msg', form);
+      const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
       const showErr = (el, input, text) => {
         if (el) {
@@ -973,6 +1065,33 @@
           else input.removeAttribute('aria-invalid');
         }
       };
+
+      const syncServices = () => {
+        if (svcHidden) {
+          svcHidden.value = svcChecks.filter((c) => c.checked).map((c) => c.value).join(', ');
+        }
+        if (svcChecks.some((c) => c.checked)) {
+          showErr(errSvc, null, '');
+        }
+      };
+      svcChecks.forEach((c) => c.addEventListener('change', syncServices));
+      syncServices();
+
+      if (nameIn) {
+        nameIn.addEventListener('input', () => {
+          if (nameIn.value.trim()) showErr(errName, nameIn, '');
+        });
+      }
+      if (emailIn) {
+        emailIn.addEventListener('input', () => {
+          if (emailRe.test(emailIn.value.trim())) showErr(errEmail, emailIn, '');
+        });
+      }
+      if (msgIn) {
+        msgIn.addEventListener('input', () => {
+          if (msgIn.value.trim().length >= 10) showErr(errMsg, msgIn, '');
+        });
+      }
 
       form.addEventListener('submit', (e) => {
         syncServices();
@@ -986,7 +1105,7 @@
         const eEmail = emailIn
           ? (!emailVal
             ? 'Falta tu correo. Sin él no podemos enviarte la propuesta.'
-            : (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal) ? '' : 'El formato del correo no es válido. Usa algo como nombre@tuempresa.com.'))
+            : (emailRe.test(emailVal) ? '' : 'El formato del correo no es válido. Usa algo como nombre@tuempresa.com.'))
           : '';
         const eMsg = msgIn && msgVal.length < 10
           ? 'Cuéntanos un poco más (mínimo 10 caracteres) para preparar una propuesta precisa.'
@@ -999,10 +1118,10 @@
 
         if (eSvc || eName || eEmail || eMsg) {
           e.preventDefault();
-          if (eSvc && svcChecks[0]) svcChecks[0].focus();
-          else if (eName && nameIn) nameIn.focus();
-          else if (eEmail && emailIn) emailIn.focus();
-          else if (eMsg && msgIn) msgIn.focus();
+          if (eSvc && svcChecks[0]) focusEl(svcChecks[0]);
+          else if (eName && nameIn) focusEl(nameIn);
+          else if (eEmail && emailIn) focusEl(emailIn);
+          else if (eMsg && msgIn) focusEl(msgIn);
         }
       });
     });
@@ -1010,6 +1129,7 @@
 
   /* ---------- Anchor Links (#hash & /#hash) ---------- */
   function setupAnchors(scope = d) {
+    const normPath = (p) => (p || '/').replace(/\/+$/, '') || '/';
     $$('a[href*="#"]', scope).forEach((a) => {
       if (a.dataset.rdAnchorBound === '1') return;
       a.dataset.rdAnchorBound = '1';
@@ -1021,13 +1141,13 @@
 
         const pathPart = raw.slice(0, hashIdx);
         const hash = raw.slice(hashIdx);
-        if (pathPart && pathPart !== '/' && pathPart !== window.location.pathname) return;
+        if (pathPart && normPath(pathPart) !== '/' && normPath(pathPart) !== normPath(window.location.pathname)) return;
 
         const target = hash.length > 1 ? $(hash) : null;
         if (!target) {
           if (hash === '#cotizar' && window.RuizRoutes && window.RuizRoutes.root) {
             e.preventDefault();
-            window.location.href = window.RuizRoutes.root + '#cotizar';
+            window.location.href = window.RuizRoutes.root.replace(/\/?$/, '/') + '#cotizar';
           }
           return;
         }
@@ -1040,6 +1160,7 @@
           const toggle = $('.rd-quote-toggle, [data-quote-toggle]', target);
           if (panel) panel.hidden = false;
           if (toggle) toggle.setAttribute('aria-expanded', 'true');
+          if (window.ScrollTrigger) ScrollTrigger.refresh();
         }
 
         goTo(target, { offset: -86, duration: 1.05 });
@@ -1051,21 +1172,32 @@
   function setupCartDrawer() {
     const drawer = $('#cart-drawer');
     const backdrop = $('#cart-backdrop');
+    let lastCartFocused = null;
+    let isUpdating = false;
 
     const openDrawer = () => {
       if (!drawer || !backdrop) return;
+      if (drawer.hidden) lastCartFocused = captureFocused();
       drawer.hidden = false;
       backdrop.hidden = false;
       lockScroll(true);
       const closeBtn = $('[data-cart-close]', drawer);
-      if (closeBtn) closeBtn.focus();
+      focusEl(closeBtn || drawer, true);
     };
 
-    const closeDrawer = () => {
-      if (!drawer || !backdrop) return;
+    const closeDrawer = ({ restoreFocus = true } = {}) => {
+      if (!drawer || !backdrop || drawer.hidden) return;
       drawer.hidden = true;
       backdrop.hidden = true;
       lockScroll(anyOverlayOpen());
+      if (restoreFocus) {
+        if (lastCartFocused && lastCartFocused.offsetParent !== null) {
+          focusEl(lastCartFocused, true);
+        } else {
+          focusEl($('.cart-trigger'), true);
+        }
+      }
+      lastCartFocused = null;
     };
 
     $$('[data-cart-open]').forEach((btn) => {
@@ -1080,6 +1212,12 @@
 
     async function refreshCartUI() {
       if (!drawer) return;
+      const active = d.activeElement;
+      const activeLine = active && active.dataset ? active.dataset.line : '';
+      const activeType = active
+        ? (active.matches('[data-cart-selling-plan]') ? 'sp' : (active.matches('[data-cart-qty]') ? 'qty' : ''))
+        : '';
+
       const res = await fetch(`${window.RuizRoutes.cartUrl}?view=drawer`, {
         headers: { Accept: 'text/html' }
       });
@@ -1095,28 +1233,54 @@
         bindCartInnerEvents();
         const nextCount = $('[data-cart-count]', nextDrawer);
         $$('[data-header-cart-count]').forEach((el) => {
-          if (nextCount) el.textContent = nextCount.textContent.replace(/[()]/g, '');
+          if (nextCount) el.textContent = nextCount.textContent.replace(/[()]/g, '').trim();
         });
+        if (!drawer.hidden && activeType && activeLine) {
+          const restoreTarget = activeType === 'sp'
+            ? $(`[data-cart-selling-plan][data-line="${activeLine}"]`, drawer)
+            : $(`[data-cart-qty][data-line="${activeLine}"]`, drawer);
+          focusEl(restoreTarget || $('[data-cart-close]', drawer), true);
+        }
       }
     }
 
     async function changeCartLine(payload, reloadPage = false) {
-      const res = await fetch(`${window.RuizRoutes.cartChange}.js`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(payload)
-      });
-      if (!res.ok) return;
-      if (reloadPage) {
-        window.location.reload();
-      } else {
-        await refreshCartUI();
+      if (isUpdating) return;
+      isUpdating = true;
+      if (drawer && !reloadPage) {
+        $$('.qty-btn, .cart-remove, .cart-sp-select', drawer).forEach((el) => {
+          el.disabled = true;
+        });
+      }
+      try {
+        const res = await fetch(`${window.RuizRoutes.cartChange}.js`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) {
+          if (reloadPage) window.location.reload();
+          else await refreshCartUI();
+          return;
+        }
+        if (reloadPage) {
+          window.location.reload();
+        } else {
+          await refreshCartUI();
+        }
+      } finally {
+        isUpdating = false;
+        if (drawer && !reloadPage) {
+          $$('.qty-btn, .cart-remove, .cart-sp-select', drawer).forEach((el) => {
+            el.disabled = false;
+          });
+        }
       }
     }
 
     function bindCartInnerEvents() {
       if (!drawer) return;
-      $$('[data-cart-close]', drawer).forEach((btn) => btn.addEventListener('click', closeDrawer));
+      $$('[data-cart-close]', drawer).forEach((btn) => btn.addEventListener('click', () => closeDrawer()));
       $$('[data-cart-qty]', drawer).forEach((btn) => {
         btn.addEventListener('click', () => {
           changeCartLine({
@@ -1138,9 +1302,28 @@
 
     if (drawer && backdrop && drawer.dataset.rdCartBound !== '1') {
       drawer.dataset.rdCartBound = '1';
-      backdrop.addEventListener('click', closeDrawer);
+      backdrop.addEventListener('click', () => closeDrawer());
       d.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && !drawer.hidden) closeDrawer();
+        if (drawer.hidden) return;
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          closeDrawer();
+          return;
+        }
+        if (e.key === 'Tab') {
+          const focusables = $$('a[href], button:not([disabled]), select:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])', drawer)
+            .filter((el) => el.offsetParent !== null);
+          if (!focusables.length) return;
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          if (e.shiftKey && d.activeElement === first) {
+            e.preventDefault();
+            focusEl(last);
+          } else if (!e.shiftKey && d.activeElement === last) {
+            e.preventDefault();
+            focusEl(first);
+          }
+        }
       });
       bindCartInnerEvents();
     }
@@ -1212,6 +1395,20 @@
     motionAllowed: () => isMotionAllowed()
   };
 
+  function bindResizeRefresh() {
+    if (resizeBound) return;
+    resizeBound = true;
+    let resizeTimer = null;
+    const scheduleRefresh = () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        if (window.ScrollTrigger) ScrollTrigger.refresh();
+      }, 180);
+    };
+    window.addEventListener('resize', scheduleRefresh, { passive: true });
+    window.addEventListener('orientationchange', scheduleRefresh, { passive: true });
+  }
+
   function boot(scope = d) {
     setupCoreScroll();
     setupPointerLight();
@@ -1223,19 +1420,25 @@
     setupQuoteBand(scope);
     setupAnchors(scope);
     setupCartDrawer();
+    bindResizeRefresh();
   }
+
+  const refreshOnFonts = () => {
+    if (d.fonts && d.fonts.ready) {
+      d.fonts.ready.then(() => {
+        if (window.ScrollTrigger) ScrollTrigger.refresh();
+      });
+    }
+  };
 
   if (d.readyState === 'loading') {
     d.addEventListener('DOMContentLoaded', () => {
       boot(d);
-      if (d.fonts) {
-        d.fonts.ready.then(() => {
-          if (window.ScrollTrigger) ScrollTrigger.refresh();
-        });
-      }
+      refreshOnFonts();
     });
   } else {
     boot(d);
+    refreshOnFonts();
   }
 
   window.addEventListener('load', () => {

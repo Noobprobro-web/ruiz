@@ -18,9 +18,133 @@
         "trust_4": {
           "type": "trust",
           "settings": { "text": "EE. UU. y España" }
+        },
+        "card_1": {
+          "type": "showcase_card",
+          "settings": {
+            "title": "Cucuyo Home",
+            "card_type": "ecommerce",
+            "row": "1",
+            "asset_slug": "cucuyo",
+            "show_tag": true
+          }
+        },
+        "card_2": {
+          "type": "showcase_card",
+          "settings": {
+            "title": "NEO4IC",
+            "card_type": "ecommerce",
+            "row": "1",
+            "asset_slug": "neo4ic",
+            "show_tag": true
+          }
+        },
+        "card_3": {
+          "type": "showcase_card",
+          "settings": {
+            "title": "Daily Melt",
+            "card_type": "producto",
+            "row": "1",
+            "asset_slug": "dailymelt",
+            "show_tag": true
+          }
+        },
+        "card_4": {
+          "type": "showcase_card",
+          "settings": {
+            "title": "Dr. Schär México",
+            "card_type": "ecommerce",
+            "row": "1",
+            "asset_slug": "schar",
+            "show_tag": true
+          }
+        },
+        "card_5": {
+          "type": "showcase_card",
+          "settings": {
+            "title": "Aiklo",
+            "card_type": "producto",
+            "row": "1",
+            "asset_slug": "aiklo",
+            "show_tag": true
+          }
+        },
+        "card_6": {
+          "type": "showcase_card",
+          "settings": {
+            "title": "Grupo Belleza",
+            "card_type": "ecommerce",
+            "row": "1",
+            "asset_slug": "grupobelleza",
+            "show_tag": true
+          }
+        },
+        "card_7": {
+          "type": "showcase_card",
+          "settings": {
+            "title": "e-Finanzia",
+            "card_type": "corporativo",
+            "row": "2",
+            "asset_slug": "efinanzia",
+            "show_tag": true
+          }
+        },
+        "card_8": {
+          "type": "showcase_card",
+          "settings": {
+            "title": "Alicia Psicología",
+            "card_type": "web",
+            "row": "2",
+            "asset_slug": "alicia",
+            "show_tag": true
+          }
+        },
+        "card_9": {
+          "type": "showcase_card",
+          "settings": {
+            "title": "Altea Educativa",
+            "card_type": "corporativo",
+            "row": "2",
+            "asset_slug": "altea",
+            "show_tag": true
+          }
+        },
+        "card_10": {
+          "type": "showcase_card",
+          "settings": {
+            "title": "AMH Growth",
+            "card_type": "corporativo",
+            "row": "2",
+            "asset_slug": "amh",
+            "show_tag": true
+          }
+        },
+        "card_11": {
+          "type": "showcase_card",
+          "settings": {
+            "title": "Cacaoastax",
+            "card_type": "producto",
+            "row": "2",
+            "asset_slug": "cacaoastax",
+            "show_tag": true
+          }
+        },
+        "card_12": {
+          "type": "showcase_card",
+          "settings": {
+            "title": "SOFE Interiorismo",
+            "card_type": "web",
+            "row": "2",
+            "asset_slug": "sofe",
+            "show_tag": true
+          }
         }
       },
-      "block_order": ["trust_1", "trust_2", "trust_3", "trust_4"],
+      "block_order": [
+        "trust_1", "trust_2", "trust_3", "trust_4",
+        "card_1", "card_2", "card_3", "card_4", "card_5", "card_6",
+        "card_7", "card_8", "card_9", "card_10", "card_11", "card_12"
+      ],
       "settings": {
         "status_text": "Cupos abiertos este mes · Ruiz Digital",
         "headline": "Creamos, optimizamos y cuidamos tu tienda online para que venda más.",

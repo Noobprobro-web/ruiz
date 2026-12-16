@@ -1,7 +1,7 @@
 {%- liquid
   assign current_variant = product.selected_or_first_available_variant
   assign selected_selling_plan = product.selected_selling_plan
-  if selected_selling_plan == blank and product.requires_selling_plan and current_variant.selling_plan_allocations.size > 0
+  if selected_selling_plan == blank and current_variant.requires_selling_plan and current_variant.selling_plan_allocations.size > 0
     assign selected_selling_plan = current_variant.selling_plan_allocations.first.selling_plan
   endif
 
@@ -13,6 +13,10 @@
         break
       endif
     endfor
+  endif
+  if active_allocation == nil and current_variant.requires_selling_plan and current_variant.selling_plan_allocations.size > 0
+    assign active_allocation = current_variant.selling_plan_allocations.first
+    assign selected_selling_plan = active_allocation.selling_plan
   endif
 
   assign display_price = current_variant.price
@@ -36,6 +40,17 @@
   assign p_esencial = section.settings.plan_esencial
   assign p_crecimiento = section.settings.plan_crecimiento
   assign p_pro = section.settings.plan_pro
+
+  assign pdp_cta_label = section.settings.cta_label | default: 'Quiero este plan' | escape
+  assign pdp_soldout_label = 'product.sold_out' | t | escape
+  assign pdp_unavailable_label = 'product.unavailable' | t | escape
+  assign pdp_adding_label = 'product.adding' | t | escape
+  assign pdp_added_label = 'product.added' | t | escape
+
+  assign variant_group_ids = current_variant.selling_plan_allocations | map: 'selling_plan' | map: 'group_id'
+  assign default_esencial_url = routes.root_url | append: 'products/plan-esencial'
+  assign default_crecimiento_url = routes.root_url | append: 'products/plan-crecimiento'
+  assign default_pro_url = routes.root_url | append: 'products/plan-pro'
 -%}
 
 <section class="pdp" id="pdp-{{ section.id }}">
@@ -77,22 +92,22 @@
         <p class="lede pdp-lead">{{ section.settings.fallback_lead }}</p>
       {%- endif -%}
 
-      <div class="seg-row" aria-label="Cambiar de plan">
-        <div class="seg glass" role="navigation" aria-label="Planes mensuales">
+      <nav class="seg-row" aria-label="Cambiar de plan">
+        <div class="seg glass">
           <a
-            href="{{ p_esencial.url | default: '/products/plan-esencial' }}"
-            {% if p_esencial != blank and p_esencial.id == product.id %}class="on" aria-current="page"{% elsif product.handle == 'plan-esencial' %}class="on" aria-current="page"{% endif %}
+            href="{{ p_esencial.url | default: default_esencial_url }}"
+            {% if p_esencial != blank and p_esencial.id == product.id %}class="on" aria-current="page"{% elsif p_esencial == blank and product.handle == 'plan-esencial' %}class="on" aria-current="page"{% endif %}
           >Esencial</a>
           <a
-            href="{{ p_crecimiento.url | default: '/products/plan-crecimiento' }}"
-            {% if p_crecimiento != blank and p_crecimiento.id == product.id %}class="on" aria-current="page"{% elsif product.handle == 'plan-crecimiento' %}class="on" aria-current="page"{% endif %}
+            href="{{ p_crecimiento.url | default: default_crecimiento_url }}"
+            {% if p_crecimiento != blank and p_crecimiento.id == product.id %}class="on" aria-current="page"{% elsif p_crecimiento == blank and product.handle == 'plan-crecimiento' %}class="on" aria-current="page"{% endif %}
           >Crecimiento</a>
           <a
-            href="{{ p_pro.url | default: '/products/plan-pro' }}"
-            {% if p_pro != blank and p_pro.id == product.id %}class="on" aria-current="page"{% elsif product.handle == 'plan-pro' %}class="on" aria-current="page"{% endif %}
+            href="{{ p_pro.url | default: default_pro_url }}"
+            {% if p_pro != blank and p_pro.id == product.id %}class="on" aria-current="page"{% elsif p_pro == blank and product.handle == 'plan-pro' %}class="on" aria-current="page"{% endif %}
           >Pro</a>
         </div>
-      </div>
+      </nav>
     </div>
   </div>
 
@@ -163,31 +178,35 @@
                   if block.settings.full_asset != blank
                     assign full_src = block.settings.full_asset | asset_url
                   elsif block.settings.image != blank
-                    assign full_src = block.settings.image | image_url: width: 1440
+                    assign full_src = block.settings.image | image_url: width: 1600
                   elsif block.settings.asset_image != blank
                     assign full_src = block.settings.asset_image | asset_url
                   endif
+                  assign rel_alt = block.settings.image.alt | default: block.settings.title | default: 'Proyecto' | escape
                 -%}
                 <a
                   class="rail-card"
                   href="{% if full_src != blank %}#rd-project-modal{% else %}{{ routes.root_url }}#proyectos{% endif %}"
                   {% if full_src != blank %}
+                    role="button"
                     data-project-open
                     data-full-src="{{ full_src }}"
                     data-title="{{ block.settings.title | escape }}"
                     data-meta="{{ block.settings.category | escape }} · {{ block.settings.year | escape }}"
                     data-url="{{ block.settings.live_url | default: 'ruizdigital.io' | escape }}"
                     data-pills="{{ block.settings.category | escape }}"
+                    data-tags="{{ block.settings.category | escape }}"
+                    aria-label="Abrir vista completa de {{ block.settings.title | escape }}"
                   {% endif %}
                   {{ block.shopify_attributes }}
                 >
                   <div class="rail-media">
                     {%- if block.settings.image != blank -%}
-                      {{ block.settings.image | image_url: width: 1280 | image_tag: loading: 'lazy', decoding: 'async', alt: block.settings.title }}
+                      {{ block.settings.image | image_url: width: 1280 | image_tag: loading: 'lazy', decoding: 'async', alt: rel_alt }}
                     {%- elsif block.settings.asset_image != blank -%}
                       <img
                         src="{{ block.settings.asset_image | asset_url }}"
-                        alt="{{ block.settings.title | escape }}"
+                        alt="{{ rel_alt }}"
                         width="1280"
                         height="800"
                         loading="lazy"
@@ -198,10 +217,12 @@
                     {%- endif -%}
                     <span class="live-badge glass">{{ 'projects.live_badge' | t }}</span>
                   </div>
-                  <p class="meta">{{ block.settings.category | escape }} · {{ block.settings.year | escape }}</p>
-                  <h3>{{ block.settings.title | escape }}</h3>
-                  <div class="pills">
-                    <span class="pill">{{ block.settings.category | escape }}</span>
+                  <div class="rail-cap">
+                    <p class="meta">{{ block.settings.category | escape }} · {{ block.settings.year | escape }}</p>
+                    <h3>{{ block.settings.title | escape }}</h3>
+                    <div class="pills">
+                      <span class="pill">{{ block.settings.category | escape }}</span>
+                    </div>
                   </div>
                 </a>
               {%- endfor -%}
@@ -264,13 +285,24 @@
           </div>
         </div>
 
-        {%- form 'product', product, id: 'pdp-form', class: 'buy-form', novalidate: 'novalidate' -%}
+        {%- form 'product',
+          product,
+          id: 'pdp-form',
+          class: 'buy-form',
+          novalidate: 'novalidate',
+          data-cta-label: pdp_cta_label,
+          data-soldout-label: pdp_soldout_label,
+          data-unavailable-label: pdp_unavailable_label,
+          data-adding-label: pdp_adding_label,
+          data-added-label: pdp_added_label
+        -%}
           <input type="hidden" name="id" value="{{ current_variant.id }}" data-pdp-variant-id>
           <input
             type="hidden"
             name="selling_plan"
-            value="{% if selected_selling_plan != blank %}{{ selected_selling_plan.id }}{% endif %}"
+            value="{% if active_allocation != nil %}{{ active_allocation.selling_plan.id }}{% endif %}"
             data-pdp-selling-plan-input
+            {% if active_allocation == nil %}disabled{% endif %}
           >
           <input type="hidden" name="quantity" value="1">
 
@@ -303,19 +335,20 @@
           {%- if product.selling_plan_groups.size > 0 -%}
             <div class="buy-subs" data-pdp-subscriptions>
               {%- unless product.requires_selling_plan -%}
-                <label class="sub-group-opt">
+                <label class="sub-group-opt" data-pdp-onetime-wrap {% if current_variant.requires_selling_plan %}hidden{% endif %}>
                   <input
                     type="radio"
                     name="purchase_option_mode"
                     value="one_time"
-                    {% if selected_selling_plan == blank %}checked{% endif %}
+                    {% if active_allocation == nil and current_variant.requires_selling_plan == false %}checked{% endif %}
+                    {% if current_variant.requires_selling_plan %}disabled{% endif %}
                   >
                   <span>{{ 'product.one_time_purchase' | t }} · <strong class="tnum" data-pdp-onetime-price>{{ current_variant.price | money }}</strong></span>
                 </label>
               {%- endunless -%}
 
               {%- for group in product.selling_plan_groups -%}
-                <fieldset class="buy-fs sub-group" data-group-id="{{ group.id }}">
+                <fieldset class="buy-fs sub-group" data-group-id="{{ group.id }}" {% unless variant_group_ids contains group.id %}hidden{% endunless %}>
                   {%- if product.requires_selling_plan and product.selling_plan_groups.size == 1 -%}
                     <legend>{{ group.name | escape }}</legend>
                   {%- else -%}
@@ -324,7 +357,8 @@
                         type="radio"
                         name="purchase_option_mode"
                         value="{{ group.id }}"
-                        {% if selected_selling_plan != blank and selected_selling_plan.group_id == group.id %}checked{% elsif product.requires_selling_plan and forloop.first and selected_selling_plan == blank %}checked{% endif %}
+                        {% if active_allocation != nil and active_allocation.selling_plan.group_id == group.id %}checked{% endif %}
+                        {% unless variant_group_ids contains group.id %}disabled{% endunless %}
                       >
                       <span>{{ group.name | escape }}</span>
                     </label>
@@ -349,13 +383,17 @@
                           class="sr-only"
                           name="selling_plan_choice"
                           value="{{ sp.id }}"
-                          {% if selected_selling_plan != blank and selected_selling_plan.id == sp.id %}checked{% elsif product.requires_selling_plan and forloop.first and selected_selling_plan == blank %}checked{% endif %}
+                          data-group-id="{{ group.id }}"
+                          {% if active_allocation != nil and active_allocation.selling_plan.id == sp.id %}checked{% endif %}
+                          {% if sp_alloc == nil %}disabled{% endif %}
                         >
                         <span class="pill-lbl glass">
-                          {{- sp.name | escape -}}
-                          {%- if sp_alloc and sp_alloc.per_delivery_price != sp_alloc.price -%}
-                            <small class="tnum"> · {{ sp_alloc.per_delivery_price | money }}/mes</small>
-                          {%- endif -%}
+                          <span>{{ sp.name | escape }}</span>
+                          <small class="tnum" data-sp-pill-price {% unless sp_alloc and sp_alloc.per_delivery_price != sp_alloc.price %}hidden{% endunless %}>
+                            {%- if sp_alloc and sp_alloc.per_delivery_price != sp_alloc.price -%}
+                              · {{ sp_alloc.per_delivery_price | money }}/mes
+                            {%- endif -%}
+                          </small>
                         </span>
                       </label>
                     {%- endfor -%}
@@ -421,14 +459,25 @@
   </div>
 
   <div class="mob-bar glass" id="mob-bar-{{ section.id }}" hidden>
-    <div>
+    <div class="mob-bar-price">
       <strong class="tnum" data-mob-price>
         {%- if display_per_delivery -%}{{ display_per_delivery | money }}{%- else -%}{{ display_price | money }}{%- endif -%}
       </strong>
       <small class="g-muted">/mes</small>
     </div>
-    <button type="button" class="btn btn-solid btn-sm" data-mob-submit>
-      <span>{{ section.settings.cta_label | default: 'Quiero este plan' | escape }}</span>
+    <button
+      type="button"
+      class="btn btn-solid btn-sm"
+      data-mob-submit
+      {% unless current_variant.available %}disabled{% endunless %}
+    >
+      <span>
+        {%- if current_variant.available -%}
+          {{ section.settings.cta_label | default: 'Quiero este plan' | escape }}
+        {%- else -%}
+          {{ 'product.sold_out' | t }}
+        {%- endif -%}
+      </span>
     </button>
   </div>
 
@@ -446,6 +495,17 @@
             "requiresSellingPlan": {{ v.requires_selling_plan }},
             "allocations": [
               {%- for alloc in v.selling_plan_allocations -%}
+                {%- capture saving_text -%}
+                  {%- if alloc.selling_plan.price_adjustments.size > 0 -%}
+                    {%- assign a = alloc.selling_plan.price_adjustments.first -%}
+                    {%- if a.value_type == 'percentage' -%}
+                      {{ 'product.subscription_save' | t: value: a.value }}%
+                    {%- elsif a.value_type == 'fixed_amount' -%}
+                      {%- assign am = a.value | money -%}
+                      {{ 'product.subscription_save' | t: value: am }}
+                    {%- endif -%}
+                  {%- endif -%}
+                {%- endcapture -%}
                 {
                   "sellingPlanId": {{ alloc.selling_plan.id }},
                   "groupId": {{ alloc.selling_plan.group_id | json }},
@@ -455,7 +515,7 @@
                   "isPrepaid": {% if alloc.per_delivery_price != alloc.price %}true{% else %}false{% endif %},
                   "compareFormatted": {{ alloc.compare_at_price | money | json }},
                   "hasCompare": {% if alloc.compare_at_price > alloc.price %}true{% else %}false{% endif %},
-                  "savingText": "{% if alloc.selling_plan.price_adjustments.size > 0 %}{% assign a = alloc.selling_plan.price_adjustments.first %}{% if a.value_type == 'percentage' %}{{ 'product.subscription_save' | t: value: a.value }}%{% elsif a.value_type == 'fixed_amount' %}{% assign am = a.value | money %}{{ 'product.subscription_save' | t: value: am }}{% endif %}{% endif %}"
+                  "savingText": {{ saving_text | strip | json }}
                 }{%- unless forloop.last -%},{%- endunless -%}
               {%- endfor -%}
             ]
@@ -465,6 +525,45 @@
     }
   </script>
 </section>
+
+<style>
+  #pdp-{{ section.id }} .buy-box {
+    min-width: 0;
+  }
+  #pdp-{{ section.id }} .seg {
+    justify-content: center;
+    max-width: 100%;
+  }
+  #pdp-{{ section.id }} .pill-lbl {
+    max-width: 100%;
+    flex-wrap: wrap;
+    text-align: left;
+  }
+  #pdp-{{ section.id }} .mob-bar {
+    position: fixed;
+  }
+  #pdp-{{ section.id }} .mob-bar-price {
+    min-width: 0;
+  }
+  @media (max-width: 760px) {
+    #pdp-{{ section.id }} .buy-box {
+      padding: 22px 18px;
+      border-radius: 22px;
+    }
+    #pdp-{{ section.id }} .seg {
+      border-radius: 24px;
+    }
+  }
+  @media (max-width: 380px) {
+    #pdp-{{ section.id }} .mob-bar {
+      gap: 10px;
+    }
+    #pdp-{{ section.id }} .mob-bar .btn-sm {
+      padding: 10px 14px;
+      font-size: 13.5px;
+    }
+  }
+</style>
 
 <script type="application/ld+json">
   {
@@ -507,6 +606,8 @@
     const variants = data.variants || [];
     const variantInput = form.querySelector('[data-pdp-variant-id]');
     const spInput = form.querySelector('[data-pdp-selling-plan-input]');
+    const oneTimeWrap = form.querySelector('[data-pdp-onetime-wrap]');
+    const oneTimeRadio = form.querySelector('input[name="purchase_option_mode"][value="one_time"]');
     const oneTimePriceEl = form.querySelector('[data-pdp-onetime-price]');
     const priceEl = sec.querySelector('[data-pdp-price]');
     const compareEl = sec.querySelector('[data-pdp-compare]');
@@ -520,6 +621,22 @@
     const mobSubmit = sec.querySelector('[data-mob-submit]');
     const buyBox = sec.querySelector('.buy-box');
 
+    const ctaLabel = form.dataset.ctaLabel || 'Quiero este plan';
+    const soldOutLabel = form.dataset.soldoutLabel || 'No disponible';
+    const unavailableLabel = form.dataset.unavailableLabel || 'Combinación no disponible';
+    const addingLabel = form.dataset.addingLabel || 'Agregando...';
+    const addedLabel = form.dataset.addedLabel || 'Agregado al carrito.';
+
+    function setBtnState(enabled, labelText) {
+      [submitBtn, mobSubmit].forEach((btn) => {
+        if (!btn) return;
+        btn.disabled = !enabled;
+        const span = btn.querySelector('span');
+        if (span) span.textContent = labelText;
+        else btn.textContent = labelText;
+      });
+    }
+
     function selectedOptions() {
       const checked = [...form.querySelectorAll('[data-option-position]:checked')];
       checked.sort((a, b) => Number(a.dataset.optionPosition) - Number(b.dataset.optionPosition));
@@ -528,33 +645,109 @@
 
     function findVariant() {
       const opts = selectedOptions();
-      if (!opts.length) return variants[0];
-      return variants.find((v) => v.options.every((val, i) => val === opts[i])) || variants[0];
+      if (!opts.length) return variants[0] || null;
+      return variants.find((v) => v.options.every((val, i) => val === opts[i])) || null;
     }
 
     function updateState() {
       const v = findVariant();
-      if (!v) return;
+      if (!v) {
+        if (spInput) {
+          spInput.value = '';
+          spInput.disabled = true;
+        }
+        if (compareEl) compareEl.hidden = true;
+        if (sumSaving) {
+          sumSaving.hidden = true;
+          sumSaving.textContent = '';
+        }
+        setBtnState(false, unavailableLabel);
+        return;
+      }
+
       if (variantInput) variantInput.value = String(v.id);
       if (oneTimePriceEl) oneTimePriceEl.textContent = v.priceFormatted;
+
+      if (oneTimeRadio) oneTimeRadio.disabled = Boolean(v.requiresSellingPlan);
+      if (oneTimeWrap) oneTimeWrap.hidden = Boolean(v.requiresSellingPlan);
+      if (v.requiresSellingPlan && oneTimeRadio && oneTimeRadio.checked) {
+        oneTimeRadio.checked = false;
+      }
+
+      const allocations = v.allocations || [];
+      const allocMap = new Map(allocations.map((a) => [String(a.sellingPlanId), a]));
+
+      form.querySelectorAll('input[name="selling_plan_choice"]').forEach((spEl) => {
+        const a = allocMap.get(spEl.value) || null;
+        spEl.disabled = !a;
+        const optWrap = spEl.closest('.pill-opt');
+        const pillPrice = optWrap ? optWrap.querySelector('[data-sp-pill-price]') : null;
+        if (pillPrice) {
+          if (a && a.isPrepaid) {
+            pillPrice.hidden = false;
+            pillPrice.textContent = ` · ${a.perDeliveryFormatted}/mes`;
+          } else {
+            pillPrice.hidden = true;
+            pillPrice.textContent = '';
+          }
+        }
+      });
+
+      form.querySelectorAll('.sub-group').forEach((grp) => {
+        const gId = grp.dataset.groupId;
+        const hasGroupAlloc = allocations.some((a) => String(a.groupId) === String(gId));
+        grp.hidden = !hasGroupAlloc;
+        const gRadio = grp.querySelector('input[name="purchase_option_mode"]');
+        if (gRadio) {
+          gRadio.disabled = !hasGroupAlloc;
+          if (!hasGroupAlloc && gRadio.checked) gRadio.checked = false;
+        }
+      });
 
       const modeRadio = form.querySelector('input[name="purchase_option_mode"]:checked');
       const spRadio = form.querySelector('input[name="selling_plan_choice"]:checked');
 
-      let spId = '';
+      let alloc = null;
       if (modeRadio && modeRadio.value === 'one_time' && !v.requiresSellingPlan) {
-        spId = '';
-      } else if (spRadio) {
-        spId = spRadio.value;
-      } else if (v.requiresSellingPlan && v.allocations.length) {
-        spId = String(v.allocations[0].sellingPlanId);
+        form.querySelectorAll('input[name="selling_plan_choice"]').forEach((spEl) => {
+          spEl.checked = false;
+        });
+        alloc = null;
+      } else {
+        if (spRadio) {
+          const candidate = allocMap.get(spRadio.value) || null;
+          if (candidate && (!modeRadio || modeRadio.value === 'one_time' || String(candidate.groupId) === modeRadio.value)) {
+            alloc = candidate;
+          }
+        }
+        if (!alloc) {
+          if (modeRadio && modeRadio.value !== 'one_time') {
+            alloc = allocations.find((a) => String(a.groupId) === modeRadio.value) || null;
+          }
+          if (!alloc && allocations.length && (v.requiresSellingPlan || (modeRadio && modeRadio.value !== 'one_time') || !oneTimeRadio)) {
+            alloc = allocations[0];
+          }
+        }
+
+        if (alloc) {
+          const nextSp = form.querySelector(`input[name="selling_plan_choice"][value="${alloc.sellingPlanId}"]`);
+          if (nextSp) nextSp.checked = true;
+          const nextGrp = form.querySelector(`input[name="purchase_option_mode"][value="${alloc.groupId}"]`);
+          if (nextGrp) nextGrp.checked = true;
+        } else {
+          form.querySelectorAll('input[name="selling_plan_choice"]').forEach((spEl) => {
+            spEl.checked = false;
+          });
+          if (oneTimeRadio && !v.requiresSellingPlan) {
+            oneTimeRadio.checked = true;
+          }
+        }
       }
 
-      let alloc = spId ? v.allocations.find((a) => String(a.sellingPlanId) === String(spId)) : null;
-      if (!alloc && v.requiresSellingPlan && v.allocations.length) {
-        alloc = v.allocations[0];
+      if (spInput) {
+        spInput.value = alloc ? String(alloc.sellingPlanId) : '';
+        spInput.disabled = !alloc;
       }
-      if (spInput) spInput.value = alloc ? String(alloc.sellingPlanId) : '';
 
       const monthlyTxt = alloc ? (alloc.isPrepaid ? alloc.perDeliveryFormatted : alloc.priceFormatted) : v.priceFormatted;
       const totalTxt = alloc ? alloc.priceFormatted : v.priceFormatted;
@@ -573,24 +766,51 @@
       if (sumSaving) {
         if (alloc && alloc.savingText) {
           sumSaving.hidden = false;
-          sumSaving.innerHTML = `<span class="acc">${alloc.savingText}</span>`;
+          sumSaving.textContent = '';
+          const span = document.createElement('span');
+          span.className = 'acc';
+          span.textContent = alloc.savingText;
+          sumSaving.appendChild(span);
         } else {
           sumSaving.hidden = true;
-          sumSaving.innerHTML = '';
+          sumSaving.textContent = '';
         }
       }
 
-      if (submitBtn) submitBtn.disabled = !v.available;
+      const canBuy = Boolean(v.available && (!v.requiresSellingPlan || alloc));
+      setBtnState(canBuy, canBuy ? ctaLabel : soldOutLabel);
     }
 
     form.querySelectorAll('input[type="radio"]').forEach((r) => {
       r.addEventListener('change', (e) => {
         if (e.target.name === 'selling_plan_choice') {
           const v = findVariant();
-          const alloc = v && v.allocations.find((a) => String(a.sellingPlanId) === e.target.value);
-          if (alloc) {
-            const groupRadio = form.querySelector(`input[name="purchase_option_mode"][value="${alloc.groupId}"]`);
+          const alloc = v && (v.allocations || []).find((a) => String(a.sellingPlanId) === e.target.value);
+          const groupId = alloc ? alloc.groupId : e.target.dataset.groupId;
+          if (groupId) {
+            const groupRadio = form.querySelector(`input[name="purchase_option_mode"][value="${groupId}"]`);
             if (groupRadio) groupRadio.checked = true;
+          }
+        } else if (e.target.name === 'purchase_option_mode') {
+          if (e.target.value === 'one_time') {
+            form.querySelectorAll('input[name="selling_plan_choice"]').forEach((sp) => {
+              sp.checked = false;
+            });
+          } else {
+            const v = findVariant();
+            const groupId = e.target.value;
+            const groupEl = e.target.closest('.sub-group');
+            const choices = groupEl
+              ? [...groupEl.querySelectorAll('input[name="selling_plan_choice"]')]
+              : [...form.querySelectorAll(`input[name="selling_plan_choice"][data-group-id="${groupId}"]`)];
+            const validIds = new Set((v && v.allocations ? v.allocations : []).map((a) => String(a.sellingPlanId)));
+            const alreadyChecked = choices.find((c) => c.checked && !c.disabled && validIds.has(c.value));
+            if (!alreadyChecked) {
+              const firstAvail = choices.find((c) => !c.disabled && validIds.has(c.value))
+                || choices.find((c) => !c.disabled)
+                || choices[0];
+              if (firstAvail) firstAvail.checked = true;
+            }
           }
         }
         updateState();
@@ -601,35 +821,53 @@
     form.addEventListener('submit', async (e) => {
       if (document.body.dataset.cartType === 'page') return;
       e.preventDefault();
+      const v = findVariant();
+      if (!v || !v.available) return;
       if (submitBtn) submitBtn.disabled = true;
+      if (mobSubmit) mobSubmit.disabled = true;
       if (feedback) {
         feedback.hidden = false;
-        feedback.textContent = 'Agregando...';
+        feedback.textContent = addingLabel;
       }
 
       try {
         const fd = new FormData(form);
-        const res = await fetch(window.RuizRoutes.cartAdd + '.js', {
+        const addUrl = (window.RuizRoutes && window.RuizRoutes.cartAdd ? window.RuizRoutes.cartAdd : '/cart/add') + '.js';
+        const res = await fetch(addUrl, {
           method: 'POST',
           headers: { Accept: 'application/json' },
           body: fd
         });
-        if (!res.ok) throw new Error('Error al agregar');
+        if (!res.ok) {
+          let errMsg = '';
+          try {
+            const errJson = await res.json();
+            errMsg = errJson.description || errJson.message || '';
+          } catch {}
+          if (res.status === 422 && errMsg) {
+            if (feedback) {
+              feedback.hidden = false;
+              feedback.textContent = errMsg;
+            }
+            return;
+          }
+          throw new Error(errMsg || 'Error al agregar');
+        }
         if (window.RuizCart) {
           await window.RuizCart.refresh();
           window.RuizCart.open();
         }
-        if (feedback) feedback.textContent = 'Agregado al carrito.';
+        if (feedback) feedback.textContent = addedLabel;
       } catch {
         form.submit();
       } finally {
-        if (submitBtn) submitBtn.disabled = false;
+        updateState();
       }
     });
 
     if (mobSubmit) {
       mobSubmit.addEventListener('click', () => {
-        if (submitBtn) submitBtn.click();
+        if (submitBtn && !submitBtn.disabled) submitBtn.click();
       });
     }
 

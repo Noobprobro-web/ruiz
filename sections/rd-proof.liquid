@@ -1,4 +1,4 @@
-<section class="proof" id="resultados" aria-label="{{ section.settings.lead | escape }}">
+<section class="proof" id="resultados" aria-label="{{ section.settings.lead | default: 'Resultados y métricas' | escape }}">
   {%- if section.settings.ghost_number != blank -%}
     <div class="proof-ghost" aria-hidden="true">{{ section.settings.ghost_number | escape }}</div>
   {%- endif -%}

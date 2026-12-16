@@ -1,16 +1,26 @@
-<section class="svc-hero page-hero main-page">
+<section class="svc-hero page-hero main-page" id="page-{{ section.id }}">
   <div class="wrap svc-hero-inner">
     <h1 class="svc-title"><span class="chrome">{{ page.title | escape }}</span></h1>
   </div>
 </section>
 
-<section class="sec-tight">
-  <div class="wrap">
-    <div class="g-panel glass">
-      <div class="prose-glass">{{ page.content }}</div>
+{%- if page.content != blank -%}
+  <section class="sec-tight" id="page-body-{{ section.id }}">
+    <div class="wrap">
+      <div class="g-panel glass">
+        <div class="prose-glass">{{ page.content }}</div>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
+  <style>
+    @media (max-width: 760px) {
+      #page-body-{{ section.id }} .g-panel {
+        padding: 24px 20px;
+        border-radius: 22px;
+      }
+    }
+  </style>
+{%- endif -%}
 
 {% schema %}
 {

@@ -1,17 +1,19 @@
 <section class="services wrap" id="servicios">
   <h2 class="display services-title">{{ section.settings.heading | escape }}</h2>
 
-  <div class="rows">
-    {%- for block in section.blocks -%}
-      <article class="row" {{ block.shopify_attributes }}>
-        <h3>{{ block.settings.title | escape }}</h3>
-        <p>{{ block.settings.description | escape }}</p>
-        <a class="row-cta" href="{{ block.settings.url | default: '#cotizar' }}">
-          {{- block.settings.cta_label | default: 'Ver servicio' | escape }} →
-        </a>
-      </article>
-    {%- endfor -%}
-  </div>
+  {%- if section.blocks.size > 0 -%}
+    <div class="rows">
+      {%- for block in section.blocks -%}
+        <article class="row" {{ block.shopify_attributes }}>
+          <h3>{{ block.settings.title | escape }}</h3>
+          <p>{{ block.settings.description | escape }}</p>
+          <a class="row-cta" href="{{ block.settings.url | default: '#cotizar' }}">
+            {{- block.settings.cta_label | default: 'Ver servicio' | escape }} →
+          </a>
+        </article>
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
 </section>
 
 {% schema %}

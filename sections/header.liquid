@@ -1,7 +1,9 @@
 {%- liquid
   assign brand_name = section.settings.logo_text | default: shop.name
+  assign root_prefix = routes.root_url | append: '/' | replace: '//', '/'
   assign cta_label = section.settings.cta_label | default: 'Pedir mi cotización'
   assign cta_url = section.settings.cta_url | default: '#cotizar'
+  assign header_email = settings.agency_email | default: '[CORREO]'
   assign custom_menu = blank
   if section.settings.menu != blank and linklists[section.settings.menu].links.size > 0
     assign custom_menu = linklists[section.settings.menu].links
@@ -60,10 +62,10 @@
               <path d="M4 6l4 4 4-4"/>
             </svg>
           </button>
-          <a href="{{ routes.root_url }}#proyectos">Proyectos</a>
-          <a href="{{ routes.root_url }}#planes">Planes</a>
-          <a href="{{ routes.root_url }}#proceso">Proceso</a>
-          <a href="{{ routes.root_url }}#faq">Preguntas</a>
+          <a href="{{ root_prefix }}#proyectos">Proyectos</a>
+          <a href="{{ root_prefix }}#planes">Planes</a>
+          <a href="{{ root_prefix }}#proceso">Proceso</a>
+          <a href="{{ root_prefix }}#faq">Preguntas</a>
         {%- endif -%}
       </nav>
 
@@ -73,6 +75,7 @@
             class="cart-trigger"
             href="{{ routes.cart_url }}"
             data-cart-open
+            {% if settings.cart_type != 'page' %}aria-controls="cart-drawer" aria-haspopup="dialog"{% endif %}
             aria-label="{{ 'cart.title' | t }}"
           >
             {% render 'rd-icon', name: 'bag' %}
@@ -103,16 +106,18 @@
         {%- if link.links.size > 0 -%}
           <div class="mega" id="mega-custom-{{ forloop.index }}-{{ section.id }}" hidden>
             <div class="mega-panel glass">
-              <div class="mega-grid">
-                <div>
+              <div class="mega-grid mega-grid--custom">
+                <div class="mega-custom-col">
                   <span class="mega-head">{{ link.title | escape }}</span>
-                  {%- for child in link.links -%}
-                    <a class="mega-item" href="{{ child.url }}" {% if child.current %}aria-current="page"{% endif %}>
-                      <b>{{ child.title | escape }}</b>
-                    </a>
-                  {%- endfor -%}
+                  <div class="mega-custom-links">
+                    {%- for child in link.links -%}
+                      <a class="mega-item" href="{{ child.url }}" {% if child.current %}aria-current="page"{% endif %}>
+                        <b>{{ child.title | escape }}</b>
+                      </a>
+                    {%- endfor -%}
+                  </div>
                 </div>
-                <a class="mega-feature" href="/products/plan-crecimiento">
+                <a class="mega-feature" href="{{ root_prefix }}products/plan-crecimiento">
                   <div>
                     <span class="mega-head">Plan recomendado</span>
                     <b>Plan Crecimiento · Más elegido</b>
@@ -131,15 +136,15 @@
           <div class="mega-grid">
             <div>
               <span class="mega-head">Webs y Tiendas</span>
-              <a class="mega-item" href="/pages/creacion-de-paginas-web">
+              <a class="mega-item" href="{{ root_prefix }}pages/creacion-de-paginas-web">
                 <b>Creación de páginas web</b>
                 <span>Sitios claros y rápidos en WordPress.</span>
               </a>
-              <a class="mega-item" href="/pages/desarrollo-shopify">
+              <a class="mega-item" href="{{ root_prefix }}pages/desarrollo-shopify">
                 <b>Desarrollo Shopify</b>
                 <span>Tiendas listas para vender y cobrar.</span>
               </a>
-              <a class="mega-item" href="/pages/temas-shopify">
+              <a class="mega-item" href="{{ root_prefix }}pages/temas-shopify">
                 <b>Temas Shopify a medida</b>
                 <span>Secciones Liquid diseñadas para tu marca.</span>
               </a>
@@ -147,11 +152,11 @@
 
             <div>
               <span class="mega-head">Ecommerce y Conversión</span>
-              <a class="mega-item" href="/pages/ecommerce">
+              <a class="mega-item" href="{{ root_prefix }}pages/ecommerce">
                 <b>Ecommerce</b>
                 <span>Catálogo, pagos, envíos y flujo de compra.</span>
               </a>
-              <a class="mega-item" href="/pages/cro-optimizacion-de-conversion">
+              <a class="mega-item" href="{{ root_prefix }}pages/cro-optimizacion-de-conversion">
                 <b>CRO (Conversión)</b>
                 <span>Auditoría y mejoras para vender más.</span>
               </a>
@@ -159,17 +164,17 @@
 
             <div>
               <span class="mega-head">Soporte y Crecimiento</span>
-              <a class="mega-item" href="/pages/mantenimiento-web">
+              <a class="mega-item" href="{{ root_prefix }}pages/mantenimiento-web">
                 <b>Mantenimiento web</b>
                 <span>Seguridad, backups y horas cada mes.</span>
               </a>
-              <a class="mega-item" href="/pages/gestion-de-redes-sociales">
+              <a class="mega-item" href="{{ root_prefix }}pages/gestion-de-redes-sociales">
                 <b>Gestión de redes sociales</b>
                 <span>Calendario, diseño y presencia constante.</span>
               </a>
             </div>
 
-            <a class="mega-feature" href="/products/plan-crecimiento">
+            <a class="mega-feature" href="{{ root_prefix }}products/plan-crecimiento">
               <div>
                 <span class="mega-head">Plan recomendado</span>
                 <b>Plan Crecimiento · Más elegido</b>
@@ -181,7 +186,7 @@
 
           <div class="mega-foot">
             <span>Un solo equipo para construir, optimizar y cuidar tu presencia digital.</span>
-            <a href="{{ routes.root_url }}#servicios">Ver todos los servicios →</a>
+            <a href="{{ root_prefix }}#servicios">Ver todos los servicios →</a>
           </div>
         </div>
       </div>
@@ -197,7 +202,7 @@
   aria-label="{{ 'general.mobile_nav' | t }}"
   hidden
 >
-  <div class="sheet-inner glass">
+  <div class="sheet-inner glass" data-lenis-prevent>
     {%- if custom_menu != blank -%}
       {%- for link in custom_menu -%}
         {%- if link.links.size > 0 -%}
@@ -228,28 +233,38 @@
         </button>
         <div class="sheet-sub" hidden>
           <span class="mega-head">Webs y Tiendas</span>
-          <a href="/pages/creacion-de-paginas-web">Creación de páginas web</a>
-          <a href="/pages/desarrollo-shopify">Desarrollo Shopify</a>
-          <a href="/pages/temas-shopify">Temas Shopify a medida</a>
-          <a href="/pages/ecommerce">Ecommerce</a>
+          <a href="{{ root_prefix }}pages/creacion-de-paginas-web">Creación de páginas web</a>
+          <a href="{{ root_prefix }}pages/desarrollo-shopify">Desarrollo Shopify</a>
+          <a href="{{ root_prefix }}pages/temas-shopify">Temas Shopify a medida</a>
+          <a href="{{ root_prefix }}pages/ecommerce">Ecommerce</a>
           <span class="mega-head">Conversión, Soporte y Redes</span>
-          <a href="/pages/cro-optimizacion-de-conversion">CRO (Conversión)</a>
-          <a href="/pages/mantenimiento-web">Mantenimiento web</a>
-          <a href="/pages/gestion-de-redes-sociales">Gestión de redes sociales</a>
-          <a class="sheet-all" href="/products/plan-crecimiento">Plan Crecimiento · Más elegido →</a>
+          <a href="{{ root_prefix }}pages/cro-optimizacion-de-conversion">CRO (Conversión)</a>
+          <a href="{{ root_prefix }}pages/mantenimiento-web">Mantenimiento web</a>
+          <a href="{{ root_prefix }}pages/gestion-de-redes-sociales">Gestión de redes sociales</a>
+          <a class="sheet-all" href="{{ root_prefix }}products/plan-crecimiento">Plan Crecimiento · Más elegido →</a>
         </div>
       </div>
-      <a href="{{ routes.root_url }}#proyectos">Proyectos</a>
-      <a href="{{ routes.root_url }}#planes">Planes</a>
-      <a href="{{ routes.root_url }}#proceso">Proceso</a>
-      <a href="{{ routes.root_url }}#faq">Preguntas</a>
+      <a href="{{ root_prefix }}#proyectos">Proyectos</a>
+      <a href="{{ root_prefix }}#planes">Planes</a>
+      <a href="{{ root_prefix }}#proceso">Proceso</a>
+      <a href="{{ root_prefix }}#faq">Preguntas</a>
     {%- endif -%}
 
     <div class="sheet-quiet">
       {%- if section.settings.show_cart != false -%}
-        <a href="{{ routes.cart_url }}" data-cart-open>{{ 'cart.title' | t }} ({{ cart.item_count }})</a>
+        <a
+          href="{{ routes.cart_url }}"
+          data-cart-open
+          {% if settings.cart_type != 'page' %}aria-controls="cart-drawer" aria-haspopup="dialog"{% endif %}
+        >
+          {{- 'cart.title' | t }} (<span class="tnum" data-header-cart-count>{{ cart.item_count }}</span>)
+        </a>
       {%- endif -%}
-      <span>{{ settings.agency_email | default: '[CORREO]' | escape }}</span>
+      {%- if header_email contains '@' -%}
+        <a href="mailto:{{ header_email | escape }}">{{ header_email | escape }}</a>
+      {%- else -%}
+        <span>{{ header_email | escape }}</span>
+      {%- endif -%}
     </div>
 
     <a class="btn btn-solid sheet-cta" href="{{ cta_url }}">

@@ -1,8 +1,15 @@
 {%- liquid
+  assign explicit_stack_count = 0
+  for b in section.blocks
+    if b.settings.placement == 'stack'
+      assign explicit_stack_count = explicit_stack_count | plus: 1
+    endif
+  endfor
+
   assign stack_count = 0
   assign rail_count = 0
   for b in section.blocks
-    if b.settings.placement == 'stack'
+    if b.settings.placement == 'stack' or explicit_stack_count == 0 and forloop.index <= 3
       assign stack_count = stack_count | plus: 1
     else
       assign rail_count = rail_count | plus: 1
@@ -30,13 +37,11 @@
     {%- endif -%}
   </div>
 
-  {%- if stack_count > 0 or section.blocks.size > 0 -%}
+  {%- if stack_count > 0 -%}
     <div class="stack wrap">
       {%- for block in section.blocks -%}
         {%- assign is_stack = false -%}
-        {%- if block.settings.placement == 'stack' -%}
-          {%- assign is_stack = true -%}
-        {%- elsif stack_count == 0 and forloop.index <= 3 -%}
+        {%- if block.settings.placement == 'stack' or explicit_stack_count == 0 and forloop.index <= 3 -%}
           {%- assign is_stack = true -%}
         {%- endif -%}
 
@@ -45,9 +50,13 @@
             assign slug = block.settings.asset_slug | strip
             assign card_src = ''
             assign full_src = ''
+            assign img_w = 1280
+            assign img_h = 800
             if block.settings.image != blank
               assign card_src = block.settings.image | image_url: width: 1280
               assign full_src = block.settings.image | image_url: width: 1600
+              assign img_w = block.settings.image.width | default: 1280
+              assign img_h = block.settings.image.height | default: 800
             elsif slug != blank
               assign work_asset = 'rd-work-' | append: slug | append: '.webp'
               assign full_asset = 'rd-full-' | append: slug | append: '.webp'
@@ -60,50 +69,63 @@
             assign meta_text = block.settings.meta | default: block.settings.category
             assign tags_raw = block.settings.tags | default: block.settings.category
             assign tag_list = tags_raw | split: ','
+            assign card_alt = block.settings.title | escape
+            if block.settings.image != blank and block.settings.image.alt != blank
+              assign card_alt = block.settings.image.alt | escape
+            endif
           -%}
-          <a
-            href="#rd-project-modal"
-            role="button"
-            class="stack-card"
-            data-project-open
-            data-full-src="{{ full_src }}"
-            data-title="{{ block.settings.title | escape }}"
-            data-meta="{{ meta_text | escape }}"
-            data-url="{{ block.settings.url | escape }}"
-            data-tags="{{ tags_raw | escape }}"
-            aria-label="Abrir vista completa de {{ block.settings.title | escape }}"
-            {{ block.shopify_attributes }}
-          >
-            <div class="stack-inner">
-              {%- if card_src != blank -%}
-                <img
-                  src="{{ card_src }}"
-                  width="1280"
-                  height="800"
-                  alt="{{ block.settings.title | escape }}"
-                  loading="lazy"
-                >
-              {%- else -%}
-                {% render 'rd-project-art', category: block.settings.category, variant: forloop.index %}
-              {%- endif -%}
-              <span class="live-badge glass">{{ 'projects.live_badge' | t }}</span>
-              <div class="stack-cap glass">
-                <p class="meta">{{ meta_text | escape }}</p>
-                <h3>{{ block.settings.title | escape }}</h3>
-                {%- if tag_list.size > 0 -%}
-                  <div class="pills">
-                    {%- for t in tag_list -%}
-                      {%- assign clean_t = t | strip -%}
-                      {%- if clean_t != blank -%}
-                        <span class="pill">{{ clean_t | escape }}</span>
-                      {%- endif -%}
-                    {%- endfor -%}
-                  </div>
+          {%- if full_src != blank -%}
+            <a
+              href="#rd-project-modal"
+              role="button"
+              class="stack-card"
+              data-project-open
+              data-full-src="{{ full_src }}"
+              data-title="{{ block.settings.title | escape }}"
+              data-meta="{{ meta_text | escape }}"
+              data-url="{{ block.settings.url | default: 'ruizdigital.io' | escape }}"
+              data-tags="{{ tags_raw | escape }}"
+              data-pills="{{ tags_raw | escape }}"
+              aria-label="Abrir vista completa de {{ block.settings.title | escape }}"
+              {{ block.shopify_attributes }}
+            >
+          {%- else -%}
+            <article class="stack-card" {{ block.shopify_attributes }}>
+          {%- endif -%}
+              <div class="stack-inner">
+                {%- if card_src != blank -%}
+                  <img
+                    src="{{ card_src }}"
+                    width="{{ img_w }}"
+                    height="{{ img_h }}"
+                    alt="{{ card_alt }}"
+                    loading="lazy"
+                  >
+                {%- else -%}
+                  {% render 'rd-project-art', category: block.settings.category, variant: forloop.index %}
                 {%- endif -%}
+                <span class="live-badge glass">{{ 'projects.live_badge' | t }}</span>
+                <div class="stack-cap glass">
+                  <p class="meta">{{ meta_text | escape }}</p>
+                  <h3>{{ block.settings.title | escape }}</h3>
+                  {%- if tag_list.size > 0 -%}
+                    <div class="pills">
+                      {%- for t in tag_list -%}
+                        {%- assign clean_t = t | strip -%}
+                        {%- if clean_t != blank -%}
+                          <span class="pill">{{ clean_t | escape }}</span>
+                        {%- endif -%}
+                      {%- endfor -%}
+                    </div>
+                  {%- endif -%}
+                </div>
+                <span class="stack-dim" aria-hidden="true"></span>
               </div>
-              <span class="stack-dim" aria-hidden="true"></span>
-            </div>
-          </a>
+          {%- if full_src != blank -%}
+            </a>
+          {%- else -%}
+            </article>
+          {%- endif -%}
         {%- endif -%}
       {%- endfor -%}
     </div>
@@ -123,9 +145,7 @@
       <div class="rail">
         {%- for block in section.blocks -%}
           {%- assign is_stack = false -%}
-          {%- if block.settings.placement == 'stack' -%}
-            {%- assign is_stack = true -%}
-          {%- elsif stack_count == 0 and forloop.index <= 3 -%}
+          {%- if block.settings.placement == 'stack' or explicit_stack_count == 0 and forloop.index <= 3 -%}
             {%- assign is_stack = true -%}
           {%- endif -%}
 
@@ -134,9 +154,13 @@
               assign slug = block.settings.asset_slug | strip
               assign card_src = ''
               assign full_src = ''
+              assign img_w = 1280
+              assign img_h = 800
               if block.settings.image != blank
                 assign card_src = block.settings.image | image_url: width: 1280
                 assign full_src = block.settings.image | image_url: width: 1600
+                assign img_w = block.settings.image.width | default: 1280
+                assign img_h = block.settings.image.height | default: 800
               elsif slug != blank
                 assign work_asset = 'rd-work-' | append: slug | append: '.webp'
                 assign full_asset = 'rd-full-' | append: slug | append: '.webp'
@@ -149,49 +173,62 @@
               assign meta_text = block.settings.meta | default: block.settings.category
               assign tags_raw = block.settings.tags | default: block.settings.category
               assign tag_list = tags_raw | split: ','
+              assign card_alt = block.settings.title | escape
+              if block.settings.image != blank and block.settings.image.alt != blank
+                assign card_alt = block.settings.image.alt | escape
+              endif
             -%}
-            <a
-              href="#rd-project-modal"
-              role="button"
-              class="rail-card"
-              data-project-open
-              data-full-src="{{ full_src }}"
-              data-title="{{ block.settings.title | escape }}"
-              data-meta="{{ meta_text | escape }}"
-              data-url="{{ block.settings.url | escape }}"
-              data-tags="{{ tags_raw | escape }}"
-              aria-label="Abrir vista completa de {{ block.settings.title | escape }}"
-              {{ block.shopify_attributes }}
-            >
-              <div class="rail-media">
-                {%- if card_src != blank -%}
-                  <img
-                    src="{{ card_src }}"
-                    width="1280"
-                    height="800"
-                    alt="{{ block.settings.title | escape }}"
-                    loading="lazy"
-                  >
-                {%- else -%}
-                  {% render 'rd-project-art', category: block.settings.category, variant: forloop.index %}
-                {%- endif -%}
-                <span class="live-badge glass">{{ 'projects.live_badge' | t }}</span>
-              </div>
-              <div class="rail-cap">
-                <p class="meta">{{ meta_text | escape }}</p>
-                <h3>{{ block.settings.title | escape }}</h3>
-                {%- if tag_list.size > 0 -%}
-                  <div class="pills">
-                    {%- for t in tag_list -%}
-                      {%- assign clean_t = t | strip -%}
-                      {%- if clean_t != blank -%}
-                        <span class="pill">{{ clean_t | escape }}</span>
-                      {%- endif -%}
-                    {%- endfor -%}
-                  </div>
-                {%- endif -%}
-              </div>
-            </a>
+            {%- if full_src != blank -%}
+              <a
+                href="#rd-project-modal"
+                role="button"
+                class="rail-card"
+                data-project-open
+                data-full-src="{{ full_src }}"
+                data-title="{{ block.settings.title | escape }}"
+                data-meta="{{ meta_text | escape }}"
+                data-url="{{ block.settings.url | default: 'ruizdigital.io' | escape }}"
+                data-tags="{{ tags_raw | escape }}"
+                data-pills="{{ tags_raw | escape }}"
+                aria-label="Abrir vista completa de {{ block.settings.title | escape }}"
+                {{ block.shopify_attributes }}
+              >
+            {%- else -%}
+              <article class="rail-card" {{ block.shopify_attributes }}>
+            {%- endif -%}
+                <div class="rail-media">
+                  {%- if card_src != blank -%}
+                    <img
+                      src="{{ card_src }}"
+                      width="{{ img_w }}"
+                      height="{{ img_h }}"
+                      alt="{{ card_alt }}"
+                      loading="lazy"
+                    >
+                  {%- else -%}
+                    {% render 'rd-project-art', category: block.settings.category, variant: forloop.index %}
+                  {%- endif -%}
+                  <span class="live-badge glass">{{ 'projects.live_badge' | t }}</span>
+                </div>
+                <div class="rail-cap">
+                  <p class="meta">{{ meta_text | escape }}</p>
+                  <h3>{{ block.settings.title | escape }}</h3>
+                  {%- if tag_list.size > 0 -%}
+                    <div class="pills">
+                      {%- for t in tag_list -%}
+                        {%- assign clean_t = t | strip -%}
+                        {%- if clean_t != blank -%}
+                          <span class="pill">{{ clean_t | escape }}</span>
+                        {%- endif -%}
+                      {%- endfor -%}
+                    </div>
+                  {%- endif -%}
+                </div>
+            {%- if full_src != blank -%}
+              </a>
+            {%- else -%}
+              </article>
+            {%- endif -%}
           {%- endunless -%}
         {%- endfor -%}
       </div>

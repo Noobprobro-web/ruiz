@@ -15,13 +15,17 @@
             assign photo_w = block.settings.image.width | default: 1280
             assign photo_h = block.settings.image.height | default: 800
           endif
+          assign photo_alt = block.settings.title | escape
+          if block.settings.image != blank and block.settings.image.alt != blank
+            assign photo_alt = block.settings.image.alt | escape
+          endif
         -%}
         <article class="tile tile-photo" {{ block.shopify_attributes }}>
           <img
             src="{{ photo_src }}"
             width="{{ photo_w }}"
             height="{{ photo_h }}"
-            alt="{{ block.settings.title | escape }}"
+            alt="{{ photo_alt }}"
             loading="lazy"
           >
           <div class="tile-glass glass">

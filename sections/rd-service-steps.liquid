@@ -4,15 +4,17 @@
       <span class="eyebrow">Proceso</span>
       <h2>{{ section.settings.heading | escape }}</h2>
     </div>
-    <ol class="g-grid-3 srv-steps-grid">
-      {%- for block in section.blocks -%}
-        {%- assign num = forloop.index | prepend: '0' | slice: -2, 2 -%}
-        <li class="g-card glass" {{ block.shopify_attributes }}>
-          <span class="g-num tnum">{{ num }}</span>
-          <h3>{{ block.settings.text | escape }}</h3>
-        </li>
-      {%- endfor -%}
-    </ol>
+    {%- if section.blocks.size > 0 -%}
+      <ol class="g-grid-3 srv-steps-grid">
+        {%- for block in section.blocks -%}
+          {%- assign num = forloop.index | prepend: '0' | slice: -2, 2 -%}
+          <li class="g-card glass" {{ block.shopify_attributes }}>
+            <span class="g-num tnum">{{ num }}</span>
+            <h3>{{ block.settings.text | escape }}</h3>
+          </li>
+        {%- endfor -%}
+      </ol>
+    {%- endif -%}
   </div>
 </section>
 

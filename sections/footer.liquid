@@ -1,5 +1,6 @@
 {%- liquid
   assign brand_name = section.settings.brand_name | default: shop.name
+  assign root_prefix = routes.root_url | append: '/' | replace: '//', '/'
   assign cta_label = section.settings.cta_label | default: 'Pedir mi cotización'
   assign cta_url = section.settings.cta_url | default: '#cotizar'
   assign agency_location = settings.agency_location | default: 'Mérida, Venezuela'
@@ -71,36 +72,36 @@
 
       <div class="foot-cols">
         <div>
-          <h4>Servicios</h4>
-          <a href="/pages/creacion-de-paginas-web">Creación de páginas web</a>
-          <a href="/pages/desarrollo-shopify">Desarrollo Shopify</a>
-          <a href="/pages/temas-shopify">Temas Shopify a medida</a>
-          <a href="/pages/ecommerce">Ecommerce</a>
-          <a href="/pages/cro-optimizacion-de-conversion">CRO (Conversión)</a>
-          <a href="/pages/mantenimiento-web">Mantenimiento web</a>
-          <a href="/pages/gestion-de-redes-sociales">Gestión de redes sociales</a>
+          <h2>Servicios</h2>
+          <a href="{{ root_prefix }}pages/creacion-de-paginas-web">Creación de páginas web</a>
+          <a href="{{ root_prefix }}pages/desarrollo-shopify">Desarrollo Shopify</a>
+          <a href="{{ root_prefix }}pages/temas-shopify">Temas Shopify a medida</a>
+          <a href="{{ root_prefix }}pages/ecommerce">Ecommerce</a>
+          <a href="{{ root_prefix }}pages/cro-optimizacion-de-conversion">CRO (Conversión)</a>
+          <a href="{{ root_prefix }}pages/mantenimiento-web">Mantenimiento web</a>
+          <a href="{{ root_prefix }}pages/gestion-de-redes-sociales">Gestión de redes sociales</a>
         </div>
 
         <div>
-          <h4>Planes mensuales</h4>
-          <a href="/products/plan-esencial">Plan Esencial</a>
-          <a href="/products/plan-crecimiento">Plan Crecimiento</a>
-          <a href="/products/plan-pro">Plan Pro</a>
-          <a href="{{ routes.root_url }}#planes">Plan Agencia</a>
+          <h2>Planes mensuales</h2>
+          <a href="{{ root_prefix }}products/plan-esencial">Plan Esencial</a>
+          <a href="{{ root_prefix }}products/plan-crecimiento">Plan Crecimiento</a>
+          <a href="{{ root_prefix }}products/plan-pro">Plan Pro</a>
+          <a href="{{ root_prefix }}#planes">Plan Agencia</a>
           <a href="{{ routes.cart_url }}">Tu selección</a>
         </div>
 
         <div>
-          <h4>Navegación</h4>
-          <a href="{{ routes.root_url }}#proyectos">Proyectos</a>
-          <a href="{{ routes.root_url }}#servicios">Servicios</a>
-          <a href="{{ routes.root_url }}#proceso">Proceso</a>
-          <a href="{{ routes.root_url }}#faq">Preguntas frecuentes</a>
+          <h2>Navegación</h2>
+          <a href="{{ root_prefix }}#proyectos">Proyectos</a>
+          <a href="{{ root_prefix }}#servicios">Servicios</a>
+          <a href="{{ root_prefix }}#proceso">Proceso</a>
+          <a href="{{ root_prefix }}#faq">Preguntas frecuentes</a>
           <a href="{{ cta_url }}">{{ cta_label | escape }}</a>
         </div>
 
         <div>
-          <h4>Contacto</h4>
+          <h2>Contacto</h2>
           {%- if agency_email contains '@' -%}
             <a href="mailto:{{ agency_email | escape }}">{{ agency_email | escape }}</a>
           {%- else -%}
@@ -123,20 +124,20 @@
         <i aria-hidden="true"></i>
       </summary>
       <div class="areas-links">
-        <a href="/pages/creacion-de-paginas-web">Creación de páginas web</a>
-        <a href="/pages/desarrollo-shopify">Desarrollo Shopify</a>
-        <a href="/pages/temas-shopify">Temas Shopify a medida</a>
-        <a href="/pages/ecommerce">Ecommerce</a>
-        <a href="/pages/cro-optimizacion-de-conversion">CRO (optimización de conversión)</a>
-        <a href="/pages/mantenimiento-web">Mantenimiento web</a>
-        <a href="/pages/gestion-de-redes-sociales">Gestión de redes sociales</a>
+        <a href="{{ root_prefix }}pages/creacion-de-paginas-web">Creación de páginas web</a>
+        <a href="{{ root_prefix }}pages/desarrollo-shopify">Desarrollo Shopify</a>
+        <a href="{{ root_prefix }}pages/temas-shopify">Temas Shopify a medida</a>
+        <a href="{{ root_prefix }}pages/ecommerce">Ecommerce</a>
+        <a href="{{ root_prefix }}pages/cro-optimizacion-de-conversion">CRO (optimización de conversión)</a>
+        <a href="{{ root_prefix }}pages/mantenimiento-web">Mantenimiento web</a>
+        <a href="{{ root_prefix }}pages/gestion-de-redes-sociales">Gestión de redes sociales</a>
       </div>
     </details>
 
     <div class="foot-base">
       <span>© {{ 'now' | date: '%Y' }} {{ brand_name | escape }}. {{ agency_location | escape }}.</span>
       <span class="foot-legal">
-        <a href="{{ routes.root_url }}#planes">Planes</a>
+        <a href="{{ root_prefix }}#planes">Planes</a>
         <a href="{{ cta_url }}">Cotizar</a>
       </span>
     </div>

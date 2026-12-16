@@ -17,20 +17,22 @@
     {%- endif -%}
   </div>
 
-  <ol class="steps">
-    {%- for block in section.blocks -%}
-      {%- assign num = forloop.index | prepend: '0' | slice: -2, 2 -%}
-      <li
-        class="step glass{% if forloop.first %} is-active{% endif %}"
-        data-step="{{ forloop.index }}"
-        {{ block.shopify_attributes }}
-      >
-        <span class="step-no tnum" aria-hidden="true">{{ num }}</span>
-        <h3>{{ block.settings.title | escape }}</h3>
-        <p>{{ block.settings.description | escape }}</p>
-      </li>
-    {%- endfor -%}
-  </ol>
+  {%- if section.blocks.size > 0 -%}
+    <ol class="steps">
+      {%- for block in section.blocks -%}
+        {%- assign num = forloop.index | prepend: '0' | slice: -2, 2 -%}
+        <li
+          class="step glass{% if forloop.first %} is-active{% endif %}"
+          data-step="{{ forloop.index }}"
+          {{ block.shopify_attributes }}
+        >
+          <span class="step-no tnum" aria-hidden="true">{{ num }}</span>
+          <h3>{{ block.settings.title | escape }}</h3>
+          <p>{{ block.settings.description | escape }}</p>
+        </li>
+      {%- endfor -%}
+    </ol>
+  {%- endif -%}
 </section>
 
 {% schema %}

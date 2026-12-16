@@ -161,11 +161,11 @@
       "settings": {
         "heading": "Así se ve un proyecto",
         "heading_accent": "en producción.",
-        "asset_slug": "neo4ic",
-        "project_title": "NEO4IC",
-        "project_meta": "Shopify · Rediseño y CRO",
-        "project_url": "neo4ic.com",
-        "project_tags": "Shopify,Rediseño,CRO",
+        "asset_slug": "cucuyo",
+        "project_title": "Cucuyo Home",
+        "project_meta": "Shopify · Ecommerce · Tema a medida",
+        "project_url": "cucuyohome.com",
+        "project_tags": "Shopify,Tema a medida,Ecommerce",
         "subtitle": "Trabajo real para marcas y agencias en Shopify, WordPress y CRO."
       }
     },

@@ -1,11 +1,8 @@
 {% style %}
   #hero-{{ section.id }}.hero-boxed {
     height: auto;
-    min-height: calc(100 * var(--zsvh));
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: stretch;
+    min-height: 0;
+    display: block;
     position: relative;
     overflow: visible;
     padding: calc(var(--nav-h, 64px) + 24px) clamp(12px, 2.2vw, 28px) clamp(14px, 2vh, 22px);
@@ -15,18 +12,25 @@
     width: 100%;
     max-width: 1480px;
     margin: 0 auto;
+    padding-inline: 0;
   }
 
   #hero-{{ section.id }} .hero-box {
     position: relative;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+    align-items: stretch;
     border-radius: 28px;
     overflow: hidden;
-    background: var(--card, #121215);
+    background: var(--card, #17171A);
     border: 1px solid var(--line, #2E2E32);
-    box-shadow: 0 24px 64px -28px rgba(0, 0, 0, 0.78);
+    box-shadow: 0 24px 64px -28px var(--shadow-color, rgba(0, 0, 0, 0.72));
+    min-height: clamp(540px, 76vh, 720px);
+  }
+
+  #hero-{{ section.id }} .hero-box.is-no-stage {
+    grid-template-columns: 1fr;
+    min-height: auto;
   }
 
   #hero-{{ section.id }} .hero-box > .hero-box-bg {
@@ -40,115 +44,229 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    opacity: 0.1;
-    filter: grayscale(100%) blur(2px) contrast(1.06);
+    opacity: 0.08;
+    filter: grayscale(100%) contrast(1.06);
   }
 
-  #hero-{{ section.id }} .hero-box-top {
-    text-align: center;
-    padding: clamp(24px, 3.2vh, 40px) clamp(20px, 4vw, 64px) clamp(18px, 2.4vh, 28px);
-    max-width: 1220px;
-    width: 100%;
-    margin: 0 auto;
+  #hero-{{ section.id }} .hero-split-copy {
+    position: relative;
+    z-index: 2;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 28px;
+    padding: clamp(28px, 3.8vw, 56px) clamp(24px, 3.6vw, 52px);
+    text-align: left;
+  }
+
+  #hero-{{ section.id }} .hero-copy-main {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
   }
 
   #hero-{{ section.id }} .hero-title {
-    max-width: 24ch;
-    margin: 0 auto;
+    max-width: 18ch;
+    margin: 0;
+    text-align: left;
+    text-wrap: balance;
+    overflow-wrap: break-word;
     line-height: 0.99;
     letter-spacing: -0.04em;
   }
 
   #hero-{{ section.id }} .hero-sub {
-    max-width: 600px;
-    margin: 14px auto 0;
-    line-height: 1.5;
-    color: var(--mut, #B9B9B2);
-    color: color-mix(in srgb, var(--fg, #F2F2EE) 82%, transparent);
+    display: block;
+    max-width: 48ch;
+    margin: 18px 0 0;
+    text-align: left;
+    line-height: 1.55;
+    color: var(--ink-2, var(--mut, #B9B9B2));
+    overflow-wrap: break-word;
   }
 
   #hero-{{ section.id }} .hero-ctas {
-    margin-top: 18px;
-    gap: 12px;
+    margin-top: 28px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 14px 22px;
+    width: 100%;
   }
 
-  #hero-{{ section.id }} .hero-ctas .btn-glass {
-    box-shadow:
-      inset 0 0 0 1px var(--glass-line, rgba(242, 242, 238, 0.14)),
-      inset 0 1px 0 var(--glass-line, rgba(242, 242, 238, 0.16));
+  #hero-{{ section.id }} .hero-sec-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--btn-sec-fg, var(--fg, #F2F2EE));
+    border-bottom: 1px solid var(--line, #2E2E32);
+    padding-bottom: 2px;
+    text-decoration: none;
+    transition: color 0.25s ease, border-color 0.25s ease;
+  }
+
+  #hero-{{ section.id }} .hero-sec-arrow {
+    display: inline-block;
+    transition: transform 0.25s var(--ease, cubic-bezier(.16, 1, .3, 1));
+  }
+
+  #hero-{{ section.id }} .hero-sec-link:hover,
+  #hero-{{ section.id }} .hero-sec-link:focus-visible {
+    color: var(--acc-text, var(--acc, #C6F432));
+    border-color: var(--acc-text, var(--acc, #C6F432));
+  }
+
+  #hero-{{ section.id }} .hero-sec-link:hover .hero-sec-arrow,
+  #hero-{{ section.id }} .hero-sec-link:focus-visible .hero-sec-arrow {
+    transform: translateX(4px);
+  }
+
+  #hero-{{ section.id }} .hero-foot {
+    border-top: 1px solid var(--line, #2E2E32);
+    padding-top: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
   }
 
   #hero-{{ section.id }} .hero-status {
-    margin: 14px auto 0;
+    margin: 0;
     display: inline-flex;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     gap: 8px;
     font-size: 13px;
     font-weight: 500;
     line-height: 1.4;
-    color: var(--mut, #B9B9B2);
+    color: var(--fg, #F2F2EE);
+    text-align: left;
   }
 
   #hero-{{ section.id }} .hero-status .dot {
-    width: 6px;
-    height: 6px;
+    width: 7px;
+    height: 7px;
     border-radius: 50%;
     flex: none;
     background: var(--acc, #C6F432);
   }
 
   #hero-{{ section.id }} .hero-proof {
-    margin-top: 14px;
-    gap: 8px 14px;
-    font-size: 10px;
-    letter-spacing: 0.12em;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, max-content));
+    gap: 8px 24px;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--mut, #B9B9B2);
   }
 
-  #hero-{{ section.id }} .hero-showcase {
+  #hero-{{ section.id }} .hero-proof li {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    text-align: left;
+    line-height: 1.4;
+  }
+
+  #hero-{{ section.id }} .hero-proof li + li::before {
+    display: none;
+  }
+
+  #hero-{{ section.id }} .hero-split-stage {
+    position: relative;
+    z-index: 2;
+    min-width: 0;
+    border-left: 1px solid var(--line, #2E2E32);
+    background: var(--bg, #0E0E10);
+    overflow: hidden;
+    min-height: clamp(540px, 76vh, 720px);
+    height: 100%;
+    padding: 0 clamp(14px, 1.6vw, 22px);
+  }
+
+  #hero-{{ section.id }} .hero-vcols {
+    position: absolute;
+    inset: 0 clamp(14px, 1.6vw, 22px);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    height: 100%;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  }
+
+  #hero-{{ section.id }} .hero-vcols.is-single-col {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #hero-{{ section.id }} .hero-vcol {
+    overflow: hidden;
+    height: 100%;
+    min-width: 0;
+  }
+
+  #hero-{{ section.id }} .hero-vtrack {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    padding: 2px 0 clamp(14px, 2vh, 22px);
-    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
-    mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
-  }
-
-  #hero-{{ section.id }} .hero-track-row {
-    overflow: hidden;
-    padding: 2px 0;
-  }
-
-  #hero-{{ section.id }} .hero-track {
-    display: flex;
-    align-items: stretch;
     gap: 14px;
-    padding-right: 14px;
-    width: max-content;
+    padding-bottom: 14px;
     will-change: transform;
-    animation: rd-hero-marquee-{{ section.id }} 42s linear infinite;
+    animation: rd-hero-vup-{{ section.id }} var(--hero-dur-1, 34s) linear infinite;
   }
 
-  #hero-{{ section.id }} .hero-track.hero-track-rev {
-    animation-name: rd-hero-marquee-rev-{{ section.id }};
-    animation-duration: 48s;
+  #hero-{{ section.id }} .hero-vtrack.hero-vtrack-rev {
+    animation-name: rd-hero-vdown-{{ section.id }};
+    animation-duration: var(--hero-dur-2, 42s);
   }
 
-  #hero-{{ section.id }} .hero-track-row:hover .hero-track,
-  #hero-{{ section.id }} .hero-track-row:focus-within .hero-track {
-    animation-play-state: paused;
-  }
-
-  #hero-{{ section.id }} .hero-track .dup {
+  #hero-{{ section.id }} .hero-vtrack .dup {
     display: contents;
   }
 
-  @keyframes rd-hero-marquee-{{ section.id }} {
+  #hero-{{ section.id }} .hero-vcols[data-hero-carousel="false"] .hero-vtrack {
+    animation: none !important;
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+
+  #hero-{{ section.id }} .hero-vcols[data-hero-carousel="false"] .hero-vtrack .dup {
+    display: none;
+  }
+
+  #hero-{{ section.id }} .hero-vcols[data-hover-behavior="pause"] .hero-vcol:hover .hero-vtrack,
+  #hero-{{ section.id }} .hero-vcols[data-hover-behavior="pause"] .hero-vcol:focus-within .hero-vtrack {
+    animation-play-state: paused;
+  }
+
+  @keyframes rd-hero-vup-{{ section.id }} {
+    0% { transform: translate3d(0, 0, 0); }
+    100% { transform: translate3d(0, -50%, 0); }
+  }
+
+  @keyframes rd-hero-vdown-{{ section.id }} {
+    0% { transform: translate3d(0, -50%, 0); }
+    100% { transform: translate3d(0, 0, 0); }
+  }
+
+  @keyframes rd-hero-hleft-{{ section.id }} {
     0% { transform: translate3d(0, 0, 0); }
     100% { transform: translate3d(-50%, 0, 0); }
   }
 
-  @keyframes rd-hero-marquee-rev-{{ section.id }} {
+  @keyframes rd-hero-hright-{{ section.id }} {
     0% { transform: translate3d(-50%, 0, 0); }
     100% { transform: translate3d(0, 0, 0); }
   }
@@ -156,19 +274,16 @@
   #hero-{{ section.id }} .hero-card {
     position: relative;
     flex: 0 0 auto;
-    width: clamp(192px, 15.8vw, 240px);
+    width: 100%;
     aspect-ratio: 4 / 3;
     border-radius: 16px;
     overflow: hidden;
-    background: var(--bg, #141418);
-    border: 1px solid var(--line, rgba(242, 242, 238, 0.12));
-    box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.65);
-    transition:
-      transform 0.45s var(--ease, cubic-bezier(.16, 1, .3, 1)),
-      border-color 0.3s ease,
-      box-shadow 0.45s var(--ease, cubic-bezier(.16, 1, .3, 1));
+    background: var(--card, #17171A);
+    border: 1px solid var(--line, #2E2E32);
+    box-shadow: 0 12px 28px -14px rgba(0, 0, 0, 0.55);
     display: block;
     color: var(--fg, #F2F2EE);
+    transition: border-color 0.25s ease, box-shadow 0.35s var(--ease, cubic-bezier(.16, 1, .3, 1));
   }
 
   #hero-{{ section.id }} a.hero-card {
@@ -177,9 +292,9 @@
 
   #hero-{{ section.id }} a.hero-card:hover,
   #hero-{{ section.id }} a.hero-card:focus-visible {
-    transform: translateY(-3px);
+    transform: none;
     border-color: var(--acc, #C6F432);
-    box-shadow: 0 18px 36px -14px rgba(0, 0, 0, 0.8);
+    box-shadow: 0 16px 34px -16px rgba(0, 0, 0, 0.75);
     color: var(--fg, #F2F2EE);
   }
 
@@ -189,28 +304,60 @@
     object-fit: cover;
     object-position: 50% 0%;
     display: block;
-    transition: transform 0.6s var(--ease, cubic-bezier(.16, 1, .3, 1));
+    filter: none;
+    transition: transform 0.55s var(--ease, cubic-bezier(.16, 1, .3, 1));
   }
 
   #hero-{{ section.id }} a.hero-card:hover img,
   #hero-{{ section.id }} a.hero-card:focus-visible img {
-    transform: scale(1.04);
+    transform: scale(1.035);
+  }
+
+  #hero-{{ section.id }} .hero-card-tag {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 3;
+    max-width: calc(100% - 20px);
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: rgba(14, 14, 16, 0.78);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(242, 242, 238, 0.18);
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    line-height: 1.2;
+    text-transform: uppercase;
+    color: #F2F2EE;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    pointer-events: none;
+    transition: border-color 0.25s ease, color 0.25s ease;
+  }
+
+  #hero-{{ section.id }} a.hero-card:hover .hero-card-tag,
+  #hero-{{ section.id }} a.hero-card:focus-visible .hero-card-tag {
+    border-color: rgba(198, 244, 50, 0.45);
+    color: var(--acc, #C6F432);
   }
 
   #hero-{{ section.id }} .hero-card-overlay {
     position: absolute;
     inset: auto 0 0;
+    z-index: 2;
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
     align-items: flex-start;
-    gap: 3px;
-    padding: 36px 12px 10px;
+    padding: 36px 12px 11px;
     background: linear-gradient(
       180deg,
       rgba(14, 14, 16, 0) 0%,
-      rgba(14, 14, 16, 0.82) 55%,
-      rgba(14, 14, 16, 0.96) 100%
+      rgba(14, 14, 16, 0.8) 58%,
+      rgba(14, 14, 16, 0.95) 100%
     );
     opacity: 0;
     transform: translateY(4px);
@@ -227,28 +374,17 @@
     transform: translateY(0);
   }
 
-  #hero-{{ section.id }} .hero-card-tag {
-    font-size: 9.5px;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    line-height: 1.15;
-    color: rgba(242, 242, 238, 0.78);
-    transition: color 0.25s ease;
-  }
-
-  #hero-{{ section.id }} a.hero-card:hover .hero-card-tag,
-  #hero-{{ section.id }} a.hero-card:focus-visible .hero-card-tag {
-    color: var(--acc, #C6F432);
-  }
-
   #hero-{{ section.id }} .hero-card-name {
     font-family: var(--hd, 'Syne', sans-serif);
     font-size: 13px;
     font-weight: 700;
     letter-spacing: -0.02em;
-    line-height: 1.15;
+    line-height: 1.2;
     color: #F2F2EE;
+    max-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   #hero-{{ section.id }} .hero-card.is-placeholder {
@@ -259,12 +395,11 @@
     #hero-{{ section.id }} .hero-card-overlay {
       opacity: 1;
       transform: none;
-      padding: 20px 10px 8px;
-      gap: 2px;
+      padding: 22px 10px 9px;
       background: linear-gradient(
         180deg,
         rgba(14, 14, 16, 0) 0%,
-        rgba(14, 14, 16, 0.78) 65%,
+        rgba(14, 14, 16, 0.78) 64%,
         rgba(14, 14, 16, 0.92) 100%
       );
     }
@@ -272,101 +407,136 @@
 
   @media (min-width: 1920px) {
     #hero-{{ section.id }} .hero-shell {
-      max-width: 1840px;
+      max-width: 1680px;
     }
 
-    #hero-{{ section.id }} .hero-box-top {
-      max-width: 1400px;
-      padding: clamp(36px, 4.2vh, 64px) 72px clamp(26px, 3vh, 42px);
+    #hero-{{ section.id }} .hero-box {
+      min-height: clamp(640px, 74vh, 820px);
     }
 
-    #hero-{{ section.id }} .hero-sub {
-      max-width: 680px;
-    }
-
-    #hero-{{ section.id }} .hero-card {
-      width: clamp(232px, 13.5vw, 290px);
-      border-radius: 18px;
+    #hero-{{ section.id }} .hero-split-stage {
+      min-height: clamp(640px, 74vh, 820px);
     }
   }
 
   @media (max-width: 1024px) {
     #hero-{{ section.id }}.hero-boxed {
-      min-height: 0;
-      padding: calc(var(--nav-h, 64px) + 22px) 16px 18px;
+      padding: calc(var(--nav-h, 64px) + 20px) 16px 18px;
     }
 
     #hero-{{ section.id }} .hero-box {
+      grid-template-columns: 1fr;
+      min-height: auto;
       border-radius: 24px;
     }
 
-    #hero-{{ section.id }} .hero-box-top {
-      padding: 34px 24px 26px;
-    }
-
-    #hero-{{ section.id }} .hero-card {
-      width: 224px;
-    }
-  }
-
-  @media (max-width: 768px) {
-    #hero-{{ section.id }}.hero-boxed {
-      min-height: 0;
-      padding: calc(var(--nav-h, 64px) + 18px) 10px 14px;
-    }
-
-    #hero-{{ section.id }} .hero-box {
-      border-radius: 22px;
-    }
-
-    #hero-{{ section.id }} .hero-box-top {
-      padding: 28px 18px 22px;
+    #hero-{{ section.id }} .hero-split-copy {
+      gap: 24px;
+      padding: 32px 26px 26px;
     }
 
     #hero-{{ section.id }} .hero-title {
-      line-height: 0.99;
-      margin-top: 0;
+      max-width: 22ch;
     }
 
-    #hero-{{ section.id }} .hero-sub {
-      margin-top: 14px;
+    #hero-{{ section.id }} .hero-split-stage {
+      border-left: 0;
+      border-top: 1px solid var(--line, #2E2E32);
+      height: auto;
+      min-height: 0;
+      padding: 18px 0 20px;
     }
 
-    #hero-{{ section.id }} .hero-ctas {
-      margin-top: 20px;
+    #hero-{{ section.id }} .hero-vcols {
+      position: relative;
+      inset: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      height: auto;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
     }
 
-    #hero-{{ section.id }} .hero-proof {
-      margin-top: 18px;
-      gap: 8px 12px;
-      font-size: 9.5px;
-      letter-spacing: 0.08em;
+    #hero-{{ section.id }} .hero-vcols[data-hero-carousel="false"] {
+      -webkit-mask-image: none;
+      mask-image: none;
     }
 
-    #hero-{{ section.id }} .hero-showcase {
-      gap: 10px;
-      padding: 2px 0 16px;
-      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
-      mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+    #hero-{{ section.id }} .hero-vcol {
+      height: auto;
+      overflow: hidden;
     }
 
-    #hero-{{ section.id }} .hero-track {
-      gap: 10px;
-      padding-right: 10px;
+    #hero-{{ section.id }} .hero-vcols[data-hero-carousel="false"] .hero-vcol {
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-inline: 18px;
+    }
+
+    #hero-{{ section.id }} .hero-vtrack {
+      flex-direction: row;
+      width: max-content;
+      padding-top: 0;
+      padding-bottom: 0;
+      padding-right: 12px;
+      gap: 12px;
+      animation-name: rd-hero-hleft-{{ section.id }};
+    }
+
+    #hero-{{ section.id }} .hero-vtrack.hero-vtrack-rev {
+      animation-name: rd-hero-hright-{{ section.id }};
+    }
+
+    #hero-{{ section.id }} .hero-vcols[data-hero-carousel="false"] .hero-vtrack {
+      padding: 0;
     }
 
     #hero-{{ section.id }} .hero-card {
-      width: 196px;
-      border-radius: 13px;
+      flex: 0 0 auto;
+      width: clamp(160px, 42vw, 220px);
+      aspect-ratio: 4 / 3;
+      border-radius: 14px;
+    }
+  }
+
+  @media (max-width: 760px) {
+    #hero-{{ section.id }}.hero-boxed {
+      padding: calc(var(--nav-h, 64px) + 16px) 12px 14px;
     }
 
-    #hero-{{ section.id }} .hero-card-overlay {
-      padding: 20px 10px 8px;
-      gap: 2px;
+    #hero-{{ section.id }} .hero-ctas {
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    #hero-{{ section.id }} .hero-ctas .btn {
+      width: auto;
+    }
+
+    #hero-{{ section.id }} .hero-proof {
+      grid-template-columns: 1fr;
+      gap: 6px;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+    }
+
+    #hero-{{ section.id }} .hero-proof li {
+      justify-content: flex-start;
+      text-align: left;
+    }
+
+    #hero-{{ section.id }} .hero-proof li + li::before {
+      display: none;
     }
 
     #hero-{{ section.id }} .hero-card-tag {
       font-size: 9px;
+      padding: 3px 8px;
+      top: 8px;
+      left: 8px;
     }
 
     #hero-{{ section.id }} .hero-card-name {
@@ -376,25 +546,31 @@
 
   @media (max-width: 480px) {
     #hero-{{ section.id }}.hero-boxed {
-      padding: calc(var(--nav-h, 56px) + 14px) 8px 12px;
+      padding: calc(var(--nav-h, 56px) + 14px) 10px 12px;
     }
 
     #hero-{{ section.id }} .hero-box {
       border-radius: 20px;
     }
 
-    #hero-{{ section.id }} .hero-box-top {
-      padding: 22px 14px 18px;
+    #hero-{{ section.id }} .hero-split-copy {
+      padding: 24px 18px 22px;
+      gap: 22px;
     }
 
     #hero-{{ section.id }} .hero-title {
       line-height: 1.02;
-      overflow-wrap: break-word;
+    }
+
+    #hero-{{ section.id }} .hero-sub {
+      margin-top: 14px;
     }
 
     #hero-{{ section.id }} .hero-ctas {
+      margin-top: 22px;
       flex-direction: column;
-      align-items: stretch;
+      align-items: flex-start;
+      gap: 10px;
     }
 
     #hero-{{ section.id }} .hero-ctas .btn {
@@ -405,40 +581,74 @@
       font-size: 14.5px;
     }
 
-    #hero-{{ section.id }} .hero-status {
-      font-size: 11.5px;
-      gap: 6px;
-      text-align: center;
+    #hero-{{ section.id }} .hero-sec-link {
+      font-size: 14px;
     }
 
-    #hero-{{ section.id }} .hero-card {
-      width: 156px;
-      border-radius: 12px;
+    #hero-{{ section.id }} .hero-foot {
+      padding-top: 16px;
+      gap: 8px;
+    }
+
+    #hero-{{ section.id }} .hero-status {
+      font-size: 12px;
+      gap: 7px;
+    }
+
+    #hero-{{ section.id }} .hero-vcols {
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
     }
   }
 
   @media (max-width: 360px) {
+    #hero-{{ section.id }} .hero-split-copy {
+      padding: 20px 14px 18px;
+    }
+
     #hero-{{ section.id }} .hero-card {
-      width: 140px;
+      width: 144px;
+      border-radius: 12px;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    #hero-{{ section.id }} .hero-track {
-      animation: none !important;
-      width: 100%;
-      flex-wrap: wrap;
-      justify-content: center;
-      padding: 0 18px;
+    #hero-{{ section.id }} .hero-split-stage {
+      height: auto;
+      min-height: 0;
+      padding: 18px;
     }
 
-    #hero-{{ section.id }} .hero-track .dup {
+    #hero-{{ section.id }} .hero-vcols {
+      position: relative;
+      inset: auto;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      height: auto;
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+
+    #hero-{{ section.id }} .hero-vcol {
+      height: auto;
+      overflow: visible;
+    }
+
+    #hero-{{ section.id }} .hero-vtrack {
+      animation: none !important;
+      flex-direction: column;
+      width: 100%;
+      padding: 0;
+      gap: 12px;
+    }
+
+    #hero-{{ section.id }} .hero-vtrack .dup {
       display: none;
     }
 
-    #hero-{{ section.id }} .hero-showcase {
-      -webkit-mask-image: none;
-      mask-image: none;
+    #hero-{{ section.id }} .hero-card {
+      width: 100%;
     }
   }
 {% endstyle %}
@@ -448,11 +658,29 @@
   assign showcase_cards = section.blocks | where: 'type', 'showcase_card'
   assign heading_tag = section.settings.heading_tag | default: 'h1'
   assign body_tag = section.settings.body_tag | default: 'p'
+  assign carousel_enabled = true
+  if section.settings.enable_carousel == false
+    assign carousel_enabled = false
+  endif
+  assign speed_1 = section.settings.speed_col_1 | default: 34
+  assign speed_2 = section.settings.speed_col_2 | default: 42
+  assign hover_behavior = section.settings.hover_behavior | default: 'slow'
+  assign hover_ratio = section.settings.hover_speed_ratio | default: 25
+
+  assign col_1_total = 0
+  assign col_2_total = 0
+  for block in showcase_cards
+    if block.settings.row == '2'
+      assign col_2_total = col_2_total | plus: 1
+    else
+      assign col_1_total = col_1_total | plus: 1
+    endif
+  endfor
 -%}
 
-<section class="hero hero-boxed color-{{ section.settings.color_scheme | default: 'scheme-1' }} rd-scheme" id="hero-{{ section.id }}">
+<section class="hero hero-boxed hero-split color-{{ section.settings.color_scheme | default: 'scheme-1' }} rd-scheme" id="hero-{{ section.id }}">
   <div class="hero-shell">
-    <div class="hero-box">
+    <div class="hero-box{% if showcase_cards.size == 0 %} is-no-stage{% endif %}">
       {%- if section.settings.bg_image != blank -%}
         <div class="hero-box-bg" aria-hidden="true">
           <img
@@ -465,215 +693,266 @@
         </div>
       {%- endif -%}
 
-      <div class="hero-box-top">
-        {%- assign words = section.settings.headline | split: ' ' -%}
-        {%- assign acc_words = section.settings.accent_words | split: '|' -%}
-        {%- assign acc_buf = '' -%}
-        {%- assign has_output = false -%}
-        <{{ heading_tag }} class="hero-title rd-t-{{ heading_tag }}">
-          {%- for word in words -%}
-            {%- assign is_acc = false -%}
-            {%- for aw in acc_words -%}
-              {%- if aw != blank and word contains aw -%}
-                {%- assign is_acc = true -%}
-              {%- endif -%}
-            {%- endfor -%}
-            {%- if is_acc -%}
-              {%- if acc_buf != '' -%}
-                {%- assign acc_buf = acc_buf | append: ' ' | append: word -%}
+      <div class="hero-split-copy">
+        <div class="hero-copy-main">
+          {%- assign words = section.settings.headline | split: ' ' -%}
+          {%- assign acc_words = section.settings.accent_words | split: '|' -%}
+          {%- assign acc_buf = '' -%}
+          {%- assign has_output = false -%}
+          <{{ heading_tag }} class="hero-title rd-t-{{ heading_tag }}">
+            {%- for word in words -%}
+              {%- assign is_acc = false -%}
+              {%- for aw in acc_words -%}
+                {%- if aw != blank and word contains aw -%}
+                  {%- assign is_acc = true -%}
+                {%- endif -%}
+              {%- endfor -%}
+              {%- if is_acc -%}
+                {%- if acc_buf != '' -%}
+                  {%- assign acc_buf = acc_buf | append: ' ' | append: word -%}
+                {%- else -%}
+                  {%- assign acc_buf = word -%}
+                {%- endif -%}
               {%- else -%}
-                {%- assign acc_buf = word -%}
-              {%- endif -%}
-            {%- else -%}
-              {%- if acc_buf != '' -%}
-                {%- if has_output -%}{{ ' ' }}{%- endif -%}<span class="chrome-acc">{{ acc_buf | escape }}</span>
-                {%- assign acc_buf = '' -%}
+                {%- if acc_buf != '' -%}
+                  {%- if has_output -%}{{ ' ' }}{%- endif -%}<span class="chrome-acc">{{ acc_buf | escape }}</span>
+                  {%- assign acc_buf = '' -%}
+                  {%- assign has_output = true -%}
+                {%- endif -%}
+                {%- if has_output -%}{{ ' ' }}{%- endif -%}{{ word | escape }}
                 {%- assign has_output = true -%}
               {%- endif -%}
-              {%- if has_output -%}{{ ' ' }}{%- endif -%}{{ word | escape }}
-              {%- assign has_output = true -%}
+            {%- endfor -%}
+            {%- if acc_buf != '' -%}
+              {%- if has_output -%}{{ ' ' }}{%- endif -%}<span class="chrome-acc">{{ acc_buf | escape }}</span>
             {%- endif -%}
-          {%- endfor -%}
-          {%- if acc_buf != '' -%}
-            {%- if has_output -%}{{ ' ' }}{%- endif -%}<span class="chrome-acc">{{ acc_buf | escape }}</span>
+          </{{ heading_tag }}>
+
+          {%- if section.settings.lead != blank -%}
+            <{{ body_tag }} class="hero-sub rd-t-{{ body_tag }} rd-text-block">{{ section.settings.lead }}</{{ body_tag }}>
           {%- endif -%}
-        </{{ heading_tag }}>
 
-        {%- if section.settings.lead != blank -%}
-          <{{ body_tag }} class="hero-sub rd-t-{{ body_tag }} rd-text-block">{{ section.settings.lead }}</{{ body_tag }}>
-        {%- endif -%}
-
-        <div class="hero-ctas">
-          <a class="btn btn-solid" href="{{ section.settings.primary_url | default: '#cotizar' }}">
-            <span>{{ section.settings.primary_label | escape }}</span>
-          </a>
-          <a class="btn btn-glass" href="{{ section.settings.secondary_url | default: '#planes' }}">
-            <span>{{ section.settings.secondary_label | escape }}</span>
-          </a>
+          {%- if section.settings.primary_label != blank or section.settings.secondary_label != blank -%}
+            <div class="hero-ctas">
+              {%- if section.settings.primary_label != blank -%}
+                <a class="btn btn-solid" href="{{ section.settings.primary_url | default: '#cotizar' }}">
+                  <span>{{ section.settings.primary_label | escape }}</span>
+                </a>
+              {%- endif -%}
+              {%- if section.settings.secondary_label != blank -%}
+                <a class="hero-sec-link" href="{{ section.settings.secondary_url | default: '#planes' }}">
+                  <span>{{ section.settings.secondary_label | escape }}</span>
+                  <span class="hero-sec-arrow" aria-hidden="true">→</span>
+                </a>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
         </div>
 
-        {%- if section.settings.status_text != blank -%}
-          <p class="hero-status">
-            <i class="dot" aria-hidden="true"></i>
-            <span>{{ section.settings.status_text | escape }}</span>
-          </p>
-        {%- endif -%}
+        {%- if section.settings.status_text != blank or trust_blocks.size > 0 -%}
+          <div class="hero-foot">
+            {%- if section.settings.status_text != blank -%}
+              <p class="hero-status">
+                <i class="dot" aria-hidden="true"></i>
+                <span>{{ section.settings.status_text | escape }}</span>
+              </p>
+            {%- endif -%}
 
-        {%- if trust_blocks.size > 0 -%}
-          <ul class="hero-proof">
-            {%- for block in trust_blocks -%}
-              {%- if block.settings.text != blank -%}
-                <li {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</li>
-              {%- endif -%}
-            {%- endfor -%}
-          </ul>
+            {%- if trust_blocks.size > 0 -%}
+              <ul class="hero-proof">
+                {%- for block in trust_blocks -%}
+                  {%- if block.settings.text != blank -%}
+                    <li {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</li>
+                  {%- endif -%}
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
+          </div>
         {%- endif -%}
       </div>
 
       {%- if showcase_cards.size > 0 -%}
-        <div class="hero-showcase" aria-label="Proyectos y productos realizados">
-          {%- for row_num in (1..2) -%}
-            {%- assign row_str = row_num | append: '' -%}
-            {%- assign row_count = 0 -%}
-            {%- assign row_primary_html = '' -%}
-            {%- assign row_dup_html = '' -%}
+        <div class="hero-split-stage" aria-label="Proyectos y productos realizados">
+          <div
+            class="hero-vcols{% if col_1_total == 0 or col_2_total == 0 %} is-single-col{% endif %}"
+            style="--hero-dur-1: {{ speed_1 }}s; --hero-dur-2: {{ speed_2 }}s;"
+            data-hero-carousel="{{ carousel_enabled }}"
+            data-hover-behavior="{{ hover_behavior | escape }}"
+            data-hover-ratio="{{ hover_ratio }}"
+          >
+            {%- for col_num in (1..2) -%}
+              {%- assign col_str = col_num | append: '' -%}
+              {%- assign col_count = 0 -%}
+              {%- assign col_primary_html = '' -%}
+              {%- assign col_dup_html = '' -%}
 
-            {%- for block in showcase_cards -%}
-              {%- if block.settings.row == row_str -%}
-                {%- assign row_count = row_count | plus: 1 -%}
-                {%- liquid
-                  assign slug = block.settings.asset_slug | strip
-                  assign card_src = ''
-                  assign full_src = ''
-                  assign img_w = 1280
-                  assign img_h = 800
-                  if block.settings.image != blank
-                    assign card_src = block.settings.image | image_url: width: 960
-                    assign full_src = block.settings.image | image_url: width: 1600
-                    assign img_w = block.settings.image.width | default: 1280
-                    assign img_h = block.settings.image.height | default: 800
-                  elsif slug != blank
-                    assign work_asset = 'rd-work-' | append: slug | append: '.webp'
-                    assign full_asset = 'rd-full-' | append: slug | append: '.webp'
-                    assign card_src = work_asset | asset_url
-                    assign full_src = full_asset | asset_url
-                  endif
+              {%- for block in showcase_cards -%}
+                {%- assign belongs_to_col = false -%}
+                {%- if col_str == '2' and block.settings.row == '2' -%}
+                  {%- assign belongs_to_col = true -%}
+                {%- elsif col_str == '1' and block.settings.row != '2' -%}
+                  {%- assign belongs_to_col = true -%}
+                {%- endif -%}
 
-                  assign type_label = 'Web'
-                  case block.settings.card_type
-                    when 'ecommerce'
-                      assign type_label = 'Ecommerce'
-                    when 'producto'
-                      assign type_label = 'Producto'
-                    when 'corporativo'
-                      assign type_label = 'Corporativo'
-                  endcase
+                {%- if belongs_to_col -%}
+                  {%- assign col_count = col_count | plus: 1 -%}
+                  {%- liquid
+                    assign slug = block.settings.asset_slug | strip
+                    assign card_src = ''
+                    assign full_src = ''
+                    assign img_w = 1280
+                    assign img_h = 800
+                    if block.settings.image != blank
+                      assign card_src = block.settings.image | image_url: width: 960
+                      assign full_src = block.settings.image | image_url: width: 1600
+                      assign img_w = block.settings.image.width | default: 1280
+                      assign img_h = block.settings.image.height | default: 800
+                    elsif slug != blank
+                      assign work_asset = 'rd-work-' | append: slug | append: '.webp'
+                      assign full_asset = 'rd-full-' | append: slug | append: '.webp'
+                      assign card_src = work_asset | asset_url
+                      assign full_src = full_asset | asset_url
+                    endif
 
-                  assign default_domain = ''
-                  assign default_meta = ''
-                  assign default_tags = ''
-                  case slug
-                    when 'cucuyo'
-                      assign default_domain = 'cucuyohome.com'
-                      assign default_meta = 'Shopify · Ecommerce · Tema a medida'
-                      assign default_tags = 'Shopify,Tema a medida,Ecommerce'
-                    when 'neo4ic'
-                      assign default_domain = 'neo4ic.com'
-                      assign default_meta = 'Shopify · Rediseño y CRO'
-                      assign default_tags = 'Shopify,Rediseño,CRO'
-                    when 'dailymelt'
-                      assign default_domain = 'dailymelt.com'
-                      assign default_meta = 'Shopify · Producto de suscripción'
-                      assign default_tags = 'Shopify,Suscripciones,CRO'
-                    when 'schar'
-                      assign default_domain = 'schar.mx'
-                      assign default_meta = 'Shopify · Catálogo y SEO'
-                      assign default_tags = 'Shopify,Catálogo,SEO'
-                    when 'aiklo'
-                      assign default_domain = 'aiklo.com'
-                      assign default_meta = 'Shopify · Tienda DTC'
-                      assign default_tags = 'Shopify,Tienda DTC,Liquid'
-                    when 'grupobelleza'
-                      assign default_domain = 'grupobelleza.com'
-                      assign default_meta = 'Shopify · Catálogo B2B'
-                      assign default_tags = 'Shopify,Catálogo B2B,Ecommerce'
-                    when 'efinanzia'
-                      assign default_domain = 'efinanzia.com'
-                      assign default_meta = 'WordPress · Elementor · Fintech'
-                      assign default_tags = 'WordPress,Elementor,Fintech'
-                    when 'alicia'
-                      assign default_domain = 'aliciapsicologia.com'
-                      assign default_meta = 'WordPress · Elementor · Web a medida'
-                      assign default_tags = 'WordPress,Elementor,Web a medida'
-                    when 'altea'
-                      assign default_domain = 'alteaeducativa.com'
-                      assign default_meta = 'WordPress · Elementor · Web corporativa'
-                      assign default_tags = 'WordPress,Elementor,Web corporativa'
-                    when 'amh'
-                      assign default_domain = 'amhgrowth.com'
-                      assign default_meta = 'WordPress · Elementor · B2B'
-                      assign default_tags = 'WordPress,Elementor,B2B'
-                    when 'cacaoastax'
-                      assign default_domain = 'cacaoastax.com'
-                      assign default_meta = 'WooCommerce · Producto · CRO'
-                      assign default_tags = 'WooCommerce,CRO,Producto'
-                    when 'dolmians'
-                      assign default_domain = 'dolmiansrentals.com'
-                      assign default_meta = 'WordPress · Elementor · Reservas'
-                      assign default_tags = 'WordPress,Elementor,Reservas'
-                    when 'sofe'
-                      assign default_domain = 'sofeinteriorismo.com'
-                      assign default_meta = 'WordPress · Elementor · Interiorismo'
-                      assign default_tags = 'WordPress,Elementor,Interiorismo'
-                    when 'golf'
-                      assign default_domain = 'locosporelgolf.com'
-                      assign default_meta = 'WordPress · Elementor · Comunidad'
-                      assign default_tags = 'WordPress,Elementor,Comunidad'
-                    when 'taiji'
-                      assign default_domain = 'centrotaiji.com'
-                      assign default_meta = 'WordPress · Elementor · Web a medida'
-                      assign default_tags = 'WordPress,Elementor,Web a medida'
-                  endcase
+                    assign type_label = 'Web'
+                    case block.settings.card_type
+                      when 'ecommerce'
+                        assign type_label = 'Ecommerce'
+                      when 'producto'
+                        assign type_label = 'Producto'
+                      when 'corporativo'
+                        assign type_label = 'Corporativo'
+                    endcase
 
-                  assign card_meta = block.settings.meta | default: default_meta
-                  if card_meta == blank
-                    assign card_meta = type_label | append: ' · Ruiz Digital'
-                  endif
-                  assign card_url = block.settings.url | default: default_domain
-                  if card_url == blank
-                    assign card_url = 'ruizdigital.io'
-                  endif
-                  assign card_tags = block.settings.tags | default: default_tags
-                  if card_tags == blank
-                    assign card_tags = type_label
-                  endif
-                  assign card_title = block.settings.title | default: 'Proyecto Ruiz Digital'
-                  assign primary_loading = 'lazy'
-                  if row_str == '1'
-                    assign primary_loading = 'eager'
-                  endif
-                -%}
+                    assign default_domain = ''
+                    assign default_meta = ''
+                    assign default_tags = ''
+                    case slug
+                      when 'cucuyo'
+                        assign default_domain = 'cucuyohome.com'
+                        assign default_meta = 'Shopify · Ecommerce · Tema a medida'
+                        assign default_tags = 'Shopify,Tema a medida,Ecommerce'
+                      when 'neo4ic'
+                        assign default_domain = 'neo4ic.com'
+                        assign default_meta = 'Shopify · Rediseño y CRO'
+                        assign default_tags = 'Shopify,Rediseño,CRO'
+                      when 'dailymelt'
+                        assign default_domain = 'dailymelt.com'
+                        assign default_meta = 'Shopify · Producto de suscripción'
+                        assign default_tags = 'Shopify,Suscripciones,CRO'
+                      when 'schar'
+                        assign default_domain = 'schar.mx'
+                        assign default_meta = 'Shopify · Catálogo y SEO'
+                        assign default_tags = 'Shopify,Catálogo,SEO'
+                      when 'aiklo'
+                        assign default_domain = 'aiklo.com'
+                        assign default_meta = 'Shopify · Tienda DTC'
+                        assign default_tags = 'Shopify,Tienda DTC,Liquid'
+                      when 'grupobelleza'
+                        assign default_domain = 'grupobelleza.com'
+                        assign default_meta = 'Shopify · Catálogo B2B'
+                        assign default_tags = 'Shopify,Catálogo B2B,Ecommerce'
+                      when 'efinanzia'
+                        assign default_domain = 'efinanzia.com'
+                        assign default_meta = 'WordPress · Elementor · Fintech'
+                        assign default_tags = 'WordPress,Elementor,Fintech'
+                      when 'alicia'
+                        assign default_domain = 'aliciapsicologia.com'
+                        assign default_meta = 'WordPress · Elementor · Web a medida'
+                        assign default_tags = 'WordPress,Elementor,Web a medida'
+                      when 'altea'
+                        assign default_domain = 'alteaeducativa.com'
+                        assign default_meta = 'WordPress · Elementor · Web corporativa'
+                        assign default_tags = 'WordPress,Elementor,Web corporativa'
+                      when 'amh'
+                        assign default_domain = 'amhgrowth.com'
+                        assign default_meta = 'WordPress · Elementor · B2B'
+                        assign default_tags = 'WordPress,Elementor,B2B'
+                      when 'cacaoastax'
+                        assign default_domain = 'cacaoastax.com'
+                        assign default_meta = 'WooCommerce · Producto · CRO'
+                        assign default_tags = 'WooCommerce,CRO,Producto'
+                      when 'dolmians'
+                        assign default_domain = 'dolmiansrentals.com'
+                        assign default_meta = 'WordPress · Elementor · Reservas'
+                        assign default_tags = 'WordPress,Elementor,Reservas'
+                      when 'sofe'
+                        assign default_domain = 'sofeinteriorismo.com'
+                        assign default_meta = 'WordPress · Elementor · Interiorismo'
+                        assign default_tags = 'WordPress,Elementor,Interiorismo'
+                      when 'golf'
+                        assign default_domain = 'locosporelgolf.com'
+                        assign default_meta = 'WordPress · Elementor · Comunidad'
+                        assign default_tags = 'WordPress,Elementor,Comunidad'
+                      when 'taiji'
+                        assign default_domain = 'centrotaiji.com'
+                        assign default_meta = 'WordPress · Elementor · Web a medida'
+                        assign default_tags = 'WordPress,Elementor,Web a medida'
+                    endcase
 
-                {%- capture card_overlay -%}
-                  <div class="hero-card-overlay">
+                    assign card_meta = block.settings.meta | default: default_meta
+                    if card_meta == blank
+                      assign card_meta = type_label | append: ' · Ruiz Digital'
+                    endif
+                    assign card_url = block.settings.url | default: default_domain
+                    if card_url == blank
+                      assign card_url = 'ruizdigital.io'
+                    endif
+                    assign card_tags = block.settings.tags | default: default_tags
+                    if card_tags == blank
+                      assign card_tags = type_label
+                    endif
+                    assign card_title = block.settings.title | default: 'Proyecto Ruiz Digital'
+                    assign primary_loading = 'lazy'
+                    if col_count <= 3
+                      assign primary_loading = 'eager'
+                    endif
+                  -%}
+
+                  {%- capture card_chrome -%}
                     {%- if block.settings.show_tag != false -%}
                       <span class="hero-card-tag">{{ type_label | escape }}</span>
                     {%- endif -%}
                     {%- if block.settings.title != blank -%}
-                      <span class="hero-card-name">{{ block.settings.title | escape }}</span>
+                      <div class="hero-card-overlay">
+                        <span class="hero-card-name">{{ block.settings.title | escape }}</span>
+                      </div>
                     {%- endif -%}
-                  </div>
-                {%- endcapture -%}
+                  {%- endcapture -%}
 
-                {%- capture primary_card -%}
-                  {%- if block.settings.url != blank -%}
-                    <a
-                      class="hero-card"
-                      href="{{ block.settings.url }}"
-                      aria-label="{{ card_title | escape }}"
-                      {{ block.shopify_attributes }}
-                    >
-                      {%- if card_src != blank -%}
+                  {%- capture primary_card -%}
+                    {%- if block.settings.url != blank -%}
+                      <a
+                        class="hero-card"
+                        href="{{ block.settings.url }}"
+                        aria-label="{{ card_title | escape }}"
+                        {{ block.shopify_attributes }}
+                      >
+                        {%- if card_src != blank -%}
+                          <img
+                            src="{{ card_src }}"
+                            width="{{ img_w }}"
+                            height="{{ img_h }}"
+                            alt="{{ card_title | escape }}"
+                            loading="{{ primary_loading }}"
+                          >
+                        {%- endif -%}
+                        {{ card_chrome }}
+                      </a>
+                    {%- elsif full_src != blank -%}
+                      <a
+                        class="hero-card"
+                        href="#rd-project-modal"
+                        role="button"
+                        data-project-open
+                        data-full-src="{{ full_src }}"
+                        data-title="{{ card_title | escape }}"
+                        data-meta="{{ card_meta | escape }}"
+                        data-url="{{ card_url | escape }}"
+                        data-tags="{{ card_tags | escape }}"
+                        aria-label="Abrir vista completa de {{ card_title | escape }}"
+                        {{ block.shopify_attributes }}
+                      >
                         <img
                           src="{{ card_src }}"
                           width="{{ img_w }}"
@@ -681,47 +960,46 @@
                           alt="{{ card_title | escape }}"
                           loading="{{ primary_loading }}"
                         >
-                      {%- endif -%}
-                      {{ card_overlay }}
-                    </a>
-                  {%- elsif full_src != blank -%}
-                    <a
-                      class="hero-card"
-                      href="#rd-project-modal"
-                      role="button"
-                      data-project-open
-                      data-full-src="{{ full_src }}"
-                      data-title="{{ card_title | escape }}"
-                      data-meta="{{ card_meta | escape }}"
-                      data-url="{{ card_url | escape }}"
-                      data-tags="{{ card_tags | escape }}"
-                      aria-label="Abrir vista completa de {{ card_title | escape }}"
-                      {{ block.shopify_attributes }}
-                    >
-                      <img
-                        src="{{ card_src }}"
-                        width="{{ img_w }}"
-                        height="{{ img_h }}"
-                        alt="{{ card_title | escape }}"
-                        loading="{{ primary_loading }}"
-                      >
-                      {{ card_overlay }}
-                    </a>
-                  {%- else -%}
-                    <div class="hero-card is-placeholder" {{ block.shopify_attributes }}>
-                      {{ card_overlay }}
-                    </div>
-                  {%- endif -%}
-                {%- endcapture -%}
+                        {{ card_chrome }}
+                      </a>
+                    {%- else -%}
+                      <div class="hero-card is-placeholder" {{ block.shopify_attributes }}>
+                        {{ card_chrome }}
+                      </div>
+                    {%- endif -%}
+                  {%- endcapture -%}
 
-                {%- capture dup_card -%}
-                  {%- if block.settings.url != blank -%}
-                    <a
-                      class="hero-card"
-                      href="{{ block.settings.url }}"
-                      tabindex="-1"
-                    >
-                      {%- if card_src != blank -%}
+                  {%- capture dup_card -%}
+                    {%- if block.settings.url != blank -%}
+                      <a
+                        class="hero-card"
+                        href="{{ block.settings.url }}"
+                        tabindex="-1"
+                      >
+                        {%- if card_src != blank -%}
+                          <img
+                            src="{{ card_src }}"
+                            width="{{ img_w }}"
+                            height="{{ img_h }}"
+                            alt=""
+                            loading="lazy"
+                          >
+                        {%- endif -%}
+                        {{ card_chrome }}
+                      </a>
+                    {%- elsif full_src != blank -%}
+                      <a
+                        class="hero-card"
+                        href="#rd-project-modal"
+                        role="button"
+                        tabindex="-1"
+                        data-project-open
+                        data-full-src="{{ full_src }}"
+                        data-title="{{ card_title | escape }}"
+                        data-meta="{{ card_meta | escape }}"
+                        data-url="{{ card_url | escape }}"
+                        data-tags="{{ card_tags | escape }}"
+                      >
                         <img
                           src="{{ card_src }}"
                           width="{{ img_w }}"
@@ -729,65 +1007,40 @@
                           alt=""
                           loading="lazy"
                         >
-                      {%- endif -%}
-                      {{ card_overlay }}
-                    </a>
-                  {%- elsif full_src != blank -%}
-                    <a
-                      class="hero-card"
-                      href="#rd-project-modal"
-                      role="button"
-                      tabindex="-1"
-                      data-project-open
-                      data-full-src="{{ full_src }}"
-                      data-title="{{ card_title | escape }}"
-                      data-meta="{{ card_meta | escape }}"
-                      data-url="{{ card_url | escape }}"
-                      data-tags="{{ card_tags | escape }}"
-                    >
-                      <img
-                        src="{{ card_src }}"
-                        width="{{ img_w }}"
-                        height="{{ img_h }}"
-                        alt=""
-                        loading="lazy"
-                      >
-                      {{ card_overlay }}
-                    </a>
-                  {%- else -%}
-                    <div class="hero-card is-placeholder">
-                      {{ card_overlay }}
-                    </div>
-                  {%- endif -%}
-                {%- endcapture -%}
+                        {{ card_chrome }}
+                      </a>
+                    {%- else -%}
+                      <div class="hero-card is-placeholder">
+                        {{ card_chrome }}
+                      </div>
+                    {%- endif -%}
+                  {%- endcapture -%}
 
-                {%- assign row_primary_html = row_primary_html | append: primary_card -%}
-                {%- assign row_dup_html = row_dup_html | append: dup_card -%}
+                  {%- assign col_primary_html = col_primary_html | append: primary_card -%}
+                  {%- assign col_dup_html = col_dup_html | append: dup_card -%}
+                {%- endif -%}
+              {%- endfor -%}
+
+              {%- if col_count > 0 -%}
+                <div class="hero-vcol" data-hero-col="{{ col_str }}">
+                  <div class="hero-vtrack{% if col_str == '2' %} hero-vtrack-rev{% endif %}">
+                    {{ col_primary_html }}
+                    {%- if col_count <= 3 -%}
+                      <div class="dup" aria-hidden="true">
+                        {{ col_dup_html }}
+                        {{ col_dup_html }}
+                        {{ col_dup_html }}
+                      </div>
+                    {%- else -%}
+                      <div class="dup" aria-hidden="true">
+                        {{ col_dup_html }}
+                      </div>
+                    {%- endif -%}
+                  </div>
+                </div>
               {%- endif -%}
             {%- endfor -%}
-
-            {%- if row_count > 0 -%}
-              <div
-                class="hero-track-row{% if row_str == '2' %} is-rev{% endif %}"
-                data-hero-row="{{ row_str }}"
-              >
-                <div class="hero-track{% if row_str == '2' %} hero-track-rev{% endif %}">
-                  {{ row_primary_html }}
-                  {%- if row_count <= 4 -%}
-                    {{ row_dup_html }}
-                    <div class="dup" aria-hidden="true">
-                      {{ row_dup_html }}
-                      {{ row_dup_html }}
-                    </div>
-                  {%- else -%}
-                    <div class="dup" aria-hidden="true">
-                      {{ row_dup_html }}
-                    </div>
-                  {%- endif -%}
-                </div>
-              </div>
-            {%- endif -%}
-          {%- endfor -%}
+          </div>
         </div>
       {%- endif -%}
     </div>
@@ -883,6 +1136,57 @@
         { "value": "span", "label": "Texto compacto (span)" }
       ],
       "default": "p"
+    },
+    {
+      "type": "header",
+      "content": "Animación del portafolio"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_carousel",
+      "label": "Activar desplazamiento continuo",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "speed_col_1",
+      "min": 16,
+      "max": 80,
+      "step": 2,
+      "unit": "s",
+      "label": "Duración ciclo columna 1 (mayor = más lento)",
+      "default": 34
+    },
+    {
+      "type": "range",
+      "id": "speed_col_2",
+      "min": 16,
+      "max": 80,
+      "step": 2,
+      "unit": "s",
+      "label": "Duración ciclo columna 2 (mayor = más lento)",
+      "default": 42
+    },
+    {
+      "type": "select",
+      "id": "hover_behavior",
+      "label": "Efecto al pasar el cursor",
+      "options": [
+        { "value": "slow", "label": "Reducir velocidad suavemente" },
+        { "value": "none", "label": "Mantener velocidad constante" },
+        { "value": "pause", "label": "Pausar al pasar cursor" }
+      ],
+      "default": "slow"
+    },
+    {
+      "type": "range",
+      "id": "hover_speed_ratio",
+      "min": 10,
+      "max": 80,
+      "step": 5,
+      "unit": "%",
+      "label": "Velocidad en hover (% de velocidad normal)",
+      "default": 25
     }
   ],
   "blocks": [
@@ -937,15 +1241,15 @@
         {
           "type": "select",
           "id": "row",
-          "label": "Fila del carrusel",
+          "label": "Columna del portafolio",
           "options": [
             {
               "value": "1",
-              "label": "Fila 1 (superior)"
+              "label": "Columna 1 (fila superior en móvil)"
             },
             {
               "value": "2",
-              "label": "Fila 2 (inferior)"
+              "label": "Columna 2 (fila inferior en móvil)"
             }
           ],
           "default": "1"

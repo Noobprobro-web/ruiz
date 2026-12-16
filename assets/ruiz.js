@@ -746,6 +746,105 @@
     });
   }
 
+  /* ---------- Hero Vertical Showcase Smooth Hover Slowdown (WAAPI) ---------- */
+  const heroRampMap = new WeakMap();
+
+  function setupHeroShowcase(scope = d) {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    $$('.hero-vcols', scope).forEach((vcols) => {
+      if (vcols.dataset.rdHeroShowcaseBound === '1') return;
+      vcols.dataset.rdHeroShowcaseBound = '1';
+
+      const enabled = vcols.dataset.heroCarousel !== 'false';
+      const hoverBehavior = vcols.dataset.hoverBehavior || 'slow';
+      const ratioPct = Math.max(10, Math.min(80, Number(vcols.dataset.hoverRatio || 25)));
+      const slowRatio = ratioPct / 100;
+      const cols = $$('.hero-vcol', vcols);
+      const tracks = $$('.hero-vtrack', vcols);
+      if (!enabled || reducedMotion || !cols.length || !tracks.length) return;
+
+      if (hoverBehavior === 'none') {
+        tracks.forEach((track) => {
+          track.style.animationPlayState = 'running';
+          if (typeof track.getAnimations === 'function') {
+            track.getAnimations().forEach((anim) => {
+              anim.playbackRate = 1;
+            });
+          }
+        });
+        return;
+      }
+
+      if (hoverBehavior !== 'slow') return;
+
+      const ctrl = new AbortController();
+      const activeRafs = new Set();
+      vcols._rdHeroAbort = ctrl;
+      vcols._rdHeroRafs = activeRafs;
+
+      const rampTrack = (track, targetRate) => {
+        track.style.animationPlayState = 'running';
+        if (typeof track.getAnimations !== 'function') return;
+        track.getAnimations().forEach((anim) => {
+          const prevRaf = heroRampMap.get(anim);
+          if (prevRaf) {
+            cancelAnimationFrame(prevRaf);
+            activeRafs.delete(prevRaf);
+          }
+
+          const startRate = Number.isFinite(anim.playbackRate) ? anim.playbackRate : 1;
+          if (Math.abs(startRate - targetRate) < 0.005) {
+            anim.playbackRate = targetRate;
+            heroRampMap.delete(anim);
+            return;
+          }
+
+          const startTime = performance.now();
+          const duration = 350;
+          let currentId = 0;
+          const tick = (now) => {
+            activeRafs.delete(currentId);
+            if (ctrl.signal.aborted) {
+              heroRampMap.delete(anim);
+              return;
+            }
+            const t = Math.min(1, (now - startTime) / duration);
+            const eased = 1 - Math.pow(1 - t, 3);
+            anim.playbackRate = startRate + (targetRate - startRate) * eased;
+            if (t < 1) {
+              currentId = requestAnimationFrame(tick);
+              heroRampMap.set(anim, currentId);
+              activeRafs.add(currentId);
+            } else {
+              anim.playbackRate = targetRate;
+              heroRampMap.delete(anim);
+            }
+          };
+          currentId = requestAnimationFrame(tick);
+          heroRampMap.set(anim, currentId);
+          activeRafs.add(currentId);
+        });
+      };
+
+      cols.forEach((col) => {
+        const track = $('.hero-vtrack', col);
+        if (!track) return;
+        track.style.animationPlayState = 'running';
+
+        const enter = () => rampTrack(track, slowRatio);
+        const leave = () => rampTrack(track, 1);
+
+        col.addEventListener('mouseenter', enter, { signal: ctrl.signal });
+        col.addEventListener('mouseleave', leave, { signal: ctrl.signal });
+        col.addEventListener('focusin', enter, { signal: ctrl.signal });
+        col.addEventListener('focusout', (e) => {
+          if (!col.contains(e.relatedTarget)) leave();
+        }, { signal: ctrl.signal });
+      });
+    });
+  }
+
   /* ---------- Marquee Smooth Hover Slowdown (Web Animations API) ---------- */
   const marqueeRampMap = new WeakMap();
 
@@ -1678,6 +1777,26 @@
       }
     });
 
+    $$('.hero-vcols', sectionEl).forEach((vcols) => {
+      if (vcols._rdHeroRafs) {
+        vcols._rdHeroRafs.forEach((id) => cancelAnimationFrame(id));
+        vcols._rdHeroRafs.clear();
+        vcols._rdHeroRafs = null;
+      }
+      if (vcols._rdHeroAbort) {
+        vcols._rdHeroAbort.abort();
+        vcols._rdHeroAbort = null;
+      }
+      $$('.hero-vtrack', vcols).forEach((track) => {
+        if (typeof track.getAnimations === 'function') {
+          track.getAnimations().forEach((anim) => {
+            anim.playbackRate = 1;
+          });
+        }
+      });
+      delete vcols.dataset.rdHeroShowcaseBound;
+    });
+
     $$('.marquee', sectionEl).forEach((marquee) => {
       if (marquee._rdAbort) {
         marquee._rdAbort.abort();
@@ -1703,6 +1822,7 @@
     setupCoreScroll();
     setupHeader(scope);
     setupScrollChoreography(scope);
+    setupHeroShowcase(scope);
     setupMarquee(scope);
     setupServiceBlueprint(scope);
     setupRail(scope);

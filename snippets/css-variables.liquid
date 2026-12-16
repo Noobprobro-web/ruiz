@@ -202,214 +202,264 @@
     }
   }
 
-  {% if settings.color_schemes.size > 0 %}
-    {% for scheme in settings.color_schemes %}
-      {%- liquid
-        assign bg = scheme.settings.background | default: '#0E0E10'
-        assign bg_grad = scheme.settings.background_gradient
-        assign surf = scheme.settings.surface | default: '#17171A'
-        assign fg = scheme.settings.text | default: '#F2F2EE'
-        assign mut = scheme.settings.muted | default: '#B9B9B2'
-        assign line_c = scheme.settings.border | default: '#2E2E32'
-        assign acc = scheme.settings.accent | default: '#C6F432'
-        assign on_acc = scheme.settings.on_accent | default: '#0E0E10'
-        assign sec_btn_fg = scheme.settings.secondary_button_label | default: fg
-        assign err_c = settings.color_error | default: '#FF7B72'
+  {%- liquid
+    assign err_default = settings.color_error | default: '#FF7B72' | color_to_hex
+    if err_default == blank
+      assign err_default = '#FF7B72'
+    endif
+  -%}
+  :root {
+    --bg: #0E0E10;
+    --bg-fill: #0E0E10;
+    --card: #17171A;
+    --fg: #F2F2EE;
+    --mut: #B9B9B2;
+    --line: #2E2E32;
+    --bd2: #3A3A40;
+    --acc: #C6F432;
+    --acc-hover: #D2F852;
+    --acc-text: #C6F432;
+    --ink-on-acc: #0E0E10;
+    --err: {{ err_default }};
+    --ink: var(--fg);
+    --ink-2: rgba(242, 242, 238, 0.78);
+    --ink-3: #B9B9B2;
+    --glass-bg: rgba(18, 18, 22, 0.84);
+    --glass-bg-solid: rgba(18, 18, 22, 0.94);
+    --glass-line: rgba(242, 242, 238, 0.14);
+    --surface-hover: #1E1E23;
+    --btn-sec-fg: #F2F2EE;
+    --btn-sec-border: #2E2E32;
+    --input-bg: #121215;
+    --input-focus-bg: #16161A;
+    --tier-hi-bg: #1A1B17;
+    --acc-tint: rgba(198, 244, 50, 0.12);
+    --acc-tint-strong: rgba(198, 244, 50, 0.18);
+    --acc-border: rgba(198, 244, 50, 0.42);
+    --subtle-fill: rgba(242, 242, 238, 0.05);
+    --subtle-hover: rgba(242, 242, 238, 0.08);
+    --subtle-border: rgba(242, 242, 238, 0.16);
+    --marquee-ink: rgba(242, 242, 238, 0.24);
+    --placeholder-ink: rgba(242, 242, 238, 0.42);
+    --shadow-color: rgba(0, 0, 0, 0.72);
+    --bg-scrim-soft: rgba(14, 14, 16, 0.28);
+    --bg-scrim-mid: rgba(14, 14, 16, 0.64);
+    --bg-scrim-solid: rgba(14, 14, 16, 0.96);
+  }
 
-        assign bg_brightness = bg | color_brightness
-        assign is_dark = true
-        if bg_brightness >= 128
-          assign is_dark = false
-        endif
+  {% for scheme in settings.color_schemes %}
+    {%- liquid
+      assign bg = scheme.settings.background | default: '#0E0E10' | color_to_hex
+      if bg == blank
+        assign bg = '#0E0E10'
+      endif
 
-        assign fg_contrast = fg | color_contrast: bg
-        if fg_contrast < 4.5
-          if is_dark
-            assign fg = '#F2F2EE'
-          else
-            assign fg = '#111113'
-          endif
-        endif
+      assign bg_grad = scheme.settings.background_gradient
 
-        assign mut_contrast = mut | color_contrast: bg
-        if mut_contrast < 4.5
-          if is_dark
-            assign mut = '#C4C4BC'
-          else
-            assign mut = '#46464D'
-          endif
-        endif
+      assign surf = scheme.settings.surface | default: '#17171A' | color_to_hex
+      if surf == blank
+        assign surf = '#17171A'
+      endif
 
-        assign on_acc_contrast = on_acc | color_contrast: acc
-        if on_acc_contrast < 4.5
-          assign dark_on_acc = '#0E0E10' | color_contrast: acc
-          assign light_on_acc = '#F2F2EE' | color_contrast: acc
-          if dark_on_acc >= light_on_acc
-            assign on_acc = '#0E0E10'
-          else
-            assign on_acc = '#F2F2EE'
-          endif
-        endif
+      assign fg = scheme.settings.text | default: '#F2F2EE' | color_to_hex
+      if fg == blank
+        assign fg = '#F2F2EE'
+      endif
 
-        assign acc_bg_contrast = acc | color_contrast: bg
-        if acc_bg_contrast >= 3.0
-          assign acc_text = acc
-        else
-          if is_dark
-            assign acc_text = '#C6F432'
-          else
-            assign acc_text = '#2B3F00'
-            assign acc_text_contrast = acc_text | color_contrast: bg
-            if acc_text_contrast < 4.5
-              assign acc_text = '#111113'
-            endif
-          endif
-        endif
+      assign mut = scheme.settings.muted | default: '#B9B9B2' | color_to_hex
+      if mut == blank
+        assign mut = '#B9B9B2'
+      endif
 
-        assign sec_btn_contrast = sec_btn_fg | color_contrast: surf
-        if sec_btn_contrast < 4.5
-          assign surf_brightness = surf | color_brightness
-          if surf_brightness < 128
-            assign sec_btn_fg = '#F2F2EE'
-          else
-            assign sec_btn_fg = '#111113'
-          endif
-        endif
+      assign line_c = scheme.settings.border | default: '#2E2E32' | color_to_hex
+      if line_c == blank
+        assign line_c = '#2E2E32'
+      endif
 
-        assign err_contrast = err_c | color_contrast: bg
-        if err_contrast < 4.5
-          if is_dark
-            assign err_c = '#FF8A80'
-          else
-            assign err_c = '#B42318'
-          endif
-        endif
+      assign acc = scheme.settings.accent | default: '#C6F432' | color_to_hex
+      if acc == blank
+        assign acc = '#C6F432'
+      endif
 
-        assign acc_brightness = acc | color_brightness
-        if acc_brightness < 128
-          assign acc_hover = acc | color_lighten: 12
-        else
-          assign acc_hover = acc | color_lighten: 6
-        endif
+      assign on_acc = scheme.settings.on_accent | default: '#0E0E10' | color_to_hex
+      if on_acc == blank
+        assign on_acc = '#0E0E10'
+      endif
 
+      assign sec_btn_fg = scheme.settings.secondary_button_label | default: fg | color_to_hex
+      if sec_btn_fg == blank
+        assign sec_btn_fg = fg
+      endif
+
+      assign err_c = settings.color_error | default: '#FF7B72' | color_to_hex
+      if err_c == blank
+        assign err_c = '#FF7B72'
+      endif
+
+      assign bg_brightness = bg | color_brightness
+      assign is_dark = true
+      if bg_brightness >= 128
+        assign is_dark = false
+      endif
+
+      assign fg_contrast = fg | color_contrast: bg
+      if fg_contrast < 4.5
         if is_dark
-          assign bd2 = line_c | color_lighten: 8
-          assign surface_hover = surf | color_lighten: 5
-          assign glass_bg = bg | color_modify: 'alpha', 0.86
-          assign glass_bg_solid = bg | color_modify: 'alpha', 0.94
-          assign glass_line = fg | color_modify: 'alpha', 0.14
-          assign ink_2 = fg | color_modify: 'alpha', 0.78
-          assign ink_3 = mut
-          assign input_bg = bg | color_lighten: 3
-          assign input_focus_bg = bg | color_lighten: 6
-          assign tier_hi_bg = surf | color_mix: acc, 94
-          assign acc_tint = acc | color_modify: 'alpha', 0.12
-          assign acc_tint_strong = acc | color_modify: 'alpha', 0.18
-          assign acc_border = acc | color_modify: 'alpha', 0.42
-          assign subtle_fill = fg | color_modify: 'alpha', 0.05
-          assign subtle_hover = fg | color_modify: 'alpha', 0.08
-          assign subtle_border = fg | color_modify: 'alpha', 0.16
-          assign marquee_ink = fg | color_modify: 'alpha', 0.24
-          assign placeholder_ink = fg | color_modify: 'alpha', 0.42
-          assign shadow_color = 'rgba(0, 0, 0, 0.72)'
+          assign fg = '#F2F2EE'
         else
-          assign bd2 = line_c | color_darken: 12
-          assign surface_hover = surf | color_darken: 4
-          assign glass_bg = surf | color_modify: 'alpha', 0.88
-          assign glass_bg_solid = surf | color_modify: 'alpha', 0.96
-          assign glass_line = fg | color_modify: 'alpha', 0.16
-          assign ink_2 = mut
-          assign ink_3 = mut
-          assign input_bg = surf
-          assign input_focus_bg = surf
-          assign tier_hi_bg = surf | color_mix: acc, 92
-          assign acc_tint = acc | color_modify: 'alpha', 0.10
-          assign acc_tint_strong = acc | color_modify: 'alpha', 0.16
-          assign acc_border = acc | color_modify: 'alpha', 0.45
-          assign subtle_fill = fg | color_modify: 'alpha', 0.05
-          assign subtle_hover = fg | color_modify: 'alpha', 0.09
-          assign subtle_border = fg | color_modify: 'alpha', 0.2
-          assign marquee_ink = fg | color_modify: 'alpha', 0.36
-          assign placeholder_ink = fg | color_modify: 'alpha', 0.52
-          assign shadow_color = 'rgba(14, 14, 16, 0.14)'
+          assign fg = '#0E1F13'
         endif
+      endif
 
-        assign bg_fill = bg
-        if bg_grad != blank
-          assign bg_fill = bg_grad
+      assign mut_contrast = mut | color_contrast: bg
+      if mut_contrast < 4.5
+        if is_dark
+          assign mut = '#C4C4BC'
+        else
+          assign mut = '#3D4540'
         endif
-      -%}
-      {% if forloop.first %}:root, {% endif %}.color-{{ scheme.id }} {
-        --bg: {{ bg }};
-        --bg-fill: {{ bg_fill }};
-        --card: {{ surf }};
-        --fg: {{ fg }};
-        --mut: {{ mut }};
-        --line: {{ line_c }};
-        --bd2: {{ bd2 }};
-        --acc: {{ acc }};
-        --acc-hover: {{ acc_hover }};
-        --acc-text: {{ acc_text }};
-        --ink-on-acc: {{ on_acc }};
-        --err: {{ err_c }};
-        --ink: var(--fg);
-        --ink-2: {{ ink_2 }};
-        --ink-3: {{ ink_3 }};
-        --glass-bg: {{ glass_bg }};
-        --glass-bg-solid: {{ glass_bg_solid }};
-        --glass-line: {{ glass_line }};
-        --surface-hover: {{ surface_hover }};
-        --btn-sec-fg: {{ sec_btn_fg }};
-        --btn-sec-border: {{ line_c }};
-        --input-bg: {{ input_bg }};
-        --input-focus-bg: {{ input_focus_bg }};
-        --tier-hi-bg: {{ tier_hi_bg }};
-        --acc-tint: {{ acc_tint }};
-        --acc-tint-strong: {{ acc_tint_strong }};
-        --acc-border: {{ acc_border }};
-        --subtle-fill: {{ subtle_fill }};
-        --subtle-hover: {{ subtle_hover }};
-        --subtle-border: {{ subtle_border }};
-        --marquee-ink: {{ marquee_ink }};
-        --placeholder-ink: {{ placeholder_ink }};
-        --shadow-color: {{ shadow_color }};
-      }
-    {% endfor %}
-  {% else %}
-    :root {
-      --bg: #0E0E10;
-      --bg-fill: #0E0E10;
-      --card: #17171A;
-      --fg: #F2F2EE;
-      --mut: #B9B9B2;
-      --line: #2E2E32;
-      --bd2: #3A3A40;
-      --acc: #C6F432;
-      --acc-hover: #D2F852;
-      --acc-text: #C6F432;
-      --ink-on-acc: #0E0E10;
-      --err: {{ settings.color_error | default: '#FF7B72' }};
+      endif
+
+      assign on_acc_contrast = on_acc | color_contrast: acc
+      if on_acc_contrast < 4.5
+        assign dark_on_acc = '#0E0E10' | color_contrast: acc
+        assign light_on_acc = '#FFFFFF' | color_contrast: acc
+        if dark_on_acc >= light_on_acc
+          assign on_acc = '#0E0E10'
+        else
+          assign on_acc = '#FFFFFF'
+        endif
+      endif
+
+      assign acc_bg_contrast = acc | color_contrast: bg
+      if acc_bg_contrast >= 3.0
+        assign acc_text = acc
+      else
+        if is_dark
+          assign acc_text = '#C6F432'
+        else
+          assign acc_text = '#1B6B35'
+          assign acc_text_contrast = acc_text | color_contrast: bg
+          if acc_text_contrast < 4.5
+            assign acc_text = '#111113'
+          endif
+        endif
+      endif
+
+      assign sec_btn_contrast = sec_btn_fg | color_contrast: surf
+      if sec_btn_contrast < 4.5
+        assign surf_brightness = surf | color_brightness
+        if surf_brightness < 128
+          assign sec_btn_fg = '#F2F2EE'
+        else
+          assign sec_btn_fg = '#0E1F13'
+        endif
+      endif
+
+      assign err_contrast = err_c | color_contrast: bg
+      if err_contrast < 4.5
+        if is_dark
+          assign err_c = '#FF8A80'
+        else
+          assign err_c = '#B42318'
+        endif
+      endif
+
+      assign acc_brightness = acc | color_brightness
+      if acc_brightness < 128
+        assign acc_hover = acc | color_lighten: 10
+      else
+        assign acc_hover = acc | color_lighten: 6
+      endif
+
+      if is_dark
+        assign bd2 = line_c | color_lighten: 8
+        assign surface_hover = surf | color_lighten: 5
+        assign glass_bg = bg | color_modify: 'alpha', 0.86
+        assign glass_bg_solid = bg | color_modify: 'alpha', 0.94
+        assign glass_line = fg | color_modify: 'alpha', 0.14
+        assign ink_2 = fg | color_modify: 'alpha', 0.78
+        assign ink_3 = mut
+        assign input_bg = bg | color_lighten: 3
+        assign input_focus_bg = bg | color_lighten: 6
+        assign tier_hi_bg = surf | color_mix: acc, 94
+        assign acc_tint = acc | color_modify: 'alpha', 0.12
+        assign acc_tint_strong = acc | color_modify: 'alpha', 0.18
+        assign acc_border = acc | color_modify: 'alpha', 0.42
+        assign subtle_fill = fg | color_modify: 'alpha', 0.05
+        assign subtle_hover = fg | color_modify: 'alpha', 0.08
+        assign subtle_border = fg | color_modify: 'alpha', 0.16
+        assign marquee_ink = fg | color_modify: 'alpha', 0.24
+        assign placeholder_ink = fg | color_modify: 'alpha', 0.42
+        assign shadow_color = 'rgba(0, 0, 0, 0.72)'
+      else
+        assign bd2 = line_c | color_darken: 12
+        assign surface_hover = surf | color_darken: 4
+        assign glass_bg = surf | color_modify: 'alpha', 0.88
+        assign glass_bg_solid = surf | color_modify: 'alpha', 0.96
+        assign glass_line = fg | color_modify: 'alpha', 0.16
+        assign ink_2 = mut
+        assign ink_3 = mut
+        assign input_bg = surf
+        assign input_focus_bg = surf
+        assign tier_hi_bg = surf | color_mix: acc, 92
+        assign acc_tint = acc | color_modify: 'alpha', 0.10
+        assign acc_tint_strong = acc | color_modify: 'alpha', 0.16
+        assign acc_border = acc | color_modify: 'alpha', 0.45
+        assign subtle_fill = fg | color_modify: 'alpha', 0.05
+        assign subtle_hover = fg | color_modify: 'alpha', 0.09
+        assign subtle_border = fg | color_modify: 'alpha', 0.2
+        assign marquee_ink = fg | color_modify: 'alpha', 0.36
+        assign placeholder_ink = fg | color_modify: 'alpha', 0.52
+        assign shadow_color = 'rgba(14, 14, 16, 0.14)'
+      endif
+
+      assign bg_scrim_soft = bg | color_modify: 'alpha', 0.28
+      assign bg_scrim_mid = bg | color_modify: 'alpha', 0.64
+      assign bg_scrim_solid = bg | color_modify: 'alpha', 0.96
+
+      assign bg_fill = bg
+      if bg_grad != blank
+        assign bg_fill = bg_grad
+      endif
+    -%}
+    {% if forloop.first %}:root, {% endif %}.color-{{ scheme.id }} {
+      --bg: {{ bg }};
+      --bg-fill: {{ bg_fill }};
+      --card: {{ surf }};
+      --fg: {{ fg }};
+      --mut: {{ mut }};
+      --line: {{ line_c }};
+      --bd2: {{ bd2 }};
+      --acc: {{ acc }};
+      --acc-hover: {{ acc_hover }};
+      --acc-text: {{ acc_text }};
+      --ink-on-acc: {{ on_acc }};
+      --err: {{ err_c }};
       --ink: var(--fg);
-      --ink-2: rgba(242, 242, 238, 0.78);
-      --ink-3: #B9B9B2;
-      --glass-bg: rgba(18, 18, 22, 0.84);
-      --glass-bg-solid: rgba(18, 18, 22, 0.94);
-      --glass-line: rgba(242, 242, 238, 0.14);
-      --surface-hover: #1E1E23;
-      --btn-sec-fg: #F2F2EE;
-      --btn-sec-border: #2E2E32;
-      --input-bg: #121215;
-      --input-focus-bg: #16161A;
-      --tier-hi-bg: #1A1B17;
-      --acc-tint: rgba(198, 244, 50, 0.12);
-      --acc-tint-strong: rgba(198, 244, 50, 0.18);
-      --acc-border: rgba(198, 244, 50, 0.42);
-      --subtle-fill: rgba(242, 242, 238, 0.05);
-      --subtle-hover: rgba(242, 242, 238, 0.08);
-      --subtle-border: rgba(242, 242, 238, 0.16);
-      --marquee-ink: rgba(242, 242, 238, 0.24);
-      --placeholder-ink: rgba(242, 242, 238, 0.42);
-      --shadow-color: rgba(0, 0, 0, 0.72);
+      --ink-2: {{ ink_2 }};
+      --ink-3: {{ ink_3 }};
+      --glass-bg: {{ glass_bg }};
+      --glass-bg-solid: {{ glass_bg_solid }};
+      --glass-line: {{ glass_line }};
+      --surface-hover: {{ surface_hover }};
+      --btn-sec-fg: {{ sec_btn_fg }};
+      --btn-sec-border: {{ line_c }};
+      --input-bg: {{ input_bg }};
+      --input-focus-bg: {{ input_focus_bg }};
+      --tier-hi-bg: {{ tier_hi_bg }};
+      --acc-tint: {{ acc_tint }};
+      --acc-tint-strong: {{ acc_tint_strong }};
+      --acc-border: {{ acc_border }};
+      --subtle-fill: {{ subtle_fill }};
+      --subtle-hover: {{ subtle_hover }};
+      --subtle-border: {{ subtle_border }};
+      --marquee-ink: {{ marquee_ink }};
+      --placeholder-ink: {{ placeholder_ink }};
+      --shadow-color: {{ shadow_color }};
+      --bg-scrim-soft: {{ bg_scrim_soft }};
+      --bg-scrim-mid: {{ bg_scrim_mid }};
+      --bg-scrim-solid: {{ bg_scrim_solid }};
     }
-  {% endif %}
+  {% endfor %}
 {% endstyle %}

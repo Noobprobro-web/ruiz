@@ -29,7 +29,7 @@
       },
       "settings": {
         "syne_note": {
-          "content": "Syne se carga auto-hospedada desde assets/Syne-VariableFont_wght.ttf. Puedes asignar cualquier fuente global a H1–H6, párrafos y spans, o sobrescribirla por sección."
+          "content": "Syne se carga auto-hospedada desde assets/Syne-VariableFont_wght.ttf. Configura aquí la familia y los tamaños responsivos globales de H1 a H6, párrafos (p) y etiquetas (span); cada sección hereda automáticamente la tipografía según la etiqueta que elijas."
         },
         "header_fonts": { "content": "Fuentes del sistema" },
         "heading_font": { "label": "Fuente de titulares (cuando no usas Syne)" },

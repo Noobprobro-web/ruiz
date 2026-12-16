@@ -1,7 +1,11 @@
-{% render 'rd-section-styles', section: section %}
+{%- liquid
+  assign heading_tag = section.settings.heading_tag | default: 'h2'
+  assign subheading_tag = section.settings.subheading_tag | default: 'h3'
+  assign body_tag = section.settings.body_tag | default: 'p'
+-%}
 <section class="why wrap color-{{ section.settings.color_scheme | default: 'scheme-1' }} rd-scheme" id="por-que">
   <div class="bento">
-    <h2 class="display why-title">{{ section.settings.heading | escape }}</h2>
+    <{{ heading_tag }} class="display why-title rd-t-{{ heading_tag }}">{{ section.settings.heading | escape }}</{{ heading_tag }}>
 
     {%- for block in section.blocks -%}
       {%- if block.settings.style == 'photo' -%}
@@ -33,14 +37,14 @@
             class="tile-photo-body"
             style="position: relative; z-index: 2; width: 100%; padding: 84px 32px 34px; background: linear-gradient(180deg, rgba(14, 14, 16, 0) 0%, rgba(14, 14, 16, 0.78) 44%, rgba(14, 14, 16, 0.94) 100%);"
           >
-            <h3 style="margin-top: 0;">{{ block.settings.title | escape }}</h3>
-            <p>{{ block.settings.description | escape }}</p>
+            <{{ subheading_tag }} class="rd-t-{{ subheading_tag }}" style="margin-top: 0;">{{ block.settings.title | escape }}</{{ subheading_tag }}>
+            <{{ body_tag }} class="rd-t-{{ body_tag }} rd-text-block">{{ block.settings.description | escape }}</{{ body_tag }}>
           </div>
         </article>
       {%- else -%}
         <article class="tile glass" {{ block.shopify_attributes }}>
-          <h3 style="margin-top: 0;">{{ block.settings.title | escape }}</h3>
-          <p>{{ block.settings.description | escape }}</p>
+          <{{ subheading_tag }} class="rd-t-{{ subheading_tag }}" style="margin-top: 0;">{{ block.settings.title | escape }}</{{ subheading_tag }}>
+          <{{ body_tag }} class="rd-t-{{ body_tag }} rd-text-block">{{ block.settings.description | escape }}</{{ body_tag }}>
         </article>
       {%- endif -%}
     {%- endfor -%}
@@ -66,411 +70,45 @@
     },
     {
       "type": "header",
-      "content": "Tipografía de sección: fuentes"
+      "content": "Tipografía"
     },
     {
       "type": "select",
-      "id": "font_h1",
-      "label": "Fuente H1",
-      "default": "inherit",
+      "id": "heading_tag",
+      "label": "Encabezado principal (H1–H6)",
       "options": [
-        {
-          "value": "inherit",
-          "label": "Global (heredar)"
-        },
-        {
-          "value": "syne",
-          "label": "Syne (Ruiz Digital)"
-        },
-        {
-          "value": "heading",
-          "label": "Fuente de titulares"
-        },
-        {
-          "value": "body",
-          "label": "Fuente de cuerpo"
-        },
-        {
-          "value": "accent",
-          "label": "Fuente de acento"
-        },
-        {
-          "value": "editorial",
-          "label": "Fuente editorial"
-        },
-        {
-          "value": "system_sans",
-          "label": "Sistema Sans"
-        },
-        {
-          "value": "mono",
-          "label": "Monoespaciada"
-        }
-      ]
+        { "value": "h1", "label": "H1" },
+        { "value": "h2", "label": "H2" },
+        { "value": "h3", "label": "H3" },
+        { "value": "h4", "label": "H4" },
+        { "value": "h5", "label": "H5" },
+        { "value": "h6", "label": "H6" }
+      ],
+      "default": "h2"
     },
     {
       "type": "select",
-      "id": "font_h2",
-      "label": "Fuente H2",
-      "default": "inherit",
+      "id": "subheading_tag",
+      "label": "Encabezados de tarjetas / bloques (H1–H6)",
       "options": [
-        {
-          "value": "inherit",
-          "label": "Global (heredar)"
-        },
-        {
-          "value": "syne",
-          "label": "Syne (Ruiz Digital)"
-        },
-        {
-          "value": "heading",
-          "label": "Fuente de titulares"
-        },
-        {
-          "value": "body",
-          "label": "Fuente de cuerpo"
-        },
-        {
-          "value": "accent",
-          "label": "Fuente de acento"
-        },
-        {
-          "value": "editorial",
-          "label": "Fuente editorial"
-        },
-        {
-          "value": "system_sans",
-          "label": "Sistema Sans"
-        },
-        {
-          "value": "mono",
-          "label": "Monoespaciada"
-        }
-      ]
+        { "value": "h1", "label": "H1" },
+        { "value": "h2", "label": "H2" },
+        { "value": "h3", "label": "H3" },
+        { "value": "h4", "label": "H4" },
+        { "value": "h5", "label": "H5" },
+        { "value": "h6", "label": "H6" }
+      ],
+      "default": "h3"
     },
     {
       "type": "select",
-      "id": "font_h3",
-      "label": "Fuente H3",
-      "default": "inherit",
+      "id": "body_tag",
+      "label": "Texto plano (P / Span)",
       "options": [
-        {
-          "value": "inherit",
-          "label": "Global (heredar)"
-        },
-        {
-          "value": "syne",
-          "label": "Syne (Ruiz Digital)"
-        },
-        {
-          "value": "heading",
-          "label": "Fuente de titulares"
-        },
-        {
-          "value": "body",
-          "label": "Fuente de cuerpo"
-        },
-        {
-          "value": "accent",
-          "label": "Fuente de acento"
-        },
-        {
-          "value": "editorial",
-          "label": "Fuente editorial"
-        },
-        {
-          "value": "system_sans",
-          "label": "Sistema Sans"
-        },
-        {
-          "value": "mono",
-          "label": "Monoespaciada"
-        }
-      ]
-    },
-    {
-      "type": "select",
-      "id": "font_h4",
-      "label": "Fuente H4",
-      "default": "inherit",
-      "options": [
-        {
-          "value": "inherit",
-          "label": "Global (heredar)"
-        },
-        {
-          "value": "syne",
-          "label": "Syne (Ruiz Digital)"
-        },
-        {
-          "value": "heading",
-          "label": "Fuente de titulares"
-        },
-        {
-          "value": "body",
-          "label": "Fuente de cuerpo"
-        },
-        {
-          "value": "accent",
-          "label": "Fuente de acento"
-        },
-        {
-          "value": "editorial",
-          "label": "Fuente editorial"
-        },
-        {
-          "value": "system_sans",
-          "label": "Sistema Sans"
-        },
-        {
-          "value": "mono",
-          "label": "Monoespaciada"
-        }
-      ]
-    },
-    {
-      "type": "select",
-      "id": "font_h5",
-      "label": "Fuente H5",
-      "default": "inherit",
-      "options": [
-        {
-          "value": "inherit",
-          "label": "Global (heredar)"
-        },
-        {
-          "value": "syne",
-          "label": "Syne (Ruiz Digital)"
-        },
-        {
-          "value": "heading",
-          "label": "Fuente de titulares"
-        },
-        {
-          "value": "body",
-          "label": "Fuente de cuerpo"
-        },
-        {
-          "value": "accent",
-          "label": "Fuente de acento"
-        },
-        {
-          "value": "editorial",
-          "label": "Fuente editorial"
-        },
-        {
-          "value": "system_sans",
-          "label": "Sistema Sans"
-        },
-        {
-          "value": "mono",
-          "label": "Monoespaciada"
-        }
-      ]
-    },
-    {
-      "type": "select",
-      "id": "font_h6",
-      "label": "Fuente H6",
-      "default": "inherit",
-      "options": [
-        {
-          "value": "inherit",
-          "label": "Global (heredar)"
-        },
-        {
-          "value": "syne",
-          "label": "Syne (Ruiz Digital)"
-        },
-        {
-          "value": "heading",
-          "label": "Fuente de titulares"
-        },
-        {
-          "value": "body",
-          "label": "Fuente de cuerpo"
-        },
-        {
-          "value": "accent",
-          "label": "Fuente de acento"
-        },
-        {
-          "value": "editorial",
-          "label": "Fuente editorial"
-        },
-        {
-          "value": "system_sans",
-          "label": "Sistema Sans"
-        },
-        {
-          "value": "mono",
-          "label": "Monoespaciada"
-        }
-      ]
-    },
-    {
-      "type": "select",
-      "id": "font_p",
-      "label": "Fuente P (párrafos)",
-      "default": "inherit",
-      "options": [
-        {
-          "value": "inherit",
-          "label": "Global (heredar)"
-        },
-        {
-          "value": "syne",
-          "label": "Syne (Ruiz Digital)"
-        },
-        {
-          "value": "heading",
-          "label": "Fuente de titulares"
-        },
-        {
-          "value": "body",
-          "label": "Fuente de cuerpo"
-        },
-        {
-          "value": "accent",
-          "label": "Fuente de acento"
-        },
-        {
-          "value": "editorial",
-          "label": "Fuente editorial"
-        },
-        {
-          "value": "system_sans",
-          "label": "Sistema Sans"
-        },
-        {
-          "value": "mono",
-          "label": "Monoespaciada"
-        }
-      ]
-    },
-    {
-      "type": "select",
-      "id": "font_span",
-      "label": "Fuente Span (etiquetas)",
-      "default": "inherit",
-      "options": [
-        {
-          "value": "inherit",
-          "label": "Global (heredar)"
-        },
-        {
-          "value": "syne",
-          "label": "Syne (Ruiz Digital)"
-        },
-        {
-          "value": "heading",
-          "label": "Fuente de titulares"
-        },
-        {
-          "value": "body",
-          "label": "Fuente de cuerpo"
-        },
-        {
-          "value": "accent",
-          "label": "Fuente de acento"
-        },
-        {
-          "value": "editorial",
-          "label": "Fuente editorial"
-        },
-        {
-          "value": "system_sans",
-          "label": "Sistema Sans"
-        },
-        {
-          "value": "mono",
-          "label": "Monoespaciada"
-        }
-      ]
-    },
-    {
-      "type": "header",
-      "content": "Tipografía de sección: tamaños (0 = escala global)"
-    },
-    {
-      "type": "range",
-      "id": "size_h1",
-      "label": "Tamaño H1 (escritorio, 0 = global)",
-      "min": 0,
-      "max": 110,
-      "step": 2,
-      "unit": "px",
-      "default": 0
-    },
-    {
-      "type": "range",
-      "id": "size_h2",
-      "label": "Tamaño H2 (escritorio, 0 = global)",
-      "min": 0,
-      "max": 96,
-      "step": 2,
-      "unit": "px",
-      "default": 0
-    },
-    {
-      "type": "range",
-      "id": "size_h3",
-      "label": "Tamaño H3 (escritorio, 0 = global)",
-      "min": 0,
-      "max": 64,
-      "step": 2,
-      "unit": "px",
-      "default": 0
-    },
-    {
-      "type": "range",
-      "id": "size_h4",
-      "label": "Tamaño H4 (escritorio, 0 = global)",
-      "min": 0,
-      "max": 48,
-      "step": 2,
-      "unit": "px",
-      "default": 0
-    },
-    {
-      "type": "range",
-      "id": "size_h5",
-      "label": "Tamaño H5 (escritorio, 0 = global)",
-      "min": 0,
-      "max": 36,
-      "step": 1,
-      "unit": "px",
-      "default": 0
-    },
-    {
-      "type": "range",
-      "id": "size_h6",
-      "label": "Tamaño H6 (escritorio, 0 = global)",
-      "min": 0,
-      "max": 30,
-      "step": 1,
-      "unit": "px",
-      "default": 0
-    },
-    {
-      "type": "range",
-      "id": "size_p",
-      "label": "Tamaño P (escritorio, 0 = global)",
-      "min": 0,
-      "max": 32,
-      "step": 1,
-      "unit": "px",
-      "default": 0
-    },
-    {
-      "type": "range",
-      "id": "size_span",
-      "label": "Tamaño Span (escritorio, 0 = global)",
-      "min": 0,
-      "max": 32,
-      "step": 1,
-      "unit": "px",
-      "default": 0
+        { "value": "p", "label": "Párrafo (p)" },
+        { "value": "span", "label": "Texto compacto (span)" }
+      ],
+      "default": "p"
     }
   ],
   "blocks": [

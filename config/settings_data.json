@@ -52,6 +52,19 @@
           "on_accent": "#F2F2EE",
           "secondary_button_label": "#0E0E10"
         }
+      },
+      "scheme-5": {
+        "settings": {
+          "background": "#FFFFFF",
+          "background_gradient": "",
+          "surface": "#F2F9EC",
+          "text": "#0E1F13",
+          "muted": "#31503B",
+          "border": "#CBE2BE",
+          "accent": "#1B6B35",
+          "on_accent": "#FFFFFF",
+          "secondary_button_label": "#1B6B35"
+        }
       }
     },
     "color_error": "#FF7B72",

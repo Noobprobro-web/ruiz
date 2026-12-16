@@ -544,7 +544,7 @@
     "rd_pain": {
       "type": "rd-pain",
       "settings": {
-        "color_scheme": "",
+        "color_scheme": "scheme-4",
         "headline": "Un solo equipo para tu web, <strong>tu tienda y tu soporte</strong> mensual.",
         "subtext": "Sin coordinar diseñadores, programadores y agencias distintas cada vez que necesitas un cambio.",
         "cta_label": "Pedir mi cotización",
@@ -1254,7 +1254,7 @@
     "rd_quote_band": {
       "type": "rd-quote-band",
       "settings": {
-        "color_scheme": "",
+        "color_scheme": "scheme-4",
         "heading": "¿Necesitas una web, tienda o app nueva?",
         "subtitle": "Se cotiza aparte. Cuéntanos qué necesitas y te enviamos la propuesta con link de pago.",
         "cta_label": "Pedir mi cotización",

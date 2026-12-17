@@ -53,6 +53,7 @@
     "enable_scroll_animations": true,
     "enable_smooth_scroll": true,
     "enable_view_transitions": true,
+    "favicon": "shopify://shop_images/ruiz-monogram-dark.svg",
     "agency_location": "Mérida, Venezuela",
     "agency_email": "[CORREO]",
     "agency_social": "[REDES]",

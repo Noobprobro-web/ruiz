@@ -26,19 +26,6 @@
             "tags": ""
           }
         },
-        "card_2": {
-          "type": "showcase_card",
-          "settings": {
-            "title": "NEO4IC",
-            "card_type": "ecommerce",
-            "row": "1",
-            "asset_slug": "neo4ic",
-            "url": "",
-            "show_tag": true,
-            "meta": "",
-            "tags": ""
-          }
-        },
         "card_3": {
           "type": "showcase_card",
           "settings": {
@@ -46,6 +33,7 @@
             "card_type": "producto",
             "row": "1",
             "asset_slug": "dailymelt",
+            "image": "shopify://shop_images/daily_melt.png",
             "url": "",
             "show_tag": true,
             "meta": "",
@@ -172,7 +160,6 @@
       },
       "block_order": [
         "showcase_card_7zdPmM",
-        "card_2",
         "card_3",
         "card_4",
         "card_5",

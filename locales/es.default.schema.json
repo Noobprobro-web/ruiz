@@ -112,6 +112,18 @@
           }
         }
       }
+    },
+    "floating": {
+      "name": "Botones flotantes",
+      "settings": {
+        "show_back_to_top": { "label": "Mostrar botón volver arriba" },
+        "show_calendly_fab": { "label": "Mostrar acceso directo a Calendly" },
+        "calendly_url": {
+          "label": "Enlace de Calendly",
+          "info": "Pega tu enlace completo de Calendly (por ejemplo: https://calendly.com/tu-usuario)."
+        },
+        "calendly_label": { "label": "Texto del botón de Calendly" }
+      }
     }
   },
   "sections": {

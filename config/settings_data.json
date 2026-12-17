@@ -125,6 +125,10 @@
           "secondary_button_label": "#1b6b35"
         }
       }
-    }
+    },
+    "show_back_to_top": true,
+    "show_calendly_fab": true,
+    "calendly_url": "https://calendly.com/sebas-ruizdigital/30min",
+    "calendly_label": "Agendar llamada"
   }
 }

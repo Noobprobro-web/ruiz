@@ -644,5 +644,34 @@
         "default": "drawer"
       }
     ]
+  },
+  {
+    "name": "t:settings_schema.floating.name",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "show_back_to_top",
+        "label": "t:settings_schema.floating.settings.show_back_to_top.label",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "show_calendly_fab",
+        "label": "t:settings_schema.floating.settings.show_calendly_fab.label",
+        "default": true
+      },
+      {
+        "type": "url",
+        "id": "calendly_url",
+        "label": "t:settings_schema.floating.settings.calendly_url.label",
+        "info": "t:settings_schema.floating.settings.calendly_url.info"
+      },
+      {
+        "type": "text",
+        "id": "calendly_label",
+        "label": "t:settings_schema.floating.settings.calendly_label.label",
+        "default": "Agendar llamada"
+      }
+    ]
   }
 ]

@@ -1,0 +1,63 @@
+{% doc %}
+  Renders fixed bottom-right floating actions: Back-to-top button (appears after scrolling past the first section) and Calendly booking shortcut.
+  @example
+  {% render 'rd-floating-actions' %}
+{% enddoc %}
+{%- liquid
+  assign show_top = true
+  if settings.show_back_to_top == false
+    assign show_top = false
+  endif
+  assign show_calendly = true
+  if settings.show_calendly_fab == false
+    assign show_calendly = false
+  endif
+  assign calendly_url = settings.calendly_url | strip
+  assign calendly_label = settings.calendly_label | default: 'Agendar llamada'
+  assign calendly_href = calendly_url
+  if calendly_href == blank
+    assign calendly_href = 'https://calendly.com/sebas-ruizdigital/30min'
+  endif
+  assign calendly_external = true
+-%}
+{%- if show_top or show_calendly -%}
+  <div class="rd-fab-stack" aria-label="Accesos rápidos">
+    {%- if show_top -%}
+      <button
+        type="button"
+        class="rd-fab rd-fab-top"
+        id="rd-back-to-top"
+        aria-label="Volver arriba"
+        aria-hidden="true"
+        tabindex="-1"
+      >
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 19V5"/>
+          <path d="M5 12l7-7 7 7"/>
+        </svg>
+      </button>
+    {%- endif -%}
+
+    {%- if show_calendly -%}
+      <a
+        class="rd-fab rd-fab-calendly"
+        href="{{ calendly_href }}"
+        {% if calendly_external %}target="_blank" rel="noopener noreferrer"{% endif %}
+        aria-label="{{ calendly_label | escape }} en Calendly"
+      >
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="3" y="5" width="18" height="16" rx="3"/>
+          <path d="M16 3v4"/>
+          <path d="M8 3v4"/>
+          <path d="M3 10h18"/>
+          <path d="M8 14h.01"/>
+          <path d="M12 14h.01"/>
+          <path d="M16 14h.01"/>
+          <path d="M8 18h.01"/>
+          <path d="M12 18h.01"/>
+        </svg>
+        <span class="rd-fab-label">{{ calendly_label | escape }}</span>
+      </a>
+    {%- endif -%}
+  </div>
+{%- endif -%}

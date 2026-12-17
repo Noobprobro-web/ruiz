@@ -1818,6 +1818,48 @@
     });
   }
 
+  /* ---------- Floating Back-to-Top Button (shows after Hero / 1st Section) ---------- */
+  let floatingTopBound = false;
+  function setupFloatingActions() {
+    const topBtn = $('#rd-back-to-top');
+    if (!topBtn || floatingTopBound) return;
+    floatingTopBound = true;
+
+    const getThreshold = () => {
+      const firstSec = $('#main > .shopify-section, #main > section, .hero');
+      if (firstSec) {
+        const bottom = firstSec.offsetTop + firstSec.offsetHeight;
+        if (bottom > 240) return Math.max(260, bottom - 120);
+      }
+      return Math.max(320, Math.round(window.innerHeight * 0.85));
+    };
+
+    let threshold = getThreshold();
+    const updateVisibility = (scrollY) => {
+      const y = typeof scrollY === 'number' ? scrollY : (window.scrollY || root.scrollTop || 0);
+      const visible = y > threshold;
+      topBtn.classList.toggle('is-visible', visible);
+      topBtn.setAttribute('aria-hidden', String(!visible));
+      topBtn.setAttribute('tabindex', visible ? '0' : '-1');
+    };
+
+    topBtn.addEventListener('click', () => {
+      goTo(0);
+    });
+
+    window.addEventListener('scroll', () => updateVisibility(), { passive: true });
+    window.addEventListener('resize', () => {
+      threshold = getThreshold();
+      updateVisibility();
+    }, { passive: true });
+
+    if (lenis && typeof lenis.on === 'function') {
+      lenis.on('scroll', (e) => updateVisibility(e && typeof e.scroll === 'number' ? e.scroll : undefined));
+    }
+
+    updateVisibility();
+  }
+
   function boot(scope = d) {
     setupCoreScroll();
     setupHeader(scope);
@@ -1830,6 +1872,7 @@
     setupQuoteBand(scope);
     setupAnchors(scope);
     setupCartDrawer();
+    setupFloatingActions();
     bindResizeRefresh();
   }
 

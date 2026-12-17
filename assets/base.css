@@ -6302,3 +6302,133 @@ span.rd-t-p.rd-text-block {
     background: var(--card, #17171A) !important;
   }
 }
+
+/* ==========================================================================
+   Floating Bottom-Right Actions (Back to Top + Calendly)
+   ========================================================================== */
+
+.rd-fab-stack {
+  position: fixed;
+  right: clamp(14px, 2vw, 24px);
+  bottom: calc(clamp(16px, 2.2vw, 26px) + env(safe-area-inset-bottom, 0px));
+  z-index: 45;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+html.rd-scroll-locked .rd-fab-stack {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.rd-fab {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border-radius: 999px;
+  cursor: pointer;
+  text-decoration: none;
+  font-family: var(--ff-p, var(--ui, 'Inter', sans-serif));
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  box-shadow: 0 12px 28px -10px var(--shadow-color, rgba(0, 0, 0, 0.72));
+  transition:
+    transform 0.28s var(--ease, cubic-bezier(.16, 1, .3, 1)),
+    opacity 0.28s var(--ease, cubic-bezier(.16, 1, .3, 1)),
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    color 0.22s ease;
+}
+
+.rd-fab svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+
+.rd-fab-top {
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  background: var(--glass-bg-solid, rgba(18, 18, 22, 0.94));
+  color: var(--fg, #F2F2EE);
+  border: 1px solid var(--line, #2E2E32);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(10px);
+}
+
+.rd-fab-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.rd-fab-top:hover,
+.rd-fab-top:focus-visible {
+  border-color: var(--acc, #C6F432);
+  color: var(--acc-text, var(--acc, #C6F432));
+  transform: translateY(-2px);
+}
+
+.rd-fab-calendly {
+  min-height: 46px;
+  padding: 0 18px;
+  background: var(--acc, #C6F432);
+  color: var(--ink-on-acc, #0E0E10);
+  border: 1px solid transparent;
+}
+
+.rd-fab-calendly:hover,
+.rd-fab-calendly:focus-visible {
+  background: var(--acc-hover, #D2F852);
+  color: var(--ink-on-acc, #0E0E10);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 760px) {
+  body.template-product .rd-fab-stack {
+    bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (max-width: 480px) {
+  .rd-fab-stack {
+    right: 12px;
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    gap: 8px;
+  }
+
+  .rd-fab-top {
+    width: 44px;
+    height: 44px;
+  }
+
+  .rd-fab-calendly {
+    min-height: 44px;
+    padding: 0 14px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 360px) {
+  .rd-fab-calendly {
+    padding: 0 12px;
+    gap: 7px;
+    font-size: 12.5px;
+  }
+}

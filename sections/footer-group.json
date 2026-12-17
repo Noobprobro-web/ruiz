@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "name": "Footer",
   "type": "footer",
@@ -5,11 +14,16 @@
     "footer": {
       "type": "footer",
       "settings": {
+        "color_scheme": "",
+        "logo": "shopify://shop_images/ruiz-wordmark-light.svg",
+        "logo_width": 160,
         "heading": "Construyamos algo que valga la pena.",
         "tagline": "Webs, temas Shopify, CRO, mantenimiento y redes sociales en un solo equipo.",
         "cta_label": "Pedir mi cotización",
         "cta_url": "#cotizar",
-        "brand_name": "Ruiz Digital"
+        "brand_name": "Ruiz Digital",
+        "heading_tag": "h4",
+        "body_tag": "p"
       }
     }
   },

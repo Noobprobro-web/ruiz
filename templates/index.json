@@ -103,6 +103,7 @@
             "card_type": "web",
             "row": "2",
             "asset_slug": "alicia",
+            "image": "shopify://shop_images/alicia_psicologia_elementor.png",
             "url": "",
             "show_tag": true,
             "meta": "",
@@ -116,6 +117,7 @@
             "card_type": "corporativo",
             "row": "2",
             "asset_slug": "altea",
+            "image": "shopify://shop_images/altea_educativa_elementor.png",
             "url": "",
             "show_tag": true,
             "meta": "",
@@ -129,6 +131,7 @@
             "card_type": "corporativo",
             "row": "2",
             "asset_slug": "amh",
+            "image": "shopify://shop_images/amh_growth_elementor.png",
             "url": "",
             "show_tag": true,
             "meta": "",
@@ -142,6 +145,7 @@
             "card_type": "producto",
             "row": "2",
             "asset_slug": "cacaoastax",
+            "image": "shopify://shop_images/cacaoastax_elementor.png",
             "url": "",
             "show_tag": true,
             "meta": "",
@@ -155,6 +159,7 @@
             "card_type": "web",
             "row": "2",
             "asset_slug": "sofe",
+            "image": "shopify://shop_images/sofe_interiorismo_elementor.png",
             "url": "",
             "show_tag": true,
             "meta": "",
@@ -202,16 +207,17 @@
         "heading": "Así se ve un proyecto",
         "heading_accent": "en producción.",
         "asset_slug": "cucuyo",
-        "project_title": "NEO4IC",
+        "image": "shopify://shop_images/gofullpage-cucuyohome-2026-12-16-20_10_21_1.png",
+        "project_title": "Cucuyo home",
         "project_meta": "Shopify · Rediseño y CRO",
         "project_url": "cucuyohome.com",
         "project_tags": "Shopify,Rediseño,CRO",
         "subtitle": "Trabajo real para marcas y agencias en Shopify, WordPress y CRO.",
         "enable_scroll_anim": true,
         "scroll_mode": "scrub_slow",
-        "scroll_travel": 55,
+        "scroll_travel": 50,
         "scroll_distance": 180,
-        "scroll_scrub": 30,
+        "scroll_scrub": 26,
         "scroll_start": "top 70%",
         "tilt_angle": 10,
         "initial_scale": 94,
@@ -478,7 +484,8 @@
             "tags": "Shopify,Tema a medida,Ecommerce",
             "url": "cucuyohome.com",
             "asset_slug": "cucuyo",
-            "placement": "stack"
+            "placement": "stack",
+            "image": "shopify://shop_images/gofullpage-cucuyohome-2026-12-16-20_10_21_1.png"
           }
         },
         "proj_2": {
@@ -502,7 +509,8 @@
             "tags": "Shopify,Suscripciones,CRO",
             "url": "dailymelt.com",
             "asset_slug": "dailymelt",
-            "placement": "stack"
+            "placement": "stack",
+            "image": "shopify://shop_images/daily_melt.png"
           }
         },
         "proj_4": {
@@ -514,7 +522,8 @@
             "tags": "Shopify,Catálogo,SEO",
             "url": "schar.mx",
             "asset_slug": "schar",
-            "placement": "rail"
+            "placement": "rail",
+            "image": "shopify://shop_images/schar.png"
           }
         },
         "proj_5": {
@@ -526,7 +535,8 @@
             "tags": "Shopify,Tienda DTC,Liquid",
             "url": "aiklo.com",
             "asset_slug": "aiklo",
-            "placement": "rail"
+            "placement": "rail",
+            "image": "shopify://shop_images/aiklo.png"
           }
         },
         "proj_6": {
@@ -538,7 +548,8 @@
             "tags": "Shopify,Catálogo B2B,Ecommerce",
             "url": "grupobelleza.com",
             "asset_slug": "grupobelleza",
-            "placement": "rail"
+            "placement": "rail",
+            "image": "shopify://shop_images/grupo_belleza.png"
           }
         },
         "proj_7": {
@@ -550,7 +561,8 @@
             "tags": "WordPress,Elementor,Web a medida",
             "url": "aliciapsicologia.com",
             "asset_slug": "alicia",
-            "placement": "rail"
+            "placement": "rail",
+            "image": "shopify://shop_images/alicia_psicologia_elementor.png"
           }
         },
         "proj_8": {
@@ -562,7 +574,8 @@
             "tags": "WordPress,Elementor,Web corporativa",
             "url": "alteaeducativa.com",
             "asset_slug": "altea",
-            "placement": "rail"
+            "placement": "rail",
+            "image": "shopify://shop_images/altea_educativa_elementor.png"
           }
         },
         "proj_9": {
@@ -574,7 +587,8 @@
             "tags": "WordPress,Elementor,Fintech",
             "url": "efinanzia.com",
             "asset_slug": "efinanzia",
-            "placement": "rail"
+            "placement": "rail",
+            "image": "shopify://shop_images/efinanzia.png"
           }
         },
         "proj_10": {
@@ -586,7 +600,8 @@
             "tags": "WordPress,Elementor,B2B",
             "url": "amhgrowth.com",
             "asset_slug": "amh",
-            "placement": "rail"
+            "placement": "rail",
+            "image": "shopify://shop_images/amh_growth_elementor.png"
           }
         },
         "proj_11": {
@@ -598,7 +613,8 @@
             "tags": "WooCommerce,CRO,Ecommerce",
             "url": "cacaoastax.com",
             "asset_slug": "cacaoastax",
-            "placement": "rail"
+            "placement": "rail",
+            "image": "shopify://shop_images/cacaoastax_elementor.png"
           }
         },
         "proj_12": {
@@ -610,7 +626,8 @@
             "tags": "WordPress,Elementor,Reservas",
             "url": "dolmiansrentals.com",
             "asset_slug": "dolmians",
-            "placement": "rail"
+            "placement": "rail",
+            "image": "shopify://shop_images/dolmians_rentals_elementor.png"
           }
         },
         "proj_13": {
@@ -622,7 +639,8 @@
             "tags": "WordPress,Elementor,Interiorismo",
             "url": "sofeinteriorismo.com",
             "asset_slug": "sofe",
-            "placement": "rail"
+            "placement": "rail",
+            "image": "shopify://shop_images/sofe_interiorismo_elementor.png"
           }
         },
         "proj_14": {
@@ -634,7 +652,8 @@
             "tags": "WordPress,Elementor,Comunidad",
             "url": "locosporelgolf.com",
             "asset_slug": "golf",
-            "placement": "rail"
+            "placement": "rail",
+            "image": "shopify://shop_images/locos_por_el_golf_elementor.png"
           }
         },
         "proj_15": {
@@ -646,7 +665,8 @@
             "tags": "WordPress,Elementor,Web a medida",
             "url": "centrotaiji.com",
             "asset_slug": "taiji",
-            "placement": "rail"
+            "placement": "rail",
+            "image": "shopify://shop_images/centro_taiji_elementor.png"
           }
         }
       },
@@ -983,7 +1003,8 @@
             "style": "photo",
             "title": "Código limpio en Shopify y WordPress",
             "description": "Temas en Liquid OS 2.0 y sitios en Elementor que tu equipo puede editar sin romper el diseño.",
-            "asset_slug": "cucuyo"
+            "asset_slug": "cucuyo",
+            "image": "shopify://shop_images/long-forest-path.jpg"
           }
         }
       },

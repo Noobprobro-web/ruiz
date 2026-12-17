@@ -89,6 +89,7 @@
             "card_type": "corporativo",
             "row": "2",
             "asset_slug": "efinanzia",
+            "image": "shopify://shop_images/efinanzia.png",
             "url": "",
             "show_tag": true,
             "meta": "",

@@ -560,8 +560,8 @@
         "type": "range",
         "id": "page_width",
         "min": 1000,
-        "max": 1440,
-        "step": 40,
+        "max": 1680,
+        "step": 20,
         "unit": "px",
         "label": "t:settings_schema.layout.settings.page_width.label",
         "default": 1280

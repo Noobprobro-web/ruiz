@@ -5,12 +5,12 @@
     display: block;
     position: relative;
     overflow: visible;
-    padding: calc(var(--nav-h, 64px) + 24px) clamp(12px, 2.2vw, 28px) clamp(14px, 2vh, 22px);
+    padding: calc(var(--nav-h, 64px) + 24px) var(--gutter, clamp(20px, 4.6vw, 64px)) clamp(14px, 2vh, 22px);
   }
 
   #hero-{{ section.id }} .hero-shell {
     width: 100%;
-    max-width: 1480px;
+    max-width: var(--maxw, 1280px);
     margin: 0 auto;
     padding-inline: 0;
   }
@@ -406,10 +406,6 @@
   }
 
   @media (min-width: 1920px) {
-    #hero-{{ section.id }} .hero-shell {
-      max-width: 1680px;
-    }
-
     #hero-{{ section.id }} .hero-box {
       min-height: clamp(640px, 74vh, 820px);
     }

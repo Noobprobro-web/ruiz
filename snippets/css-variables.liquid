@@ -146,7 +146,7 @@
     --zdvh: calc(1dvh / var(--z));
     --zvmax: calc(1vmax / var(--z));
     --zvmin: calc(1vmin / var(--z));
-    --gutter: clamp(20px, calc(4.6 * var(--zvw)), 64px);
+    --gutter: clamp(20px, calc(4.6 * var(--zvw)), var(--pad, 48px));
     --gut: var(--gutter);
   }
 

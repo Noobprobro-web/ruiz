@@ -12,30 +12,6 @@
     "rd_hero": {
       "type": "rd-hero",
       "blocks": {
-        "trust_1": {
-          "type": "trust",
-          "settings": {
-            "text": "Un solo equipo para web, CRO y redes"
-          }
-        },
-        "trust_2": {
-          "type": "trust",
-          "settings": {
-            "text": "Planes mensuales o proyectos a medida"
-          }
-        },
-        "trust_3": {
-          "type": "trust",
-          "settings": {
-            "text": "Top Rated en Upwork · 96% JSS"
-          }
-        },
-        "trust_4": {
-          "type": "trust",
-          "settings": {
-            "text": "EE. UU. y España"
-          }
-        },
         "card_1": {
           "type": "showcase_card",
           "settings": {
@@ -43,6 +19,7 @@
             "card_type": "ecommerce",
             "row": "1",
             "asset_slug": "cucuyo",
+            "image": "shopify://shop_images/gofullpage-cucuyohome-2026-12-16-20_10_21_1.png",
             "url": "",
             "show_tag": true,
             "meta": "",
@@ -194,10 +171,6 @@
         }
       },
       "block_order": [
-        "trust_1",
-        "trust_2",
-        "trust_3",
-        "trust_4",
         "card_1",
         "card_2",
         "card_3",
@@ -222,22 +195,8 @@
         "primary_url": "#cotizar",
         "secondary_label": "Ver planes de mantenimiento",
         "secondary_url": "#planes",
-        "font_h1": "inherit",
-        "font_h2": "inherit",
-        "font_h3": "inherit",
-        "font_h4": "inherit",
-        "font_h5": "inherit",
-        "font_h6": "inherit",
-        "font_p": "inherit",
-        "font_span": "inherit",
-        "size_h1": 0,
-        "size_h2": 0,
-        "size_h3": 0,
-        "size_h4": 0,
-        "size_h5": 0,
-        "size_h6": 0,
-        "size_p": 0,
-        "size_span": 0
+        "heading_tag": "h1",
+        "body_tag": "p"
       }
     },
     "rd_built": {
@@ -261,22 +220,8 @@
         "tilt_angle": 10,
         "initial_scale": 94,
         "auto_duration": 26,
-        "font_h1": "inherit",
-        "font_h2": "inherit",
-        "font_h3": "inherit",
-        "font_h4": "inherit",
-        "font_h5": "inherit",
-        "font_h6": "inherit",
-        "font_p": "inherit",
-        "font_span": "inherit",
-        "size_h1": 0,
-        "size_h2": 0,
-        "size_h3": 0,
-        "size_h4": 0,
-        "size_h5": 0,
-        "size_h6": 0,
-        "size_p": 0,
-        "size_span": 0
+        "heading_tag": "h2",
+        "body_tag": "p"
       }
     },
     "rd_trusted": {
@@ -431,22 +376,7 @@
         "hover_behavior": "slow",
         "hover_speed_ratio": 25,
         "hover_scope": "row",
-        "font_h1": "inherit",
-        "font_h2": "inherit",
-        "font_h3": "inherit",
-        "font_h4": "inherit",
-        "font_h5": "inherit",
-        "font_h6": "inherit",
-        "font_p": "inherit",
-        "font_span": "inherit",
-        "size_h1": 0,
-        "size_h2": 0,
-        "size_h3": 0,
-        "size_h4": 0,
-        "size_h5": 0,
-        "size_h6": 0,
-        "size_p": 0,
-        "size_span": 0
+        "heading_tag": "h3"
       }
     },
     "rd_intro": {
@@ -523,22 +453,9 @@
         "link_1_url": "#servicios",
         "link_2_label": "Ver planes",
         "link_2_url": "#planes",
-        "font_h1": "inherit",
-        "font_h2": "inherit",
-        "font_h3": "inherit",
-        "font_h4": "inherit",
-        "font_h5": "inherit",
-        "font_h6": "inherit",
-        "font_p": "inherit",
-        "font_span": "inherit",
-        "size_h1": 0,
-        "size_h2": 0,
-        "size_h3": 0,
-        "size_h4": 0,
-        "size_h5": 0,
-        "size_h6": 0,
-        "size_p": 0,
-        "size_span": 0
+        "heading_tag": "h2",
+        "subheading_tag": "h3",
+        "body_tag": "p"
       }
     },
     "rd_pain": {
@@ -549,22 +466,8 @@
         "subtext": "Sin coordinar diseñadores, programadores y agencias distintas cada vez que necesitas un cambio.",
         "cta_label": "Pedir mi cotización",
         "cta_url": "#cotizar",
-        "font_h1": "inherit",
-        "font_h2": "inherit",
-        "font_h3": "inherit",
-        "font_h4": "inherit",
-        "font_h5": "inherit",
-        "font_h6": "inherit",
-        "font_p": "inherit",
-        "font_span": "inherit",
-        "size_h1": 0,
-        "size_h2": 0,
-        "size_h3": 0,
-        "size_h4": 0,
-        "size_h5": 0,
-        "size_h6": 0,
-        "size_p": 0,
-        "size_span": 0
+        "heading_tag": "h2",
+        "body_tag": "p"
       }
     },
     "rd_projects": {
@@ -874,22 +777,9 @@
         "cmp_fit_plans": "Mantener tu Shopify o WordPress sano, rápido y mejorando mes a mes.",
         "cmp_del_custom": "Sitio publicado, código propio editable y flujos listos para convertir.",
         "cmp_del_plans": "Cambios descontados de tus horas, respaldos e informe de avance.",
-        "font_h1": "inherit",
-        "font_h2": "inherit",
-        "font_h3": "inherit",
-        "font_h4": "inherit",
-        "font_h5": "inherit",
-        "font_h6": "inherit",
-        "font_p": "inherit",
-        "font_span": "inherit",
-        "size_h1": 0,
-        "size_h2": 58,
-        "size_h3": 0,
-        "size_h4": 0,
-        "size_h5": 0,
-        "size_h6": 0,
-        "size_p": 0,
-        "size_span": 0
+        "heading_tag": "h2",
+        "subheading_tag": "h3",
+        "body_tag": "p"
       }
     },
     "rd_services": {
@@ -971,22 +861,9 @@
       "settings": {
         "color_scheme": "scheme-3",
         "heading": "¿Qué servicios ofrece Ruiz Digital?",
-        "font_h1": "inherit",
-        "font_h2": "inherit",
-        "font_h3": "inherit",
-        "font_h4": "inherit",
-        "font_h5": "inherit",
-        "font_h6": "inherit",
-        "font_p": "inherit",
-        "font_span": "inherit",
-        "size_h1": 0,
-        "size_h2": 0,
-        "size_h3": 0,
-        "size_h4": 0,
-        "size_h5": 0,
-        "size_h6": 0,
-        "size_p": 0,
-        "size_span": 0
+        "heading_tag": "h2",
+        "subheading_tag": "h3",
+        "body_tag": "p"
       }
     },
     "rd_steps": {
@@ -1022,22 +899,9 @@
       "settings": {
         "color_scheme": "",
         "heading": "¿Cómo trabajamos?",
-        "font_h1": "inherit",
-        "font_h2": "inherit",
-        "font_h3": "inherit",
-        "font_h4": "inherit",
-        "font_h5": "inherit",
-        "font_h6": "inherit",
-        "font_p": "inherit",
-        "font_span": "inherit",
-        "size_h1": 0,
-        "size_h2": 0,
-        "size_h3": 0,
-        "size_h4": 0,
-        "size_h5": 0,
-        "size_h6": 0,
-        "size_p": 0,
-        "size_span": 0
+        "heading_tag": "h2",
+        "subheading_tag": "h3",
+        "body_tag": "p"
       }
     },
     "rd_proof": {
@@ -1083,22 +947,8 @@
         "lead": "Top Rated en Upwork · 96% Job Success.",
         "body": "Trabajamos con marcas y agencias en EE. UU. y España desde Mérida, Venezuela.",
         "tag": "Shopify, WordPress, CRO y mantenimiento.",
-        "font_h1": "inherit",
-        "font_h2": "inherit",
-        "font_h3": "inherit",
-        "font_h4": "inherit",
-        "font_h5": "inherit",
-        "font_h6": "inherit",
-        "font_p": "inherit",
-        "font_span": "inherit",
-        "size_h1": 0,
-        "size_h2": 0,
-        "size_h3": 0,
-        "size_h4": 0,
-        "size_h5": 0,
-        "size_h6": 0,
-        "size_p": 0,
-        "size_span": 0
+        "heading_tag": "h2",
+        "body_tag": "p"
       }
     },
     "rd_why": {
@@ -1150,22 +1000,9 @@
       "settings": {
         "color_scheme": "",
         "heading": "Cómo trabajamos contigo",
-        "font_h1": "inherit",
-        "font_h2": "inherit",
-        "font_h3": "inherit",
-        "font_h4": "inherit",
-        "font_h5": "inherit",
-        "font_h6": "inherit",
-        "font_p": "inherit",
-        "font_span": "inherit",
-        "size_h1": 0,
-        "size_h2": 0,
-        "size_h3": 0,
-        "size_h4": 0,
-        "size_h5": 0,
-        "size_h6": 0,
-        "size_p": 0,
-        "size_span": 0
+        "heading_tag": "h2",
+        "subheading_tag": "h3",
+        "body_tag": "p"
       }
     },
     "rd_faq": {
@@ -1233,22 +1070,9 @@
       "settings": {
         "color_scheme": "",
         "heading": "Preguntas frecuentes",
-        "font_h1": "inherit",
-        "font_h2": "inherit",
-        "font_h3": "inherit",
-        "font_h4": "inherit",
-        "font_h5": "inherit",
-        "font_h6": "inherit",
-        "font_p": "inherit",
-        "font_span": "inherit",
-        "size_h1": 0,
-        "size_h2": 0,
-        "size_h3": 0,
-        "size_h4": 0,
-        "size_h5": 0,
-        "size_h6": 0,
-        "size_p": 0,
-        "size_span": 0
+        "heading_tag": "h2",
+        "subheading_tag": "h3",
+        "body_tag": "p"
       }
     },
     "rd_quote_band": {
@@ -1261,22 +1085,8 @@
         "form_title": "Cuéntanos qué necesitas",
         "form_subtitle": "Te respondemos con una propuesta clara y link de pago.",
         "success_title": "Solicitud enviada.",
-        "font_h1": "inherit",
-        "font_h2": "inherit",
-        "font_h3": "inherit",
-        "font_h4": "inherit",
-        "font_h5": "inherit",
-        "font_h6": "inherit",
-        "font_p": "inherit",
-        "font_span": "inherit",
-        "size_h1": 0,
-        "size_h2": 0,
-        "size_h3": 0,
-        "size_h4": 0,
-        "size_h5": 0,
-        "size_h6": 0,
-        "size_p": 0,
-        "size_span": 0
+        "heading_tag": "h2",
+        "body_tag": "p"
       }
     }
   },

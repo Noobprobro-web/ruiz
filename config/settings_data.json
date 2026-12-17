@@ -1,72 +1,14 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "current": {
-    "color_schemes": {
-      "scheme-1": {
-        "settings": {
-          "background": "#0E0E10",
-          "background_gradient": "",
-          "surface": "#17171A",
-          "text": "#F2F2EE",
-          "muted": "#B9B9B2",
-          "border": "#2E2E32",
-          "accent": "#C6F432",
-          "on_accent": "#0E0E10",
-          "secondary_button_label": "#F2F2EE"
-        }
-      },
-      "scheme-2": {
-        "settings": {
-          "background": "#17171A",
-          "background_gradient": "",
-          "surface": "#212126",
-          "text": "#F2F2EE",
-          "muted": "#C2C2BA",
-          "border": "#35353C",
-          "accent": "#C6F432",
-          "on_accent": "#0E0E10",
-          "secondary_button_label": "#F2F2EE"
-        }
-      },
-      "scheme-3": {
-        "settings": {
-          "background": "#F4F4EF",
-          "background_gradient": "",
-          "surface": "#FFFFFF",
-          "text": "#111113",
-          "muted": "#4A4A50",
-          "border": "#D6D6CE",
-          "accent": "#111113",
-          "on_accent": "#C6F432",
-          "secondary_button_label": "#111113"
-        }
-      },
-      "scheme-4": {
-        "settings": {
-          "background": "#C6F432",
-          "background_gradient": "",
-          "surface": "#B4E320",
-          "text": "#0E0E10",
-          "muted": "#242912",
-          "border": "#8CB01B",
-          "accent": "#0E0E10",
-          "on_accent": "#F2F2EE",
-          "secondary_button_label": "#0E0E10"
-        }
-      },
-      "scheme-5": {
-        "settings": {
-          "background": "#FFFFFF",
-          "background_gradient": "",
-          "surface": "#F2F9EC",
-          "text": "#0E1F13",
-          "muted": "#31503B",
-          "border": "#CBE2BE",
-          "accent": "#1B6B35",
-          "on_accent": "#FFFFFF",
-          "secondary_button_label": "#1B6B35"
-        }
-      }
-    },
     "color_error": "#FF7B72",
     "heading_font": "space_grotesk_n7",
     "body_font": "inter_n4",
@@ -114,6 +56,74 @@
     "agency_location": "Mérida, Venezuela",
     "agency_email": "[CORREO]",
     "agency_social": "[REDES]",
-    "cart_type": "drawer"
+    "cart_type": "drawer",
+    "content_for_index": [],
+    "color_schemes": {
+      "scheme-1": {
+        "settings": {
+          "background": "#0e0e10",
+          "background_gradient": "",
+          "surface": "#17171a",
+          "text": "#f2f2ee",
+          "muted": "#b9b9b2",
+          "border": "#2e2e32",
+          "accent": "#c6f432",
+          "on_accent": "#0e0e10",
+          "secondary_button_label": "#f2f2ee"
+        }
+      },
+      "scheme-2": {
+        "settings": {
+          "background": "#17171a",
+          "background_gradient": "",
+          "surface": "#212126",
+          "text": "#f2f2ee",
+          "muted": "#c2c2ba",
+          "border": "#35353c",
+          "accent": "#c6f432",
+          "on_accent": "#0e0e10",
+          "secondary_button_label": "#f2f2ee"
+        }
+      },
+      "scheme-3": {
+        "settings": {
+          "background": "#f4f4ef",
+          "background_gradient": "",
+          "surface": "#ffffff",
+          "text": "#111113",
+          "muted": "#4a4a50",
+          "border": "#d6d6ce",
+          "accent": "#111113",
+          "on_accent": "#c6f432",
+          "secondary_button_label": "#111113"
+        }
+      },
+      "scheme-4": {
+        "settings": {
+          "background": "#c6f432",
+          "background_gradient": "",
+          "surface": "#b4e320",
+          "text": "#0e0e10",
+          "muted": "#242912",
+          "border": "#8cb01b",
+          "accent": "#0e0e10",
+          "on_accent": "#f2f2ee",
+          "secondary_button_label": "#0e0e10"
+        }
+      },
+      "scheme-5": {
+        "settings": {
+          "background": "#ffffff",
+          "background_gradient": "",
+          "surface": "#f2f9ec",
+          "text": "#0e1f13",
+          "muted": "#31503b",
+          "border": "#cbe2be",
+          "accent": "#1b6b35",
+          "on_accent": "#ffffff",
+          "secondary_button_label": "#1b6b35"
+        }
+      }
+    }
   }
 }

@@ -202,6 +202,22 @@
       $$('a', mega).forEach((a) => {
         a.addEventListener('click', () => closeAllMega());
       });
+
+      const l2Triggers = $$('[data-mega-l2]', mega);
+      const l3Panels = $$('.mega-l3-panel', mega);
+      if (l2Triggers.length && l3Panels.length) {
+        const activateL2 = (trigger) => {
+          const panelId = trigger.getAttribute('data-mega-l2');
+          l2Triggers.forEach((t) => t.classList.toggle('is-active', t === trigger));
+          l3Panels.forEach((p) => {
+            p.hidden = p.id !== panelId;
+          });
+        };
+        l2Triggers.forEach((trigger) => {
+          trigger.addEventListener('mouseenter', () => activateL2(trigger));
+          trigger.addEventListener('focus', () => activateL2(trigger));
+        });
+      }
     });
 
     if (navWrap && navWrap.dataset.rdOutBound !== '1') {

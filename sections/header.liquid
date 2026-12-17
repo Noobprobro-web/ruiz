@@ -115,27 +115,105 @@
     {%- if custom_menu != blank -%}
       {%- for link in custom_menu -%}
         {%- if link.links.size > 0 -%}
+          {%- liquid
+            assign has_grandchildren = false
+            for child in link.links
+              if child.links.size > 0
+                assign has_grandchildren = true
+                break
+              endif
+            endfor
+          -%}
           <div class="mega color-{{ section.settings.color_scheme | default: 'scheme-1' }}" id="mega-custom-{{ forloop.index }}-{{ section.id }}" hidden>
             <div class="mega-panel">
-              <div class="mega-grid mega-grid--custom">
-                <div class="mega-custom-col">
-                  <span class="mega-head">{{ link.title | escape }}</span>
-                  <div class="mega-custom-links">
+              {%- if has_grandchildren -%}
+                <div class="mega-grid mega-grid--custom mega-grid--3lvl">
+                  <div class="mega-l2-col">
+                    <span class="mega-head">{{ link.title | escape }}</span>
+                    <div class="mega-l2-links">
+                      {%- assign first_l2_set = false -%}
+                      {%- for child in link.links -%}
+                        {%- if child.links.size > 0 -%}
+                          {%- assign l2_panel_id = 'mega-l3-' | append: forloop.parentloop.index | append: '-' | append: forloop.index | append: '-' | append: section.id -%}
+                          {%- assign is_active_l2 = false -%}
+                          {%- unless first_l2_set -%}
+                            {%- assign is_active_l2 = true -%}
+                            {%- assign first_l2_set = true -%}
+                          {%- endunless -%}
+                          <a
+                            class="mega-item mega-l2-item{% if is_active_l2 %} is-active{% endif %}"
+                            href="{{ child.url }}"
+                            data-mega-l2="{{ l2_panel_id }}"
+                            aria-controls="{{ l2_panel_id }}"
+                            {% if child.current %}aria-current="page"{% endif %}
+                          >
+                            <b>{{ child.title | escape }}</b>
+                            <svg class="mega-l2-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                              <path d="M6 4l4 4-4 4"/>
+                            </svg>
+                          </a>
+                        {%- else -%}
+                          <a class="mega-item mega-l2-item" href="{{ child.url }}" {% if child.current %}aria-current="page"{% endif %}>
+                            <b>{{ child.title | escape }}</b>
+                          </a>
+                        {%- endif -%}
+                      {%- endfor -%}
+                    </div>
+                  </div>
+
+                  <div class="mega-l3-col">
+                    {%- assign first_l3_set = false -%}
                     {%- for child in link.links -%}
-                      <a class="mega-item" href="{{ child.url }}" {% if child.current %}aria-current="page"{% endif %}>
-                        <b>{{ child.title | escape }}</b>
-                      </a>
+                      {%- if child.links.size > 0 -%}
+                        {%- assign l2_panel_id = 'mega-l3-' | append: forloop.parentloop.index | append: '-' | append: forloop.index | append: '-' | append: section.id -%}
+                        {%- assign show_l3 = false -%}
+                        {%- unless first_l3_set -%}
+                          {%- assign show_l3 = true -%}
+                          {%- assign first_l3_set = true -%}
+                        {%- endunless -%}
+                        <div class="mega-l3-panel" id="{{ l2_panel_id }}" {% unless show_l3 %}hidden{% endunless %}>
+                          <span class="mega-head">{{ child.title | escape }}</span>
+                          <div class="mega-l3-links">
+                            {%- for grandchild in child.links -%}
+                              <a class="mega-item" href="{{ grandchild.url }}" {% if grandchild.current %}aria-current="page"{% endif %}>
+                                <b>{{ grandchild.title | escape }}</b>
+                              </a>
+                            {%- endfor -%}
+                          </div>
+                        </div>
+                      {%- endif -%}
                     {%- endfor -%}
                   </div>
+
+                  <a class="mega-feature" href="{{ root_prefix }}products/plan-crecimiento">
+                    <div>
+                      <b>Plan Crecimiento</b>
+                      <span class="mega-blurb">Soporte continuo, horas de desarrollo, velocidad y SEO técnico en USD.</span>
+                    </div>
+                    <span class="mega-go">Ver plan →</span>
+                  </a>
                 </div>
-                <a class="mega-feature" href="{{ root_prefix }}products/plan-crecimiento">
-                  <div>
-                    <b>Plan Crecimiento</b>
-                    <span class="mega-blurb">Soporte continuo, horas de desarrollo, velocidad y SEO técnico en USD.</span>
+              {%- else -%}
+                <div class="mega-grid mega-grid--custom">
+                  <div class="mega-custom-col">
+                    <span class="mega-head">{{ link.title | escape }}</span>
+                    <div class="mega-custom-links">
+                      {%- for child in link.links -%}
+                        <a class="mega-item" href="{{ child.url }}" {% if child.current %}aria-current="page"{% endif %}>
+                          <b>{{ child.title | escape }}</b>
+                        </a>
+                      {%- endfor -%}
+                    </div>
                   </div>
-                  <span class="mega-go">Ver plan →</span>
-                </a>
-              </div>
+                  <a class="mega-feature" href="{{ root_prefix }}products/plan-crecimiento">
+                    <div>
+                      <b>Plan Crecimiento</b>
+                      <span class="mega-blurb">Soporte continuo, horas de desarrollo, velocidad y SEO técnico en USD.</span>
+                    </div>
+                    <span class="mega-go">Ver plan →</span>
+                  </a>
+                </div>
+              {%- endif -%}
             </div>
           </div>
         {%- endif -%}
@@ -224,7 +302,18 @@
             </button>
             <div class="sheet-sub" hidden>
               {%- for child in link.links -%}
-                <a href="{{ child.url }}">{{ child.title | escape }}</a>
+                {%- if child.links.size > 0 -%}
+                  <div class="sheet-l2-group">
+                    <a class="sheet-l2-parent" href="{{ child.url }}" {% if child.current %}aria-current="page"{% endif %}>{{ child.title | escape }}</a>
+                    <div class="sheet-l3">
+                      {%- for grandchild in child.links -%}
+                        <a href="{{ grandchild.url }}" {% if grandchild.current %}aria-current="page"{% endif %}>{{ grandchild.title | escape }}</a>
+                      {%- endfor -%}
+                    </div>
+                  </div>
+                {%- else -%}
+                  <a href="{{ child.url }}" {% if child.current %}aria-current="page"{% endif %}>{{ child.title | escape }}</a>
+                {%- endif -%}
               {%- endfor -%}
             </div>
           </div>

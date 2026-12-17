@@ -818,8 +818,59 @@ svg.i {
   grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
 }
 
-.mega-custom-col {
+.mega-grid--3lvl {
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 20px;
+}
+
+.mega-custom-col,
+.mega-l2-col,
+.mega-l3-col {
   min-width: 0;
+}
+
+.mega-l2-links,
+.mega-l3-links {
+  display: grid;
+  gap: 4px;
+}
+
+.mega-l2-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.mega-l2-item.is-active {
+  background: var(--subtle-fill, rgba(242, 242, 238, 0.06));
+}
+
+.mega-l2-item.is-active b {
+  color: var(--acc-text, var(--acc, #C6F432));
+}
+
+.mega-l2-chevron {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  color: var(--ink-3, rgba(185, 185, 178, 0.72));
+  flex: none;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.mega-l2-item:hover .mega-l2-chevron,
+.mega-l2-item.is-active .mega-l2-chevron {
+  color: var(--acc-text, var(--acc, #C6F432));
+  transform: translateX(2px);
+}
+
+.mega-l3-col {
+  border-left: 1px solid var(--line, #2E2E32);
+  padding-left: 20px;
 }
 
 .mega-custom-links {
@@ -1027,6 +1078,29 @@ svg.i {
 .sheet-sub a:hover,
 .sheet-sub a.sheet-all {
   color: var(--acc-text, var(--acc, #C6F432));
+}
+
+.sheet-l2-group {
+  display: grid;
+  gap: 6px;
+}
+
+.sheet-l2-parent {
+  color: var(--fg, #F2F2EE);
+  font-weight: 600;
+}
+
+.sheet-l3 {
+  display: grid;
+  gap: 4px;
+  padding-left: 14px;
+  border-left: 1px solid var(--line, #2E2E32);
+  margin-bottom: 4px;
+}
+
+.sheet-l3 a {
+  font-size: 15px;
+  padding: 5px 0;
 }
 
 .sheet-quiet {

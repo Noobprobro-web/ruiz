@@ -19,7 +19,6 @@
             "card_type": "ecommerce",
             "row": "1",
             "asset_slug": "cucuyo",
-            "image": "shopify://shop_images/gofullpage-cucuyohome-2026-12-16-20_10_21_1.png",
             "url": "",
             "show_tag": true,
             "meta": "",
@@ -196,7 +195,12 @@
         "secondary_label": "Ver planes de mantenimiento",
         "secondary_url": "#planes",
         "heading_tag": "h1",
-        "body_tag": "p"
+        "body_tag": "p",
+        "enable_carousel": true,
+        "speed_col_1": 34,
+        "speed_col_2": 42,
+        "hover_behavior": "slow",
+        "hover_speed_ratio": 25
       }
     },
     "rd_built": {

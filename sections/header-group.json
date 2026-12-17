@@ -14,11 +14,15 @@
     "header": {
       "type": "header",
       "settings": {
+        "color_scheme": "",
+        "logo": "shopify://shop_images/ruiz-wordmark-light.svg",
+        "logo_width": 112,
         "logo_text": "Ruiz Digital",
         "menu": "main-menu",
         "cta_label": "Pedir mi cotización",
         "cta_url": "#cotizar",
-        "show_cart": true
+        "show_cart": true,
+        "body_tag": "p"
       }
     }
   },

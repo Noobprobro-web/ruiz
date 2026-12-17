@@ -804,8 +804,8 @@
                       assign img_w = block.settings.image.width | default: 1280
                       assign img_h = block.settings.image.height | default: 800
                     elsif slug != blank
-                      assign work_asset = 'rd-work-' | append: slug | append: '.png'
-                      assign full_asset = 'rd-full-' | append: slug | append: '.png'
+                      assign work_asset = 'rd-work-' | append: slug | append: '.webp'
+                      assign full_asset = 'rd-full-' | append: slug | append: '.webp'
                       assign card_src = work_asset | asset_url
                       assign full_src = full_asset | asset_url
                     endif

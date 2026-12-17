@@ -47,7 +47,7 @@
             "year": "2026",
             "live_url": "cucuyohome.com",
             "asset_image": "rd-work-cucuyo.webp",
-            "full_asset": "rd-full-cucuyo.webp"
+            "full_asset": "rd-full-cucuyo.png"
           }
         },
         "rel_2": {
@@ -72,17 +72,70 @@
             "full_asset": "rd-full-dailymelt.webp"
           }
         },
-        "st_1": { "type": "step", "settings": { "text": "Eliges tu plan." } },
-        "st_2": { "type": "step", "settings": { "text": "Completas el onboarding con tus accesos y prioridades." } },
-        "st_3": { "type": "step", "settings": { "text": "Pides cambios cuando quieras y ves tus horas del mes." } },
-        "fq_1": { "type": "faq", "settings": { "question": "¿Cómo pago el plan?", "answer": "Con PayPal, en dólares (USD), cada mes." } },
-        "fq_2": { "type": "faq", "settings": { "question": "¿Qué pasa si me quedo sin horas?", "answer": "Compras una bolsa de horas extra solo cuando la necesites." } },
-        "fq_3": { "type": "faq", "settings": { "question": "¿Puedo cancelar cuando quiera?", "answer": "[CONFIRMA TU POLÍTICA DE CANCELACIÓN]" } }
+        "st_1": {
+          "type": "step",
+          "settings": {
+            "text": "Eliges tu plan."
+          }
+        },
+        "st_2": {
+          "type": "step",
+          "settings": {
+            "text": "Completas el onboarding con tus accesos y prioridades."
+          }
+        },
+        "st_3": {
+          "type": "step",
+          "settings": {
+            "text": "Pides cambios cuando quieras y ves tus horas del mes."
+          }
+        },
+        "fq_1": {
+          "type": "faq",
+          "settings": {
+            "question": "¿Cómo pago el plan?",
+            "answer": "Con PayPal, en dólares (USD), cada mes."
+          }
+        },
+        "fq_2": {
+          "type": "faq",
+          "settings": {
+            "question": "¿Qué pasa si me quedo sin horas?",
+            "answer": "Compras una bolsa de horas extra solo cuando la necesites."
+          }
+        },
+        "fq_3": {
+          "type": "faq",
+          "settings": {
+            "question": "¿Puedo cancelar cuando quiera?",
+            "answer": "[CONFIRMA TU POLÍTICA DE CANCELACIÓN]"
+          }
+        }
       },
-      "block_order": ["inc_1", "inc_2", "inc_3", "inc_4", "rel_1", "rel_2", "rel_3", "st_1", "st_2", "st_3", "fq_1", "fq_2", "fq_3"],
+      "block_order": [
+        "inc_1",
+        "inc_2",
+        "inc_3",
+        "inc_4",
+        "rel_1",
+        "rel_2",
+        "rel_3",
+        "st_1",
+        "st_2",
+        "st_3",
+        "fq_1",
+        "fq_2",
+        "fq_3"
+      ],
       "settings": {
+        "breadcrumb_label": "Planes",
         "badge": "Más elegido",
         "fallback_lead": "<strong>Para que tu web mejore.</strong> Todo lo anterior, [X] horas, velocidad y SEO técnico.",
+        "show_plan_switcher": true,
+        "price_unit": "/mes",
+        "show_summary": true,
+        "multiply_qty_by_months": true,
+        "promo_mode": false,
         "cta_label": "Quiero este plan",
         "show_dynamic_checkout": true,
         "trust_note": "Precios en USD. Pagas cada mes con PayPal.",

@@ -1,0 +1,161 @@
+{
+  "sections": {
+    "rd_plan_product": {
+      "type": "rd-plan-product",
+      "blocks": {
+        "inc_1": {
+          "type": "include_item",
+          "settings": {
+            "icon": "theme",
+            "title": "Diseño a medida en Elementor Pro:",
+            "summary": "identidad visual propia, responsive real en escritorio, tablet y móvil.",
+            "detail": "Definimos estilos globales, tipografías y jerarquía clara para que tu sitio comunique bien y convierta visitas en contactos."
+          }
+        },
+        "inc_2": {
+          "type": "include_item",
+          "settings": {
+            "icon": "layers",
+            "title": "Contenedores nativos sin código basura:",
+            "summary": "estructura limpia y ligera que puedes editar sin romper la maquetación.",
+            "detail": "Construimos cada sección con contenedores nativos de Elementor, sin widgets innecesarios ni parches frágiles."
+          }
+        },
+        "inc_3": {
+          "type": "include_item",
+          "settings": {
+            "icon": "speed",
+            "title": "Velocidad y SEO técnico base:",
+            "summary": "imágenes optimizadas, encabezados semánticos y carga ágil.",
+            "detail": "Configuramos caché, compresión de recursos, metadatos y estructura limpia para que Google indexe bien tu sitio."
+          }
+        },
+        "inc_4": {
+          "type": "include_item",
+          "settings": {
+            "icon": "shield",
+            "title": "Dominio, SSL y publicación:",
+            "summary": "seguridad base, formularios probados y salida en vivo sin tropiezos.",
+            "detail": "Conectamos tu dominio, activamos certificado SSL, verificamos el envío de formularios y dejamos copia de respaldo inicial."
+          }
+        },
+        "rel_1": {
+          "type": "related_project",
+          "settings": {
+            "title": "e-Finanzia",
+            "category": "WordPress",
+            "year": "2026",
+            "live_url": "efinanzia.com",
+            "asset_image": "rd-work-efinanzia.webp",
+            "full_asset": "rd-full-efinanzia.webp"
+          }
+        },
+        "rel_2": {
+          "type": "related_project",
+          "settings": {
+            "title": "Alicia Psicología",
+            "category": "WordPress",
+            "year": "2026",
+            "live_url": "aliciapsicologia.com",
+            "asset_image": "rd-work-alicia.webp",
+            "full_asset": "rd-full-alicia.webp"
+          }
+        },
+        "rel_3": {
+          "type": "related_project",
+          "settings": {
+            "title": "SOFE Interiorismo",
+            "category": "WordPress",
+            "year": "2026",
+            "live_url": "sofeinteriorismo.com",
+            "asset_image": "rd-work-sofe.webp",
+            "full_asset": "rd-full-sofe.webp"
+          }
+        },
+        "st_1": {
+          "type": "step",
+          "settings": {
+            "text": "Definimos estructura de páginas, contenidos y estilo visual."
+          }
+        },
+        "st_2": {
+          "type": "step",
+          "settings": {
+            "text": "Maquetamos en Elementor con contenedores nativos y revisamos contigo."
+          }
+        },
+        "st_3": {
+          "type": "step",
+          "settings": {
+            "text": "Optimizamos velocidad, conectamos dominio con SSL y publicamos."
+          }
+        },
+        "fq_1": {
+          "type": "faq",
+          "settings": {
+            "question": "¿Podré actualizar textos e imágenes por mi cuenta?",
+            "answer": "Sí. Al trabajar con controles y contenedores nativos de Elementor, cambiar un titular, una foto o una sección es directo y seguro."
+          }
+        },
+        "fq_2": {
+          "type": "faq",
+          "settings": {
+            "question": "¿Qué necesito tener listo para empezar?",
+            "answer": "Tu logo, textos base o referencias de tus servicios y acceso a tu hosting/dominio. Si aún no tienes hosting, podemos gestionarlo por ti."
+          }
+        },
+        "fq_3": {
+          "type": "faq",
+          "settings": {
+            "question": "¿También hacen mantenimiento después de publicar?",
+            "answer": "Sí. Puedes sumar uno de nuestros planes mensuales de mantenimiento o la gestión de hosting y dominio para mantener todo actualizado y seguro."
+          }
+        }
+      },
+      "block_order": [
+        "inc_1",
+        "inc_2",
+        "inc_3",
+        "inc_4",
+        "rel_1",
+        "rel_2",
+        "rel_3",
+        "st_1",
+        "st_2",
+        "st_3",
+        "fq_1",
+        "fq_2",
+        "fq_3"
+      ],
+      "settings": {
+        "breadcrumb_label": "Servicios",
+        "breadcrumb_url": "/#servicios",
+        "badge": "WordPress + Elementor",
+        "fallback_lead": "<strong>Tu web profesional en WordPress, rápida y fácil de editar.</strong> Maquetación limpia con contenedores nativos de Elementor Pro, lista para posicionar y captar clientes.",
+        "show_plan_switcher": false,
+        "price_unit": "proyecto",
+        "show_summary": false,
+        "multiply_qty_by_months": false,
+        "promo_mode": false,
+        "cta_label": "Contratar web WordPress",
+        "show_dynamic_checkout": true,
+        "trust_note": "Pagos en USD. 100% editable con contenedores nativos de Elementor.",
+        "includes_heading": "Qué incluye tu web WordPress",
+        "hours_heading": "¿Cómo entregamos tu web en WordPress + Elementor?",
+        "hours_intro": "Sin plantillas pesadas ni decenas de plugins innecesarios. Entregamos una web estable, rápida y pensada para durar.",
+        "hours_label_1": "Maquetación 100% nativa",
+        "hours_text_1": "Usamos contenedores Flexbox/Grid y estilos globales de Elementor para que todo escale limpio en móvil y escritorio.",
+        "hours_label_2": "Revisión y ajustes contigo",
+        "hours_text_2": "Compartimos enlaces de avance en staging para validar textos, formularios y detalles antes del lanzamiento.",
+        "hours_label_3": "Control total al entregar",
+        "hours_text_3": "Te entregamos accesos de administrador, respaldo completo y tu sitio publicado con SSL activo.",
+        "projects_heading": "Sitios WordPress que hemos lanzado",
+        "steps_heading": "¿Cómo trabajamos?",
+        "faq_heading": "Preguntas frecuentes"
+      }
+    }
+  },
+  "order": [
+    "rd_plan_product"
+  ]
+}

@@ -16,21 +16,48 @@
   endif
   if active_allocation == nil and current_variant.requires_selling_plan and current_variant.selling_plan_allocations.size > 0
     assign active_allocation = current_variant.selling_plan_allocations.first
-    assign selected_selling_plan = active_allocation.selling_plan
   endif
 
   assign display_price = current_variant.price
   assign display_compare = current_variant.compare_at_price
-  assign display_per_delivery = nil
+  assign unit_price_shown = display_price
+  assign multiply_enabled = section.settings.multiply_qty_by_months
+  assign initial_months = 1
   if active_allocation != nil
     assign display_price = active_allocation.price
+    assign unit_price_shown = display_price
     if active_allocation.compare_at_price > active_allocation.price
       assign display_compare = active_allocation.compare_at_price
     endif
     if active_allocation.per_delivery_price != active_allocation.price
-      assign display_per_delivery = active_allocation.per_delivery_price
+      assign unit_price_shown = active_allocation.per_delivery_price
+    elsif multiply_enabled
+      assign sp_lc = active_allocation.selling_plan.name | downcase
+      if sp_lc contains '12' or sp_lc contains 'anual' or sp_lc contains 'año' or sp_lc contains 'year'
+        assign initial_months = 12
+      elsif sp_lc contains '6' or sp_lc contains 'semestr'
+        assign initial_months = 6
+      elsif sp_lc contains '3' or sp_lc contains 'trimestr' or sp_lc contains 'quarter'
+        assign initial_months = 3
+      endif
     endif
   endif
+
+  assign show_compare = false
+  if display_compare > display_price
+    assign show_compare = true
+  endif
+
+  assign initial_qty = initial_months
+  assign ssr_total_price = display_price | times: initial_qty
+  assign price_unit = section.settings.price_unit | strip
+  assign price_unit_escaped = price_unit | escape
+  assign unit_suffix = ''
+  if price_unit != blank
+    assign unit_suffix = ' ' | append: price_unit_escaped
+  endif
+  assign currency_code = cart.currency.iso_code | default: shop.currency | escape
+  assign multiply_str = multiply_enabled | json
 
   assign include_blocks = section.blocks | where: 'type', 'include_item'
   assign project_blocks = section.blocks | where: 'type', 'related_project'
@@ -40,28 +67,46 @@
   assign p_esencial = section.settings.plan_esencial
   assign p_crecimiento = section.settings.plan_crecimiento
   assign p_pro = section.settings.plan_pro
+  assign esencial_handle = p_esencial.handle | default: 'plan-esencial'
+  assign crecimiento_handle = p_crecimiento.handle | default: 'plan-crecimiento'
+  assign pro_handle = p_pro.handle | default: 'plan-pro'
 
   assign pdp_cta_label = section.settings.cta_label | default: 'Quiero este plan' | escape
   assign pdp_soldout_label = 'product.sold_out' | t | escape
   assign pdp_unavailable_label = 'product.unavailable' | t | escape
   assign pdp_adding_label = 'product.adding' | t | escape
   assign pdp_added_label = 'product.added' | t | escape
+  assign active_btn_label = pdp_soldout_label
+  if current_variant.available
+    assign active_btn_label = pdp_cta_label
+  endif
 
   assign variant_group_ids = current_variant.selling_plan_allocations | map: 'selling_plan' | map: 'group_id'
   assign default_esencial_url = routes.root_url | append: 'products/plan-esencial'
   assign default_crecimiento_url = routes.root_url | append: 'products/plan-crecimiento'
   assign default_pro_url = routes.root_url | append: 'products/plan-pro'
 
+  assign crumb_label = section.settings.breadcrumb_label | default: 'Planes'
+  assign default_crumb_url = routes.root_url | append: '#planes'
+  assign crumb_url = section.settings.breadcrumb_url | default: default_crumb_url
+  assign crumb_ld_url = crumb_url
+  unless crumb_ld_url contains '://'
+    assign crumb_ld_url = crumb_url | prepend: request.origin
+  endunless
+
   assign heading_tag = section.settings.heading_tag | default: 'h1'
   assign subheading_tag = section.settings.subheading_tag | default: 'h3'
   assign body_tag = section.settings.body_tag | default: 'p'
 -%}
 
-<section class="pdp color-{{ section.settings.color_scheme | default: 'scheme-1' }} rd-scheme" id="pdp-{{ section.id }}">
+<section
+  class="pdp color-{{ section.settings.color_scheme | default: 'scheme-1' }} rd-scheme{% if section.settings.promo_mode %} is-promo{% endif %}"
+  id="pdp-{{ section.id }}"
+>
   <div class="svc-hero pdp-hero">
     <div class="wrap svc-hero-inner">
       <nav class="crumbs" aria-label="{{ 'general.breadcrumb' | t }}">
-        <span class="crumb"><a href="{{ routes.root_url }}#planes">Planes</a></span>
+        <span class="crumb"><a href="{{ crumb_url }}">{{ crumb_label | escape }}</a></span>
         <i aria-hidden="true">/</i>
         <span class="crumb" aria-current="page">{{ product.title | escape }}</span>
       </nav>
@@ -69,17 +114,13 @@
       <div class="pdp-title-row">
         <{{ heading_tag }} class="svc-title rd-t-{{ heading_tag }}">
           {%- assign title_words = product.title | split: ' ' -%}
-          {%- if title_words.size > 1 -%}
-            {%- for w in title_words -%}
-              {%- if forloop.last -%}
-                <span class="chrome-acc">{{ w | escape }}</span>
-              {%- else -%}
-                {{ w | escape }}{{ ' ' }}
-              {%- endif -%}
-            {%- endfor -%}
-          {%- else -%}
-            <span class="chrome-acc">{{ product.title | escape }}</span>
-          {%- endif -%}
+          {%- for w in title_words -%}
+            {%- if forloop.last -%}
+              <span class="chrome-acc">{{ w | escape }}</span>
+            {%- else -%}
+              {{ w | escape }}{{ ' ' }}
+            {%- endif -%}
+          {%- endfor -%}
         </{{ heading_tag }}>
         {%- if section.settings.badge != blank -%}
           <span class="pdp-badge">{{ section.settings.badge | escape }}</span>
@@ -92,22 +133,30 @@
         <{{ body_tag }} class="lede pdp-lead rd-t-{{ body_tag }} rd-text-block">{{ section.settings.fallback_lead }}</{{ body_tag }}>
       {%- endif -%}
 
-      <nav class="seg-row" aria-label="Cambiar de plan">
-        <div class="seg glass">
-          <a
-            href="{{ p_esencial.url | default: default_esencial_url }}"
-            {% if p_esencial != blank and p_esencial.id == product.id %}class="on" aria-current="page"{% elsif p_esencial == blank and product.handle == 'plan-esencial' %}class="on" aria-current="page"{% endif %}
-          >Esencial</a>
-          <a
-            href="{{ p_crecimiento.url | default: default_crecimiento_url }}"
-            {% if p_crecimiento != blank and p_crecimiento.id == product.id %}class="on" aria-current="page"{% elsif p_crecimiento == blank and product.handle == 'plan-crecimiento' %}class="on" aria-current="page"{% endif %}
-          >Crecimiento</a>
-          <a
-            href="{{ p_pro.url | default: default_pro_url }}"
-            {% if p_pro != blank and p_pro.id == product.id %}class="on" aria-current="page"{% elsif p_pro == blank and product.handle == 'plan-pro' %}class="on" aria-current="page"{% endif %}
-          >Pro</a>
+      {%- if section.settings.promo_ribbon != blank -%}
+        <div class="promo-ribbon">
+          <span>{{ section.settings.promo_ribbon | escape }}</span>
         </div>
-      </nav>
+      {%- endif -%}
+
+      {%- if section.settings.show_plan_switcher != false -%}
+        <nav class="seg-row" aria-label="Cambiar de plan">
+          <div class="seg glass">
+            <a
+              href="{{ p_esencial.url | default: default_esencial_url }}"
+              {% if product.handle == esencial_handle %}class="on" aria-current="page"{% endif %}
+            >Esencial</a>
+            <a
+              href="{{ p_crecimiento.url | default: default_crecimiento_url }}"
+              {% if product.handle == crecimiento_handle %}class="on" aria-current="page"{% endif %}
+            >Crecimiento</a>
+            <a
+              href="{{ p_pro.url | default: default_pro_url }}"
+              {% if product.handle == pro_handle %}class="on" aria-current="page"{% endif %}
+            >Pro</a>
+          </div>
+        </nav>
+      {%- endif -%}
     </div>
   </div>
 
@@ -142,23 +191,39 @@
         {%- endif -%}
 
         {%- if section.settings.hours_heading != blank -%}
+          {%- liquid
+            assign row_1 = section.settings.hours_label_1 | append: section.settings.hours_text_1 | strip
+            assign row_2 = section.settings.hours_label_2 | append: section.settings.hours_text_2 | strip
+            assign row_3 = section.settings.hours_label_3 | append: section.settings.hours_text_3 | strip
+            assign all_hours_rows = row_1 | append: row_2 | append: row_3
+          -%}
           <div class="pdp-block g-panel glass">
             <h2>{{ section.settings.hours_heading | escape }}</h2>
-            <{{ body_tag }} class="g-muted hours-lead rd-t-{{ body_tag }} rd-text-block">{{ section.settings.hours_intro }}</{{ body_tag }}>
-            <div class="hours-list">
-              <div class="hours-row">
-                <strong>{{ section.settings.hours_label_1 | escape }}</strong>
-                <span class="g-muted">{{ section.settings.hours_text_1 | escape }}</span>
+            {%- if section.settings.hours_intro != blank -%}
+              <{{ body_tag }} class="g-muted hours-lead rd-t-{{ body_tag }} rd-text-block">{{ section.settings.hours_intro }}</{{ body_tag }}>
+            {%- endif -%}
+            {%- if all_hours_rows != blank -%}
+              <div class="hours-list">
+                {%- if row_1 != blank -%}
+                  <div class="hours-row">
+                    <strong>{{ section.settings.hours_label_1 | escape }}</strong>
+                    <span class="g-muted">{{ section.settings.hours_text_1 | escape }}</span>
+                  </div>
+                {%- endif -%}
+                {%- if row_2 != blank -%}
+                  <div class="hours-row">
+                    <strong>{{ section.settings.hours_label_2 | escape }}</strong>
+                    <span class="g-muted">{{ section.settings.hours_text_2 | escape }}</span>
+                  </div>
+                {%- endif -%}
+                {%- if row_3 != blank -%}
+                  <div class="hours-row">
+                    <strong>{{ section.settings.hours_label_3 | escape }}</strong>
+                    <span class="g-muted">{{ section.settings.hours_text_3 | escape }}</span>
+                  </div>
+                {%- endif -%}
               </div>
-              <div class="hours-row">
-                <strong>{{ section.settings.hours_label_2 | escape }}</strong>
-                <span class="g-muted">{{ section.settings.hours_text_2 | escape }}</span>
-              </div>
-              <div class="hours-row">
-                <strong>{{ section.settings.hours_label_3 | escape }}</strong>
-                <span class="g-muted">{{ section.settings.hours_text_3 | escape }}</span>
-              </div>
-            </div>
+            {%- endif -%}
           </div>
         {%- endif -%}
 
@@ -266,24 +331,37 @@
       </div>
 
       <aside class="buy-box glass" aria-label="Configurar y contratar {{ product.title | escape }}">
+        {%- if section.settings.promo_callout != blank -%}
+          <div class="promo-callout">{{ section.settings.promo_callout | escape }}</div>
+        {%- endif -%}
+
         <div class="buy-head">
           <span class="buy-name">{{ product.title | escape }}</span>
           <div class="buy-price-wrap" aria-live="polite">
-            <span class="buy-price tnum" data-pdp-price>
-              {%- if display_per_delivery -%}
-                {{ display_per_delivery | money }}
-              {%- else -%}
-                {{ display_price | money }}
-              {%- endif -%}
-            </span>
-            <span class="g-muted buy-unit">/mes</span>
-            {%- if display_compare and display_compare > display_price -%}
-              <s class="g-muted tnum buy-compare" data-pdp-compare>{{ display_compare | money }}</s>
-            {%- else -%}
-              <s class="g-muted tnum buy-compare" data-pdp-compare hidden></s>
+            <span class="buy-price tnum" data-pdp-price>{{ unit_price_shown | money }}</span>
+            {%- if price_unit != blank -%}
+              <span class="g-muted buy-unit">{{ price_unit_escaped }}</span>
             {%- endif -%}
+            <s class="g-muted tnum buy-compare" data-pdp-compare {% unless show_compare %}hidden{% endunless %}>
+              {%- if show_compare -%}{{ display_compare | money }}{%- endif -%}
+            </s>
           </div>
         </div>
+
+        {%- if section.settings.promo_highlights != blank -%}
+          {%- assign promo_items = section.settings.promo_highlights | split: '|' -%}
+          <ul class="promo-checks">
+            {%- for item in promo_items -%}
+              {%- assign clean_item = item | strip -%}
+              {%- if clean_item != blank -%}
+                <li>
+                  <span class="promo-check-ico" aria-hidden="true">{% render 'rd-icon', name: 'check' %}</span>
+                  <span>{{ clean_item | escape }}</span>
+                </li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
 
         {%- form 'product',
           product,
@@ -294,7 +372,10 @@
           data-soldout-label: pdp_soldout_label,
           data-unavailable-label: pdp_unavailable_label,
           data-adding-label: pdp_adding_label,
-          data-added-label: pdp_added_label
+          data-added-label: pdp_added_label,
+          data-multiply-months: multiply_str,
+          data-price-unit: price_unit_escaped,
+          data-currency: currency_code
         -%}
           <input type="hidden" name="id" value="{{ current_variant.id }}" data-pdp-variant-id>
           <input
@@ -304,7 +385,7 @@
             data-pdp-selling-plan-input
             {% if active_allocation == nil %}disabled{% endif %}
           >
-          <input type="hidden" name="quantity" value="1">
+          <input type="hidden" name="quantity" value="{{ initial_qty }}" data-pdp-qty-input>
 
           {%- unless product.has_only_default_variant -%}
             <div class="buy-options" data-pdp-variants>
@@ -371,9 +452,13 @@
                   <div class="buy-pills">
                     {%- for sp in group.selling_plans -%}
                       {%- assign sp_alloc = nil -%}
+                      {%- assign sp_is_prepaid = false -%}
                       {%- for alloc in current_variant.selling_plan_allocations -%}
                         {%- if alloc.selling_plan.id == sp.id -%}
                           {%- assign sp_alloc = alloc -%}
+                          {%- if alloc.per_delivery_price != alloc.price -%}
+                            {%- assign sp_is_prepaid = true -%}
+                          {%- endif -%}
                           {%- break -%}
                         {%- endif -%}
                       {%- endfor -%}
@@ -384,14 +469,14 @@
                           name="selling_plan_choice"
                           value="{{ sp.id }}"
                           data-group-id="{{ group.id }}"
-                          {% if active_allocation != nil and active_allocation.selling_plan.id == sp.id %}checked{% endif %}
+                          {% if active_allocation.selling_plan.id == sp.id %}checked{% endif %}
                           {% if sp_alloc == nil %}disabled{% endif %}
                         >
                         <span class="pill-lbl glass">
                           <span>{{ sp.name | escape }}</span>
-                          <small class="tnum" data-sp-pill-price {% unless sp_alloc and sp_alloc.per_delivery_price != sp_alloc.price %}hidden{% endunless %}>
-                            {%- if sp_alloc and sp_alloc.per_delivery_price != sp_alloc.price -%}
-                              · {{ sp_alloc.per_delivery_price | money }}/mes
+                          <small class="tnum" data-sp-pill-price {% unless sp_is_prepaid %}hidden{% endunless %}>
+                            {%- if sp_is_prepaid -%}
+                              · {{ sp_alloc.per_delivery_price | money }}{{ price_unit_escaped }}
                             {%- endif -%}
                           </small>
                         </span>
@@ -403,29 +488,29 @@
             </div>
           {%- endif -%}
 
-          <div class="buy-summary" data-pdp-summary aria-live="polite">
-            <div class="sum-row">
-              <span class="g-muted">Pagas</span>
-              <strong class="tnum" data-sum-monthly>
-                {%- if display_per_delivery -%}{{ display_per_delivery | money }} / mes{%- else -%}{{ display_price | money }} / mes{%- endif -%}
-              </strong>
+          <div class="subscriptions_app_embed_block"></div>
+
+          {%- if section.settings.show_summary != false -%}
+            <div class="buy-summary" data-pdp-summary aria-live="polite">
+              <div class="sum-row">
+                <span class="g-muted">Pagas</span>
+                <strong class="tnum" data-sum-monthly>{{ unit_price_shown | money }}{{ unit_suffix }}</strong>
+              </div>
+              <div class="sum-row">
+                <span class="g-muted" data-sum-total-label>
+                  {%- if initial_qty > 1 -%}
+                    Total del periodo ({{ initial_qty }} meses)
+                  {%- elsif active_allocation != nil -%}
+                    Total del periodo
+                  {%- else -%}
+                    Total
+                  {%- endif -%}
+                </span>
+                <strong class="tnum" data-sum-total>{{ ssr_total_price | money }}</strong>
+              </div>
+              <div class="sum-saving" data-sum-saving hidden></div>
             </div>
-            <div class="sum-row">
-              <span class="g-muted">Total del periodo</span>
-              <strong class="tnum" data-sum-total>{{ display_price | money }}</strong>
-            </div>
-            <div class="sum-saving" data-sum-saving {% unless active_allocation and active_allocation.selling_plan.price_adjustments.size > 0 %}hidden{% endunless %}>
-              {%- if active_allocation and active_allocation.selling_plan.price_adjustments.size > 0 -%}
-                {%- assign adj = active_allocation.selling_plan.price_adjustments.first -%}
-                {%- if adj.value_type == 'percentage' -%}
-                  <span class="acc">{{ 'product.subscription_save' | t: value: adj.value }}%</span>
-                {%- elsif adj.value_type == 'fixed_amount' -%}
-                  {%- assign amt = adj.value | money -%}
-                  <span class="acc">{{ 'product.subscription_save' | t: value: amt }}</span>
-                {%- endif -%}
-              {%- endif -%}
-            </div>
-          </div>
+          {%- endif -%}
 
           <button
             type="submit"
@@ -434,25 +519,33 @@
             data-pdp-submit
             {% unless current_variant.available %}disabled{% endunless %}
           >
-            <span>
-              {%- if current_variant.available -%}
-                {{ section.settings.cta_label | default: 'Quiero este plan' | escape }}
-              {%- else -%}
-                {{ 'product.sold_out' | t }}
-              {%- endif -%}
-            </span>
+            <span>{{ active_btn_label }}</span>
           </button>
 
           {%- if section.settings.show_dynamic_checkout != false -%}
             <div class="buy-dyn">{{ form | payment_button }}</div>
           {%- endif -%}
 
+          {%- if section.settings.promo_secondary_label != blank and section.settings.promo_secondary_url != blank -%}
+            {%- assign sec_url = section.settings.promo_secondary_url -%}
+            <a
+              href="{{ sec_url }}"
+              class="btn btn-glass promo-sec-btn"
+              {% if sec_url contains '://' %}target="_blank" rel="noopener noreferrer"{% endif %}
+            >
+              <span>{{ section.settings.promo_secondary_label | escape }}</span>
+              {% render 'rd-icon', name: 'arrow-right' %}
+            </a>
+          {%- endif -%}
+
           <p class="buy-msg" data-pdp-feedback role="status" aria-live="polite" hidden></p>
 
-          <p class="g-muted buy-trust">
-            {% render 'rd-icon', name: 'check' %}
-            <span>{{ section.settings.trust_note | escape }}</span>
-          </p>
+          {%- if section.settings.trust_note != blank -%}
+            <p class="g-muted buy-trust">
+              {% render 'rd-icon', name: 'check' %}
+              <span>{{ section.settings.trust_note | escape }}</span>
+            </p>
+          {%- endif -%}
         {%- endform -%}
       </aside>
     </div>
@@ -460,10 +553,10 @@
 
   <div class="mob-bar glass" id="mob-bar-{{ section.id }}" hidden>
     <div class="mob-bar-price">
-      <strong class="tnum" data-mob-price>
-        {%- if display_per_delivery -%}{{ display_per_delivery | money }}{%- else -%}{{ display_price | money }}{%- endif -%}
-      </strong>
-      <small class="g-muted">/mes</small>
+      <strong class="tnum" data-mob-price>{{ unit_price_shown | money }}</strong>
+      {%- if price_unit != blank -%}
+        <small class="g-muted">{{ price_unit_escaped }}</small>
+      {%- endif -%}
     </div>
     <button
       type="button"
@@ -471,13 +564,7 @@
       data-mob-submit
       {% unless current_variant.available %}disabled{% endunless %}
     >
-      <span>
-        {%- if current_variant.available -%}
-          {{ section.settings.cta_label | default: 'Quiero este plan' | escape }}
-        {%- else -%}
-          {{ 'product.sold_out' | t }}
-        {%- endif -%}
-      </span>
+      <span>{{ active_btn_label }}</span>
     </button>
   </div>
 
@@ -489,6 +576,8 @@
             "id": {{ v.id }},
             "available": {{ v.available }},
             "options": {{ v.options | json }},
+            "priceCents": {{ v.price }},
+            "compareCents": {{ v.compare_at_price | default: 0 }},
             "priceFormatted": {{ v.price | money | json }},
             "compareFormatted": {{ v.compare_at_price | money | json }},
             "hasCompare": {% if v.compare_at_price > v.price %}true{% else %}false{% endif %},
@@ -510,6 +599,9 @@
                   "sellingPlanId": {{ alloc.selling_plan.id }},
                   "groupId": {{ alloc.selling_plan.group_id | json }},
                   "name": {{ alloc.selling_plan.name | json }},
+                  "priceCents": {{ alloc.price }},
+                  "perDeliveryCents": {{ alloc.per_delivery_price }},
+                  "compareCents": {{ alloc.compare_at_price | default: 0 }},
                   "priceFormatted": {{ alloc.price | money | json }},
                   "perDeliveryFormatted": {{ alloc.per_delivery_price | money | json }},
                   "isPrepaid": {% if alloc.per_delivery_price != alloc.price %}true{% else %}false{% endif %},
@@ -555,6 +647,9 @@
   #pdp-{{ section.id }} .buy-box {
     min-width: 0;
   }
+  #pdp-{{ section.id }} .subscriptions_app_embed_block:empty {
+    display: none;
+  }
   #pdp-{{ section.id }} .seg {
     justify-content: center;
     max-width: 100%;
@@ -570,13 +665,113 @@
   #pdp-{{ section.id }} .mob-bar-price {
     min-width: 0;
   }
+  #pdp-{{ section.id }} .promo-ribbon {
+    background: var(--tier-hi-bg, #1A1B17);
+    color: var(--fg, #F2F2EE);
+    border: 1px solid var(--acc-border, rgba(198, 244, 50, 0.42));
+    border-radius: 14px;
+    padding: 12px 20px;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 22px;
+    max-width: 100%;
+    line-height: 1.45;
+  }
+  #pdp-{{ section.id }} .promo-callout {
+    background: var(--acc, #C6F432);
+    color: var(--ink-on-acc, #0E0E10);
+    margin: -28px -28px 2px;
+    padding: 13px 24px;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-align: center;
+    line-height: 1.35;
+  }
+  #pdp-{{ section.id }} .promo-checks {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 18px;
+    border-bottom: 1px solid var(--line, #2E2E32);
+    display: grid;
+    gap: 10px;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  #pdp-{{ section.id }} .promo-checks li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  #pdp-{{ section.id }} .promo-check-ico {
+    width: 20px;
+    height: 20px;
+    border-radius: 999px;
+    background: var(--acc-tint, rgba(198, 244, 50, 0.14));
+    color: var(--acc-text, var(--acc, #C6F432));
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 20px;
+    margin-top: 1px;
+  }
+  #pdp-{{ section.id }} .promo-check-ico svg {
+    width: 13px;
+    height: 13px;
+  }
+  #pdp-{{ section.id }} .promo-sec-btn {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+    font-size: 14px;
+  }
+  #pdp-{{ section.id }}.is-promo .buy-box {
+    border: 2px solid var(--acc, #C6F432);
+    background: var(--tier-hi-bg, #1A1B17);
+    box-shadow: 0 28px 72px -24px var(--shadow-color, rgba(0, 0, 0, 0.78));
+    overflow: hidden;
+  }
+  #pdp-{{ section.id }}.is-promo .buy-price {
+    color: var(--acc-text, var(--acc, #C6F432));
+    font-size: 42px;
+  }
+  #pdp-{{ section.id }}.is-promo .g-panel {
+    border: 1px solid var(--acc-border, rgba(198, 244, 50, 0.42));
+    background: var(--tier-hi-bg, #1A1B17);
+  }
   @media (max-width: 760px) {
     #pdp-{{ section.id }} .buy-box {
       padding: 22px 18px;
       border-radius: 22px;
     }
+    #pdp-{{ section.id }} .promo-callout {
+      margin: -22px -18px 0;
+      padding: 12px 16px;
+    }
+    #pdp-{{ section.id }} .promo-ribbon {
+      padding: 10px 16px;
+      font-size: 11.5px;
+    }
+    #pdp-{{ section.id }}.is-promo .buy-price {
+      font-size: 36px;
+    }
     #pdp-{{ section.id }} .seg {
       border-radius: 24px;
+    }
+  }
+  @media (max-width: 480px) {
+    #pdp-{{ section.id }} .buy-box {
+      padding: 20px 16px;
+    }
+    #pdp-{{ section.id }} .promo-callout {
+      margin: -20px -16px 0;
+      padding: 11px 14px;
     }
   }
   @media (max-width: 380px) {
@@ -598,8 +793,8 @@
       {
         "@type": "ListItem",
         "position": 1,
-        "name": "Planes",
-        "item": {{ routes.root_url | append: '#planes' | prepend: request.origin | json }}
+        "name": {{ crumb_label | json }},
+        "item": {{ crumb_ld_url | json }}
       },
       {
         "@type": "ListItem",
@@ -613,6 +808,51 @@
 
 {% javascript %}
 (() => {
+  function extractMonths(name) {
+    const s = String(name || '');
+    const m = s.match(/(\d+)\s*(?:mes|month)/i);
+    if (m) return Math.max(1, Number(m[1]));
+    if (/trimestr|quarter/i.test(s)) return 3;
+    if (/semestr/i.test(s)) return 6;
+    if (/anual|año|year/i.test(s)) return 12;
+    return 1;
+  }
+
+  function formatCents(cents, currency, referenceFormatted) {
+    const amount = Number(cents || 0) / 100;
+    const ref = String(referenceFormatted || '');
+    const useCommaDecimal = /\d\.\d{3},\d{2}/.test(ref) || (/,\d{2}\D*$/.test(ref) && !/\.\d{2}\D*$/.test(ref));
+    const locale = useCommaDecimal ? 'es-ES' : 'en-US';
+
+    if (ref) {
+      const match = ref.match(/^([^\d-]*)(-?[\d.,]+)(.*)$/);
+      if (match) {
+        const prefix = match[1];
+        const numPart = match[2];
+        const suffix = match[3];
+        const decMatch = numPart.match(/[.,](\d+)$/);
+        const decimals = decMatch && decMatch[1].length <= 2 ? decMatch[1].length : 0;
+        try {
+          const formattedNum = new Intl.NumberFormat(locale, {
+            useGrouping: 'always',
+            minimumFractionDigits: decimals,
+            maximumFractionDigits: decimals
+          }).format(amount);
+          return `${prefix}${formattedNum}${suffix}`;
+        } catch {}
+      }
+    }
+
+    try {
+      return new Intl.NumberFormat(locale, {
+        style: 'currency',
+        currency: currency || 'USD'
+      }).format(amount);
+    } catch {
+      return `$${amount.toFixed(2)}`;
+    }
+  }
+
   function initPlanProduct(sec) {
     if (!sec || sec.dataset.rdPdpReady === '1') return;
     sec.dataset.rdPdpReady = '1';
@@ -631,12 +871,14 @@
     const variants = data.variants || [];
     const variantInput = form.querySelector('[data-pdp-variant-id]');
     const spInput = form.querySelector('[data-pdp-selling-plan-input]');
+    const qtyInput = form.querySelector('[data-pdp-qty-input]');
     const oneTimeWrap = form.querySelector('[data-pdp-onetime-wrap]');
     const oneTimeRadio = form.querySelector('input[name="purchase_option_mode"][value="one_time"]');
     const oneTimePriceEl = form.querySelector('[data-pdp-onetime-price]');
     const priceEl = sec.querySelector('[data-pdp-price]');
     const compareEl = sec.querySelector('[data-pdp-compare]');
     const sumMonthly = sec.querySelector('[data-sum-monthly]');
+    const sumTotalLabel = sec.querySelector('[data-sum-total-label]');
     const sumTotal = sec.querySelector('[data-sum-total]');
     const sumSaving = sec.querySelector('[data-sum-saving]');
     const submitBtn = form.querySelector('[data-pdp-submit]');
@@ -651,6 +893,9 @@
     const unavailableLabel = form.dataset.unavailableLabel || 'Combinación no disponible';
     const addingLabel = form.dataset.addingLabel || 'Agregando...';
     const addedLabel = form.dataset.addedLabel || 'Agregado al carrito.';
+    const multiplyEnabled = form.dataset.multiplyMonths === 'true';
+    const priceUnit = (form.dataset.priceUnit || '').trim();
+    const currency = form.dataset.currency || 'USD';
 
     function setBtnState(enabled, labelText) {
       [submitBtn, mobSubmit].forEach((btn) => {
@@ -660,6 +905,15 @@
         if (span) span.textContent = labelText;
         else btn.textContent = labelText;
       });
+    }
+
+    function setQuantity(nextQty) {
+      if (!qtyInput) return;
+      const nextVal = String(nextQty);
+      if (qtyInput.value !== nextVal) {
+        qtyInput.value = nextVal;
+        qtyInput.dispatchEvent(new Event('change', { bubbles: true }));
+      }
     }
 
     function selectedOptions() {
@@ -681,6 +935,7 @@
           spInput.value = '';
           spInput.disabled = true;
         }
+        setQuantity(1);
         if (compareEl) compareEl.hidden = true;
         if (sumSaving) {
           sumSaving.hidden = true;
@@ -710,7 +965,18 @@
         if (pillPrice) {
           if (a && a.isPrepaid) {
             pillPrice.hidden = false;
-            pillPrice.textContent = ` · ${a.perDeliveryFormatted}/mes`;
+            pillPrice.textContent = priceUnit
+              ? ` · ${a.perDeliveryFormatted}${priceUnit.startsWith('/') ? priceUnit : ' ' + priceUnit}`
+              : ` · ${a.perDeliveryFormatted}`;
+          } else if (a && multiplyEnabled) {
+            const pillMonths = extractMonths(a.name);
+            if (pillMonths > 1) {
+              pillPrice.hidden = false;
+              pillPrice.textContent = ` · ${formatCents(a.priceCents * pillMonths, currency, a.priceFormatted || v.priceFormatted)} total`;
+            } else {
+              pillPrice.hidden = true;
+              pillPrice.textContent = '';
+            }
           } else {
             pillPrice.hidden = true;
             pillPrice.textContent = '';
@@ -774,12 +1040,26 @@
         spInput.disabled = !alloc;
       }
 
+      const months = alloc ? extractMonths(alloc.name) : 1;
+      const shouldMultiply = Boolean(multiplyEnabled && alloc && !alloc.isPrepaid && months > 1);
+
       const monthlyTxt = alloc ? (alloc.isPrepaid ? alloc.perDeliveryFormatted : alloc.priceFormatted) : v.priceFormatted;
-      const totalTxt = alloc ? alloc.priceFormatted : v.priceFormatted;
+      let totalTxt = alloc ? alloc.priceFormatted : v.priceFormatted;
+      let totalLabelTxt = alloc ? 'Total del periodo' : 'Total';
+
+      if (shouldMultiply) {
+        setQuantity(months);
+        const totalCents = alloc.priceCents * months;
+        totalTxt = formatCents(totalCents, currency, alloc.priceFormatted || v.priceFormatted);
+        totalLabelTxt = `Total del periodo (${months} meses)`;
+      } else {
+        setQuantity(1);
+      }
 
       if (priceEl) priceEl.textContent = monthlyTxt;
       if (mobPrice) mobPrice.textContent = monthlyTxt;
-      if (sumMonthly) sumMonthly.textContent = `${monthlyTxt} / mes`;
+      if (sumMonthly) sumMonthly.textContent = priceUnit ? `${monthlyTxt} ${priceUnit}` : monthlyTxt;
+      if (sumTotalLabel) sumTotalLabel.textContent = totalLabelTxt;
       if (sumTotal) sumTotal.textContent = totalTxt;
 
       if (compareEl) {
@@ -842,7 +1122,7 @@
       });
     });
 
-    /* Envío Ajax al carrito/drawer respetando selling_plan */
+    /* Envío Ajax al carrito/drawer respetando selling_plan y quantity */
     form.addEventListener('submit', async (e) => {
       if (document.body.dataset.cartType === 'page') return;
       e.preventDefault();
@@ -927,6 +1207,17 @@
     },
     {
       "type": "text",
+      "id": "breadcrumb_label",
+      "label": "Etiqueta de miga de pan",
+      "default": "Planes"
+    },
+    {
+      "type": "url",
+      "id": "breadcrumb_url",
+      "label": "Enlace de miga de pan"
+    },
+    {
+      "type": "text",
       "id": "badge",
       "label": "Etiqueta junto al nombre",
       "default": "Más elegido"
@@ -936,6 +1227,12 @@
       "id": "fallback_lead",
       "label": "Descripción breve (si el producto está vacío)",
       "default": "<strong>Para que tu web mejore.</strong> Todo lo anterior, [X] horas, velocidad y SEO técnico."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_plan_switcher",
+      "label": "Mostrar selector Esencial / Crecimiento / Pro",
+      "default": true
     },
     {
       "type": "product",
@@ -954,6 +1251,24 @@
     },
     {
       "type": "text",
+      "id": "price_unit",
+      "label": "Unidad de precio (ej. /mes, proyecto, vacío)",
+      "default": "/mes"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_summary",
+      "label": "Mostrar resumen de pago",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "multiply_qty_by_months",
+      "label": "Multiplicar precio y cantidad por meses (x3, x6, x12)",
+      "default": true
+    },
+    {
+      "type": "text",
       "id": "cta_label",
       "label": "Texto del botón principal",
       "default": "Quiero este plan"
@@ -969,6 +1284,45 @@
       "id": "trust_note",
       "label": "Nota de confianza",
       "default": "Precios en USD. Pagas cada mes con PayPal."
+    },
+    {
+      "type": "header",
+      "content": "Modo promoción destacada (Hosting + Dominio)"
+    },
+    {
+      "type": "checkbox",
+      "id": "promo_mode",
+      "label": "Activar diseño promocional destacado",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "promo_ribbon",
+      "label": "Cintillo superior de promoción",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "promo_callout",
+      "label": "Etiqueta destacada en caja de compra",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "promo_highlights",
+      "label": "Beneficios rápidos en caja de compra (separados por |)",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "promo_secondary_label",
+      "label": "Texto botón secundario en caja de compra",
+      "default": ""
+    },
+    {
+      "type": "url",
+      "id": "promo_secondary_url",
+      "label": "Enlace botón secundario (ej. Calendly)"
     },
     {
       "type": "text",
@@ -1110,6 +1464,26 @@
             {
               "value": "layers",
               "label": "Cambios"
+            },
+            {
+              "value": "bag",
+              "label": "Tienda"
+            },
+            {
+              "value": "catalog",
+              "label": "Catálogo"
+            },
+            {
+              "value": "theme",
+              "label": "Diseño / Tema"
+            },
+            {
+              "value": "checkout",
+              "label": "Pagos / Checkout"
+            },
+            {
+              "value": "apps",
+              "label": "Apps / Integraciones"
             }
           ],
           "default": "shield"
@@ -1271,7 +1645,7 @@
             "year": "2026",
             "live_url": "cucuyohome.com",
             "asset_image": "rd-work-cucuyo.webp",
-            "full_asset": "rd-full-cucuyo.webp"
+            "full_asset": "rd-full-cucuyo.png"
           }
         },
         {

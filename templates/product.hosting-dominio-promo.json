@@ -1,0 +1,174 @@
+{
+  "sections": {
+    "rd_plan_product": {
+      "type": "rd-plan-product",
+      "blocks": {
+        "inc_1": {
+          "type": "include_item",
+          "settings": {
+            "icon": "speed",
+            "title": "Hosting rápido gestionado:",
+            "summary": "servidor optimizado para WordPress y webs corporativas sin sobrecostos.",
+            "detail": "Alojamiento estable con certificados SSL renovados automáticamente y monitoreo continuo de disponibilidad."
+          }
+        },
+        "inc_2": {
+          "type": "include_item",
+          "settings": {
+            "icon": "shield",
+            "title": "Renovación y control de tu dominio:",
+            "summary": "renovación anual, registros DNS y correos intactos bajo tu propiedad.",
+            "detail": "Nos encargamos de los DNS y la renovación de tu dominio para que nunca expire por descuido ni pierdas el control legal de tu marca."
+          }
+        },
+        "inc_3": {
+          "type": "include_item",
+          "settings": {
+            "icon": "refresh",
+            "title": "Migración asistida sin cortes:",
+            "summary": "movemos tu web desde el proveedor del Kit Digital sin tumbar el sitio.",
+            "detail": "Clonamos tu sitio, verificamos enlaces y formularios en paralelo y hacemos el cambio de DNS de forma controlada."
+          }
+        },
+        "inc_4": {
+          "type": "include_item",
+          "settings": {
+            "icon": "layers",
+            "title": "Backups automáticos diarios:",
+            "summary": "respaldos periódicos fuera del servidor para restaurar rápido ante cualquier fallo.",
+            "detail": "Guardamos copias automáticas de archivos y base de datos para que tu web esté siempre protegida."
+          }
+        },
+        "rel_1": {
+          "type": "related_project",
+          "settings": {
+            "title": "e-Finanzia",
+            "category": "WordPress",
+            "year": "2026",
+            "live_url": "efinanzia.com",
+            "asset_image": "rd-work-efinanzia.webp",
+            "full_asset": "rd-full-efinanzia.webp"
+          }
+        },
+        "rel_2": {
+          "type": "related_project",
+          "settings": {
+            "title": "Alicia Psicología",
+            "category": "WordPress",
+            "year": "2026",
+            "live_url": "aliciapsicologia.com",
+            "asset_image": "rd-work-alicia.webp",
+            "full_asset": "rd-full-alicia.webp"
+          }
+        },
+        "rel_3": {
+          "type": "related_project",
+          "settings": {
+            "title": "Altea Educativa",
+            "category": "WordPress",
+            "year": "2026",
+            "live_url": "alteaeducativa.com",
+            "asset_image": "rd-work-altea.webp",
+            "full_asset": "rd-full-altea.webp"
+          }
+        },
+        "st_1": {
+          "type": "step",
+          "settings": {
+            "text": "Activas tu plan de $8/mes eligiendo la frecuencia que prefieras."
+          }
+        },
+        "st_2": {
+          "type": "step",
+          "settings": {
+            "text": "Coordinamos accesos (o agendamos 30 min) y migramos tu web en paralelo."
+          }
+        },
+        "st_3": {
+          "type": "step",
+          "settings": {
+            "text": "Cambiamos DNS sin cortes y tu sitio queda protegido con backups y SSL."
+          }
+        },
+        "fq_1": {
+          "type": "faq",
+          "settings": {
+            "question": "¿Se va a caer mi web o perderé mis correos durante la migración?",
+            "answer": "No. Migramos una copia completa primero, conservamos tus registros MX y de correo tal cual están y ejecutamos el cambio sin cortes."
+          }
+        },
+        "fq_2": {
+          "type": "faq",
+          "settings": {
+            "question": "¿El dominio sigue siendo mío?",
+            "answer": "Sí, siempre. Gestionamos la renovación y la configuración técnica, pero el dominio pertenece a tu negocio y te entregamos el código de transferencia cuando lo necesites."
+          }
+        },
+        "fq_3": {
+          "type": "faq",
+          "settings": {
+            "question": "¿Qué incluye exactamente el precio de $8 USD al mes?",
+            "answer": "Incluye alojamiento web optimizado, renovación y gestión técnica de dominio principal, certificado SSL, backups diarios, monitoreo y la migración inicial desde tu proveedor del Kit Digital."
+          }
+        },
+        "fq_4": {
+          "type": "faq",
+          "settings": {
+            "question": "¿Qué pasa si también necesito cambios de diseño o mejoras mensuales?",
+            "answer": "Este plan cubre infraestructura (hosting, dominio, SSL y backups). Si necesitas cambios de contenido, nuevas secciones o mejoras continuas, puedes pasar cuando quieras a uno de nuestros planes de mantenimiento."
+          }
+        }
+      },
+      "block_order": [
+        "inc_1",
+        "inc_2",
+        "inc_3",
+        "inc_4",
+        "rel_1",
+        "rel_2",
+        "rel_3",
+        "st_1",
+        "st_2",
+        "st_3",
+        "fq_1",
+        "fq_2",
+        "fq_3",
+        "fq_4"
+      ],
+      "settings": {
+        "breadcrumb_label": "Hosting y Dominio",
+        "breadcrumb_url": "/#planes",
+        "badge": "",
+        "fallback_lead": "<strong>Tu web y tu dominio seguros al terminar el Kit Digital.</strong> Hosting rápido, renovación de dominio, SSL, backups diarios y migración sin cortes por solo $8 USD al mes.",
+        "show_plan_switcher": false,
+        "price_unit": "/mes",
+        "show_summary": true,
+        "multiply_qty_by_months": true,
+        "promo_mode": true,
+        "promo_ribbon": "PROMO CLIENTES KIT DIGITAL · $8 USD/MES · MIGRACIÓN SIN CORTES",
+        "promo_callout": "OFERTA ESPECIAL KIT DIGITAL · $8 USD/MES",
+        "promo_highlights": "Migración asistida sin tumbar tu web ni tus correos|Renovación y gestión de dominio + DNS + SSL incluidos|Backups automáticos diarios y monitoreo continuo|Precio promocional para webs que salen del Kit Digital",
+        "promo_secondary_label": "Agendar onboarding de migración (30 min)",
+        "promo_secondary_url": "https://calendly.com/sebas-ruizdigital/30min",
+        "cta_label": "Activar hosting por $8/mes",
+        "show_dynamic_checkout": true,
+        "trust_note": "Precio promocional de $8 USD/mes. Migramos tu sitio sin perder correos ni posicionamiento.",
+        "includes_heading": "Qué incluye esta promoción",
+        "hours_heading": "¿Se termina tu año de Kit Digital?",
+        "hours_intro": "Cuando vence el primer año subvencionado, muchos negocios pagan renovaciones infladas o pierden el control de su dominio. Con Ruiz Digital mantienes todo bajo tu propiedad por $8 USD/mes.",
+        "hours_label_1": "Migración sin cortes",
+        "hours_text_1": "Traemos tu sitio desde el agente digitalizador anterior sin interrumpir visitas ni perder tu posicionamiento en Google.",
+        "hours_label_2": "Propiedad de tu dominio",
+        "hours_text_2": "Tu dominio sigue registrado a tu nombre con renovación gestionada y DNS transparentes, sin bloqueos.",
+        "hours_label_3": "Continuidad de correos y SSL",
+        "hours_text_3": "Mantenemos tus cuentas de correo corporativo funcionando y tu certificado HTTPS siempre activo.",
+        "projects_heading": "Webs que confían en nuestro equipo",
+        "steps_heading": "¿Cómo hacemos el cambio?",
+        "faq_heading": "Preguntas frecuentes sobre Kit Digital y migración"
+      }
+    }
+  },
+  "order": [
+    "rd_plan_product"
+  ]
+}

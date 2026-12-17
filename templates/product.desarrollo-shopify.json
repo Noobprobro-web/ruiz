@@ -1,0 +1,161 @@
+{
+  "sections": {
+    "rd_plan_product": {
+      "type": "rd-plan-product",
+      "blocks": {
+        "inc_1": {
+          "type": "include_item",
+          "settings": {
+            "icon": "theme",
+            "title": "Tema Shopify OS 2.0 a medida:",
+            "summary": "secciones nativas editables desde el personalizador sin depender de código.",
+            "detail": "Construimos tus páginas clave (inicio, colecciones, ficha de producto y landings) con bloques flexibles y código Liquid limpio."
+          }
+        },
+        "inc_2": {
+          "type": "include_item",
+          "settings": {
+            "icon": "catalog",
+            "title": "Catálogo, variantes y navegación:",
+            "summary": "estructura pensada para encontrar y comprar rápido desde móvil.",
+            "detail": "Configuramos colecciones, filtros, variantes, metafields y arquitectura de menú optimizada para conversión."
+          }
+        },
+        "inc_3": {
+          "type": "include_item",
+          "settings": {
+            "icon": "checkout",
+            "title": "Pagos, envíos e integraciones clave:",
+            "summary": "pasarelas, impuestos, correos y apps esenciales listos para vender.",
+            "detail": "Dejamos configurados tus métodos de pago, zonas de envío, notificaciones transaccionales y apps sin inflar el rendimiento."
+          }
+        },
+        "inc_4": {
+          "type": "include_item",
+          "settings": {
+            "icon": "speed",
+            "title": "Rendimiento y SEO técnico base:",
+            "summary": "carga rápida, datos estructurados y pruebas antes de publicar.",
+            "detail": "Optimizamos imágenes, scripts, metadatos y esquema de producto antes de hacer el lanzamiento a tu dominio."
+          }
+        },
+        "rel_1": {
+          "type": "related_project",
+          "settings": {
+            "title": "Cucuyo Home",
+            "category": "Shopify",
+            "year": "2026",
+            "live_url": "cucuyohome.com",
+            "asset_image": "rd-work-cucuyo.webp",
+            "full_asset": "rd-full-cucuyo.png"
+          }
+        },
+        "rel_2": {
+          "type": "related_project",
+          "settings": {
+            "title": "NEO4IC",
+            "category": "Shopify",
+            "year": "2026",
+            "live_url": "neo4ic.com",
+            "asset_image": "rd-work-neo4ic.webp",
+            "full_asset": "rd-full-neo4ic.webp"
+          }
+        },
+        "rel_3": {
+          "type": "related_project",
+          "settings": {
+            "title": "Daily Melt",
+            "category": "Shopify",
+            "year": "2026",
+            "live_url": "dailymelt.com",
+            "asset_image": "rd-work-dailymelt.webp",
+            "full_asset": "rd-full-dailymelt.webp"
+          }
+        },
+        "st_1": {
+          "type": "step",
+          "settings": {
+            "text": "Definimos alcance, arquitectura de catálogo y referencias visuales."
+          }
+        },
+        "st_2": {
+          "type": "step",
+          "settings": {
+            "text": "Desarrollamos el tema en staging con revisiones claras en cada hito."
+          }
+        },
+        "st_3": {
+          "type": "step",
+          "settings": {
+            "text": "Probamos pagos y móvil, conectamos dominio y lanzamos tu tienda."
+          }
+        },
+        "fq_1": {
+          "type": "faq",
+          "settings": {
+            "question": "¿Podré editar textos, fotos y secciones sin saber código?",
+            "answer": "Sí. Todo queda armado con secciones nativas de Shopify OS 2.0 para que tu equipo edite contenido desde el personalizador sin romper el diseño."
+          }
+        },
+        "fq_2": {
+          "type": "faq",
+          "settings": {
+            "question": "¿El tema y la tienda quedan a nombre de mi marca?",
+            "answer": "Sí. Trabajamos en tu propia tienda o transferimos la propiedad completa al finalizar, junto con todo el código limpio."
+          }
+        },
+        "fq_3": {
+          "type": "faq",
+          "settings": {
+            "question": "¿Incluyen la suscripción mensual de Shopify o apps de pago?",
+            "answer": "No. El plan de Shopify y cualquier app de terceros se facturan directo en tu cuenta para que mantengas el control total."
+          }
+        }
+      },
+      "block_order": [
+        "inc_1",
+        "inc_2",
+        "inc_3",
+        "inc_4",
+        "rel_1",
+        "rel_2",
+        "rel_3",
+        "st_1",
+        "st_2",
+        "st_3",
+        "fq_1",
+        "fq_2",
+        "fq_3"
+      ],
+      "settings": {
+        "breadcrumb_label": "Servicios",
+        "breadcrumb_url": "/#servicios",
+        "badge": "Shopify OS 2.0",
+        "fallback_lead": "<strong>Tu tienda Shopify lista para vender con código limpio.</strong> Diseño a medida en Liquid OS 2.0, rendimiento móvil y secciones 100% editables por tu equipo.",
+        "show_plan_switcher": false,
+        "price_unit": "proyecto",
+        "show_summary": false,
+        "multiply_qty_by_months": false,
+        "promo_mode": false,
+        "cta_label": "Contratar desarrollo Shopify",
+        "show_dynamic_checkout": true,
+        "trust_note": "Pagos en USD. Código limpio y 100% propiedad de tu marca.",
+        "includes_heading": "Qué incluye tu tienda Shopify",
+        "hours_heading": "¿Cómo entregamos tu tienda Shopify?",
+        "hours_intro": "Trabajamos por hitos claros para que veas avances reales cada semana, sin sorpresas ni dependencias ocultas.",
+        "hours_label_1": "Entorno de pruebas (staging)",
+        "hours_text_1": "Construimos y revisamos todo en un tema borrador antes de publicar, sin afectar tus ventas actuales si ya operas.",
+        "hours_label_2": "Revisión móvil y checkout",
+        "hours_text_2": "Validamos carrito, variantes, métodos de pago, correos y velocidad en móvil y escritorio antes de lanzar.",
+        "hours_label_3": "Entrega y guía de uso",
+        "hours_text_3": "Recibes la tienda publicada, propiedad total del código y una guía rápida para gestionar productos y secciones.",
+        "projects_heading": "Tiendas Shopify que hemos construido",
+        "steps_heading": "¿Cómo trabajamos?",
+        "faq_heading": "Preguntas frecuentes"
+      }
+    }
+  },
+  "order": [
+    "rd_plan_product"
+  ]
+}

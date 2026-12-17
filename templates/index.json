@@ -12,13 +12,13 @@
     "rd_hero": {
       "type": "rd-hero",
       "blocks": {
-        "card_1": {
+        "showcase_card_7zdPmM": {
           "type": "showcase_card",
           "settings": {
             "title": "Cucuyo Home",
             "card_type": "ecommerce",
             "row": "1",
-            "asset_slug": "cucuyo",
+            "asset_slug": "",
             "url": "",
             "show_tag": true,
             "meta": "",
@@ -170,7 +170,7 @@
         }
       },
       "block_order": [
-        "card_1",
+        "showcase_card_7zdPmM",
         "card_2",
         "card_3",
         "card_4",

@@ -478,14 +478,14 @@
         "proj_1": {
           "type": "project",
           "settings": {
-            "title": "Cucuyo Home",
-            "meta": "Shopify · Ecommerce · Tema a medida",
-            "category": "Shopify",
-            "tags": "Shopify,Tema a medida,Ecommerce",
-            "url": "cucuyohome.com",
-            "asset_slug": "cucuyo",
+            "title": "Alicia Psicología",
+            "meta": "Wordpress · Corporativa",
+            "category": "WordPress",
+            "tags": "Wordpress,Web a medida,Elementor",
+            "url": "aliciagonzalezpsicologia.com",
+            "asset_slug": "alicia",
             "placement": "stack",
-            "image": "shopify://shop_images/gofullpage-cucuyohome-2026-12-16-20_10_21_1.png"
+            "image": "shopify://shop_images/alicia_psicologia_elementor.png"
           }
         },
         "proj_2": {

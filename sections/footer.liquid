@@ -19,12 +19,22 @@
     <div class="foot-top">
       <div class="foot-brand">
         <a class="foot-brand-link" href="{{ routes.root_url }}" aria-label="{{ brand_name | escape }}">
-          <svg class="nav-logo-mark" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-            <rect x="1" y="1" width="26" height="26" rx="8" fill="#17171A" stroke="rgba(242,242,238,0.18)"/>
-            <path d="M8 19.5V8.5h4.2c2.1 0 3.3 1.05 3.3 2.85 0 1.45-.85 2.4-2.1 2.75l2.45 5.4h-2.3l-2.15-5H10.1v5H8zm2.1-6.8h1.95c.95 0 1.45-.5 1.45-1.35 0-.82-.5-1.32-1.45-1.32H10.1v2.67z" fill="#F2F2EE"/>
-            <circle cx="19.5" cy="18" r="2.5" fill="#C6F432"/>
-          </svg>
-          <span class="nav-logo-text">{{ brand_name | escape }}<span class="acc">.</span></span>
+          {%- if section.settings.logo != blank -%}
+            {%- liquid
+              assign foot_logo_w = section.settings.logo_width | default: 160
+              assign foot_logo_w_2x = foot_logo_w | times: 2
+              assign foot_logo_alt = section.settings.logo.alt | default: brand_name
+              assign foot_logo_style = '--rd-logo-w: ' | append: foot_logo_w | append: 'px;'
+            -%}
+            {{ section.settings.logo | image_url: width: foot_logo_w_2x | image_tag: class: 'foot-logo-img', widths: '120, 200, 280, 400, 560', alt: foot_logo_alt, loading: 'lazy', style: foot_logo_style }}
+          {%- else -%}
+            <svg class="nav-logo-mark" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <rect x="1" y="1" width="26" height="26" rx="8" fill="#17171A" stroke="rgba(242,242,238,0.18)"/>
+              <path d="M8 19.5V8.5h4.2c2.1 0 3.3 1.05 3.3 2.85 0 1.45-.85 2.4-2.1 2.75l2.45 5.4h-2.3l-2.15-5H10.1v5H8zm2.1-6.8h1.95c.95 0 1.45-.5 1.45-1.35 0-.82-.5-1.32-1.45-1.32H10.1v2.67z" fill="#F2F2EE"/>
+              <circle cx="19.5" cy="18" r="2.5" fill="#C6F432"/>
+            </svg>
+            <span class="nav-logo-text">{{ brand_name | escape }}<span class="acc">.</span></span>
+          {%- endif -%}
         </a>
 
         <p class="foot-name">
@@ -156,6 +166,21 @@
       "id": "color_scheme",
       "label": "Esquema de colores",
       "default": "scheme-1"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo personalizado (imagen)"
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "min": 40,
+      "max": 280,
+      "step": 4,
+      "unit": "px",
+      "label": "Ancho del logo",
+      "default": 160
     },
     {
       "type": "text",

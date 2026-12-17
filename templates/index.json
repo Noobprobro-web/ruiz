@@ -75,6 +75,7 @@
             "card_type": "ecommerce",
             "row": "1",
             "asset_slug": "grupobelleza",
+            "image": "shopify://shop_images/grupo_belleza.png",
             "url": "",
             "show_tag": true,
             "meta": "",

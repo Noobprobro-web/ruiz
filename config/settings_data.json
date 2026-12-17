@@ -55,9 +55,13 @@
     "enable_view_transitions": true,
     "favicon": "shopify://shop_images/ruiz-monogram-dark.svg",
     "agency_location": "Mérida, Venezuela",
-    "agency_email": "[CORREO]",
+    "agency_email": "sebas.ruizdigital@gmail.com",
     "agency_social": "[REDES]",
     "cart_type": "drawer",
+    "show_back_to_top": true,
+    "show_calendly_fab": true,
+    "calendly_url": "https://calendly.com/sebas-ruizdigital/30min",
+    "calendly_label": "Agendar llamada",
     "content_for_index": [],
     "color_schemes": {
       "scheme-1": {
@@ -125,10 +129,6 @@
           "secondary_button_label": "#1b6b35"
         }
       }
-    },
-    "show_back_to_top": true,
-    "show_calendly_fab": true,
-    "calendly_url": "https://calendly.com/sebas-ruizdigital/30min",
-    "calendly_label": "Agendar llamada"
+    }
   }
 }

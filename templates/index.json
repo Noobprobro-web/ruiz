@@ -26,6 +26,20 @@
             "tags": ""
           }
         },
+        "showcase_card_YpxM4t": {
+          "type": "showcase_card",
+          "settings": {
+            "title": "Vimly",
+            "card_type": "web",
+            "row": "1",
+            "asset_slug": "",
+            "image": "shopify://shop_images/vimly.png",
+            "url": "",
+            "show_tag": true,
+            "meta": "",
+            "tags": ""
+          }
+        },
         "card_3": {
           "type": "showcase_card",
           "settings": {
@@ -169,6 +183,7 @@
       },
       "block_order": [
         "showcase_card_7zdPmM",
+        "showcase_card_YpxM4t",
         "card_3",
         "card_4",
         "card_5",

@@ -188,7 +188,7 @@
           "type": "question",
           "settings": {
             "question": "¿Cuánto cuesta?",
-            "answer": "[AÑADE RANGO DE PRECIO]."
+            "answer": "La cotización se realiza una vez evaluado el problema."
           }
         }
       },
@@ -218,70 +218,6 @@
         "heading_tag": "h2",
         "body_tag": "p"
       }
-    },
-    "links": {
-      "type": "rd-service-links",
-      "blocks": {
-        "k1": {
-          "type": "service_link",
-          "settings": {
-            "title": "Creación de páginas web",
-            "url": "/pages/creacion-de-paginas-web"
-          }
-        },
-        "k2": {
-          "type": "service_link",
-          "settings": {
-            "title": "Desarrollo Shopify",
-            "url": "/pages/desarrollo-shopify"
-          }
-        },
-        "k3": {
-          "type": "service_link",
-          "settings": {
-            "title": "Temas Shopify a medida",
-            "url": "/pages/temas-shopify"
-          }
-        },
-        "k4": {
-          "type": "service_link",
-          "settings": {
-            "title": "Ecommerce",
-            "url": "/pages/ecommerce"
-          }
-        },
-        "k5": {
-          "type": "service_link",
-          "settings": {
-            "title": "Gestión de redes sociales",
-            "url": "/pages/gestion-de-redes-sociales"
-          }
-        },
-        "k6": {
-          "type": "service_link",
-          "settings": {
-            "title": "Mantenimiento web",
-            "url": "/pages/mantenimiento-web"
-          }
-        }
-      },
-      "block_order": [
-        "k1",
-        "k2",
-        "k3",
-        "k4",
-        "k5",
-        "k6"
-      ],
-      "settings": {
-        "color_scheme": "scheme-1",
-        "layout_style": "directory_rows",
-        "heading": "Otros servicios",
-        "menu": "",
-        "heading_tag": "h2",
-        "subheading_tag": "h3",
-        "body_tag": "p"
-      }
     }
   },
   "order": [
@@ -290,7 +226,6 @@
     "steps",
     "includes",
     "faq",
-    "quote",
-    "links"
+    "quote"
   ]
 }

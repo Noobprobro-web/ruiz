@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "hero": {
@@ -52,28 +61,32 @@
         "l5"
       ],
       "settings": {
-        "hero_layout": "editorial_canvas",
         "color_scheme": "scheme-1",
+        "hero_layout": "editorial_canvas",
         "breadcrumb_label": "Creación de páginas web",
         "service_name": "Creación de páginas web",
-        "heading": "Creación de páginas web que convierten visitas en clientes",
-        "accent_words": "clientes",
+        "heading": "Creación de páginas web a medida de tu marca",
         "intro": "Diseñamos y desarrollamos tu página web en WordPress y Elementor: clara, rápida y pensada para que quien la visita te escriba o te compre.",
         "primary_label": "Pedir mi cotización",
         "secondary_label": "Ver proyectos",
         "secondary_url": "/#proyectos",
         "diagram_title": "Plano de web · WordPress",
         "showcase_asset": "rd-full-efinanzia.webp",
-        "showcase_url": "efinanzia.com"
+        "showcase_url": "efinanzia.com",
+        "heading_tag": "h1",
+        "body_tag": "p"
       }
     },
     "audience": {
       "type": "rd-service-audience",
       "settings": {
-        "layout_style": "inline_manifesto",
         "color_scheme": "scheme-2",
+        "layout_style": "inline_manifesto",
         "heading": "¿Para quién es?",
-        "statement": "Para marcas y negocios que necesitan una web nueva o rehacer una que no les trae clientes."
+        "statement": "Para marcas y negocios que necesitan una web nueva o rehacer una que no les trae clientes.",
+        "heading_tag": "h2",
+        "subheading_tag": "h3",
+        "body_tag": "p"
       }
     },
     "includes": {
@@ -118,9 +131,11 @@
         "i5"
       ],
       "settings": {
-        "layout_style": "ledger_rows",
         "color_scheme": "scheme-1",
-        "heading": "¿Qué incluye la creación de tu página web?"
+        "heading": "¿Qué incluye la creación de tu página web?",
+        "heading_tag": "h2",
+        "subheading_tag": "h3",
+        "body_tag": "p"
       }
     },
     "steps": {
@@ -151,9 +166,12 @@
         "s3"
       ],
       "settings": {
-        "layout_style": "editorial_columns",
         "color_scheme": "scheme-3",
-        "heading": "¿Cómo trabajamos?"
+        "layout_style": "editorial_columns",
+        "heading": "¿Cómo trabajamos?",
+        "heading_tag": "h2",
+        "subheading_tag": "h3",
+        "body_tag": "p"
       }
     },
     "faq": {
@@ -179,9 +197,12 @@
         "q2"
       ],
       "settings": {
-        "layout_style": "split_sticky",
         "color_scheme": "scheme-1",
-        "heading": "Preguntas frecuentes"
+        "layout_style": "split_sticky",
+        "heading": "Preguntas frecuentes",
+        "heading_tag": "h2",
+        "subheading_tag": "h3",
+        "body_tag": "p"
       }
     },
     "quote": {
@@ -190,7 +211,12 @@
         "color_scheme": "scheme-2",
         "heading": "¿Quieres cotizar tu página web?",
         "subtitle": "Cuéntanos tu negocio y tus objetivos. Recibes una propuesta con alcance claro y link de pago.",
-        "cta_label": "Pedir mi cotización"
+        "cta_label": "Pedir mi cotización",
+        "form_title": "Cuéntanos qué necesitas",
+        "form_subtitle": "Te respondemos con una propuesta clara y link de pago.",
+        "success_title": "Solicitud enviada.",
+        "heading_tag": "h2",
+        "body_tag": "p"
       }
     },
     "links": {
@@ -248,9 +274,13 @@
         "k6"
       ],
       "settings": {
-        "layout_style": "directory_rows",
         "color_scheme": "scheme-1",
-        "heading": "Otros servicios"
+        "layout_style": "directory_rows",
+        "heading": "Otros servicios",
+        "menu": "",
+        "heading_tag": "h2",
+        "subheading_tag": "h3",
+        "body_tag": "p"
       }
     }
   },

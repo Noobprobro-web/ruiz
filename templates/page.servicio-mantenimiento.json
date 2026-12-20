@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "hero": {
@@ -43,19 +52,21 @@
         "l4"
       ],
       "settings": {
-        "hero_layout": "retainer_ops",
         "color_scheme": "scheme-1",
+        "hero_layout": "retainer_ops",
         "breadcrumb_label": "Mantenimiento web",
         "service_name": "Mantenimiento web",
         "heading": "Mantenimiento web mensual para tu Shopify o WordPress",
-        "accent_words": "mensual",
         "intro": "Actualizaciones, seguridad y cambios por un pago fijo al mes. Tu web al día, sin dolores de cabeza.",
         "primary_label": "Pedir mi cotización",
         "secondary_label": "Ver planes",
         "secondary_url": "/#planes",
         "diagram_title": "Plano de mantenimiento · Mensual",
-        "showcase_asset": "rd-full-schar.webp",
-        "showcase_url": "schar.com"
+        "showcase_asset": "",
+        "showcase_url": "vimly.com",
+        "showcase_image": "shopify://shop_images/vimly.png",
+        "heading_tag": "h1",
+        "body_tag": "p"
       }
     },
     "plans": {
@@ -65,11 +76,18 @@
           "type": "plan",
           "settings": {
             "name": "Esencial",
+            "badge": "",
             "description": "<strong>Para mantener tu web sana.</strong> Seguridad, backups y [X] horas de cambios menores.",
             "price_text": "[TU PRECIO]",
             "period": "/mes",
+            "cadence_note": "Soporte de 1, 3 o 6 meses",
+            "features": "",
+            "product": "",
+            "use_product_price": false,
             "cta_label": "Empezar con Esencial",
-            "url": "/products/mantenimiento-web-esencial"
+            "url": "/products/mantenimiento-web-esencial",
+            "featured": false,
+            "layout": "card"
           }
         },
         "plan_2": {
@@ -80,31 +98,50 @@
             "description": "<strong>Para que tu web mejore.</strong> Todo lo anterior, [X] horas, velocidad y SEO técnico.",
             "price_text": "[TU PRECIO]",
             "period": "/mes",
+            "cadence_note": "Soporte de 1, 3 o 6 meses",
+            "features": "",
+            "product": "",
+            "use_product_price": false,
             "cta_label": "Quiero Crecimiento",
             "url": "/products/mantenimiento-web-crecimiento",
-            "featured": true
+            "featured": true,
+            "layout": "card"
           }
         },
         "plan_3": {
           "type": "plan",
           "settings": {
             "name": "Pro",
+            "badge": "",
             "description": "<strong>Para atención prioritaria.</strong> [X] horas, informe y llamada cada mes.",
             "price_text": "[TU PRECIO]",
             "period": "/mes",
+            "cadence_note": "Soporte de 1, 3 o 6 meses",
+            "features": "",
+            "product": "",
+            "use_product_price": false,
             "cta_label": "Quiero Pro",
-            "url": "/products/mantenimiento-web-pro"
+            "url": "/products/mantenimiento-web-pro",
+            "featured": false,
+            "layout": "card"
           }
         },
         "plan_4": {
           "type": "plan",
           "settings": {
             "name": "Agencia",
+            "badge": "",
             "description": "<strong>Para agencias.</strong> White-label: horas en bloque y varios sitios bajo tu marca.",
             "price_text": "[TU PRECIO]",
             "period": "/mes",
+            "cadence_note": "Soporte de 1, 3 o 6 meses",
+            "features": "",
+            "product": "",
+            "use_product_price": false,
             "cta_label": "Hablar del plan Agencia",
-            "url": "#cotizar"
+            "url": "#cotizar",
+            "featured": false,
+            "layout": "card"
           }
         }
       },
@@ -118,7 +155,21 @@
         "color_scheme": "scheme-2",
         "heading": "¿Cuánto cuesta el mantenimiento de una web Shopify o WordPress?",
         "subtitle": "Hay cuatro planes: Esencial, Crecimiento, Pro y Agencia. Precios en USD, con pago mensual por PayPal.",
-        "note": "Cada plan abre su ficha con qué incluye, proyectos afines y selector de 1, 3 o 6 meses de soporte y horas."
+        "note": "Cada plan abre su ficha con qué incluye, proyectos afines y selector de 1, 3 o 6 meses de soporte y horas.",
+        "show_comparison": true,
+        "col_custom_label": "Proyectos a medida",
+        "col_plans_label": "Planes mensuales",
+        "cmp_scope_custom": "Webs, temas Shopify OS 2.0, tiendas ecommerce, CRO o apps nuevas desde cero.",
+        "cmp_scope_plans": "Seguridad, backups, actualizaciones, velocidad, SEO técnico y horas cada mes.",
+        "cmp_pay_custom": "Propuesta con alcance claro y link de pago en USD.",
+        "cmp_pay_plans": "Pago mensual en USD con PayPal (soporte de 1, 3 o 6 meses).",
+        "cmp_fit_custom": "Lanzar, migrar o rediseñar tu web o tienda online para vender más.",
+        "cmp_fit_plans": "Mantener tu Shopify o WordPress sano, rápido y mejorando mes a mes.",
+        "cmp_del_custom": "Sitio publicado, código propio editable y flujos listos para convertir.",
+        "cmp_del_plans": "Cambios descontados de tus horas, respaldos e informe de avance.",
+        "heading_tag": "h2",
+        "subheading_tag": "h3",
+        "body_tag": "p"
       }
     },
     "includes": {
@@ -156,9 +207,11 @@
         "i4"
       ],
       "settings": {
-        "layout_style": "ledger_rows",
         "color_scheme": "scheme-1",
-        "heading": "¿Qué incluye el mantenimiento de tu web?"
+        "heading": "¿Qué incluye el mantenimiento de tu web?",
+        "heading_tag": "h2",
+        "subheading_tag": "h3",
+        "body_tag": "p"
       }
     },
     "steps": {
@@ -189,9 +242,12 @@
         "s3"
       ],
       "settings": {
-        "layout_style": "connected_rail",
         "color_scheme": "scheme-2",
-        "heading": "¿Cómo empiezo?"
+        "layout_style": "connected_rail",
+        "heading": "¿Cómo empiezo?",
+        "heading_tag": "h2",
+        "subheading_tag": "h3",
+        "body_tag": "p"
       }
     },
     "faq": {
@@ -225,9 +281,12 @@
         "q3"
       ],
       "settings": {
-        "layout_style": "split_sticky",
         "color_scheme": "scheme-1",
-        "heading": "Preguntas frecuentes"
+        "layout_style": "split_sticky",
+        "heading": "Preguntas frecuentes",
+        "heading_tag": "h2",
+        "subheading_tag": "h3",
+        "body_tag": "p"
       }
     },
     "quote": {
@@ -236,7 +295,12 @@
         "color_scheme": "scheme-1",
         "heading": "¿Necesitas una web, tienda o app nueva?",
         "subtitle": "Se cotiza aparte. Cuéntanos qué necesitas y te enviamos la propuesta con link de pago.",
-        "cta_label": "Pedir mi cotización"
+        "cta_label": "Pedir mi cotización",
+        "form_title": "Cuéntanos qué necesitas",
+        "form_subtitle": "Te respondemos con una propuesta clara y link de pago.",
+        "success_title": "Solicitud enviada.",
+        "heading_tag": "h2",
+        "body_tag": "p"
       }
     },
     "links": {
@@ -294,9 +358,13 @@
         "k6"
       ],
       "settings": {
-        "layout_style": "two_col_index",
         "color_scheme": "scheme-2",
-        "heading": "Otros servicios"
+        "layout_style": "two_col_index",
+        "heading": "Otros servicios",
+        "menu": "",
+        "heading_tag": "h2",
+        "subheading_tag": "h3",
+        "body_tag": "p"
       }
     }
   },

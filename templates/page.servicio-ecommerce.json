@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "hero": {
@@ -52,12 +61,11 @@
         "l5"
       ],
       "settings": {
-        "hero_layout": "commerce_funnel",
         "color_scheme": "scheme-1",
+        "hero_layout": "commerce_funnel",
         "breadcrumb_label": "Ecommerce",
         "service_name": "Desarrollo ecommerce",
-        "heading": "Desarrollo de ecommerce: tu tienda online lista para vender",
-        "accent_words": "online",
+        "heading": "Tiendas ecommerce diseñadas para vender",
         "intro": "Elegimos contigo la plataforma adecuada y construimos una tienda online clara, rápida y fácil de gestionar.",
         "primary_label": "Pedir mi cotización",
         "secondary_label": "Ver proyectos",
@@ -111,7 +119,6 @@
         "i5"
       ],
       "settings": {
-        "layout_style": "bento_asymmetric",
         "color_scheme": "scheme-2",
         "heading": "¿Qué incluye el desarrollo de un ecommerce?",
         "heading_tag": "h2",
@@ -122,8 +129,8 @@
     "audience": {
       "type": "rd-service-audience",
       "settings": {
-        "layout_style": "banner_split",
         "color_scheme": "scheme-1",
+        "layout_style": "banner_split",
         "heading": "¿Para quién es?",
         "statement": "Para marcas que quieren empezar a vender online o ordenar y mejorar la tienda que ya tienen.",
         "heading_tag": "h3",
@@ -159,8 +166,8 @@
         "s3"
       ],
       "settings": {
-        "layout_style": "connected_rail",
         "color_scheme": "scheme-3",
+        "layout_style": "connected_rail",
         "heading": "¿Cómo trabajamos?",
         "heading_tag": "h2",
         "subheading_tag": "h3",
@@ -190,8 +197,8 @@
         "q2"
       ],
       "settings": {
-        "layout_style": "split_sticky",
         "color_scheme": "scheme-1",
+        "layout_style": "split_sticky",
         "heading": "Preguntas frecuentes",
         "heading_tag": "h2",
         "subheading_tag": "h3",
@@ -267,8 +274,8 @@
         "k6"
       ],
       "settings": {
-        "layout_style": "two_col_index",
         "color_scheme": "scheme-1",
+        "layout_style": "two_col_index",
         "heading": "Otros servicios",
         "menu": "",
         "heading_tag": "h2",

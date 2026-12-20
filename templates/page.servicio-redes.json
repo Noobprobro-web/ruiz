@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "hero": {
@@ -52,28 +61,32 @@
         "l5"
       ],
       "settings": {
-        "hero_layout": "creative_grid",
         "color_scheme": "scheme-1",
+        "hero_layout": "creative_grid",
         "breadcrumb_label": "Gestión de redes sociales",
         "service_name": "Gestión de redes sociales",
         "heading": "Gestión de redes sociales para que tu marca se vea y se recuerde",
-        "accent_words": "recuerde",
         "intro": "Nos encargamos de tus redes con estrategia, contenido y constancia, para que tú te dediques a tu negocio.",
         "primary_label": "Pedir mi cotización",
         "secondary_label": "Ver proyectos",
         "secondary_url": "/#proyectos",
         "diagram_title": "Plano de redes · Contenido",
         "showcase_asset": "rd-full-grupobelleza.webp",
-        "showcase_url": "grupobelleza.com"
+        "showcase_url": "grupobelleza.com",
+        "heading_tag": "h1",
+        "body_tag": "p"
       }
     },
     "audience": {
       "type": "rd-service-audience",
       "settings": {
-        "layout_style": "inline_manifesto",
         "color_scheme": "scheme-3",
+        "layout_style": "inline_manifesto",
         "heading": "¿Para quién es?",
-        "statement": "Para marcas que quieren presencia constante en redes sin llevarla ellas mismas."
+        "statement": "Para marcas que quieren presencia constante en redes sin llevarla ellas mismas.",
+        "heading_tag": "h2",
+        "subheading_tag": "h3",
+        "body_tag": "p"
       }
     },
     "includes": {
@@ -118,9 +131,11 @@
         "i5"
       ],
       "settings": {
-        "layout_style": "bento_asymmetric",
         "color_scheme": "scheme-1",
-        "heading": "¿Qué incluye la gestión de redes sociales?"
+        "heading": "¿Qué incluye la gestión de redes sociales?",
+        "heading_tag": "h2",
+        "subheading_tag": "h3",
+        "body_tag": "p"
       }
     },
     "steps": {
@@ -151,9 +166,12 @@
         "s3"
       ],
       "settings": {
-        "layout_style": "editorial_columns",
         "color_scheme": "scheme-2",
-        "heading": "¿Cómo trabajamos?"
+        "layout_style": "editorial_columns",
+        "heading": "¿Cómo trabajamos?",
+        "heading_tag": "h2",
+        "subheading_tag": "h3",
+        "body_tag": "p"
       }
     },
     "faq": {
@@ -179,9 +197,12 @@
         "q2"
       ],
       "settings": {
-        "layout_style": "centered_ledger",
         "color_scheme": "scheme-1",
-        "heading": "Preguntas frecuentes"
+        "layout_style": "centered_ledger",
+        "heading": "Preguntas frecuentes",
+        "heading_tag": "h2",
+        "subheading_tag": "h3",
+        "body_tag": "p"
       }
     },
     "quote": {
@@ -190,7 +211,12 @@
         "color_scheme": "scheme-2",
         "heading": "¿Quieres delegar tus redes sociales?",
         "subtitle": "Nos cuentas tu marca y en qué redes quieres estar. Recibes una propuesta con alcance claro y link de pago.",
-        "cta_label": "Pedir mi cotización"
+        "cta_label": "Pedir mi cotización",
+        "form_title": "Cuéntanos qué necesitas",
+        "form_subtitle": "Te respondemos con una propuesta clara y link de pago.",
+        "success_title": "Solicitud enviada.",
+        "heading_tag": "h2",
+        "body_tag": "p"
       }
     },
     "links": {
@@ -248,9 +274,13 @@
         "k6"
       ],
       "settings": {
-        "layout_style": "directory_rows",
         "color_scheme": "scheme-1",
-        "heading": "Otros servicios"
+        "layout_style": "directory_rows",
+        "heading": "Otros servicios",
+        "menu": "",
+        "heading_tag": "h2",
+        "subheading_tag": "h3",
+        "body_tag": "p"
       }
     }
   },

@@ -895,6 +895,7 @@
         },
         "svc_7": {
           "type": "service",
+          "disabled": true,
           "settings": {
             "title": "Gestión de redes sociales",
             "description": "Calendario, diseño de piezas y publicación constante para que tu marca se vea y se recuerde.",

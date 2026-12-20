@@ -80,7 +80,7 @@
     "audience": {
       "type": "rd-service-audience",
       "settings": {
-        "color_scheme": "scheme-2",
+        "color_scheme": "scheme-4",
         "layout_style": "architectural_frame",
         "heading": "¿Para quién es?",
         "statement": "Para tiendas y webs que ya reciben visitas y quieren sacarles más partido antes de invertir en más anuncios.",
@@ -167,7 +167,7 @@
         "i5"
       ],
       "settings": {
-        "color_scheme": "scheme-5",
+        "color_scheme": "scheme-2",
         "heading": "¿Qué incluye la optimización de conversión?",
         "heading_tag": "h2",
         "subheading_tag": "h3",

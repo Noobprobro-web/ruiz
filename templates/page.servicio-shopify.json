@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "hero": {
@@ -52,12 +61,11 @@
         "l5"
       ],
       "settings": {
-        "hero_layout": "split_device",
         "color_scheme": "scheme-1",
+        "hero_layout": "split_device",
         "breadcrumb_label": "Desarrollo Shopify",
         "service_name": "Desarrollo Shopify",
-        "heading": "Desarrollo Shopify para tiendas que quieren vender más",
-        "accent_words": "vender",
+        "heading": "Desarrollo Shopify para tiendas pensadas en escalar",
         "intro": "Configuramos y personalizamos tu tienda Shopify para que comprar sea fácil y tu marca se vea como debe.",
         "primary_label": "Pedir mi cotización",
         "secondary_label": "Ver proyectos",
@@ -112,7 +120,6 @@
         "i5"
       ],
       "settings": {
-        "layout_style": "split_sticky",
         "color_scheme": "scheme-2",
         "heading": "¿Qué incluye el desarrollo de una tienda Shopify?",
         "heading_tag": "h2",
@@ -148,8 +155,8 @@
         "s3"
       ],
       "settings": {
-        "layout_style": "connected_rail",
         "color_scheme": "scheme-1",
+        "layout_style": "connected_rail",
         "heading": "¿Cómo trabajamos?",
         "heading_tag": "h2",
         "subheading_tag": "h3",
@@ -159,8 +166,8 @@
     "audience": {
       "type": "rd-service-audience",
       "settings": {
-        "layout_style": "banner_split",
         "color_scheme": "scheme-3",
+        "layout_style": "banner_split",
         "heading": "¿Para quién es?",
         "statement": "Para marcas que lanzan su tienda o que migran a Shopify desde otra plataforma.",
         "heading_tag": "h3",
@@ -191,8 +198,8 @@
         "q2"
       ],
       "settings": {
-        "layout_style": "centered_ledger",
         "color_scheme": "scheme-1",
+        "layout_style": "centered_ledger",
         "heading": "Preguntas frecuentes",
         "heading_tag": "h2",
         "subheading_tag": "h3",
@@ -268,8 +275,8 @@
         "k6"
       ],
       "settings": {
-        "layout_style": "two_col_index",
         "color_scheme": "scheme-2",
+        "layout_style": "two_col_index",
         "heading": "Otros servicios",
         "menu": "",
         "heading_tag": "h2",

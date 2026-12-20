@@ -1,26 +1,163 @@
 {%- liquid
+  assign layout_style = section.settings.layout_style | default: 'banner_split'
   assign heading_tag = section.settings.heading_tag | default: 'h2'
   assign body_tag = section.settings.body_tag | default: 'p'
 -%}
-<section class="sec-tight aud-sec color-{{ section.settings.color_scheme | default: 'scheme-1' }} rd-scheme" id="para-quien">
-  <div class="wrap">
-    <div class="g-panel glass aud-panel">
-      <div class="aud-grid">
-        <div class="aud-head">
-          <span class="tick" aria-hidden="true">{% render 'rd-icon', name: 'check' %}</span>
-          <{{ heading_tag }} class="aud-q rd-t-{{ heading_tag }}" style="letter-spacing: 0.16em; text-transform: uppercase; color: var(--mut, #B9B9B2); margin: 0;">{{ section.settings.heading | escape }}</{{ heading_tag }}>
+
+<section
+  class="sec-tight svc-aud svc-aud--{{ layout_style }} color-{{ section.settings.color_scheme | default: 'scheme-1' }} rd-scheme"
+  id="svc-aud-{{ section.id }}"
+>
+  <div class="wrap svc-aud-wrap" id="para-quien">
+    {%- case layout_style -%}
+
+      {%- when 'inline_manifesto' -%}
+        <div class="svc-aud-manifesto">
+          <div class="svc-aud-m-head">
+            <{{ heading_tag }} class="svc-aud-h rd-t-{{ heading_tag }}">{{ section.settings.heading | escape }}</{{ heading_tag }}>
+            <span class="svc-aud-rule" aria-hidden="true"></span>
+          </div>
+          <{{ body_tag }} class="svc-aud-statement svc-aud-statement--display rd-t-{{ body_tag }} rd-text-block">{{ section.settings.statement | escape }}</{{ body_tag }}>
         </div>
-        <{{ body_tag }} class="aud-copy rd-t-{{ body_tag }} rd-text-block">{{ section.settings.statement | escape }}</{{ body_tag }}>
-      </div>
-    </div>
+
+      {%- when 'architectural_frame' -%}
+        <div class="svc-aud-slab">
+          <div class="svc-aud-slab-bar">
+            <{{ heading_tag }} class="svc-aud-h rd-t-{{ heading_tag }}">{{ section.settings.heading | escape }}</{{ heading_tag }}>
+            <span class="svc-aud-idx tnum">01</span>
+          </div>
+          <div class="svc-aud-slab-body">
+            <{{ body_tag }} class="svc-aud-statement rd-t-{{ body_tag }} rd-text-block">{{ section.settings.statement | escape }}</{{ body_tag }}>
+          </div>
+        </div>
+
+      {%- else -%}
+        <div class="svc-aud-split">
+          <div class="svc-aud-left">
+            <{{ heading_tag }} class="svc-aud-h rd-t-{{ heading_tag }}">{{ section.settings.heading | escape }}</{{ heading_tag }}>
+          </div>
+          <div class="svc-aud-right">
+            <{{ body_tag }} class="svc-aud-statement rd-t-{{ body_tag }} rd-text-block">{{ section.settings.statement | escape }}</{{ body_tag }}>
+          </div>
+        </div>
+
+    {%- endcase -%}
   </div>
 </section>
 
 <style>
-  @media (max-width: 760px) {
-    #para-quien .aud-panel {
-      padding: 26px 20px;
-      border-radius: 22px;
+  #svc-aud-{{ section.id }} {
+    padding: clamp(44px, 6vw, 80px) 0;
+    background: var(--bg, #0E0E10);
+    color: var(--fg, #F2F2EE);
+  }
+  #svc-aud-{{ section.id }} .svc-aud-wrap {
+    min-width: 0;
+  }
+  #svc-aud-{{ section.id }} .svc-aud-h {
+    margin: 0;
+    font-family: var(--font-syne, 'Syne', sans-serif);
+    font-size: clamp(1.15rem, 1.6vw, 1.45rem);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+    color: var(--fg, #F2F2EE);
+    overflow-wrap: break-word;
+  }
+  #svc-aud-{{ section.id }} .svc-aud-statement {
+    margin: 0;
+    font-family: var(--font-syne, 'Syne', sans-serif);
+    font-size: clamp(1.35rem, 2.35vw, 2.05rem);
+    line-height: 1.26;
+    letter-spacing: -0.025em;
+    font-weight: 600;
+    color: var(--fg, #F2F2EE);
+    max-width: 38ch;
+    overflow-wrap: break-word;
+  }
+
+  /* 1. banner_split (0.7fr / 1.3fr top & bottom 1px hairlines) */
+  #svc-aud-{{ section.id }} .svc-aud-split {
+    display: grid;
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+    gap: clamp(20px, 4vw, 56px);
+    align-items: baseline;
+    padding: clamp(32px, 4.5vw, 52px) 0;
+    border-top: 1px solid var(--line, #2E2E32);
+    border-bottom: 1px solid var(--line, #2E2E32);
+  }
+  #svc-aud-{{ section.id }} .svc-aud-left,
+  #svc-aud-{{ section.id }} .svc-aud-right {
+    min-width: 0;
+  }
+  #svc-aud-{{ section.id }} .svc-aud-split .svc-aud-h {
+    color: var(--ink-2, var(--mut, #B9B9B2));
+  }
+
+  /* 2. inline_manifesto */
+  #svc-aud-{{ section.id }} .svc-aud-manifesto {
+    padding: clamp(36px, 5vw, 64px) 0;
+    border-top: 1px solid var(--line, #2E2E32);
+    border-bottom: 1px solid var(--line, #2E2E32);
+  }
+  #svc-aud-{{ section.id }} .svc-aud-m-head {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: clamp(22px, 2.8vw, 34px);
+  }
+  #svc-aud-{{ section.id }} .svc-aud-m-head .svc-aud-h {
+    font-size: 1rem;
+    color: var(--ink-2, var(--mut, #B9B9B2));
+    white-space: nowrap;
+  }
+  #svc-aud-{{ section.id }} .svc-aud-rule {
+    flex: 1 1 auto;
+    height: 1px;
+    background: var(--line, #2E2E32);
+  }
+  #svc-aud-{{ section.id }} .svc-aud-statement--display {
+    font-size: clamp(24px, 3.2vw, 40px);
+    line-height: 1.18;
+    max-width: 28ch;
+    font-weight: 700;
+  }
+
+  /* 3. architectural_frame (1px solid var(--line) elevated slab, NO thick border-left) */
+  #svc-aud-{{ section.id }} .svc-aud-slab {
+    background: var(--surface, var(--card, #17171A));
+    border: 1px solid var(--line, #2E2E32);
+  }
+  #svc-aud-{{ section.id }} .svc-aud-slab-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px clamp(20px, 3.2vw, 36px);
+    border-bottom: 1px solid var(--line, #2E2E32);
+  }
+  #svc-aud-{{ section.id }} .svc-aud-slab-bar .svc-aud-h {
+    font-size: 1rem;
+    color: var(--ink-2, var(--mut, #B9B9B2));
+  }
+  #svc-aud-{{ section.id }} .svc-aud-idx {
+    font-family: var(--font-syne, 'Syne', sans-serif);
+    font-variant-numeric: tabular-nums;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--acc-text, var(--acc, #C6F432));
+  }
+  #svc-aud-{{ section.id }} .svc-aud-slab-body {
+    padding: clamp(28px, 4vw, 48px) clamp(20px, 3.2vw, 36px);
+  }
+
+  @media (max-width: 820px) {
+    #svc-aud-{{ section.id }} .svc-aud-split {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+    }
+    #svc-aud-{{ section.id }} .svc-aud-m-head .svc-aud-h {
+      white-space: normal;
     }
   }
 </style>
@@ -35,6 +172,17 @@
       "id": "color_scheme",
       "label": "Esquema de colores",
       "default": "scheme-1"
+    },
+    {
+      "type": "select",
+      "id": "layout_style",
+      "label": "Estilo de diseño",
+      "default": "banner_split",
+      "options": [
+        { "value": "banner_split", "label": "División editorial" },
+        { "value": "inline_manifesto", "label": "Manifiesto editorial" },
+        { "value": "architectural_frame", "label": "Marco arquitectónico" }
+      ]
     },
     {
       "type": "text",

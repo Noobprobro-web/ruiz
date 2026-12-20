@@ -1,0 +1,368 @@
+<aside
+  class="host-vault"
+  id="vault-{{ section.id }}"
+  aria-label="Configurar y activar {{ vault_plan_name | escape }}"
+>
+  {%- if section.settings.promo_callout != blank -%}
+    <div class="vault-banner">{{ section.settings.promo_callout | escape }}</div>
+  {%- endif -%}
+
+  <div class="vault-body">
+    <div class="vault-head">
+      <span class="vault-name">{{ vault_plan_name | escape }}</span>
+      <div class="vault-price-row" aria-live="polite">
+        {%- if has_product -%}
+          <span class="vault-price tnum" data-pdp-price>{{ unit_price_shown | money }}</span>
+          {%- if price_unit != blank -%}
+            <span class="vault-unit">{{ price_unit_escaped }}</span>
+          {%- endif -%}
+          {%- assign fallback_cmp = section.settings.compare_price_fallback | strip -%}
+          <s
+            class="vault-compare tnum"
+            data-pdp-compare
+            data-fallback-compare="{{ fallback_cmp | escape }}"
+            {% unless show_compare or fallback_cmp != blank %}hidden{% endunless %}
+          >
+            {%- if show_compare -%}
+              {{ display_compare | money }}
+            {%- elsif fallback_cmp != blank -%}
+              {{ fallback_cmp | escape }}
+            {%- endif -%}
+          </s>
+        {%- else -%}
+          <span class="vault-price tnum" data-pdp-price>{{ fallback_price_raw | escape }}</span>
+          {%- if price_unit != blank -%}
+            <span class="vault-unit">{{ price_unit_escaped }}</span>
+          {%- endif -%}
+          {%- if section.settings.compare_price_fallback != blank -%}
+            <s class="vault-compare tnum">{{ section.settings.compare_price_fallback | escape }}</s>
+          {%- endif -%}
+        {%- endif -%}
+      </div>
+    </div>
+
+    {%- if section.settings.promo_highlights != blank -%}
+      {%- assign promo_items = section.settings.promo_highlights | split: '|' -%}
+      <ul class="vault-checks">
+        {%- for item in promo_items -%}
+          {%- assign clean_item = item | strip -%}
+          {%- if clean_item != blank -%}
+            <li>
+              <span class="vault-check-ico" aria-hidden="true">{% render 'rd-icon', name: 'check' %}</span>
+              <span>{{ clean_item | escape }}</span>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+
+    {%- if has_product -%}
+      {%- form 'product',
+        target_product,
+        id: 'pdp-form',
+        class: 'vault-form',
+        novalidate: 'novalidate',
+        data-cta-label: pdp_cta_label,
+        data-soldout-label: pdp_soldout_label,
+        data-unavailable-label: pdp_unavailable_label,
+        data-adding-label: pdp_adding_label,
+        data-added-label: pdp_added_label,
+        data-multiply-months: multiply_str,
+        data-price-unit: price_unit_escaped,
+        data-currency: currency_code
+      -%}
+        <input type="hidden" name="id" value="{{ current_variant.id }}" data-pdp-variant-id>
+        <input
+          type="hidden"
+          name="selling_plan"
+          value="{% if active_allocation != nil %}{{ active_allocation.selling_plan.id }}{% endif %}"
+          data-pdp-selling-plan-input
+          {% if active_allocation == nil %}disabled{% endif %}
+        >
+        <input type="hidden" name="quantity" value="{{ initial_qty }}" data-pdp-qty-input>
+
+        {%- unless target_product.has_only_default_variant -%}
+          <div class="vault-options" data-pdp-variants>
+            {%- for option in target_product.options_with_values -%}
+              <fieldset class="vault-fs">
+                <legend>{{ option.name | escape }}</legend>
+                <div class="vault-pills">
+                  {%- for option_value in option.values -%}
+                    <label class="v-pill">
+                      <input
+                        type="radio"
+                        class="sr-only"
+                        name="options[{{ option.name | escape }}]"
+                        value="{{ option_value | escape }}"
+                        data-option-position="{{ option.position }}"
+                        {% if option_value.selected %}checked{% endif %}
+                        {% unless option_value.available %}disabled{% endunless %}
+                      >
+                      <span class="v-pill-lbl">{{ option_value | escape }}</span>
+                    </label>
+                  {%- endfor -%}
+                </div>
+              </fieldset>
+            {%- endfor -%}
+          </div>
+        {%- endunless -%}
+
+        {%- if target_product.selling_plan_groups.size > 0 -%}
+          <div class="vault-subs" data-pdp-subscriptions>
+            {%- unless target_product.requires_selling_plan -%}
+              <label
+                class="vault-mode-opt"
+                data-pdp-onetime-wrap
+                {% if current_variant.requires_selling_plan %}hidden{% endif %}
+              >
+                <input
+                  type="radio"
+                  name="purchase_option_mode"
+                  value="one_time"
+                  {% if active_allocation == nil and current_variant.requires_selling_plan == false %}checked{% endif %}
+                  {% if current_variant.requires_selling_plan %}disabled{% endif %}
+                >
+                <span>{{ 'product.one_time_purchase' | t }} · <strong class="tnum" data-pdp-onetime-price>{{ current_variant.price | money }}</strong></span>
+              </label>
+            {%- endunless -%}
+
+            {%- for group in target_product.selling_plan_groups -%}
+              <fieldset
+                class="vault-fs sub-group"
+                data-group-id="{{ group.id }}"
+                {% unless variant_group_ids contains group.id %}hidden{% endunless %}
+              >
+                {%- if target_product.requires_selling_plan and target_product.selling_plan_groups.size == 1 -%}
+                  <legend>{{ group.name | escape }}</legend>
+                {%- else -%}
+                  <label class="vault-mode-opt">
+                    <input
+                      type="radio"
+                      name="purchase_option_mode"
+                      value="{{ group.id }}"
+                      {% if active_allocation != nil and active_allocation.selling_plan.group_id == group.id %}checked{% endif %}
+                      {% unless variant_group_ids contains group.id %}disabled{% endunless %}
+                    >
+                    <span>{{ group.name | escape }}</span>
+                  </label>
+                {%- endif -%}
+
+                {%- for sp_option in group.options -%}
+                  <p class="hp-muted vault-opt-caption">{{ sp_option.name | escape }}</p>
+                {%- endfor -%}
+
+                <div class="vault-pills">
+                  {%- for sp in group.selling_plans -%}
+                    {%- assign sp_alloc = nil -%}
+                    {%- assign sp_is_prepaid = false -%}
+                    {%- for alloc in current_variant.selling_plan_allocations -%}
+                      {%- if alloc.selling_plan.id == sp.id -%}
+                        {%- assign sp_alloc = alloc -%}
+                        {%- if alloc.per_delivery_price != alloc.price -%}
+                          {%- assign sp_is_prepaid = true -%}
+                        {%- endif -%}
+                        {%- break -%}
+                      {%- endif -%}
+                    {%- endfor -%}
+                    <label class="v-pill">
+                      <input
+                        type="radio"
+                        class="sr-only"
+                        name="selling_plan_choice"
+                        value="{{ sp.id }}"
+                        data-group-id="{{ group.id }}"
+                        {% if active_allocation.selling_plan.id == sp.id %}checked{% endif %}
+                        {% if sp_alloc == nil %}disabled{% endif %}
+                      >
+                      <span class="v-pill-lbl">
+                        <span>{{ sp.name | escape }}</span>
+                        <small class="tnum" data-sp-pill-price {% unless sp_is_prepaid %}hidden{% endunless %}>
+                          {%- if sp_is_prepaid -%}
+                            · {{ sp_alloc.per_delivery_price | money }}{{ price_unit_escaped }}
+                          {%- endif -%}
+                        </small>
+                      </span>
+                    </label>
+                  {%- endfor -%}
+                </div>
+              </fieldset>
+            {%- endfor -%}
+          </div>
+        {%- elsif multiply_enabled -%}
+          {%- assign p3 = current_variant.price | times: 3 -%}
+          {%- assign p6 = current_variant.price | times: 6 -%}
+          {%- assign p12 = current_variant.price | times: 12 -%}
+          <fieldset class="vault-fs" data-pdp-period-fallback>
+            <legend>Frecuencia de facturación</legend>
+            <div class="vault-pills">
+              <label class="v-pill">
+                <input type="radio" class="sr-only" name="period_months_choice" value="1" checked>
+                <span class="v-pill-lbl"><span>1 mes</span><small class="tnum" data-period-pill-price="1"> · {{ current_variant.price | money }}</small></span>
+              </label>
+              <label class="v-pill">
+                <input type="radio" class="sr-only" name="period_months_choice" value="3">
+                <span class="v-pill-lbl"><span>3 meses</span><small class="tnum" data-period-pill-price="3"> · {{ p3 | money }}</small></span>
+              </label>
+              <label class="v-pill">
+                <input type="radio" class="sr-only" name="period_months_choice" value="6">
+                <span class="v-pill-lbl"><span>6 meses</span><small class="tnum" data-period-pill-price="6"> · {{ p6 | money }}</small></span>
+              </label>
+              <label class="v-pill">
+                <input type="radio" class="sr-only" name="period_months_choice" value="12">
+                <span class="v-pill-lbl"><span>12 meses</span><small class="tnum" data-period-pill-price="12"> · {{ p12 | money }}</small></span>
+              </label>
+            </div>
+          </fieldset>
+        {%- endif -%}
+
+        <div class="subscriptions_app_embed_block"></div>
+
+        {%- if section.settings.show_summary != false -%}
+          <div class="vault-summary" data-pdp-summary aria-live="polite">
+            <div class="vault-sum-row">
+              <span class="hp-muted">Pagas</span>
+              <strong class="tnum" data-sum-monthly>{{ unit_price_shown | money }}{{ unit_suffix }}</strong>
+            </div>
+            <div class="vault-sum-row">
+              <span class="hp-muted" data-sum-total-label>
+                {%- if initial_qty > 1 -%}
+                  Total del periodo ({{ initial_qty }} meses)
+                {%- elsif active_allocation != nil -%}
+                  Total del periodo
+                {%- else -%}
+                  Total del periodo (1 mes)
+                {%- endif -%}
+              </span>
+              <strong class="tnum vault-total-val" data-sum-total>{{ ssr_total_price | money }}</strong>
+            </div>
+            <div class="vault-saving" data-sum-saving hidden></div>
+          </div>
+        {%- endif -%}
+
+        <button
+          type="submit"
+          name="add"
+          class="vault-btn-primary"
+          data-pdp-submit
+          {% unless current_variant.available %}disabled{% endunless %}
+        >
+          <span>{{ active_btn_label }}</span>
+        </button>
+
+        {%- if section.settings.show_dynamic_checkout != false -%}
+          <div class="vault-dyn">{{ form | payment_button }}</div>
+        {%- endif -%}
+
+        {%- if sec_label != blank and sec_url != blank -%}
+          <a
+            href="{{ sec_url }}"
+            class="vault-btn-secondary"
+            {% if sec_url contains '://' %}target="_blank" rel="noopener noreferrer"{% endif %}
+          >
+            <span>{{ sec_label | escape }}</span>
+            {% render 'rd-icon', name: 'arrow-right' %}
+          </a>
+        {%- endif -%}
+
+        <p class="vault-feedback" data-pdp-feedback role="status" aria-live="polite" hidden></p>
+
+        {%- if section.settings.trust_note != blank -%}
+          <p class="vault-trust">
+            <span aria-hidden="true">{% render 'rd-icon', name: 'check' %}</span>
+            <span>{{ section.settings.trust_note | escape }}</span>
+          </p>
+        {%- endif -%}
+      {%- endform -%}
+    {%- else -%}
+      <div class="vault-form" data-pdp-fallback-vault>
+        <fieldset class="vault-fs">
+          <legend>Frecuencia de facturación</legend>
+          <div class="vault-pills">
+            <label class="v-pill">
+              <input
+                type="radio"
+                class="sr-only"
+                name="preview_months_{{ section.id }}"
+                value="1"
+                data-preview-months="1"
+                data-preview-total-val="{{ fb_total_1 | escape }}"
+                checked
+              >
+              <span class="v-pill-lbl"><span>1 mes</span><small class="tnum"> · {{ fb_total_1 | escape }}</small></span>
+            </label>
+            <label class="v-pill">
+              <input
+                type="radio"
+                class="sr-only"
+                name="preview_months_{{ section.id }}"
+                value="3"
+                data-preview-months="3"
+                data-preview-total-val="{{ fb_total_3 | escape }}"
+              >
+              <span class="v-pill-lbl"><span>3 meses</span><small class="tnum"> · {{ fb_total_3 | escape }}</small></span>
+            </label>
+            <label class="v-pill">
+              <input
+                type="radio"
+                class="sr-only"
+                name="preview_months_{{ section.id }}"
+                value="6"
+                data-preview-months="6"
+                data-preview-total-val="{{ fb_total_6 | escape }}"
+              >
+              <span class="v-pill-lbl"><span>6 meses</span><small class="tnum"> · {{ fb_total_6 | escape }}</small></span>
+            </label>
+            <label class="v-pill">
+              <input
+                type="radio"
+                class="sr-only"
+                name="preview_months_{{ section.id }}"
+                value="12"
+                data-preview-months="12"
+                data-preview-total-val="{{ fb_total_12 | escape }}"
+              >
+              <span class="v-pill-lbl"><span>12 meses</span><small class="tnum"> · {{ fb_total_12 | escape }}</small></span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="subscriptions_app_embed_block"></div>
+
+        {%- if section.settings.show_summary != false -%}
+          <div class="vault-summary" aria-live="polite">
+            <div class="vault-sum-row">
+              <span class="hp-muted">Pagas</span>
+              <strong class="tnum" data-preview-monthly>{{ fallback_price_raw | escape }}{{ unit_suffix }}</strong>
+            </div>
+            <div class="vault-sum-row">
+              <span class="hp-muted" data-preview-total-label>Total del periodo (1 mes)</span>
+              <strong class="tnum vault-total-val" data-preview-total>{{ fb_total_1 | escape }}</strong>
+            </div>
+          </div>
+        {%- endif -%}
+
+        <a href="{{ fallback_cta_url }}" class="vault-btn-primary" data-preview-cta>
+          <span>{{ pdp_cta_label }}</span>
+        </a>
+
+        {%- if sec_label != blank and sec_url != blank -%}
+          <a
+            href="{{ sec_url }}"
+            class="vault-btn-secondary"
+            {% if sec_url contains '://' %}target="_blank" rel="noopener noreferrer"{% endif %}
+          >
+            <span>{{ sec_label | escape }}</span>
+            {% render 'rd-icon', name: 'arrow-right' %}
+          </a>
+        {%- endif -%}
+
+        {%- if section.settings.trust_note != blank -%}
+          <p class="vault-trust">
+            <span aria-hidden="true">{% render 'rd-icon', name: 'check' %}</span>
+            <span>{{ section.settings.trust_note | escape }}</span>
+          </p>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</aside>

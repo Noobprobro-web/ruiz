@@ -1,12 +1,3 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "sections": {
     "hero": {
@@ -61,17 +52,19 @@
         "l5"
       ],
       "settings": {
-        "color_scheme": "",
+        "hero_layout": "split_device",
+        "color_scheme": "scheme-1",
         "breadcrumb_label": "Desarrollo Shopify",
         "service_name": "Desarrollo Shopify",
         "heading": "Desarrollo Shopify para tiendas que quieren vender más",
+        "accent_words": "vender",
         "intro": "Configuramos y personalizamos tu tienda Shopify para que comprar sea fácil y tu marca se vea como debe.",
         "primary_label": "Pedir mi cotización",
         "secondary_label": "Ver proyectos",
         "secondary_url": "/#proyectos",
         "diagram_title": "Plano de tienda · Shopify",
-        "showcase_asset": "rd-full-aiklo.webp",
-        "showcase_url": "aiklo.es",
+        "showcase_asset": "rd-full-dailymelt.webp",
+        "showcase_url": "dailymelt.co",
         "showcase_image": "shopify://shop_images/daily_melt.png",
         "heading_tag": "h1",
         "body_tag": "p"
@@ -119,20 +112,10 @@
         "i5"
       ],
       "settings": {
-        "color_scheme": "",
+        "layout_style": "split_sticky",
+        "color_scheme": "scheme-2",
         "heading": "¿Qué incluye el desarrollo de una tienda Shopify?",
         "heading_tag": "h2",
-        "subheading_tag": "h3",
-        "body_tag": "p"
-      }
-    },
-    "audience": {
-      "type": "rd-service-audience",
-      "settings": {
-        "color_scheme": "",
-        "heading": "¿Para quién es?",
-        "statement": "Para marcas que lanzan su tienda o que migran a Shopify desde otra plataforma.",
-        "heading_tag": "h3",
         "subheading_tag": "h3",
         "body_tag": "p"
       }
@@ -165,9 +148,22 @@
         "s3"
       ],
       "settings": {
-        "color_scheme": "",
+        "layout_style": "connected_rail",
+        "color_scheme": "scheme-1",
         "heading": "¿Cómo trabajamos?",
         "heading_tag": "h2",
+        "subheading_tag": "h3",
+        "body_tag": "p"
+      }
+    },
+    "audience": {
+      "type": "rd-service-audience",
+      "settings": {
+        "layout_style": "banner_split",
+        "color_scheme": "scheme-3",
+        "heading": "¿Para quién es?",
+        "statement": "Para marcas que lanzan su tienda o que migran a Shopify desde otra plataforma.",
+        "heading_tag": "h3",
         "subheading_tag": "h3",
         "body_tag": "p"
       }
@@ -195,7 +191,8 @@
         "q2"
       ],
       "settings": {
-        "color_scheme": "",
+        "layout_style": "centered_ledger",
+        "color_scheme": "scheme-1",
         "heading": "Preguntas frecuentes",
         "heading_tag": "h2",
         "subheading_tag": "h3",
@@ -205,7 +202,7 @@
     "quote": {
       "type": "rd-quote-band",
       "settings": {
-        "color_scheme": "",
+        "color_scheme": "scheme-1",
         "heading": "¿Quieres cotizar tu tienda Shopify?",
         "subtitle": "Cuéntanos qué vendes y a quién. Recibes una propuesta con alcance claro y link de pago.",
         "cta_label": "Pedir mi cotización",
@@ -271,7 +268,8 @@
         "k6"
       ],
       "settings": {
-        "color_scheme": "",
+        "layout_style": "two_col_index",
+        "color_scheme": "scheme-2",
         "heading": "Otros servicios",
         "menu": "",
         "heading_tag": "h2",
@@ -283,8 +281,8 @@
   "order": [
     "hero",
     "includes",
-    "audience",
     "steps",
+    "audience",
     "faq",
     "quote",
     "links"

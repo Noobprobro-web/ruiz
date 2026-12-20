@@ -1,24 +1,560 @@
 {%- liquid
+  assign layout_style = section.settings.layout_style | default: 'ledger_rows'
   assign heading_tag = section.settings.heading_tag | default: 'h2'
   assign subheading_tag = section.settings.subheading_tag | default: 'h3'
+  assign body_tag = section.settings.body_tag | default: 'p'
+  assign total_items = section.blocks.size
+  assign total_pad = total_items | prepend: '0' | slice: -2, 2
 -%}
-<section class="sec inc-sec color-{{ section.settings.color_scheme | default: 'scheme-1' }} rd-scheme" id="que-incluye">
-  <div class="wrap">
-    <div class="sec-head">
-      <{{ heading_tag }} class="rd-t-{{ heading_tag }}">{{ section.settings.heading | escape }}</{{ heading_tag }}>
-    </div>
-    {%- if section.blocks.size > 0 -%}
-      <div class="g-grid-3">
-        {%- for block in section.blocks -%}
-          <article class="g-card glass" {{ block.shopify_attributes }}>
-            <span class="tick" aria-hidden="true" style="margin-bottom: 18px;">{% render 'rd-icon', name: 'check' %}</span>
-            <{{ subheading_tag }} class="rd-t-{{ subheading_tag }}">{{ block.settings.text | escape }}</{{ subheading_tag }}>
-          </article>
-        {%- endfor -%}
+
+<section
+  class="sec svc-inc svc-inc--{{ layout_style }} color-{{ section.settings.color_scheme | default: 'scheme-1' }} rd-scheme"
+  id="svc-inc-{{ section.id }}"
+>
+  <div class="wrap svc-inc-wrap" id="que-incluye">
+    {%- if layout_style == 'split_sticky' -%}
+      <div class="svc-inc-split">
+        <div class="svc-inc-sticky">
+          <{{ heading_tag }} class="svc-inc-h rd-t-{{ heading_tag }}">{{ section.settings.heading | escape }}</{{ heading_tag }}>
+          {%- if section.settings.intro != blank -%}
+            <{{ body_tag }} class="svc-inc-intro rd-t-{{ body_tag }} rd-text-block">{{ section.settings.intro | escape }}</{{ body_tag }}>
+          {%- endif -%}
+          {%- if total_items > 0 -%}
+            <div class="svc-inc-counter">
+              <span class="svc-inc-count-num tnum">{{ total_pad }}</span>
+              <span class="svc-inc-count-lbl">Entregables incluidos</span>
+            </div>
+          {%- endif -%}
+        </div>
+
+        {%- if total_items > 0 -%}
+          <ol class="svc-inc-list">
+            {%- for block in section.blocks -%}
+              {%- liquid
+                assign num = forloop.index | prepend: '0' | slice: -2, 2
+                assign raw_text = block.settings.text | strip
+                assign has_colon = false
+                assign lead_text = raw_text
+                assign rest_text = ''
+                if raw_text contains ':'
+                  assign parts = raw_text | split: ':'
+                  assign lead_text = parts.first | strip
+                  assign rest_text = raw_text | remove_first: parts.first | remove_first: ':' | strip
+                  if lead_text != blank and rest_text != blank
+                    assign has_colon = true
+                  endif
+                endif
+              -%}
+              <li class="svc-inc-row{% unless has_colon %} svc-inc-row--single{% endunless %}" {{ block.shopify_attributes }}>
+                <span class="svc-inc-idx tnum">{{ num }}</span>
+                <div class="svc-inc-row-body">
+                  {%- if has_colon -%}
+                    <{{ subheading_tag }} class="svc-inc-lead rd-t-{{ subheading_tag }}">{{ lead_text | escape }}</{{ subheading_tag }}>
+                    <{{ body_tag }} class="svc-inc-desc rd-t-{{ body_tag }} rd-text-block">{{ rest_text | escape }}</{{ body_tag }}>
+                  {%- else -%}
+                    <{{ subheading_tag }} class="svc-inc-lead rd-t-{{ subheading_tag }}">{{ raw_text | escape }}</{{ subheading_tag }}>
+                  {%- endif -%}
+                </div>
+                <span class="svc-inc-dot" aria-hidden="true"></span>
+              </li>
+            {%- endfor -%}
+          </ol>
+        {%- endif -%}
       </div>
+
+    {%- else -%}
+      <div class="svc-inc-head">
+        <{{ heading_tag }} class="svc-inc-h rd-t-{{ heading_tag }}">{{ section.settings.heading | escape }}</{{ heading_tag }}>
+        {%- if section.settings.intro != blank -%}
+          <{{ body_tag }} class="svc-inc-intro rd-t-{{ body_tag }} rd-text-block">{{ section.settings.intro | escape }}</{{ body_tag }}>
+        {%- endif -%}
+      </div>
+
+      {%- if total_items > 0 -%}
+        {%- if layout_style == 'bento_asymmetric' -%}
+          <ol class="svc-inc-bento">
+            {%- for block in section.blocks -%}
+              {%- liquid
+                assign num = forloop.index | prepend: '0' | slice: -2, 2
+                assign idx = forloop.index
+                assign span_cls = 'svc-span-6'
+                if total_items == 1
+                  assign span_cls = 'svc-span-12'
+                elsif total_items == 2
+                  if idx == 1
+                    assign span_cls = 'svc-span-7'
+                  else
+                    assign span_cls = 'svc-span-5'
+                  endif
+                elsif total_items == 3
+                  if idx == 1
+                    assign span_cls = 'svc-span-7'
+                  elsif idx == 2
+                    assign span_cls = 'svc-span-5'
+                  else
+                    assign span_cls = 'svc-span-12'
+                  endif
+                elsif total_items == 4
+                  if idx == 1 or idx == 4
+                    assign span_cls = 'svc-span-7'
+                  else
+                    assign span_cls = 'svc-span-5'
+                  endif
+                elsif total_items == 5
+                  if idx == 1
+                    assign span_cls = 'svc-span-7'
+                  elsif idx == 2
+                    assign span_cls = 'svc-span-5'
+                  else
+                    assign span_cls = 'svc-span-4'
+                  endif
+                elsif total_items == 6
+                  if idx == 1 or idx == 4 or idx == 5
+                    assign span_cls = 'svc-span-7'
+                  else
+                    assign span_cls = 'svc-span-5'
+                  endif
+                elsif total_items == 7
+                  if idx == 1 or idx == 4
+                    assign span_cls = 'svc-span-7'
+                  elsif idx == 2 or idx == 3
+                    assign span_cls = 'svc-span-5'
+                  else
+                    assign span_cls = 'svc-span-4'
+                  endif
+                else
+                  if idx == 1 or idx == 4 or idx == 5 or idx == 8
+                    assign span_cls = 'svc-span-7'
+                  else
+                    assign span_cls = 'svc-span-5'
+                  endif
+                endif
+
+                assign raw_text = block.settings.text | strip
+                assign has_colon = false
+                assign lead_text = raw_text
+                assign rest_text = ''
+                if raw_text contains ':'
+                  assign parts = raw_text | split: ':'
+                  assign lead_text = parts.first | strip
+                  assign rest_text = raw_text | remove_first: parts.first | remove_first: ':' | strip
+                  if lead_text != blank and rest_text != blank
+                    assign has_colon = true
+                  endif
+                endif
+              -%}
+              <li class="svc-inc-cell {{ span_cls }}" {{ block.shopify_attributes }}>
+                <div class="svc-inc-cell-top">
+                  <span class="svc-inc-big-idx tnum">{{ num }}</span>
+                  <span class="svc-inc-dot" aria-hidden="true"></span>
+                </div>
+                <div class="svc-inc-cell-copy">
+                  {%- if has_colon -%}
+                    <{{ subheading_tag }} class="svc-inc-lead rd-t-{{ subheading_tag }}">{{ lead_text | escape }}</{{ subheading_tag }}>
+                    <{{ body_tag }} class="svc-inc-desc rd-t-{{ body_tag }} rd-text-block">{{ rest_text | escape }}</{{ body_tag }}>
+                  {%- else -%}
+                    <{{ subheading_tag }} class="svc-inc-lead rd-t-{{ subheading_tag }}">{{ raw_text | escape }}</{{ subheading_tag }}>
+                  {%- endif -%}
+                </div>
+              </li>
+            {%- endfor -%}
+          </ol>
+
+        {%- elsif layout_style == 'two_col_spec' -%}
+          {%- assign mod_two = total_items | modulo: 2 -%}
+          <ol class="svc-inc-matrix">
+            {%- for block in section.blocks -%}
+              {%- liquid
+                assign num = forloop.index | prepend: '0' | slice: -2, 2
+                assign is_odd_last = false
+                if mod_two == 1 and forloop.last
+                  assign is_odd_last = true
+                endif
+                assign raw_text = block.settings.text | strip
+                assign has_colon = false
+                assign lead_text = raw_text
+                assign rest_text = ''
+                if raw_text contains ':'
+                  assign parts = raw_text | split: ':'
+                  assign lead_text = parts.first | strip
+                  assign rest_text = raw_text | remove_first: parts.first | remove_first: ':' | strip
+                  if lead_text != blank and rest_text != blank
+                    assign has_colon = true
+                  endif
+                endif
+              -%}
+              <li class="svc-inc-spec{% if is_odd_last %} svc-inc-spec--wide{% endif %}" {{ block.shopify_attributes }}>
+                <span class="svc-inc-idx tnum">{{ num }}</span>
+                <div class="svc-inc-spec-copy">
+                  {%- if has_colon -%}
+                    <{{ subheading_tag }} class="svc-inc-lead rd-t-{{ subheading_tag }}">{{ lead_text | escape }}</{{ subheading_tag }}>
+                    <{{ body_tag }} class="svc-inc-desc rd-t-{{ body_tag }} rd-text-block">{{ rest_text | escape }}</{{ body_tag }}>
+                  {%- else -%}
+                    <{{ subheading_tag }} class="svc-inc-lead rd-t-{{ subheading_tag }}">{{ raw_text | escape }}</{{ subheading_tag }}>
+                  {%- endif -%}
+                </div>
+              </li>
+            {%- endfor -%}
+          </ol>
+
+        {%- else -%}
+          <ol class="svc-inc-ledger">
+            {%- for block in section.blocks -%}
+              {%- liquid
+                assign num = forloop.index | prepend: '0' | slice: -2, 2
+                assign raw_text = block.settings.text | strip
+                assign has_colon = false
+                assign lead_text = raw_text
+                assign rest_text = ''
+                if raw_text contains ':'
+                  assign parts = raw_text | split: ':'
+                  assign lead_text = parts.first | strip
+                  assign rest_text = raw_text | remove_first: parts.first | remove_first: ':' | strip
+                  if lead_text != blank and rest_text != blank
+                    assign has_colon = true
+                  endif
+                endif
+              -%}
+              <li class="svc-inc-lrow{% unless has_colon %} svc-inc-lrow--single{% endunless %}" {{ block.shopify_attributes }}>
+                <span class="svc-inc-idx tnum">{{ num }}</span>
+                {%- if has_colon -%}
+                  <{{ subheading_tag }} class="svc-inc-lead rd-t-{{ subheading_tag }}">{{ lead_text | escape }}</{{ subheading_tag }}>
+                  <{{ body_tag }} class="svc-inc-desc rd-t-{{ body_tag }} rd-text-block">{{ rest_text | escape }}</{{ body_tag }}>
+                {%- else -%}
+                  <{{ subheading_tag }} class="svc-inc-lead svc-inc-lead--full rd-t-{{ subheading_tag }}">{{ raw_text | escape }}</{{ subheading_tag }}>
+                {%- endif -%}
+                <span class="svc-inc-dot" aria-hidden="true"></span>
+              </li>
+            {%- endfor -%}
+          </ol>
+        {%- endif -%}
+      {%- endif -%}
     {%- endif -%}
   </div>
 </section>
+
+<style>
+  #svc-inc-{{ section.id }} {
+    padding: clamp(64px, 8vw, 112px) 0;
+    background: var(--bg, #0E0E10);
+    color: var(--fg, #F2F2EE);
+  }
+  #svc-inc-{{ section.id }} .svc-inc-wrap {
+    min-width: 0;
+  }
+  #svc-inc-{{ section.id }} .svc-inc-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: clamp(20px, 4vw, 56px);
+    align-items: end;
+    margin-bottom: clamp(32px, 4.5vw, 52px);
+  }
+  #svc-inc-{{ section.id }} .svc-inc-h {
+    margin: 0;
+    font-family: var(--font-syne, 'Syne', sans-serif);
+    font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    color: var(--fg, #F2F2EE);
+    text-wrap: balance;
+    max-width: 22ch;
+    overflow-wrap: break-word;
+  }
+  #svc-inc-{{ section.id }} .svc-inc-intro {
+    margin: 0;
+    max-width: 60ch;
+    font-size: 1rem;
+    line-height: 1.62;
+    color: var(--ink-2, var(--mut, #B9B9B2));
+  }
+  #svc-inc-{{ section.id }} .svc-inc-idx {
+    font-family: var(--font-syne, 'Syne', sans-serif);
+    font-variant-numeric: tabular-nums;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink-3, rgba(185, 185, 178, 0.65));
+    transition: color 0.2s ease;
+  }
+  #svc-inc-{{ section.id }} .svc-inc-lead {
+    margin: 0;
+    font-family: var(--font-syne, 'Syne', sans-serif);
+    font-size: clamp(1.05rem, 1.35vw, 1.25rem);
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+    color: var(--fg, #F2F2EE);
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+  #svc-inc-{{ section.id }} .svc-inc-desc {
+    margin: 0;
+    font-size: 0.96875rem;
+    line-height: 1.6;
+    color: var(--ink-2, var(--mut, #B9B9B2));
+    max-width: 66ch;
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+  #svc-inc-{{ section.id }} .svc-inc-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--line, #2E2E32);
+    justify-self: end;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+  }
+
+  /* 1. ledger_rows */
+  #svc-inc-{{ section.id }} .svc-inc-ledger {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--line, #2E2E32);
+  }
+  #svc-inc-{{ section.id }} .svc-inc-lrow {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 0.85fr) minmax(0, 1.35fr) 18px;
+    align-items: baseline;
+    gap: 16px 28px;
+    padding: clamp(20px, 2.4vw, 28px) 8px;
+    border-bottom: 1px solid var(--line, #2E2E32);
+    transition: background-color 0.2s ease;
+  }
+  #svc-inc-{{ section.id }} .svc-inc-lrow--single {
+    grid-template-columns: 48px minmax(0, 1fr) 18px;
+  }
+  #svc-inc-{{ section.id }} .svc-inc-lrow:hover {
+    background: var(--subtle-fill, rgba(128, 128, 128, 0.04));
+  }
+  #svc-inc-{{ section.id }} .svc-inc-lrow:hover .svc-inc-idx {
+    color: var(--acc-text, var(--acc, #C6F432));
+  }
+  #svc-inc-{{ section.id }} .svc-inc-lrow:hover .svc-inc-dot {
+    background: var(--acc, #C6F432);
+    transform: scale(1.25);
+  }
+
+  /* 2. split_sticky */
+  #svc-inc-{{ section.id }} .svc-inc-split {
+    display: grid;
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+    gap: clamp(32px, 5vw, 72px);
+    align-items: start;
+  }
+  #svc-inc-{{ section.id }} .svc-inc-sticky {
+    position: sticky;
+    top: 110px;
+    min-width: 0;
+  }
+  #svc-inc-{{ section.id }} .svc-inc-sticky .svc-inc-intro {
+    margin-top: 18px;
+  }
+  #svc-inc-{{ section.id }} .svc-inc-counter {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 28px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line, #2E2E32);
+    font-size: 13px;
+    color: var(--ink-2, var(--mut, #B9B9B2));
+  }
+  #svc-inc-{{ section.id }} .svc-inc-count-num {
+    font-family: var(--font-syne, 'Syne', sans-serif);
+    font-weight: 700;
+    color: var(--acc-text, var(--acc, #C6F432));
+  }
+  #svc-inc-{{ section.id }} .svc-inc-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--line, #2E2E32);
+    min-width: 0;
+  }
+  #svc-inc-{{ section.id }} .svc-inc-row {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) 14px;
+    align-items: baseline;
+    gap: 16px;
+    padding: clamp(20px, 2.4vw, 28px) 4px;
+    border-bottom: 1px solid var(--line, #2E2E32);
+    transition: background-color 0.2s ease;
+  }
+  #svc-inc-{{ section.id }} .svc-inc-row-body {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+  #svc-inc-{{ section.id }} .svc-inc-row:hover {
+    background: var(--subtle-fill, rgba(128, 128, 128, 0.04));
+  }
+  #svc-inc-{{ section.id }} .svc-inc-row:hover .svc-inc-idx {
+    color: var(--acc-text, var(--acc, #C6F432));
+  }
+  #svc-inc-{{ section.id }} .svc-inc-row:hover .svc-inc-dot {
+    background: var(--acc, #C6F432);
+  }
+
+  /* 3. bento_asymmetric */
+  #svc-inc-{{ section.id }} .svc-inc-bento {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    border-top: 1px solid var(--line, #2E2E32);
+    border-left: 1px solid var(--line, #2E2E32);
+  }
+  #svc-inc-{{ section.id }} .svc-inc-cell {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: clamp(24px, 3vw, 40px);
+    padding: clamp(24px, 2.8vw, 36px);
+    border-right: 1px solid var(--line, #2E2E32);
+    border-bottom: 1px solid var(--line, #2E2E32);
+    background: transparent;
+    min-width: 0;
+    transition: background-color 0.22s ease;
+  }
+  #svc-inc-{{ section.id }} .svc-inc-cell:hover {
+    background: var(--surface, var(--card, #17171A));
+  }
+  #svc-inc-{{ section.id }} .svc-span-12 {
+    grid-column: span 12;
+  }
+  #svc-inc-{{ section.id }} .svc-span-7 {
+    grid-column: span 7;
+  }
+  #svc-inc-{{ section.id }} .svc-span-6 {
+    grid-column: span 6;
+  }
+  #svc-inc-{{ section.id }} .svc-span-5 {
+    grid-column: span 5;
+  }
+  #svc-inc-{{ section.id }} .svc-span-4 {
+    grid-column: span 4;
+  }
+  #svc-inc-{{ section.id }} .svc-inc-cell-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  #svc-inc-{{ section.id }} .svc-inc-big-idx {
+    font-family: var(--font-syne, 'Syne', sans-serif);
+    font-variant-numeric: tabular-nums;
+    font-size: clamp(1.35rem, 2vw, 1.85rem);
+    line-height: 1;
+    font-weight: 700;
+    color: var(--ink-3, rgba(185, 185, 178, 0.55));
+    transition: color 0.2s ease;
+  }
+  #svc-inc-{{ section.id }} .svc-inc-cell:hover .svc-inc-big-idx {
+    color: var(--acc-text, var(--acc, #C6F432));
+  }
+  #svc-inc-{{ section.id }} .svc-inc-cell:hover .svc-inc-dot {
+    background: var(--acc, #C6F432);
+  }
+  #svc-inc-{{ section.id }} .svc-inc-cell-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  /* 4. two_col_spec */
+  #svc-inc-{{ section.id }} .svc-inc-matrix {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid var(--line, #2E2E32);
+    border-left: 1px solid var(--line, #2E2E32);
+  }
+  #svc-inc-{{ section.id }} .svc-inc-spec {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    align-items: baseline;
+    gap: 16px;
+    padding: clamp(22px, 2.6vw, 32px);
+    border-right: 1px solid var(--line, #2E2E32);
+    border-bottom: 1px solid var(--line, #2E2E32);
+    min-width: 0;
+    transition: background-color 0.2s ease;
+  }
+  #svc-inc-{{ section.id }} .svc-inc-spec--wide {
+    grid-column: 1 / -1;
+  }
+  #svc-inc-{{ section.id }} .svc-inc-spec-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+  #svc-inc-{{ section.id }} .svc-inc-spec:hover {
+    background: var(--subtle-fill, rgba(128, 128, 128, 0.04));
+  }
+  #svc-inc-{{ section.id }} .svc-inc-spec:hover .svc-inc-idx {
+    color: var(--acc-text, var(--acc, #C6F432));
+  }
+
+  /* Responsive */
+  @media (max-width: 920px) {
+    #svc-inc-{{ section.id }} .svc-inc-head,
+    #svc-inc-{{ section.id }} .svc-inc-split {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    #svc-inc-{{ section.id }} .svc-inc-sticky {
+      position: static;
+    }
+    #svc-inc-{{ section.id }} .svc-inc-lrow {
+      grid-template-columns: 40px minmax(0, 1fr) 12px;
+      gap: 8px 14px;
+    }
+    #svc-inc-{{ section.id }} .svc-inc-lrow .svc-inc-desc {
+      grid-column: 2 / 3;
+    }
+    #svc-inc-{{ section.id }} .svc-inc-lrow .svc-inc-dot {
+      grid-column: 3 / 4;
+      grid-row: 1 / 2;
+    }
+    #svc-inc-{{ section.id }} .svc-span-7,
+    #svc-inc-{{ section.id }} .svc-span-5,
+    #svc-inc-{{ section.id }} .svc-span-4 {
+      grid-column: span 6;
+    }
+  }
+
+  @media (max-width: 640px) {
+    #svc-inc-{{ section.id }} .svc-span-12,
+    #svc-inc-{{ section.id }} .svc-span-7,
+    #svc-inc-{{ section.id }} .svc-span-6,
+    #svc-inc-{{ section.id }} .svc-span-5,
+    #svc-inc-{{ section.id }} .svc-span-4 {
+      grid-column: span 12;
+    }
+    #svc-inc-{{ section.id }} .svc-inc-matrix {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    #svc-inc-{{ section.id }} .svc-inc-lrow,
+    #svc-inc-{{ section.id }} .svc-inc-row {
+      grid-template-columns: 34px minmax(0, 1fr);
+      padding-left: 0;
+      padding-right: 0;
+    }
+    #svc-inc-{{ section.id }} .svc-inc-lrow .svc-inc-dot,
+    #svc-inc-{{ section.id }} .svc-inc-row .svc-inc-dot {
+      display: none;
+    }
+    #svc-inc-{{ section.id }} .svc-inc-spec {
+      grid-template-columns: 36px minmax(0, 1fr);
+      padding: 20px 16px;
+    }
+  }
+</style>
 
 {% schema %}
 {
@@ -32,10 +568,28 @@
       "default": "scheme-1"
     },
     {
+      "type": "select",
+      "id": "layout_style",
+      "label": "Estilo de diseño",
+      "default": "ledger_rows",
+      "options": [
+        { "value": "ledger_rows", "label": "Filas editoriales (Ledger)" },
+        { "value": "split_sticky", "label": "Columna fija y lista" },
+        { "value": "bento_asymmetric", "label": "Retícula asimétrica arquitectónica" },
+        { "value": "two_col_spec", "label": "Matriz técnica de 2 columnas" }
+      ]
+    },
+    {
       "type": "text",
       "id": "heading",
       "label": "Titular de sección",
       "default": "¿Qué incluye el desarrollo de una tienda Shopify?"
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Introducción opcional",
+      "default": ""
     },
     {
       "type": "header",

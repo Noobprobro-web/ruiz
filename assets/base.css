@@ -835,13 +835,6 @@ svg.i {
   gap: 4px;
 }
 
-.mega-l2-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-
 .mega-l2-item.is-active {
   background: var(--subtle-fill, rgba(242, 242, 238, 0.06));
 }
@@ -920,6 +913,18 @@ svg.i {
   font-size: 12.5px;
   line-height: 1.4;
   display: block;
+}
+
+.mega-item.mega-l2-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.mega-item.mega-l2-item b {
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 .mega-feature {

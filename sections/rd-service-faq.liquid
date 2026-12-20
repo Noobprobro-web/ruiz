@@ -1,26 +1,224 @@
 {%- liquid
+  assign layout_style = section.settings.layout_style | default: 'split_sticky'
   assign heading_tag = section.settings.heading_tag | default: 'h2'
   assign subheading_tag = section.settings.subheading_tag | default: 'h3'
   assign body_tag = section.settings.body_tag | default: 'p'
 -%}
-<section class="faq wrap color-{{ section.settings.color_scheme | default: 'scheme-1' }} rd-scheme" id="faq">
-  <{{ heading_tag }} class="rd-t-{{ heading_tag }}">{{ section.settings.heading | escape }}</{{ heading_tag }}>
-  {%- if section.blocks.size > 0 -%}
-    <div class="faq-list">
-      {%- for block in section.blocks -%}
-        <details class="qa glass" {{ block.shopify_attributes }}>
-          <summary>
-            <span class="rd-t-{{ subheading_tag }}">{{ block.settings.question | escape }}</span>
-            <i aria-hidden="true"></i>
-          </summary>
-          <div class="qa-body">
-            <{{ body_tag }} class="rd-t-{{ body_tag }} rd-text-block">{{ block.settings.answer | escape }}</{{ body_tag }}>
-          </div>
-        </details>
-      {%- endfor -%}
+
+<section
+  class="sec svc-faq svc-faq--{{ layout_style }} color-{{ section.settings.color_scheme | default: 'scheme-1' }} rd-scheme"
+  id="svc-faq-{{ section.id }}"
+>
+  <div class="wrap svc-faq-wrap" id="faq">
+    <div class="svc-faq-layout">
+      <div class="svc-faq-head">
+        <{{ heading_tag }} class="svc-faq-h rd-t-{{ heading_tag }}">{{ section.settings.heading | escape }}</{{ heading_tag }}>
+      </div>
+
+      {%- if section.blocks.size > 0 -%}
+        <div class="svc-faq-ledger">
+          {%- for block in section.blocks -%}
+            {%- assign num = forloop.index | prepend: '0' | slice: -2, 2 -%}
+            <details class="svc-faq-item" {{ block.shopify_attributes }}>
+              <summary class="svc-faq-sum">
+                <span class="svc-faq-idx tnum">{{ num }}</span>
+                <span class="svc-faq-q rd-t-{{ subheading_tag }}">{{ block.settings.question | escape }}</span>
+                <span class="svc-faq-toggle" aria-hidden="true"></span>
+              </summary>
+              <div class="svc-faq-ans">
+                <{{ body_tag }} class="svc-faq-a rd-t-{{ body_tag }} rd-text-block">{{ block.settings.answer | escape }}</{{ body_tag }}>
+              </div>
+            </details>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
     </div>
-  {%- endif -%}
+  </div>
 </section>
+
+<style>
+  #svc-faq-{{ section.id }} {
+    padding: clamp(64px, 8vw, 112px) 0;
+    background: var(--bg, #0E0E10);
+    color: var(--fg, #F2F2EE);
+  }
+  #svc-faq-{{ section.id }} .svc-faq-wrap {
+    min-width: 0;
+  }
+  #svc-faq-{{ section.id }} .svc-faq-h {
+    margin: 0;
+    font-family: var(--font-syne, 'Syne', sans-serif);
+    font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    color: var(--fg, #F2F2EE);
+    text-wrap: balance;
+    max-width: 18ch;
+    overflow-wrap: break-word;
+  }
+
+  /* 1. split_sticky (0.78fr sticky left H2 + 1.22fr hairline accordion ledger) */
+  #svc-faq-{{ section.id }}.svc-faq--split_sticky .svc-faq-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+    gap: clamp(32px, 5vw, 72px);
+    align-items: start;
+  }
+  #svc-faq-{{ section.id }}.svc-faq--split_sticky .svc-faq-head {
+    position: sticky;
+    top: 110px;
+    min-width: 0;
+  }
+
+  /* 2. centered_ledger (Full-width editorial header + hairline accordion ledger) */
+  #svc-faq-{{ section.id }}.svc-faq--centered_ledger .svc-faq-layout {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(32px, 4.5vw, 52px);
+  }
+  #svc-faq-{{ section.id }}.svc-faq--centered_ledger .svc-faq-h {
+    max-width: 24ch;
+  }
+
+  /* Accordion Hairline Ledger */
+  #svc-faq-{{ section.id }} .svc-faq-ledger {
+    width: 100%;
+    min-width: 0;
+    border-top: 1px solid var(--line, #2E2E32);
+  }
+  #svc-faq-{{ section.id }} .svc-faq-item {
+    border-bottom: 1px solid var(--line, #2E2E32);
+    background: transparent;
+    border-radius: 0;
+    margin: 0;
+    padding: 0;
+  }
+  #svc-faq-{{ section.id }} .svc-faq-sum {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) 24px;
+    align-items: center;
+    gap: 14px;
+    min-height: 64px;
+    padding: clamp(18px, 2.2vw, 26px) 0;
+    cursor: pointer;
+    user-select: none;
+    color: var(--fg, #F2F2EE);
+    transition: color 0.2s ease;
+  }
+  #svc-faq-{{ section.id }} .svc-faq-sum::-webkit-details-marker {
+    display: none;
+  }
+  #svc-faq-{{ section.id }} .svc-faq-idx {
+    font-family: var(--font-syne, 'Syne', sans-serif);
+    font-variant-numeric: tabular-nums;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink-3, rgba(185, 185, 178, 0.65));
+    transition: color 0.2s ease;
+  }
+  #svc-faq-{{ section.id }} .svc-faq-item[open] .svc-faq-idx,
+  #svc-faq-{{ section.id }} .svc-faq-sum:hover .svc-faq-idx {
+    color: var(--acc-text, var(--acc, #C6F432));
+  }
+  #svc-faq-{{ section.id }} .svc-faq-q {
+    font-family: var(--font-syne, 'Syne', sans-serif);
+    font-size: clamp(1.05rem, 1.4vw, 1.25rem);
+    line-height: 1.32;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+    color: var(--fg, #F2F2EE);
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+  #svc-faq-{{ section.id }} .svc-faq-toggle {
+    position: relative;
+    width: 18px;
+    height: 18px;
+    justify-self: end;
+    flex-shrink: 0;
+  }
+  #svc-faq-{{ section.id }} .svc-faq-toggle::before,
+  #svc-faq-{{ section.id }} .svc-faq-toggle::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    background: var(--fg, #F2F2EE);
+    transform: translate(-50%, -50%);
+    transition: transform 0.22s ease, background-color 0.22s ease;
+  }
+  #svc-faq-{{ section.id }} .svc-faq-toggle::before {
+    width: 14px;
+    height: 1.5px;
+  }
+  #svc-faq-{{ section.id }} .svc-faq-toggle::after {
+    width: 1.5px;
+    height: 14px;
+  }
+  #svc-faq-{{ section.id }} .svc-faq-sum:hover .svc-faq-toggle::before,
+  #svc-faq-{{ section.id }} .svc-faq-sum:hover .svc-faq-toggle::after {
+    background: var(--acc-text, var(--acc, #C6F432));
+  }
+  #svc-faq-{{ section.id }} .svc-faq-item[open] .svc-faq-toggle::before {
+    background: var(--acc-text, var(--acc, #C6F432));
+  }
+  #svc-faq-{{ section.id }} .svc-faq-item[open] .svc-faq-toggle::after {
+    transform: translate(-50%, -50%) rotate(90deg);
+    opacity: 0;
+  }
+  #svc-faq-{{ section.id }} .svc-faq-ans {
+    padding: 0 24px clamp(22px, 2.6vw, 30px) 58px;
+  }
+  #svc-faq-{{ section.id }} .svc-faq-a {
+    margin: 0;
+    max-width: 68ch;
+    font-size: 0.9875rem;
+    line-height: 1.65;
+    color: var(--ink-2, var(--mut, #B9B9B2));
+    overflow-wrap: break-word;
+  }
+
+  @media (max-width: 880px) {
+    #svc-faq-{{ section.id }}.svc-faq--split_sticky .svc-faq-layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    #svc-faq-{{ section.id }}.svc-faq--split_sticky .svc-faq-head {
+      position: static;
+    }
+  }
+
+  @media (max-width: 560px) {
+    #svc-faq-{{ section.id }} .svc-faq-sum {
+      grid-template-columns: 32px minmax(0, 1fr) 20px;
+      gap: 10px;
+    }
+    #svc-faq-{{ section.id }} .svc-faq-ans {
+      padding: 0 0 22px 42px;
+    }
+  }
+</style>
+
+{%- if section.blocks.size > 0 -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {%- for block in section.blocks -%}
+          {
+            "@type": "Question",
+            "name": {{ block.settings.question | json }},
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": {{ block.settings.answer | json }}
+            }
+          }{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      ]
+    }
+  </script>
+{%- endif -%}
 
 {% schema %}
 {
@@ -32,6 +230,16 @@
       "id": "color_scheme",
       "label": "Esquema de colores",
       "default": "scheme-1"
+    },
+    {
+      "type": "select",
+      "id": "layout_style",
+      "label": "Estilo de diseño",
+      "default": "split_sticky",
+      "options": [
+        { "value": "split_sticky", "label": "Columna fija y acordeón" },
+        { "value": "centered_ledger", "label": "Listado editorial completo" }
+      ]
     },
     {
       "type": "text",

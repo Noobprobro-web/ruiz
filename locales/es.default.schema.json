@@ -144,6 +144,7 @@
     "rd_faq": { "name": "Preguntas frecuentes" },
     "rd_quote_band": { "name": "Banda de cotización" },
     "rd_plan_product": { "name": "Ficha de plan" },
+    "rd_hosting_promo": { "name": "Promo Hosting y Dominio" },
     "rd_service_hero": { "name": "Servicio: Hero y plano" },
     "rd_service_includes": { "name": "Servicio: Qué incluye" },
     "rd_service_audience": { "name": "Servicio: Para quién es" },

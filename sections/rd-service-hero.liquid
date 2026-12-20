@@ -1,4 +1,5 @@
 {%- liquid
+  assign hero_layout = section.settings.hero_layout | default: 'split_device'
   assign showcase_file = section.settings.showcase_asset | default: 'rd-full-aiklo.webp'
   assign showcase_url = section.settings.showcase_url | default: 'aiklo.es'
   assign showcase_src = showcase_file | asset_url
@@ -26,160 +27,1296 @@
   assign shot_alt = section.settings.showcase_image.alt | default: showcase_url | escape
   assign heading_tag = section.settings.heading_tag | default: 'h1'
   assign body_tag = section.settings.body_tag | default: 'p'
+  assign crumb_text = section.settings.breadcrumb_label | default: page.title
+  assign svc_name = section.settings.service_name | default: page.title
 -%}
 
-<section class="svc-hero color-{{ section.settings.color_scheme | default: 'scheme-1' }} rd-scheme" id="srv-hero-{{ section.id }}">
-  <div class="wrap svc-hero-inner">
-    <nav class="crumbs" aria-label="{{ 'general.breadcrumb' | t }}">
-      <span class="crumb"><a href="{{ routes.root_url }}#servicios">Servicios</a></span>
-      <i aria-hidden="true">/</i>
-      <span class="crumb" aria-current="page">{{ section.settings.breadcrumb_label | default: page.title | escape }}</span>
-    </nav>
+{%- capture hero_crumbs -%}
+  <nav class="svc-crumbs" aria-label="{{ 'general.breadcrumb' | t }}">
+    <a class="svc-crumb-link" href="{{ routes.root_url }}">Inicio</a>
+    <span class="svc-crumb-sep" aria-hidden="true">/</span>
+    <a class="svc-crumb-link" href="{{ routes.root_url }}#servicios">Servicios</a>
+    <span class="svc-crumb-sep" aria-hidden="true">/</span>
+    <span class="svc-crumb-current" aria-current="page">{{ crumb_text | escape }}</span>
+  </nav>
+{%- endcapture -%}
 
-    <{{ heading_tag }} class="svc-title rd-t-{{ heading_tag }}">
-      {%- if h_words.size >= 4 -%}
-        {%- assign split_at = h_words.size | minus: 2 -%}
-        {%- for w in h_words -%}
-          {%- if forloop.index0 == split_at -%}<span class="chrome-acc">{%- endif -%}
-          {{ w | escape }}
-          {%- if forloop.last -%}</span>{%- else -%}{{ ' ' }}{%- endif -%}
-        {%- endfor -%}
-      {%- else -%}
-        <span class="chrome">{{ heading_text | escape }}</span>
-      {%- endif -%}
-    </{{ heading_tag }}>
+{%- capture hero_heading -%}
+  <{{ heading_tag }} class="svc-title rd-t-{{ heading_tag }}">
+    {%- if h_words.size >= 4 -%}
+      {%- assign split_at = h_words.size | minus: 2 -%}
+      {%- for w in h_words -%}
+        {% if forloop.index0 > 0 %}{{ ' ' }}{% endif %}{% if forloop.index0 == split_at %}<span class="svc-h-acc">{% endif %}{{ w | escape }}{% if forloop.last %}</span>{% endif %}
+      {%- endfor -%}
+    {%- else -%}
+      {{ heading_text | escape }}
+    {%- endif -%}
+  </{{ heading_tag }}>
+{%- endcapture -%}
 
-    <{{ body_tag }} class="lede pdp-lead rd-t-{{ body_tag }} rd-text-block">{{ section.settings.intro | escape }}</{{ body_tag }}>
-
-    <div class="hero-ctas">
-      <a class="btn btn-solid" href="#cotizar">
-        <span>{{ section.settings.primary_label | default: 'Pedir mi cotización' | escape }}</span>
-      </a>
-      <a class="btn btn-glass" href="{{ section.settings.secondary_url | default: fallback_sec_url }}">
-        <span>{{ section.settings.secondary_label | default: 'Ver proyectos' | escape }}</span>
-      </a>
-    </div>
-  </div>
-
-  <div class="svc-stage">
-    <a
-      href="#rd-project-modal"
-      role="button"
-      class="device glass svc-device"
-      data-project-open
-      data-full-src="{{ showcase_src }}"
-      data-title="{{ section.settings.service_name | default: page.title | escape }}"
-      data-meta="{{ section.settings.diagram_title | escape }}"
-      data-url="{{ showcase_url | escape }}"
-      data-pills="{{ section.settings.breadcrumb_label | default: page.title | escape }}"
-      data-tags="{{ section.settings.breadcrumb_label | default: page.title | escape }}"
-      aria-label="Abrir vista completa de {{ showcase_url | escape }}"
-    >
-      <span class="device-bar">
-        <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span class="url glass"><em>https://</em>{{ showcase_url | escape }}</span>
-        <span class="bar-end" aria-hidden="true"></span>
-      </span>
-      <span class="device-screen svc-screen">
-        {%- if section.settings.showcase_image != blank -%}
-          {{ section.settings.showcase_image | image_url: width: 1440 | image_tag: class: 'svc-shot', loading: 'eager', decoding: 'async', alt: shot_alt }}
-        {%- else -%}
-          <img
-            class="svc-shot"
-            src="{{ showcase_src }}"
-            alt="{{ section.settings.service_name | default: page.title | escape }} · {{ showcase_url | escape }}"
-            width="1080"
-            height="{{ showcase_h }}"
-            loading="eager"
-            decoding="async"
-          >
-        {%- endif -%}
-        <span class="live-badge glass">{{ 'projects.live_badge' | t }}</span>
-      </span>
+{%- capture hero_intro_ctas -%}
+  {%- if section.settings.intro != blank -%}
+    <{{ body_tag }} class="svc-lede rd-t-{{ body_tag }} rd-text-block">{{ section.settings.intro | escape }}</{{ body_tag }}>
+  {%- endif -%}
+  <div class="svc-ctas">
+    <a class="btn btn-solid svc-btn-primary" href="#cotizar">
+      <span>{{ section.settings.primary_label | default: 'Pedir mi cotización' | escape }}</span>
+    </a>
+    <a class="btn svc-btn-secondary" href="{{ section.settings.secondary_url | default: fallback_sec_url }}">
+      <span>{{ section.settings.secondary_label | default: 'Ver proyectos' | escape }}</span>
+      <span class="svc-btn-arr" aria-hidden="true">&rarr;</span>
     </a>
   </div>
+{%- endcapture -%}
 
+{%- capture hero_frame -%}
+  <a
+    href="#rd-project-modal"
+    role="button"
+    class="svc-frame"
+    data-project-open
+    data-full-src="{{ showcase_src }}"
+    data-title="{{ svc_name | escape }}"
+    data-meta="{{ section.settings.diagram_title | escape }}"
+    data-url="{{ showcase_url | escape }}"
+    data-pills="{{ crumb_text | escape }}"
+    data-tags="{{ crumb_text | escape }}"
+    aria-label="Abrir vista completa de {{ showcase_url | escape }}"
+  >
+    <span class="svc-frame-bar">
+      <span class="svc-frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="svc-frame-url"><em>https://</em>{{ showcase_url | escape }}</span>
+      <span class="svc-frame-live">
+        <i aria-hidden="true"></i>
+        <span>{{ 'projects.live_badge' | t }}</span>
+      </span>
+    </span>
+    <span class="svc-viewport">
+      {%- if section.settings.showcase_image != blank -%}
+        {{ section.settings.showcase_image | image_url: width: 1440 | image_tag: class: 'svc-shot', loading: 'eager', decoding: 'async', alt: shot_alt }}
+      {%- else -%}
+        <img
+          class="svc-shot"
+          src="{{ showcase_src }}"
+          alt="{{ svc_name | escape }} · {{ showcase_url | escape }}"
+          width="1080"
+          height="{{ showcase_h }}"
+          loading="eager"
+          decoding="async"
+        >
+      {%- endif -%}
+    </span>
+  </a>
+{%- endcapture -%}
+
+{%- capture hero_blueprint -%}
   {%- if section.blocks.size > 0 -%}
-    <div class="wrap svc-bp-wrap">
-      <div class="g-panel bp" role="region" aria-label="{{ section.settings.diagram_title | escape }}">
-        <div class="bp-bar">
-          <span class="bp-title">{{ section.settings.diagram_title | escape }}</span>
-          <span class="bp-count tnum">{{ section.blocks.size }} capas</span>
-        </div>
-        <ol class="bp-stack">
-          {%- for block in section.blocks -%}
-            {%- assign num = forloop.index | prepend: '0' | slice: -2, 2 -%}
-            <li
-              class="bp-item{% if forloop.first %} is-active{% endif %}"
-              data-bp-item="{{ forloop.index }}"
-              {{ block.shopify_attributes }}
+    {%- assign bp_total = section.blocks.size | prepend: '0' | slice: -2, 2 -%}
+    <div class="svc-bp bp" role="region" aria-label="{{ section.settings.diagram_title | escape }}">
+      <div class="svc-bp-head">
+        <span class="svc-bp-title">{{ section.settings.diagram_title | escape }}</span>
+        <span class="svc-bp-count tnum">{{ bp_total }} capas</span>
+      </div>
+      <ol class="svc-bp-list">
+        {%- for block in section.blocks -%}
+          {%- assign num = forloop.index | prepend: '0' | slice: -2, 2 -%}
+          <li
+            class="bp-item svc-bp-item{% if forloop.first %} is-active{% endif %}"
+            data-bp-item="{{ forloop.index }}"
+            {{ block.shopify_attributes }}
+          >
+            <button
+              type="button"
+              class="bp-layer svc-bp-btn"
+              data-layer="{{ forloop.index }}"
+              data-detail="{{ block.settings.detail | escape }}"
+              aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"
             >
-              <span class="bp-node" aria-hidden="true"></span>
-              <button
-                type="button"
-                class="bp-layer"
-                data-layer="{{ forloop.index }}"
-                data-detail="{{ block.settings.detail | escape }}"
-                aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"
-              >
-                <span class="bp-idx tnum">{{ num }}</span>
-                <span class="bp-ico" aria-hidden="true">{% render 'rd-icon', name: block.settings.icon %}</span>
-                <span class="bp-name">{{ block.settings.label | escape }}</span>
-                <span class="bp-arrow" aria-hidden="true">{% render 'rd-icon', name: 'arrow-right' %}</span>
-              </button>
-            </li>
-          {%- endfor -%}
-        </ol>
-        <div class="bp-readout" aria-live="polite">
-          <span class="bp-ro-idx">01</span>
-          <{{ body_tag }} class="bp-ro-text rd-t-{{ body_tag }} rd-text-block">{{ section.blocks.first.settings.detail | escape }}</{{ body_tag }}>
-        </div>
+              <span class="bp-idx svc-bp-idx tnum">{{ num }}</span>
+              <span class="bp-ico svc-bp-ico" aria-hidden="true">{% render 'rd-icon', name: block.settings.icon %}</span>
+              <span class="bp-name svc-bp-name">{{ block.settings.label | escape }}</span>
+              <span class="svc-bp-state tnum" aria-hidden="true">OK</span>
+              <span class="bp-arrow svc-bp-arr" aria-hidden="true">{% render 'rd-icon', name: 'arrow-right' %}</span>
+            </button>
+          </li>
+        {%- endfor -%}
+      </ol>
+      <div class="svc-bp-ro bp-readout" aria-live="polite">
+        <span class="bp-ro-idx svc-ro-idx tnum">01</span>
+        <{{ body_tag }} class="bp-ro-text svc-ro-text rd-t-{{ body_tag }} rd-text-block">{{ section.blocks.first.settings.detail | escape }}</{{ body_tag }}>
       </div>
     </div>
   {%- endif -%}
+{%- endcapture -%}
+
+<section
+  class="svc-hero svc-hero--{{ hero_layout }} color-{{ section.settings.color_scheme | default: 'scheme-1' }} rd-scheme"
+  id="svc-hero-{{ section.id }}"
+>
+  <div class="wrap svc-wrap">
+    {%- case hero_layout -%}
+
+      {%- when 'editorial_canvas' -%}
+        <div class="svc-ec-top">
+          {{ hero_crumbs }}
+          <div class="svc-ec-head">
+            <div class="svc-ec-title-col">
+              {{ hero_heading }}
+            </div>
+            <div class="svc-ec-side-col">
+              {{ hero_intro_ctas }}
+            </div>
+          </div>
+        </div>
+        <div class="svc-ec-stage">
+          <div class="svc-ec-device">
+            {{ hero_frame }}
+          </div>
+          {%- if section.blocks.size > 0 -%}
+            <div class="svc-ec-dock">
+              {{ hero_blueprint }}
+            </div>
+          {%- endif -%}
+        </div>
+
+      {%- when 'code_blueprint' -%}
+        <div class="svc-cb-head">
+          <div class="svc-cb-left">
+            {{ hero_crumbs }}
+            {{ hero_heading }}
+          </div>
+          <div class="svc-cb-right">
+            {{ hero_intro_ctas }}
+          </div>
+        </div>
+        <div class="svc-cb-workbench">
+          {%- if section.blocks.size > 0 -%}
+            <div class="svc-cb-panel-bp">
+              {{ hero_blueprint }}
+            </div>
+          {%- endif -%}
+          <div class="svc-cb-panel-view">
+            {{ hero_frame }}
+          </div>
+        </div>
+
+      {%- when 'commerce_funnel' -%}
+        <div class="svc-cf-head">
+          <div class="svc-cf-left">
+            {{ hero_crumbs }}
+            {{ hero_heading }}
+          </div>
+          <div class="svc-cf-right">
+            {{ hero_intro_ctas }}
+          </div>
+        </div>
+        <div class="svc-cf-stage">
+          <div class="svc-cf-browser">
+            {{ hero_frame }}
+          </div>
+          {%- if section.blocks.size > 0 -%}
+            <div class="svc-cf-ledger">
+              {{ hero_blueprint }}
+            </div>
+          {%- endif -%}
+        </div>
+
+      {%- when 'audit_diagnostic' -%}
+        <div class="svc-ad-head">
+          {{ hero_crumbs }}
+          <div class="svc-ad-head-grid">
+            <div class="svc-ad-title-col">
+              {{ hero_heading }}
+            </div>
+            <div class="svc-ad-cta-col">
+              {{ hero_intro_ctas }}
+            </div>
+          </div>
+        </div>
+        <div class="svc-ad-board">
+          {%- if section.blocks.size > 0 -%}
+            <div class="svc-ad-table">
+              {{ hero_blueprint }}
+            </div>
+          {%- endif -%}
+          <div class="svc-ad-preview">
+            {{ hero_frame }}
+          </div>
+        </div>
+
+      {%- when 'retainer_ops' -%}
+        <div class="svc-ro-board">
+          <div class="svc-ro-copy">
+            {{ hero_crumbs }}
+            {{ hero_heading }}
+            {{ hero_intro_ctas }}
+          </div>
+          <div class="svc-ro-command">
+            {%- if section.blocks.size > 0 -%}
+              {{ hero_blueprint }}
+            {%- endif -%}
+            <a
+              href="#rd-project-modal"
+              role="button"
+              class="svc-ro-monitor"
+              data-project-open
+              data-full-src="{{ showcase_src }}"
+              data-title="{{ svc_name | escape }}"
+              data-meta="{{ section.settings.diagram_title | escape }}"
+              data-url="{{ showcase_url | escape }}"
+              data-pills="{{ crumb_text | escape }}"
+              data-tags="{{ crumb_text | escape }}"
+              aria-label="Abrir vista monitoreada de {{ showcase_url | escape }}"
+            >
+              <span class="svc-ro-thumb">
+                {%- if section.settings.showcase_image != blank -%}
+                  {{ section.settings.showcase_image | image_url: width: 320 | image_tag: class: 'svc-ro-thumb-img', width: 160, height: 108, loading: 'eager', decoding: 'async', alt: shot_alt }}
+                {%- else -%}
+                  <img
+                    class="svc-ro-thumb-img"
+                    src="{{ showcase_src }}"
+                    alt="{{ svc_name | escape }} · {{ showcase_url | escape }}"
+                    width="160"
+                    height="108"
+                    loading="eager"
+                    decoding="async"
+                  >
+                {%- endif -%}
+              </span>
+              <span class="svc-ro-mon-meta">
+                <span class="svc-ro-mon-label">Producción activa · {{ 'projects.live_badge' | t }}</span>
+                <span class="svc-ro-mon-domain">https://{{ showcase_url | escape }}</span>
+              </span>
+              <span class="svc-ro-mon-open" aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </div>
+
+      {%- when 'creative_grid' -%}
+        <div class="svc-cg-grid">
+          <div class="svc-cg-copy">
+            {{ hero_crumbs }}
+            {{ hero_heading }}
+            {{ hero_intro_ctas }}
+            {%- if section.blocks.size > 0 -%}
+              <div class="svc-cg-pillars">
+                {{ hero_blueprint }}
+              </div>
+            {%- endif -%}
+          </div>
+          <div class="svc-cg-comp">
+            <a
+              href="#rd-project-modal"
+              role="button"
+              class="svc-cg-main-shot"
+              data-project-open
+              data-full-src="{{ showcase_src }}"
+              data-title="{{ svc_name | escape }}"
+              data-meta="{{ section.settings.diagram_title | escape }}"
+              data-url="{{ showcase_url | escape }}"
+              data-pills="{{ crumb_text | escape }}"
+              data-tags="{{ crumb_text | escape }}"
+              aria-label="Abrir dirección visual de {{ showcase_url | escape }}"
+            >
+              <span class="svc-cg-canvas">
+                {%- if section.settings.showcase_image != blank -%}
+                  {{ section.settings.showcase_image | image_url: width: 1440 | image_tag: class: 'svc-shot', loading: 'eager', decoding: 'async', alt: shot_alt }}
+                {%- else -%}
+                  <img
+                    class="svc-shot"
+                    src="{{ showcase_src }}"
+                    alt="{{ svc_name | escape }} · {{ showcase_url | escape }}"
+                    width="1080"
+                    height="{{ showcase_h }}"
+                    loading="eager"
+                    decoding="async"
+                  >
+                {%- endif -%}
+              </span>
+            </a>
+            <div class="svc-cg-aside">
+              <a
+                href="#rd-project-modal"
+                role="button"
+                class="svc-cg-detail-crop"
+                data-project-open
+                data-full-src="{{ showcase_src }}"
+                data-title="{{ svc_name | escape }}"
+                data-meta="{{ section.settings.diagram_title | escape }}"
+                data-url="{{ showcase_url | escape }}"
+                data-pills="{{ crumb_text | escape }}"
+                data-tags="{{ crumb_text | escape }}"
+                aria-label="Ampliar detalle visual de {{ showcase_url | escape }}"
+              >
+                {%- if section.settings.showcase_image != blank -%}
+                  {{ section.settings.showcase_image | image_url: width: 720 | image_tag: class: 'svc-cg-crop-img', width: 540, height: 680, loading: 'eager', decoding: 'async', alt: shot_alt }}
+                {%- else -%}
+                  <img
+                    class="svc-cg-crop-img"
+                    src="{{ showcase_src }}"
+                    alt="Detalle visual · {{ showcase_url | escape }}"
+                    width="540"
+                    height="680"
+                    loading="eager"
+                    decoding="async"
+                  >
+                {%- endif -%}
+              </a>
+              <div class="svc-cg-spec">
+                <span class="svc-cg-spec-k">Caso</span>
+                <span class="svc-cg-spec-v">{{ showcase_url | escape }}</span>
+                <span class="svc-cg-spec-k">Disciplina</span>
+                <span class="svc-cg-spec-v">{{ crumb_text | escape }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      {%- else -%}
+        <div class="svc-sd-grid">
+          <div class="svc-sd-copy">
+            {{ hero_crumbs }}
+            {{ hero_heading }}
+            {{ hero_intro_ctas }}
+            {%- if section.blocks.size > 0 -%}
+              <div class="svc-sd-bp">
+                {{ hero_blueprint }}
+              </div>
+            {%- endif -%}
+          </div>
+          <div class="svc-sd-stage">
+            {{ hero_frame }}
+          </div>
+        </div>
+
+    {%- endcase -%}
+  </div>
 </section>
 
 <style>
-  #srv-hero-{{ section.id }} .g-panel.bp {
-    background: var(--card, #17171A);
+  #svc-hero-{{ section.id }} {
+    position: relative;
+    padding: clamp(96px, 11vw, 148px) 0 clamp(56px, 7vw, 96px);
+    background: var(--bg, #0E0E10);
+    color: var(--fg, #F2F2EE);
+    border-bottom: 1px solid var(--line, #2E2E32);
+    text-align: left;
+    overflow-x: clip;
+  }
+  #svc-hero-{{ section.id }} .svc-wrap {
+    width: 100%;
+    min-width: 0;
+  }
+
+  /* Clean Breadcrumbs (no pills or kickers) */
+  #svc-hero-{{ section.id }} .svc-crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 clamp(18px, 2.2vw, 28px);
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--ink-2, var(--mut, #B9B9B2));
+  }
+  #svc-hero-{{ section.id }} .svc-crumb-link {
+    color: var(--ink-2, var(--mut, #B9B9B2));
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+  #svc-hero-{{ section.id }} .svc-crumb-link:hover,
+  #svc-hero-{{ section.id }} .svc-crumb-link:focus-visible {
+    color: var(--fg, #F2F2EE);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  #svc-hero-{{ section.id }} .svc-crumb-sep {
+    color: var(--ink-3, rgba(185, 185, 178, 0.55));
+    user-select: none;
+  }
+  #svc-hero-{{ section.id }} .svc-crumb-current {
+    color: var(--fg, #F2F2EE);
+    font-weight: 500;
+  }
+
+  /* Display Title (Syne, zero gradient text) */
+  #svc-hero-{{ section.id }} .svc-title {
+    margin: 0;
+    font-family: var(--font-syne, 'Syne', sans-serif);
+    font-size: clamp(2.1rem, 4.4vw, 4.25rem);
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    font-weight: 700;
+    color: var(--fg, #F2F2EE);
+    text-wrap: balance;
+    max-width: 17ch;
+    overflow-wrap: break-word;
+  }
+  #svc-hero-{{ section.id }} .svc-h-acc {
+    color: var(--acc-text, var(--acc, #C6F432));
+    background: none;
+    -webkit-text-fill-color: currentColor;
+  }
+
+  /* Intro & CTAs */
+  #svc-hero-{{ section.id }} .svc-lede {
+    margin: clamp(18px, 2vw, 26px) 0 0;
+    max-width: 58ch;
+    font-size: clamp(1rem, 1.15vw, 1.125rem);
+    line-height: 1.62;
+    color: var(--ink-2, var(--mut, #B9B9B2));
+  }
+  #svc-hero-{{ section.id }} .svc-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 16px;
+    margin-top: clamp(24px, 2.8vw, 34px);
+  }
+  #svc-hero-{{ section.id }} .svc-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 12px 24px;
+    background: var(--acc, #C6F432);
+    color: var(--ink-on-acc, #0E0E10);
+    border: 1px solid var(--acc, #C6F432);
+    border-radius: 0;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    box-shadow: none;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+  #svc-hero-{{ section.id }} .svc-btn-primary:hover,
+  #svc-hero-{{ section.id }} .svc-btn-primary:focus-visible {
+    transform: translateY(-1px);
+    opacity: 0.94;
+  }
+  #svc-hero-{{ section.id }} .svc-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 12px 22px;
+    background: transparent;
+    color: var(--fg, #F2F2EE);
     border: 1px solid var(--line, #2E2E32);
+    border-radius: 0;
+    font-weight: 500;
+    font-size: 14px;
+    text-decoration: none;
+    box-shadow: none;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+  }
+  #svc-hero-{{ section.id }} .svc-btn-secondary:hover,
+  #svc-hero-{{ section.id }} .svc-btn-secondary:focus-visible {
+    border-color: var(--fg, #F2F2EE);
+    background: var(--subtle-hover, rgba(128, 128, 128, 0.08));
+  }
+  #svc-hero-{{ section.id }} .svc-btn-arr {
+    display: inline-block;
+    transition: transform 0.22s ease;
+  }
+  #svc-hero-{{ section.id }} .svc-btn-secondary:hover .svc-btn-arr,
+  #svc-hero-{{ section.id }} .svc-btn-secondary:focus-visible .svc-btn-arr {
+    transform: translateX(4px);
+  }
+
+  /* Architectural Browser Frame */
+  #svc-hero-{{ section.id }} .svc-frame {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    background: var(--surface, var(--card, #17171A));
+    border: 1px solid var(--line, #2E2E32);
+    text-decoration: none;
+    color: inherit;
+    overflow: hidden;
+    transition: border-color 0.25s ease;
+  }
+  #svc-hero-{{ section.id }} .svc-frame:hover,
+  #svc-hero-{{ section.id }} .svc-frame:focus-visible {
+    border-color: var(--fg, #F2F2EE);
+  }
+  #svc-hero-{{ section.id }} .svc-frame-bar {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    min-height: 40px;
+    padding: 8px 14px;
+    background: var(--surface, var(--card, #17171A));
+    border-bottom: 1px solid var(--line, #2E2E32);
+    font-size: 12px;
+  }
+  #svc-hero-{{ section.id }} .svc-frame-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  #svc-hero-{{ section.id }} .svc-frame-dots i {
+    display: block;
+    width: 6px;
+    height: 6px;
+    border: 1px solid var(--line, #2E2E32);
+    background: transparent;
+  }
+  #svc-hero-{{ section.id }} .svc-frame-url {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--fg, #F2F2EE);
+    font-variant-numeric: tabular-nums;
+  }
+  #svc-hero-{{ section.id }} .svc-frame-url em {
+    font-style: normal;
+    color: var(--ink-3, rgba(185, 185, 178, 0.6));
+  }
+  #svc-hero-{{ section.id }} .svc-frame-live {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-2, var(--mut, #B9B9B2));
+    white-space: nowrap;
+  }
+  #svc-hero-{{ section.id }} .svc-frame-live i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--acc, #C6F432);
+  }
+  #svc-hero-{{ section.id }} .svc-viewport {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 11 / 12;
+    max-height: 620px;
+    overflow: hidden;
+    background: var(--bg, #0E0E10);
+  }
+  #svc-hero-{{ section.id }} .svc-shot {
+    display: block;
+    width: 100%;
+    height: auto;
+    transform: translateY(0);
+    transition: transform 5.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    #svc-hero-{{ section.id }} .svc-frame:hover .svc-shot,
+    #svc-hero-{{ section.id }} .svc-cg-main-shot:hover .svc-shot {
+      transform: translateY(-22%);
+    }
+  }
+
+  /* Interactive Blueprint Core (shared reset + base across all 7 variants) */
+  #svc-hero-{{ section.id }} .svc-bp {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
     box-shadow: none;
   }
-  #srv-hero-{{ section.id }} .bp-bar {
-    flex-wrap: wrap;
+  #svc-hero-{{ section.id }} .svc-bp-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line, #2E2E32);
+    font-size: 12px;
   }
-  #srv-hero-{{ section.id }} .bp-title {
-    letter-spacing: 0.16em;
+  #svc-hero-{{ section.id }} .svc-bp-title {
+    font-weight: 600;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--mut, #B9B9B2);
+    color: var(--ink-2, var(--mut, #B9B9B2));
+  }
+  #svc-hero-{{ section.id }} .svc-bp-count {
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-3, rgba(185, 185, 178, 0.68));
+  }
+  #svc-hero-{{ section.id }} .svc-bp-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  #svc-hero-{{ section.id }} .svc-bp-item {
+    margin: 0;
+    padding: 0;
+    position: relative;
+  }
+  #svc-hero-{{ section.id }} .svc-bp-item::before,
+  #svc-hero-{{ section.id }} .svc-bp-item::after {
+    display: none;
+  }
+  #svc-hero-{{ section.id }} .svc-bp-btn {
+    display: grid;
+    grid-template-columns: 28px 18px minmax(0, 1fr) 16px;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--line, #2E2E32);
+    border-radius: 0;
+    color: var(--ink-2, var(--mut, #B9B9B2));
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.35;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+  }
+  #svc-hero-{{ section.id }} .svc-bp-btn:hover,
+  #svc-hero-{{ section.id }} .svc-bp-btn:focus-visible {
+    background: var(--subtle-hover, rgba(128, 128, 128, 0.08));
+    color: var(--fg, #F2F2EE);
+  }
+  #svc-hero-{{ section.id }} .svc-bp-item.is-active .svc-bp-btn,
+  #svc-hero-{{ section.id }} .svc-bp-btn[aria-pressed="true"] {
+    background: var(--subtle-fill, rgba(128, 128, 128, 0.05));
+    color: var(--fg, #F2F2EE);
+  }
+  #svc-hero-{{ section.id }} .svc-bp-idx {
+    font-variant-numeric: tabular-nums;
     font-size: 12px;
     font-weight: 600;
+    color: var(--ink-3, rgba(185, 185, 178, 0.68));
   }
-  #srv-hero-{{ section.id }} .bp-layer {
-    grid-template-columns: 28px 20px minmax(0, 1fr) 16px;
+  #svc-hero-{{ section.id }} .svc-bp-item.is-active .svc-bp-idx,
+  #svc-hero-{{ section.id }} .svc-bp-btn[aria-pressed="true"] .svc-bp-idx {
+    color: var(--acc-text, var(--acc, #C6F432));
   }
-  #srv-hero-{{ section.id }} .bp-name {
+  #svc-hero-{{ section.id }} .svc-bp-ico {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    color: currentColor;
+  }
+  #svc-hero-{{ section.id }} .svc-bp-ico svg {
+    width: 16px;
+    height: 16px;
+  }
+  #svc-hero-{{ section.id }} .svc-bp-name {
+    min-width: 0;
+    font-weight: 500;
+    overflow-wrap: break-word;
+  }
+  #svc-hero-{{ section.id }} .svc-bp-state {
+    display: none;
+  }
+  #svc-hero-{{ section.id }} .svc-bp-arr {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    color: var(--ink-3, rgba(185, 185, 178, 0.6));
+    transition: transform 0.2s ease, color 0.2s ease;
+  }
+  #svc-hero-{{ section.id }} .svc-bp-arr svg {
+    width: 14px;
+    height: 14px;
+  }
+  #svc-hero-{{ section.id }} .svc-bp-item.is-active .svc-bp-arr,
+  #svc-hero-{{ section.id }} .svc-bp-btn:hover .svc-bp-arr {
+    transform: translateX(3px);
+    color: var(--acc-text, var(--acc, #C6F432));
+  }
+  #svc-hero-{{ section.id }} .svc-bp-ro {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: baseline;
+    gap: 14px;
+    padding: 16px 0 0;
+    margin: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+  }
+  #svc-hero-{{ section.id }} .svc-ro-idx {
+    font-family: var(--font-syne, 'Syne', sans-serif);
+    font-variant-numeric: tabular-nums;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--acc-text, var(--acc, #C6F432));
+  }
+  #svc-hero-{{ section.id }} .svc-ro-text {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.58;
+    color: var(--ink-2, var(--mut, #B9B9B2));
     min-width: 0;
     overflow-wrap: break-word;
   }
-  @media (max-width: 760px) {
-    #srv-hero-{{ section.id }} .g-panel.bp {
-      padding: 24px 18px;
-      border-radius: 22px;
+
+  /* ==========================================================================
+     1. split_device (Asymmetric 1.05fr / 0.95fr editorial split)
+     ========================================================================== */
+  #svc-hero-{{ section.id }} .svc-sd-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: clamp(32px, 4.5vw, 64px);
+    align-items: start;
+  }
+  #svc-hero-{{ section.id }} .svc-sd-copy,
+  #svc-hero-{{ section.id }} .svc-sd-stage {
+    min-width: 0;
+  }
+  #svc-hero-{{ section.id }} .svc-sd-bp {
+    margin-top: clamp(32px, 4vw, 48px);
+    padding-top: 4px;
+    border-top: 1px solid var(--line, #2E2E32);
+  }
+  #svc-hero-{{ section.id }}.svc-hero--split_device .svc-bp-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line, #2E2E32);
+  }
+  #svc-hero-{{ section.id }}.svc-hero--split_device .svc-bp-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    width: auto;
+    min-height: 40px;
+    padding: 8px 14px;
+    border: 1px solid var(--line, #2E2E32);
+    font-size: 13px;
+  }
+  #svc-hero-{{ section.id }}.svc-hero--split_device .svc-bp-item.is-active .svc-bp-btn,
+  #svc-hero-{{ section.id }}.svc-hero--split_device .svc-bp-btn[aria-pressed="true"] {
+    border-color: var(--acc, #C6F432);
+    background: var(--subtle-fill, rgba(128, 128, 128, 0.06));
+  }
+  #svc-hero-{{ section.id }}.svc-hero--split_device .svc-bp-ico,
+  #svc-hero-{{ section.id }}.svc-hero--split_device .svc-bp-arr {
+    display: none;
+  }
+
+  /* ==========================================================================
+     2. editorial_canvas (Manifesto 2-col header + full-width stage + docked bar)
+     ========================================================================== */
+  #svc-hero-{{ section.id }} .svc-ec-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+    gap: clamp(24px, 4vw, 56px);
+    align-items: end;
+    padding-bottom: clamp(28px, 3.6vw, 44px);
+    border-bottom: 1px solid var(--line, #2E2E32);
+  }
+  #svc-hero-{{ section.id }}.svc-hero--editorial_canvas .svc-title {
+    max-width: 18ch;
+    font-size: clamp(2.25rem, 4.9vw, 4.65rem);
+  }
+  #svc-hero-{{ section.id }}.svc-hero--editorial_canvas .svc-lede {
+    margin-top: 0;
+  }
+  #svc-hero-{{ section.id }} .svc-ec-stage {
+    margin-top: clamp(28px, 3.5vw, 44px);
+  }
+  #svc-hero-{{ section.id }}.svc-hero--editorial_canvas .svc-viewport {
+    aspect-ratio: 16 / 9;
+    max-height: 560px;
+  }
+  #svc-hero-{{ section.id }} .svc-ec-dock {
+    border: 1px solid var(--line, #2E2E32);
+    border-top: 0;
+    background: var(--surface, var(--card, #17171A));
+  }
+  #svc-hero-{{ section.id }}.svc-hero--editorial_canvas .svc-bp-head {
+    padding: 12px 18px;
+  }
+  #svc-hero-{{ section.id }}.svc-hero--editorial_canvas .svc-bp-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  }
+  #svc-hero-{{ section.id }}.svc-hero--editorial_canvas .svc-bp-item {
+    border-right: 1px solid var(--line, #2E2E32);
+  }
+  #svc-hero-{{ section.id }}.svc-hero--editorial_canvas .svc-bp-item:last-child {
+    border-right: 0;
+  }
+  #svc-hero-{{ section.id }}.svc-hero--editorial_canvas .svc-bp-btn {
+    grid-template-columns: 24px minmax(0, 1fr);
+    height: 100%;
+    padding: 14px 16px;
+  }
+  #svc-hero-{{ section.id }}.svc-hero--editorial_canvas .svc-bp-ico,
+  #svc-hero-{{ section.id }}.svc-hero--editorial_canvas .svc-bp-arr {
+    display: none;
+  }
+  #svc-hero-{{ section.id }}.svc-hero--editorial_canvas .svc-bp-item.is-active .svc-bp-btn {
+    box-shadow: inset 0 -2px 0 var(--acc, #C6F432);
+  }
+  #svc-hero-{{ section.id }}.svc-hero--editorial_canvas .svc-bp-ro {
+    padding: 16px 18px;
+  }
+
+  /* ==========================================================================
+     3. code_blueprint (Technical OS 2.0 Atelier 0.9fr / 1.1fr workbench)
+     ========================================================================== */
+  #svc-hero-{{ section.id }} .svc-cb-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: clamp(24px, 4vw, 56px);
+    align-items: end;
+    margin-bottom: clamp(32px, 4vw, 48px);
+  }
+  #svc-hero-{{ section.id }}.svc-hero--code_blueprint .svc-lede {
+    margin-top: 0;
+  }
+  #svc-hero-{{ section.id }} .svc-cb-workbench {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    border: 1px solid var(--line, #2E2E32);
+    background: var(--surface, var(--card, #17171A));
+  }
+  #svc-hero-{{ section.id }} .svc-cb-panel-bp {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border-right: 1px solid var(--line, #2E2E32);
+  }
+  #svc-hero-{{ section.id }}.svc-hero--code_blueprint .svc-bp {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+  #svc-hero-{{ section.id }}.svc-hero--code_blueprint .svc-bp-head {
+    min-height: 40px;
+    padding: 8px 18px;
+  }
+  #svc-hero-{{ section.id }}.svc-hero--code_blueprint .svc-bp-btn {
+    padding: 15px 18px;
+  }
+  #svc-hero-{{ section.id }}.svc-hero--code_blueprint .svc-bp-ro {
+    margin-top: auto;
+    padding: 18px;
+    background: var(--bg, #0E0E10);
+  }
+  #svc-hero-{{ section.id }} .svc-cb-panel-view {
+    min-width: 0;
+  }
+  #svc-hero-{{ section.id }}.svc-hero--code_blueprint .svc-frame {
+    border: 0;
+    height: 100%;
+  }
+  #svc-hero-{{ section.id }}.svc-hero--code_blueprint .svc-viewport {
+    aspect-ratio: 16 / 11;
+    max-height: 540px;
+  }
+
+  /* ==========================================================================
+     4. commerce_funnel (1.25fr storefront stage + 0.75fr conversion ledger)
+     ========================================================================== */
+  #svc-hero-{{ section.id }} .svc-cf-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: clamp(24px, 4vw, 52px);
+    align-items: end;
+    padding-bottom: clamp(28px, 3.2vw, 40px);
+    border-bottom: 1px solid var(--line, #2E2E32);
+  }
+  #svc-hero-{{ section.id }}.svc-hero--commerce_funnel .svc-lede {
+    margin-top: 0;
+  }
+  #svc-hero-{{ section.id }} .svc-cf-stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+    gap: clamp(20px, 2.5vw, 32px);
+    margin-top: clamp(28px, 3.2vw, 40px);
+    align-items: stretch;
+  }
+  #svc-hero-{{ section.id }}.svc-hero--commerce_funnel .svc-viewport {
+    aspect-ratio: 16 / 11;
+    max-height: 560px;
+  }
+  #svc-hero-{{ section.id }} .svc-cf-ledger {
+    display: flex;
+    min-width: 0;
+    border: 1px solid var(--line, #2E2E32);
+    background: var(--surface, var(--card, #17171A));
+  }
+  #svc-hero-{{ section.id }}.svc-hero--commerce_funnel .svc-bp {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+  #svc-hero-{{ section.id }}.svc-hero--commerce_funnel .svc-bp-head {
+    min-height: 40px;
+    padding: 8px 18px;
+  }
+  #svc-hero-{{ section.id }}.svc-hero--commerce_funnel .svc-bp-btn {
+    padding: 14px 18px;
+  }
+  #svc-hero-{{ section.id }}.svc-hero--commerce_funnel .svc-bp-ro {
+    margin-top: auto;
+    padding: 18px;
+    border-top: 1px solid var(--line, #2E2E32);
+  }
+
+  /* ==========================================================================
+     5. audit_diagnostic (CRO 1fr / 1fr diagnostic funnel table + storefront)
+     ========================================================================== */
+  #svc-hero-{{ section.id }} .svc-ad-head {
+    padding-bottom: clamp(28px, 3.2vw, 40px);
+    border-bottom: 1px solid var(--line, #2E2E32);
+  }
+  #svc-hero-{{ section.id }} .svc-ad-head-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    gap: clamp(24px, 4vw, 52px);
+    align-items: end;
+  }
+  #svc-hero-{{ section.id }}.svc-hero--audit_diagnostic .svc-lede {
+    margin-top: 0;
+  }
+  #svc-hero-{{ section.id }} .svc-ad-board {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(24px, 3.5vw, 44px);
+    margin-top: clamp(28px, 3.5vw, 44px);
+    align-items: start;
+  }
+  #svc-hero-{{ section.id }} .svc-ad-table {
+    min-width: 0;
+    border: 1px solid var(--line, #2E2E32);
+    background: var(--surface, var(--card, #17171A));
+  }
+  #svc-hero-{{ section.id }}.svc-hero--audit_diagnostic .svc-bp-head {
+    padding: 12px 18px;
+    background: var(--bg, #0E0E10);
+  }
+  #svc-hero-{{ section.id }}.svc-hero--audit_diagnostic .svc-bp-btn {
+    grid-template-columns: 28px 18px minmax(0, 1fr) auto 16px;
+    padding: 15px 18px;
+  }
+  #svc-hero-{{ section.id }}.svc-hero--audit_diagnostic .svc-bp-state {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-3, rgba(185, 185, 178, 0.65));
+  }
+  #svc-hero-{{ section.id }}.svc-hero--audit_diagnostic .svc-bp-state::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--line, #2E2E32);
+  }
+  #svc-hero-{{ section.id }}.svc-hero--audit_diagnostic .svc-bp-item.is-active .svc-bp-state {
+    color: var(--acc-text, var(--acc, #C6F432));
+  }
+  #svc-hero-{{ section.id }}.svc-hero--audit_diagnostic .svc-bp-item.is-active .svc-bp-state::before {
+    background: var(--acc, #C6F432);
+  }
+  #svc-hero-{{ section.id }}.svc-hero--audit_diagnostic .svc-bp-ro {
+    padding: 18px;
+    background: var(--bg, #0E0E10);
+  }
+
+  /* ==========================================================================
+     6. retainer_ops (1.08fr / 0.92fr SLA Command Module + 2x2 operational grid)
+     ========================================================================== */
+  #svc-hero-{{ section.id }} .svc-ro-board {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    gap: clamp(32px, 4.2vw, 60px);
+    align-items: start;
+  }
+  #svc-hero-{{ section.id }} .svc-ro-command {
+    min-width: 0;
+    border: 1px solid var(--line, #2E2E32);
+    background: var(--surface, var(--card, #17171A));
+  }
+  #svc-hero-{{ section.id }}.svc-hero--retainer_ops .svc-bp-head {
+    padding: 14px 18px;
+  }
+  #svc-hero-{{ section.id }}.svc-hero--retainer_ops .svc-bp-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #svc-hero-{{ section.id }}.svc-hero--retainer_ops .svc-bp-item:nth-child(odd) {
+    border-right: 1px solid var(--line, #2E2E32);
+  }
+  #svc-hero-{{ section.id }}.svc-hero--retainer_ops .svc-bp-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    height: 100%;
+    min-height: 112px;
+    padding: 16px 18px;
+  }
+  #svc-hero-{{ section.id }}.svc-hero--retainer_ops .svc-bp-ico,
+  #svc-hero-{{ section.id }}.svc-hero--retainer_ops .svc-bp-arr {
+    display: none;
+  }
+  #svc-hero-{{ section.id }}.svc-hero--retainer_ops .svc-bp-ro {
+    padding: 18px;
+  }
+  #svc-hero-{{ section.id }} .svc-ro-monitor {
+    display: grid;
+    grid-template-columns: 84px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    border-top: 1px solid var(--line, #2E2E32);
+    background: var(--bg, #0E0E10);
+    text-decoration: none;
+    color: inherit;
+    transition: background-color 0.2s ease;
+  }
+  #svc-hero-{{ section.id }} .svc-ro-monitor:hover,
+  #svc-hero-{{ section.id }} .svc-ro-monitor:focus-visible {
+    background: var(--subtle-hover, rgba(128, 128, 128, 0.08));
+  }
+  #svc-hero-{{ section.id }} .svc-ro-thumb {
+    display: block;
+    width: 84px;
+    height: 56px;
+    overflow: hidden;
+    border: 1px solid var(--line, #2E2E32);
+    background: var(--surface, var(--card, #17171A));
+  }
+  #svc-hero-{{ section.id }} .svc-ro-thumb-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+  }
+  #svc-hero-{{ section.id }} .svc-ro-mon-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+  }
+  #svc-hero-{{ section.id }} .svc-ro-mon-label {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--acc-text, var(--acc, #C6F432));
+  }
+  #svc-hero-{{ section.id }} .svc-ro-mon-domain {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--fg, #F2F2EE);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  #svc-hero-{{ section.id }} .svc-ro-mon-open {
+    color: var(--ink-2, var(--mut, #B9B9B2));
+    transition: transform 0.2s ease, color 0.2s ease;
+  }
+  #svc-hero-{{ section.id }} .svc-ro-monitor:hover .svc-ro-mon-open {
+    transform: translateX(4px);
+    color: var(--acc-text, var(--acc, #C6F432));
+  }
+
+  /* ==========================================================================
+     7. creative_grid (1fr / 1fr editorial split + asymmetric cropped composition)
+     ========================================================================== */
+  #svc-hero-{{ section.id }} .svc-cg-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(32px, 4.5vw, 64px);
+    align-items: start;
+  }
+  #svc-hero-{{ section.id }} .svc-cg-pillars {
+    margin-top: clamp(32px, 4vw, 46px);
+    border-top: 1px solid var(--line, #2E2E32);
+  }
+  #svc-hero-{{ section.id }}.svc-hero--creative_grid .svc-bp-list {
+    display: flex;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--line, #2E2E32);
+  }
+  #svc-hero-{{ section.id }}.svc-hero--creative_grid .svc-bp-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    width: auto;
+    min-height: 44px;
+    padding: 10px 14px;
+    border-bottom: 2px solid transparent;
+    font-size: 13px;
+  }
+  #svc-hero-{{ section.id }}.svc-hero--creative_grid .svc-bp-item.is-active .svc-bp-btn,
+  #svc-hero-{{ section.id }}.svc-hero--creative_grid .svc-bp-btn[aria-pressed="true"] {
+    border-bottom-color: var(--acc, #C6F432);
+    background: transparent;
+  }
+  #svc-hero-{{ section.id }}.svc-hero--creative_grid .svc-bp-ico,
+  #svc-hero-{{ section.id }}.svc-hero--creative_grid .svc-bp-arr {
+    display: none;
+  }
+  #svc-hero-{{ section.id }} .svc-cg-comp {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+    gap: 16px;
+    align-items: start;
+    min-width: 0;
+  }
+  #svc-hero-{{ section.id }} .svc-cg-main-shot {
+    display: block;
+    border: 1px solid var(--line, #2E2E32);
+    background: var(--surface, var(--card, #17171A));
+    overflow: hidden;
+    text-decoration: none;
+    transition: border-color 0.22s ease;
+  }
+  #svc-hero-{{ section.id }} .svc-cg-main-shot:hover,
+  #svc-hero-{{ section.id }} .svc-cg-main-shot:focus-visible {
+    border-color: var(--fg, #F2F2EE);
+  }
+  #svc-hero-{{ section.id }} .svc-cg-canvas {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+  }
+  #svc-hero-{{ section.id }} .svc-cg-aside {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-top: clamp(24px, 4vw, 52px);
+    min-width: 0;
+  }
+  #svc-hero-{{ section.id }} .svc-cg-detail-crop {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    border: 1px solid var(--line, #2E2E32);
+    overflow: hidden;
+    background: var(--surface, var(--card, #17171A));
+    transition: border-color 0.22s ease;
+  }
+  #svc-hero-{{ section.id }} .svc-cg-detail-crop:hover,
+  #svc-hero-{{ section.id }} .svc-cg-detail-crop:focus-visible {
+    border-color: var(--fg, #F2F2EE);
+  }
+  #svc-hero-{{ section.id }} .svc-cg-crop-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 36%;
+  }
+  #svc-hero-{{ section.id }} .svc-cg-spec {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 8px 12px;
+    padding: 14px;
+    border: 1px solid var(--line, #2E2E32);
+    background: var(--surface, var(--card, #17171A));
+    font-size: 12px;
+  }
+  #svc-hero-{{ section.id }} .svc-cg-spec-k {
+    color: var(--ink-3, rgba(185, 185, 178, 0.68));
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  #svc-hero-{{ section.id }} .svc-cg-spec-v {
+    color: var(--fg, #F2F2EE);
+    font-weight: 500;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* ==========================================================================
+     Responsive Breakpoints (Tablet & 320px Mobile)
+     ========================================================================== */
+  @media (max-width: 980px) {
+    #svc-hero-{{ section.id }} .svc-sd-grid,
+    #svc-hero-{{ section.id }} .svc-ec-head,
+    #svc-hero-{{ section.id }} .svc-cb-head,
+    #svc-hero-{{ section.id }} .svc-cb-workbench,
+    #svc-hero-{{ section.id }} .svc-cf-head,
+    #svc-hero-{{ section.id }} .svc-cf-stage,
+    #svc-hero-{{ section.id }} .svc-ad-head-grid,
+    #svc-hero-{{ section.id }} .svc-ad-board,
+    #svc-hero-{{ section.id }} .svc-ro-board,
+    #svc-hero-{{ section.id }} .svc-cg-grid {
+      grid-template-columns: minmax(0, 1fr);
     }
-    #srv-hero-{{ section.id }} .bp-stack {
-      padding-left: 20px;
+    #svc-hero-{{ section.id }} .svc-cb-panel-bp {
+      border-right: 0;
+      border-bottom: 1px solid var(--line, #2E2E32);
     }
-    #srv-hero-{{ section.id }} .bp-node {
-      left: -20px;
+    #svc-hero-{{ section.id }} .svc-title {
+      max-width: 20ch;
     }
-    #srv-hero-{{ section.id }} .bp-node::after {
-      width: 7px;
+  }
+
+  @media (max-width: 640px) {
+    #svc-hero-{{ section.id }} {
+      padding-top: 88px;
+      padding-bottom: 48px;
     }
-    #srv-hero-{{ section.id }} .bp-layer {
-      padding: 12px 10px;
-      gap: 8px;
-      grid-template-columns: 24px 18px minmax(0, 1fr) 14px;
+    #svc-hero-{{ section.id }} .svc-ctas {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    #svc-hero-{{ section.id }} .svc-btn-primary,
+    #svc-hero-{{ section.id }} .svc-btn-secondary {
+      width: 100%;
+    }
+    #svc-hero-{{ section.id }}.svc-hero--editorial_canvas .svc-bp-list,
+    #svc-hero-{{ section.id }}.svc-hero--retainer_ops .svc-bp-list {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    #svc-hero-{{ section.id }}.svc-hero--editorial_canvas .svc-bp-item,
+    #svc-hero-{{ section.id }}.svc-hero--retainer_ops .svc-bp-item:nth-child(odd) {
+      border-right: 0;
+    }
+    #svc-hero-{{ section.id }}.svc-hero--retainer_ops .svc-bp-btn {
+      min-height: 72px;
+    }
+    #svc-hero-{{ section.id }} .svc-ro-monitor {
+      grid-template-columns: 68px minmax(0, 1fr) auto;
+      padding: 12px 14px;
+    }
+    #svc-hero-{{ section.id }} .svc-ro-thumb {
+      width: 68px;
+      height: 48px;
+    }
+    #svc-hero-{{ section.id }} .svc-cg-comp {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    #svc-hero-{{ section.id }} .svc-cg-aside {
+      padding-top: 0;
+      display: grid;
+      grid-template-columns: 112px minmax(0, 1fr);
+      align-items: stretch;
+    }
+    #svc-hero-{{ section.id }} .svc-viewport {
+      aspect-ratio: 4 / 3;
     }
   }
 </style>
@@ -236,6 +1373,21 @@
       "id": "color_scheme",
       "label": "Esquema de colores",
       "default": "scheme-1"
+    },
+    {
+      "type": "select",
+      "id": "hero_layout",
+      "label": "Diseño del hero",
+      "default": "split_device",
+      "options": [
+        { "value": "split_device", "label": "Split editorial y navegador" },
+        { "value": "editorial_canvas", "label": "Lienzo editorial completo" },
+        { "value": "code_blueprint", "label": "Plano técnico OS 2.0" },
+        { "value": "commerce_funnel", "label": "Escenario ecommerce" },
+        { "value": "audit_diagnostic", "label": "Diagnóstico CRO" },
+        { "value": "retainer_ops", "label": "Operaciones y SLA" },
+        { "value": "creative_grid", "label": "Estudio creativo editorial" }
+      ]
     },
     {
       "type": "text",

@@ -3,17 +3,61 @@
     "hero": {
       "type": "rd-service-hero",
       "blocks": {
-        "l1": { "type": "layer", "settings": { "icon": "theme", "label": "Diseño a medida de tu marca", "detail": "Diseño a medida de tu marca, no una plantilla genérica." } },
-        "l2": { "type": "layer", "settings": { "icon": "catalog", "label": "WordPress y Elementor editable", "detail": "Desarrollo en WordPress y Elementor, editable por ti." } },
-        "l3": { "type": "layer", "settings": { "icon": "apps", "label": "Versión móvil cuidada", "detail": "Versión móvil cuidada." } },
-        "l4": { "type": "layer", "settings": { "icon": "speed", "label": "Base de SEO técnico", "detail": "Base de SEO técnico: estructura, velocidad y metadatos." } },
-        "l5": { "type": "layer", "settings": { "icon": "checkout", "label": "Formularios y contacto conectados", "detail": "Formularios y botones de contacto conectados." } }
+        "l1": {
+          "type": "layer",
+          "settings": {
+            "icon": "theme",
+            "label": "Diseño a medida de tu marca",
+            "detail": "Diseño a medida de tu marca, no una plantilla genérica."
+          }
+        },
+        "l2": {
+          "type": "layer",
+          "settings": {
+            "icon": "catalog",
+            "label": "WordPress y Elementor editable",
+            "detail": "Desarrollo en WordPress y Elementor, editable por ti."
+          }
+        },
+        "l3": {
+          "type": "layer",
+          "settings": {
+            "icon": "apps",
+            "label": "Versión móvil cuidada",
+            "detail": "Versión móvil cuidada."
+          }
+        },
+        "l4": {
+          "type": "layer",
+          "settings": {
+            "icon": "speed",
+            "label": "Base de SEO técnico",
+            "detail": "Base de SEO técnico: estructura, velocidad y metadatos."
+          }
+        },
+        "l5": {
+          "type": "layer",
+          "settings": {
+            "icon": "checkout",
+            "label": "Formularios y contacto conectados",
+            "detail": "Formularios y botones de contacto conectados."
+          }
+        }
       },
-      "block_order": ["l1", "l2", "l3", "l4", "l5"],
+      "block_order": [
+        "l1",
+        "l2",
+        "l3",
+        "l4",
+        "l5"
+      ],
       "settings": {
+        "hero_layout": "editorial_canvas",
+        "color_scheme": "scheme-1",
         "breadcrumb_label": "Creación de páginas web",
         "service_name": "Creación de páginas web",
         "heading": "Creación de páginas web que convierten visitas en clientes",
+        "accent_words": "clientes",
         "intro": "Diseñamos y desarrollamos tu página web en WordPress y Elementor: clara, rápida y pensada para que quien la visita te escriba o te compre.",
         "primary_label": "Pedir mi cotización",
         "secondary_label": "Ver proyectos",
@@ -23,53 +67,127 @@
         "showcase_url": "efinanzia.com"
       }
     },
-    "includes": {
-      "type": "rd-service-includes",
-      "blocks": {
-        "i1": { "type": "item", "settings": { "text": "Diseño a medida de tu marca, no una plantilla genérica." } },
-        "i2": { "type": "item", "settings": { "text": "Desarrollo en WordPress y Elementor, editable por ti." } },
-        "i3": { "type": "item", "settings": { "text": "Versión móvil cuidada." } },
-        "i4": { "type": "item", "settings": { "text": "Base de SEO técnico: estructura, velocidad y metadatos." } },
-        "i5": { "type": "item", "settings": { "text": "Formularios y botones de contacto conectados." } }
-      },
-      "block_order": ["i1", "i2", "i3", "i4", "i5"],
-      "settings": {
-        "heading": "¿Qué incluye la creación de tu página web?"
-      }
-    },
     "audience": {
       "type": "rd-service-audience",
       "settings": {
+        "layout_style": "inline_manifesto",
+        "color_scheme": "scheme-2",
         "heading": "¿Para quién es?",
         "statement": "Para marcas y negocios que necesitan una web nueva o rehacer una que no les trae clientes."
+      }
+    },
+    "includes": {
+      "type": "rd-service-includes",
+      "blocks": {
+        "i1": {
+          "type": "item",
+          "settings": {
+            "text": "Diseño a medida de tu marca, no una plantilla genérica."
+          }
+        },
+        "i2": {
+          "type": "item",
+          "settings": {
+            "text": "Desarrollo en WordPress y Elementor, editable por ti."
+          }
+        },
+        "i3": {
+          "type": "item",
+          "settings": {
+            "text": "Versión móvil cuidada."
+          }
+        },
+        "i4": {
+          "type": "item",
+          "settings": {
+            "text": "Base de SEO técnico: estructura, velocidad y metadatos."
+          }
+        },
+        "i5": {
+          "type": "item",
+          "settings": {
+            "text": "Formularios y botones de contacto conectados."
+          }
+        }
+      },
+      "block_order": [
+        "i1",
+        "i2",
+        "i3",
+        "i4",
+        "i5"
+      ],
+      "settings": {
+        "layout_style": "ledger_rows",
+        "color_scheme": "scheme-1",
+        "heading": "¿Qué incluye la creación de tu página web?"
       }
     },
     "steps": {
       "type": "rd-service-steps",
       "blocks": {
-        "s1": { "type": "step", "settings": { "text": "Nos cuentas tu negocio y tus objetivos." } },
-        "s2": { "type": "step", "settings": { "text": "Recibes una propuesta con alcance claro y link de pago." } },
-        "s3": { "type": "step", "settings": { "text": "Diseñamos, desarrollamos y publicamos tu web." } }
+        "s1": {
+          "type": "step",
+          "settings": {
+            "text": "Nos cuentas tu negocio y tus objetivos."
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "text": "Recibes una propuesta con alcance claro y link de pago."
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "text": "Diseñamos, desarrollamos y publicamos tu web."
+          }
+        }
       },
-      "block_order": ["s1", "s2", "s3"],
+      "block_order": [
+        "s1",
+        "s2",
+        "s3"
+      ],
       "settings": {
+        "layout_style": "editorial_columns",
+        "color_scheme": "scheme-3",
         "heading": "¿Cómo trabajamos?"
       }
     },
     "faq": {
       "type": "rd-service-faq",
       "blocks": {
-        "q1": { "type": "question", "settings": { "question": "¿Cuánto cuesta una página web?", "answer": "[AÑADE RANGO DE PRECIO]. Depende del número de páginas y de las funciones." } },
-        "q2": { "type": "question", "settings": { "question": "¿Cuánto tarda?", "answer": "[AÑADE PLAZO]." } }
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "¿Cuánto cuesta una página web?",
+            "answer": "[AÑADE RANGO DE PRECIO]. Depende del número de páginas y de las funciones."
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "¿Cuánto tarda?",
+            "answer": "[AÑADE PLAZO]."
+          }
+        }
       },
-      "block_order": ["q1", "q2"],
+      "block_order": [
+        "q1",
+        "q2"
+      ],
       "settings": {
+        "layout_style": "split_sticky",
+        "color_scheme": "scheme-1",
         "heading": "Preguntas frecuentes"
       }
     },
     "quote": {
       "type": "rd-quote-band",
       "settings": {
+        "color_scheme": "scheme-2",
         "heading": "¿Quieres cotizar tu página web?",
         "subtitle": "Cuéntanos tu negocio y tus objetivos. Recibes una propuesta con alcance claro y link de pago.",
         "cta_label": "Pedir mi cotización"
@@ -78,18 +196,71 @@
     "links": {
       "type": "rd-service-links",
       "blocks": {
-        "k1": { "type": "service_link", "settings": { "title": "Desarrollo Shopify", "url": "/pages/desarrollo-shopify" } },
-        "k2": { "type": "service_link", "settings": { "title": "Temas Shopify a medida", "url": "/pages/temas-shopify" } },
-        "k3": { "type": "service_link", "settings": { "title": "Ecommerce", "url": "/pages/ecommerce" } },
-        "k4": { "type": "service_link", "settings": { "title": "CRO (optimización de conversión)", "url": "/pages/cro-optimizacion-de-conversion" } },
-        "k5": { "type": "service_link", "settings": { "title": "Gestión de redes sociales", "url": "/pages/gestion-de-redes-sociales" } },
-        "k6": { "type": "service_link", "settings": { "title": "Mantenimiento web", "url": "/pages/mantenimiento-web" } }
+        "k1": {
+          "type": "service_link",
+          "settings": {
+            "title": "Desarrollo Shopify",
+            "url": "/pages/desarrollo-shopify"
+          }
+        },
+        "k2": {
+          "type": "service_link",
+          "settings": {
+            "title": "Temas Shopify a medida",
+            "url": "/pages/temas-shopify"
+          }
+        },
+        "k3": {
+          "type": "service_link",
+          "settings": {
+            "title": "Ecommerce",
+            "url": "/pages/ecommerce"
+          }
+        },
+        "k4": {
+          "type": "service_link",
+          "settings": {
+            "title": "CRO (optimización de conversión)",
+            "url": "/pages/cro-optimizacion-de-conversion"
+          }
+        },
+        "k5": {
+          "type": "service_link",
+          "settings": {
+            "title": "Gestión de redes sociales",
+            "url": "/pages/gestion-de-redes-sociales"
+          }
+        },
+        "k6": {
+          "type": "service_link",
+          "settings": {
+            "title": "Mantenimiento web",
+            "url": "/pages/mantenimiento-web"
+          }
+        }
       },
-      "block_order": ["k1", "k2", "k3", "k4", "k5", "k6"],
+      "block_order": [
+        "k1",
+        "k2",
+        "k3",
+        "k4",
+        "k5",
+        "k6"
+      ],
       "settings": {
+        "layout_style": "directory_rows",
+        "color_scheme": "scheme-1",
         "heading": "Otros servicios"
       }
     }
   },
-  "order": ["hero", "includes", "audience", "steps", "faq", "quote", "links"]
+  "order": [
+    "hero",
+    "audience",
+    "includes",
+    "steps",
+    "faq",
+    "quote",
+    "links"
+  ]
 }

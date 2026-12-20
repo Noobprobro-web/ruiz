@@ -3,43 +3,122 @@
     "hero": {
       "type": "rd-service-hero",
       "blocks": {
-        "l1": { "type": "layer", "settings": { "icon": "theme", "label": "Diseño en Figma antes de programar", "detail": "Diseño en Figma antes de programar." } },
-        "l2": { "type": "layer", "settings": { "icon": "catalog", "label": "Liquid con secciones editables", "detail": "Desarrollo en Liquid, con secciones editables desde el personalizador." } },
-        "l3": { "type": "layer", "settings": { "icon": "apps", "label": "Animaciones GSAP con criterio", "detail": "Animaciones con GSAP cuando aportan valor, sin recargar la página." } },
-        "l4": { "type": "layer", "settings": { "icon": "speed", "label": "Optimización de velocidad", "detail": "Optimización de velocidad." } },
-        "l5": { "type": "layer", "settings": { "icon": "shield", "label": "Base ordenada para crecer", "detail": "Una base ordenada para que tu tienda siga creciendo." } }
+        "l1": {
+          "type": "layer",
+          "settings": {
+            "icon": "theme",
+            "label": "Diseño en Figma antes de programar",
+            "detail": "Diseño en Figma antes de programar."
+          }
+        },
+        "l2": {
+          "type": "layer",
+          "settings": {
+            "icon": "catalog",
+            "label": "Liquid con secciones editables",
+            "detail": "Desarrollo en Liquid, con secciones editables desde el personalizador."
+          }
+        },
+        "l3": {
+          "type": "layer",
+          "settings": {
+            "icon": "apps",
+            "label": "Animaciones GSAP con criterio",
+            "detail": "Animaciones con GSAP cuando aportan valor, sin recargar la página."
+          }
+        },
+        "l4": {
+          "type": "layer",
+          "settings": {
+            "icon": "speed",
+            "label": "Optimización de velocidad",
+            "detail": "Optimización de velocidad."
+          }
+        },
+        "l5": {
+          "type": "layer",
+          "settings": {
+            "icon": "shield",
+            "label": "Base ordenada para crecer",
+            "detail": "Una base ordenada para que tu tienda siga creciendo."
+          }
+        }
       },
-      "block_order": ["l1", "l2", "l3", "l4", "l5"],
+      "block_order": [
+        "l1",
+        "l2",
+        "l3",
+        "l4",
+        "l5"
+      ],
       "settings": {
+        "hero_layout": "code_blueprint",
+        "color_scheme": "scheme-1",
         "breadcrumb_label": "Temas Shopify a medida",
         "service_name": "Temas Shopify a medida",
         "heading": "Temas Shopify a medida para marcas con identidad propia",
+        "accent_words": "medida",
         "intro": "Si una plantilla se te quedó corta, diseñamos y programamos un tema Shopify hecho para tu marca.",
         "primary_label": "Pedir mi cotización",
         "secondary_label": "Ver proyectos",
         "secondary_url": "/#proyectos",
         "diagram_title": "Plano de tema · Liquid OS 2.0",
-        "showcase_asset": "rd-full-cucuyo.webp",
+        "showcase_asset": "rd-full-cucuyo.png",
         "showcase_url": "cucuyohome.com"
       }
     },
     "includes": {
       "type": "rd-service-includes",
       "blocks": {
-        "i1": { "type": "item", "settings": { "text": "Diseño en Figma antes de programar." } },
-        "i2": { "type": "item", "settings": { "text": "Desarrollo en Liquid, con secciones editables desde el personalizador." } },
-        "i3": { "type": "item", "settings": { "text": "Animaciones con GSAP cuando aportan valor, sin recargar la página." } },
-        "i4": { "type": "item", "settings": { "text": "Optimización de velocidad." } },
-        "i5": { "type": "item", "settings": { "text": "Una base ordenada para que tu tienda siga creciendo." } }
+        "i1": {
+          "type": "item",
+          "settings": {
+            "text": "Diseño en Figma antes de programar."
+          }
+        },
+        "i2": {
+          "type": "item",
+          "settings": {
+            "text": "Desarrollo en Liquid, con secciones editables desde el personalizador."
+          }
+        },
+        "i3": {
+          "type": "item",
+          "settings": {
+            "text": "Animaciones con GSAP cuando aportan valor, sin recargar la página."
+          }
+        },
+        "i4": {
+          "type": "item",
+          "settings": {
+            "text": "Optimización de velocidad."
+          }
+        },
+        "i5": {
+          "type": "item",
+          "settings": {
+            "text": "Una base ordenada para que tu tienda siga creciendo."
+          }
+        }
       },
-      "block_order": ["i1", "i2", "i3", "i4", "i5"],
+      "block_order": [
+        "i1",
+        "i2",
+        "i3",
+        "i4",
+        "i5"
+      ],
       "settings": {
+        "layout_style": "two_col_spec",
+        "color_scheme": "scheme-1",
         "heading": "¿Qué incluye un tema Shopify a medida?"
       }
     },
     "audience": {
       "type": "rd-service-audience",
       "settings": {
+        "layout_style": "architectural_frame",
+        "color_scheme": "scheme-2",
         "heading": "¿Para quién es?",
         "statement": "Para marcas que quieren una tienda distinta a las demás, y para agencias que necesitan un developer de temas."
       }
@@ -47,29 +126,68 @@
     "steps": {
       "type": "rd-service-steps",
       "blocks": {
-        "s1": { "type": "step", "settings": { "text": "Revisamos tu marca y tus referencias." } },
-        "s2": { "type": "step", "settings": { "text": "Recibes una propuesta con alcance claro y link de pago." } },
-        "s3": { "type": "step", "settings": { "text": "Diseñamos, programamos y publicamos el tema." } }
+        "s1": {
+          "type": "step",
+          "settings": {
+            "text": "Revisamos tu marca y tus referencias."
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "text": "Recibes una propuesta con alcance claro y link de pago."
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "text": "Diseñamos, programamos y publicamos el tema."
+          }
+        }
       },
-      "block_order": ["s1", "s2", "s3"],
+      "block_order": [
+        "s1",
+        "s2",
+        "s3"
+      ],
       "settings": {
+        "layout_style": "sticky_vertical",
+        "color_scheme": "scheme-1",
         "heading": "¿Cómo trabajamos?"
       }
     },
     "faq": {
       "type": "rd-service-faq",
       "blocks": {
-        "q1": { "type": "question", "settings": { "question": "¿Cuánto cuesta un tema a medida?", "answer": "[AÑADE RANGO DE PRECIO]. Depende de las secciones y las páginas." } },
-        "q2": { "type": "question", "settings": { "question": "¿Puedo editarlo yo después?", "answer": "Sí, las secciones se editan desde el personalizador de Shopify." } }
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "¿Cuánto cuesta un tema a medida?",
+            "answer": "[AÑADE RANGO DE PRECIO]. Depende de las secciones y las páginas."
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "¿Puedo editarlo yo después?",
+            "answer": "Sí, las secciones se editan desde el personalizador de Shopify."
+          }
+        }
       },
-      "block_order": ["q1", "q2"],
+      "block_order": [
+        "q1",
+        "q2"
+      ],
       "settings": {
+        "layout_style": "split_sticky",
+        "color_scheme": "scheme-2",
         "heading": "Preguntas frecuentes"
       }
     },
     "quote": {
       "type": "rd-quote-band",
       "settings": {
+        "color_scheme": "scheme-1",
         "heading": "¿Quieres cotizar un tema Shopify a medida?",
         "subtitle": "Revisamos tu marca y tus referencias. Recibes una propuesta con alcance claro y link de pago.",
         "cta_label": "Pedir mi cotización"
@@ -78,18 +196,71 @@
     "links": {
       "type": "rd-service-links",
       "blocks": {
-        "k1": { "type": "service_link", "settings": { "title": "Creación de páginas web", "url": "/pages/creacion-de-paginas-web" } },
-        "k2": { "type": "service_link", "settings": { "title": "Desarrollo Shopify", "url": "/pages/desarrollo-shopify" } },
-        "k3": { "type": "service_link", "settings": { "title": "Ecommerce", "url": "/pages/ecommerce" } },
-        "k4": { "type": "service_link", "settings": { "title": "CRO (optimización de conversión)", "url": "/pages/cro-optimizacion-de-conversion" } },
-        "k5": { "type": "service_link", "settings": { "title": "Gestión de redes sociales", "url": "/pages/gestion-de-redes-sociales" } },
-        "k6": { "type": "service_link", "settings": { "title": "Mantenimiento web", "url": "/pages/mantenimiento-web" } }
+        "k1": {
+          "type": "service_link",
+          "settings": {
+            "title": "Creación de páginas web",
+            "url": "/pages/creacion-de-paginas-web"
+          }
+        },
+        "k2": {
+          "type": "service_link",
+          "settings": {
+            "title": "Desarrollo Shopify",
+            "url": "/pages/desarrollo-shopify"
+          }
+        },
+        "k3": {
+          "type": "service_link",
+          "settings": {
+            "title": "Ecommerce",
+            "url": "/pages/ecommerce"
+          }
+        },
+        "k4": {
+          "type": "service_link",
+          "settings": {
+            "title": "CRO (optimización de conversión)",
+            "url": "/pages/cro-optimizacion-de-conversion"
+          }
+        },
+        "k5": {
+          "type": "service_link",
+          "settings": {
+            "title": "Gestión de redes sociales",
+            "url": "/pages/gestion-de-redes-sociales"
+          }
+        },
+        "k6": {
+          "type": "service_link",
+          "settings": {
+            "title": "Mantenimiento web",
+            "url": "/pages/mantenimiento-web"
+          }
+        }
       },
-      "block_order": ["k1", "k2", "k3", "k4", "k5", "k6"],
+      "block_order": [
+        "k1",
+        "k2",
+        "k3",
+        "k4",
+        "k5",
+        "k6"
+      ],
       "settings": {
+        "layout_style": "directory_rows",
+        "color_scheme": "scheme-1",
         "heading": "Otros servicios"
       }
     }
   },
-  "order": ["hero", "includes", "audience", "steps", "faq", "quote", "links"]
+  "order": [
+    "hero",
+    "includes",
+    "audience",
+    "steps",
+    "faq",
+    "quote",
+    "links"
+  ]
 }

@@ -1,25 +1,429 @@
 {%- liquid
+  assign layout_style = section.settings.layout_style | default: 'connected_rail'
   assign heading_tag = section.settings.heading_tag | default: 'h2'
   assign subheading_tag = section.settings.subheading_tag | default: 'h3'
+  assign body_tag = section.settings.body_tag | default: 'p'
+  assign step_count = section.blocks.size | at_least: 1
 -%}
-<section class="sec color-{{ section.settings.color_scheme | default: 'scheme-1' }} rd-scheme" id="como-trabajamos">
-  <div class="wrap">
-    <div class="sec-head">
-      <{{ heading_tag }} class="rd-t-{{ heading_tag }}">{{ section.settings.heading | escape }}</{{ heading_tag }}>
-    </div>
-    {%- if section.blocks.size > 0 -%}
-      <ol class="g-grid-3 srv-steps-grid">
-        {%- for block in section.blocks -%}
-          {%- assign num = forloop.index | prepend: '0' | slice: -2, 2 -%}
-          <li class="g-card glass" {{ block.shopify_attributes }}>
-            <span class="g-num tnum">{{ num }}</span>
-            <{{ subheading_tag }} class="rd-t-{{ subheading_tag }}">{{ block.settings.text | escape }}</{{ subheading_tag }}>
-          </li>
-        {%- endfor -%}
-      </ol>
+
+<section
+  class="sec svc-steps svc-steps--{{ layout_style }} color-{{ section.settings.color_scheme | default: 'scheme-1' }} rd-scheme"
+  id="svc-steps-{{ section.id }}"
+>
+  <div class="wrap svc-steps-wrap" id="como-trabajamos">
+    {%- if layout_style == 'sticky_vertical' -%}
+      <div class="svc-steps-split">
+        <div class="svc-steps-sticky">
+          <{{ heading_tag }} class="svc-steps-h rd-t-{{ heading_tag }}">{{ section.settings.heading | escape }}</{{ heading_tag }}>
+        </div>
+        {%- if section.blocks.size > 0 -%}
+          <ol class="svc-steps-vrail">
+            {%- for block in section.blocks -%}
+              {%- liquid
+                assign num = forloop.index | prepend: '0' | slice: -2, 2
+                assign raw_text = block.settings.text | strip
+                assign has_colon = false
+                assign lead_text = raw_text
+                assign rest_text = ''
+                if raw_text contains ':'
+                  assign parts = raw_text | split: ':'
+                  assign lead_text = parts.first | strip
+                  assign rest_text = raw_text | remove_first: parts.first | remove_first: ':' | strip
+                  if lead_text != blank and rest_text != blank
+                    assign has_colon = true
+                  endif
+                endif
+              -%}
+              <li class="svc-steps-vitem" {{ block.shopify_attributes }}>
+                <span class="svc-steps-vmarker" aria-hidden="true">
+                  <span class="svc-steps-vdot"></span>
+                </span>
+                <span class="svc-steps-vnum tnum">{{ num }}</span>
+                <div class="svc-steps-vcopy">
+                  {%- if has_colon -%}
+                    <{{ subheading_tag }} class="svc-steps-lead rd-t-{{ subheading_tag }}">{{ lead_text | escape }}</{{ subheading_tag }}>
+                    <{{ body_tag }} class="svc-steps-desc rd-t-{{ body_tag }} rd-text-block">{{ rest_text | escape }}</{{ body_tag }}>
+                  {%- else -%}
+                    <{{ subheading_tag }} class="svc-steps-lead rd-t-{{ subheading_tag }}">{{ raw_text | escape }}</{{ subheading_tag }}>
+                  {%- endif -%}
+                </div>
+              </li>
+            {%- endfor -%}
+          </ol>
+        {%- endif -%}
+      </div>
+
+    {%- elsif layout_style == 'editorial_columns' -%}
+      <div class="svc-steps-head">
+        <{{ heading_tag }} class="svc-steps-h rd-t-{{ heading_tag }}">{{ section.settings.heading | escape }}</{{ heading_tag }}>
+      </div>
+      {%- if section.blocks.size > 0 -%}
+        <ol class="svc-steps-cols" style="--step-cols: {{ step_count }};">
+          {%- for block in section.blocks -%}
+            {%- liquid
+              assign num = forloop.index | prepend: '0' | slice: -2, 2
+              assign raw_text = block.settings.text | strip
+              assign has_colon = false
+              assign lead_text = raw_text
+              assign rest_text = ''
+              if raw_text contains ':'
+                assign parts = raw_text | split: ':'
+                assign lead_text = parts.first | strip
+                assign rest_text = raw_text | remove_first: parts.first | remove_first: ':' | strip
+                if lead_text != blank and rest_text != blank
+                  assign has_colon = true
+                endif
+              endif
+            -%}
+            <li class="svc-steps-col" {{ block.shopify_attributes }}>
+              <span class="svc-steps-bignum tnum">{{ num }}</span>
+              <div class="svc-steps-col-copy">
+                {%- if has_colon -%}
+                  <{{ subheading_tag }} class="svc-steps-lead rd-t-{{ subheading_tag }}">{{ lead_text | escape }}</{{ subheading_tag }}>
+                  <{{ body_tag }} class="svc-steps-desc rd-t-{{ body_tag }} rd-text-block">{{ rest_text | escape }}</{{ body_tag }}>
+                {%- else -%}
+                  <{{ subheading_tag }} class="svc-steps-lead rd-t-{{ subheading_tag }}">{{ raw_text | escape }}</{{ subheading_tag }}>
+                {%- endif -%}
+              </div>
+            </li>
+          {%- endfor -%}
+        </ol>
+      {%- endif -%}
+
+    {%- else -%}
+      <div class="svc-steps-head">
+        <{{ heading_tag }} class="svc-steps-h rd-t-{{ heading_tag }}">{{ section.settings.heading | escape }}</{{ heading_tag }}>
+      </div>
+      {%- if section.blocks.size > 0 -%}
+        <ol class="svc-steps-rail" style="--step-cols: {{ step_count }};">
+          {%- for block in section.blocks -%}
+            {%- liquid
+              assign num = forloop.index | prepend: '0' | slice: -2, 2
+              assign raw_text = block.settings.text | strip
+              assign has_colon = false
+              assign lead_text = raw_text
+              assign rest_text = ''
+              if raw_text contains ':'
+                assign parts = raw_text | split: ':'
+                assign lead_text = parts.first | strip
+                assign rest_text = raw_text | remove_first: parts.first | remove_first: ':' | strip
+                if lead_text != blank and rest_text != blank
+                  assign has_colon = true
+                endif
+              endif
+            -%}
+            <li class="svc-steps-node" {{ block.shopify_attributes }}>
+              <div class="svc-steps-track">
+                <span class="svc-steps-pill tnum">
+                  <i aria-hidden="true"></i>
+                  <span>{{ num }}</span>
+                </span>
+              </div>
+              <div class="svc-steps-node-copy">
+                {%- if has_colon -%}
+                  <{{ subheading_tag }} class="svc-steps-lead rd-t-{{ subheading_tag }}">{{ lead_text | escape }}</{{ subheading_tag }}>
+                  <{{ body_tag }} class="svc-steps-desc rd-t-{{ body_tag }} rd-text-block">{{ rest_text | escape }}</{{ body_tag }}>
+                {%- else -%}
+                  <{{ subheading_tag }} class="svc-steps-lead rd-t-{{ subheading_tag }}">{{ raw_text | escape }}</{{ subheading_tag }}>
+                {%- endif -%}
+              </div>
+            </li>
+          {%- endfor -%}
+        </ol>
+      {%- endif -%}
     {%- endif -%}
   </div>
 </section>
+
+<style>
+  #svc-steps-{{ section.id }} {
+    padding: clamp(64px, 8vw, 112px) 0;
+    background: var(--bg, #0E0E10);
+    color: var(--fg, #F2F2EE);
+  }
+  #svc-steps-{{ section.id }} .svc-steps-wrap {
+    min-width: 0;
+  }
+  #svc-steps-{{ section.id }} .svc-steps-head {
+    margin-bottom: clamp(36px, 5vw, 56px);
+  }
+  #svc-steps-{{ section.id }} .svc-steps-h {
+    margin: 0;
+    font-family: var(--font-syne, 'Syne', sans-serif);
+    font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    color: var(--fg, #F2F2EE);
+    text-wrap: balance;
+    max-width: 22ch;
+    overflow-wrap: break-word;
+  }
+  #svc-steps-{{ section.id }} .svc-steps-lead {
+    margin: 0;
+    font-family: var(--font-syne, 'Syne', sans-serif);
+    font-size: clamp(1.08rem, 1.4vw, 1.28rem);
+    line-height: 1.34;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+    color: var(--fg, #F2F2EE);
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+  #svc-steps-{{ section.id }} .svc-steps-desc {
+    margin: 8px 0 0;
+    font-size: 0.96875rem;
+    line-height: 1.6;
+    color: var(--ink-2, var(--mut, #B9B9B2));
+    max-width: 46ch;
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+
+  /* 1. connected_rail (Horizontal connected timeline rail -> vertical rail on mobile) */
+  #svc-steps-{{ section.id }} .svc-steps-rail {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(var(--step-cols, 3), minmax(0, 1fr));
+    gap: 0;
+  }
+  #svc-steps-{{ section.id }} .svc-steps-node {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding-right: clamp(20px, 3vw, 40px);
+  }
+  #svc-steps-{{ section.id }} .svc-steps-node:last-child {
+    padding-right: 0;
+  }
+  #svc-steps-{{ section.id }} .svc-steps-track {
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin-bottom: 24px;
+    margin-right: calc(-1 * clamp(20px, 3vw, 40px));
+  }
+  #svc-steps-{{ section.id }} .svc-steps-node:last-child .svc-steps-track {
+    margin-right: 0;
+  }
+  #svc-steps-{{ section.id }} .svc-steps-track::after {
+    content: "";
+    flex: 1 1 auto;
+    height: 1px;
+    background: var(--line, #2E2E32);
+  }
+  #svc-steps-{{ section.id }} .svc-steps-pill {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 36px;
+    padding: 0 14px;
+    border: 1px solid var(--line, #2E2E32);
+    background: var(--bg, #0E0E10);
+    font-family: var(--font-syne, 'Syne', sans-serif);
+    font-variant-numeric: tabular-nums;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--fg, #F2F2EE);
+    transition: border-color 0.2s ease, color 0.2s ease;
+  }
+  #svc-steps-{{ section.id }} .svc-steps-pill i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--acc, #C6F432);
+  }
+  #svc-steps-{{ section.id }} .svc-steps-node:hover .svc-steps-pill {
+    border-color: var(--acc, #C6F432);
+    color: var(--acc-text, var(--acc, #C6F432));
+  }
+  #svc-steps-{{ section.id }} .svc-steps-node-copy {
+    min-width: 0;
+  }
+
+  /* 2. sticky_vertical (Asymmetric 0.8fr / 1.2fr + vertical connected timeline ledger) */
+  #svc-steps-{{ section.id }} .svc-steps-split {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(32px, 5vw, 72px);
+    align-items: start;
+  }
+  #svc-steps-{{ section.id }} .svc-steps-sticky {
+    position: sticky;
+    top: 110px;
+    min-width: 0;
+  }
+  #svc-steps-{{ section.id }} .svc-steps-vrail {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    position: relative;
+    border-top: 1px solid var(--line, #2E2E32);
+    min-width: 0;
+  }
+  #svc-steps-{{ section.id }} .svc-steps-vrail::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 11px;
+    width: 1px;
+    background: var(--line, #2E2E32);
+  }
+  #svc-steps-{{ section.id }} .svc-steps-vitem {
+    position: relative;
+    display: grid;
+    grid-template-columns: 24px 44px minmax(0, 1fr);
+    align-items: baseline;
+    gap: 14px;
+    padding: clamp(24px, 3vw, 34px) 0;
+    border-bottom: 1px solid var(--line, #2E2E32);
+  }
+  #svc-steps-{{ section.id }} .svc-steps-vmarker {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 23px;
+    height: 23px;
+    border: 1px solid var(--line, #2E2E32);
+    background: var(--bg, #0E0E10);
+    align-self: start;
+    margin-top: 2px;
+    transition: border-color 0.2s ease;
+  }
+  #svc-steps-{{ section.id }} .svc-steps-vdot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--acc, #C6F432);
+  }
+  #svc-steps-{{ section.id }} .svc-steps-vitem:hover .svc-steps-vmarker {
+    border-color: var(--acc, #C6F432);
+  }
+  #svc-steps-{{ section.id }} .svc-steps-vnum {
+    font-family: var(--font-syne, 'Syne', sans-serif);
+    font-variant-numeric: tabular-nums;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--acc-text, var(--acc, #C6F432));
+  }
+  #svc-steps-{{ section.id }} .svc-steps-vcopy {
+    min-width: 0;
+  }
+
+  /* 3. editorial_columns (Architectural columns separated by 1px vertical hairlines) */
+  #svc-steps-{{ section.id }} .svc-steps-cols {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(var(--step-cols, 3), minmax(0, 1fr));
+    border-top: 1px solid var(--line, #2E2E32);
+    border-bottom: 1px solid var(--line, #2E2E32);
+  }
+  #svc-steps-{{ section.id }} .svc-steps-col {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: clamp(28px, 4vw, 48px);
+    padding: clamp(28px, 3.5vw, 44px) clamp(20px, 2.6vw, 34px);
+    border-right: 1px solid var(--line, #2E2E32);
+    min-width: 0;
+    transition: background-color 0.2s ease;
+  }
+  #svc-steps-{{ section.id }} .svc-steps-col:first-child {
+    padding-left: 0;
+  }
+  #svc-steps-{{ section.id }} .svc-steps-col:last-child {
+    border-right: 0;
+    padding-right: 0;
+  }
+  #svc-steps-{{ section.id }} .svc-steps-bignum {
+    font-family: var(--font-syne, 'Syne', sans-serif);
+    font-variant-numeric: tabular-nums;
+    font-size: clamp(2.1rem, 3.6vw, 3.25rem);
+    line-height: 1;
+    letter-spacing: -0.04em;
+    font-weight: 700;
+    color: var(--ink-3, rgba(185, 185, 178, 0.55));
+    transition: color 0.2s ease;
+  }
+  #svc-steps-{{ section.id }} .svc-steps-col:hover .svc-steps-bignum {
+    color: var(--acc-text, var(--acc, #C6F432));
+  }
+  #svc-steps-{{ section.id }} .svc-steps-col-copy {
+    min-width: 0;
+  }
+
+  /* Responsive */
+  @media (max-width: 880px) {
+    #svc-steps-{{ section.id }} .svc-steps-split {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    #svc-steps-{{ section.id }} .svc-steps-sticky {
+      position: static;
+    }
+    /* Collapse horizontal rail cleanly to connected vertical rail */
+    #svc-steps-{{ section.id }} .svc-steps-rail {
+      position: relative;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+    }
+    #svc-steps-{{ section.id }} .svc-steps-rail::before {
+      content: "";
+      position: absolute;
+      top: 18px;
+      bottom: 18px;
+      left: 26px;
+      width: 1px;
+      background: var(--line, #2E2E32);
+    }
+    #svc-steps-{{ section.id }} .svc-steps-node {
+      display: grid;
+      grid-template-columns: 64px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+      padding: 0 0 28px;
+    }
+    #svc-steps-{{ section.id }} .svc-steps-node:last-child {
+      padding-bottom: 0;
+    }
+    #svc-steps-{{ section.id }} .svc-steps-track {
+      margin: 0;
+    }
+    #svc-steps-{{ section.id }} .svc-steps-track::after {
+      display: none;
+    }
+    #svc-steps-{{ section.id }} .svc-steps-pill {
+      padding: 0 11px;
+    }
+    /* Collapse editorial columns cleanly */
+    #svc-steps-{{ section.id }} .svc-steps-cols {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    #svc-steps-{{ section.id }} .svc-steps-col {
+      border-right: 0;
+      border-bottom: 1px solid var(--line, #2E2E32);
+      padding: 26px 0;
+      gap: 16px;
+    }
+    #svc-steps-{{ section.id }} .svc-steps-col:last-child {
+      border-bottom: 0;
+    }
+  }
+
+  @media (max-width: 520px) {
+    #svc-steps-{{ section.id }} .svc-steps-vitem {
+      grid-template-columns: 24px 36px minmax(0, 1fr);
+      gap: 10px;
+    }
+  }
+</style>
 
 {% schema %}
 {
@@ -31,6 +435,17 @@
       "id": "color_scheme",
       "label": "Esquema de colores",
       "default": "scheme-1"
+    },
+    {
+      "type": "select",
+      "id": "layout_style",
+      "label": "Estilo de diseño",
+      "default": "connected_rail",
+      "options": [
+        { "value": "connected_rail", "label": "Riel horizontal conectado" },
+        { "value": "sticky_vertical", "label": "Columna fija y línea vertical" },
+        { "value": "editorial_columns", "label": "Columnas arquitectónicas" }
+      ]
     },
     {
       "type": "text",

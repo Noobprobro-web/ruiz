@@ -1,32 +1,47 @@
 {%- liquid
+  assign layout_style = section.settings.layout_style | default: 'directory_rows'
   assign fallback_url = routes.root_url | append: '#servicios'
   assign page_path = '/pages/' | append: page.handle
   assign heading_tag = section.settings.heading_tag | default: 'h2'
   assign subheading_tag = section.settings.subheading_tag | default: 'h3'
+  assign visible_idx = 0
 -%}
-<section class="sec srv-links color-{{ section.settings.color_scheme | default: 'scheme-1' }} rd-scheme" id="otros-servicios">
-  <div class="wrap">
-    <div class="sec-head">
-      <{{ heading_tag }} class="rd-t-{{ heading_tag }}">{{ section.settings.heading | escape }}</{{ heading_tag }}>
+
+<section
+  class="sec svc-links svc-links--{{ layout_style }} color-{{ section.settings.color_scheme | default: 'scheme-1' }} rd-scheme"
+  id="svc-links-{{ section.id }}"
+>
+  <div class="wrap svc-links-wrap" id="otros-servicios">
+    <div class="svc-links-head">
+      <{{ heading_tag }} class="svc-links-h rd-t-{{ heading_tag }}">{{ section.settings.heading | escape }}</{{ heading_tag }}>
     </div>
-    <div class="g-grid-3">
+
+    <div class="svc-links-dir">
       {%- if section.settings.menu != blank and linklists[section.settings.menu].links.size > 0 -%}
         {%- for link in linklists[section.settings.menu].links -%}
           {%- unless link.current -%}
-            <a class="g-card glass" href="{{ link.url }}">
-              <span class="tag">Servicio</span>
-              <span class="arrow" aria-hidden="true"></span>
-              <{{ subheading_tag }} class="rd-t-{{ subheading_tag }}">{{ link.title | escape }}</{{ subheading_tag }}>
+            {%- liquid
+              assign visible_idx = visible_idx | plus: 1
+              assign num = visible_idx | prepend: '0' | slice: -2, 2
+            -%}
+            <a class="svc-links-row" href="{{ link.url }}">
+              <span class="svc-links-idx tnum">{{ num }}</span>
+              <{{ subheading_tag }} class="svc-links-title rd-t-{{ subheading_tag }}">{{ link.title | escape }}</{{ subheading_tag }}>
+              <span class="svc-links-arr" aria-hidden="true">&rarr;</span>
             </a>
           {%- endunless -%}
         {%- endfor -%}
       {%- else -%}
         {%- for block in section.blocks -%}
           {%- unless block.settings.url == page.url or block.settings.url == page_path -%}
-            <a class="g-card glass" href="{{ block.settings.url | default: fallback_url }}" {{ block.shopify_attributes }}>
-              <span class="tag">Servicio</span>
-              <span class="arrow" aria-hidden="true"></span>
-              <{{ subheading_tag }} class="rd-t-{{ subheading_tag }}">{{ block.settings.title | escape }}</{{ subheading_tag }}>
+            {%- liquid
+              assign visible_idx = visible_idx | plus: 1
+              assign num = visible_idx | prepend: '0' | slice: -2, 2
+            -%}
+            <a class="svc-links-row" href="{{ block.settings.url | default: fallback_url }}" {{ block.shopify_attributes }}>
+              <span class="svc-links-idx tnum">{{ num }}</span>
+              <{{ subheading_tag }} class="svc-links-title rd-t-{{ subheading_tag }}">{{ block.settings.title | escape }}</{{ subheading_tag }}>
+              <span class="svc-links-arr" aria-hidden="true">&rarr;</span>
             </a>
           {%- endunless -%}
         {%- endfor -%}
@@ -34,6 +49,126 @@
     </div>
   </div>
 </section>
+
+<style>
+  #svc-links-{{ section.id }} {
+    padding: clamp(64px, 8vw, 108px) 0;
+    background: var(--bg, #0E0E10);
+    color: var(--fg, #F2F2EE);
+  }
+  #svc-links-{{ section.id }} .svc-links-wrap {
+    min-width: 0;
+  }
+  #svc-links-{{ section.id }} .svc-links-head {
+    margin-bottom: clamp(28px, 4vw, 44px);
+  }
+  #svc-links-{{ section.id }} .svc-links-h {
+    margin: 0;
+    font-family: var(--font-syne, 'Syne', sans-serif);
+    font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    color: var(--fg, #F2F2EE);
+    text-wrap: balance;
+    max-width: 22ch;
+    overflow-wrap: break-word;
+  }
+
+  /* 1. directory_rows (AW Media full-width hairline service index) */
+  #svc-links-{{ section.id }}.svc-links--directory_rows .svc-links-dir {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--line, #2E2E32);
+  }
+  #svc-links-{{ section.id }}.svc-links--directory_rows .svc-links-row {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 16px;
+    padding: clamp(20px, 2.5vw, 28px) 8px;
+    border-bottom: 1px solid var(--line, #2E2E32);
+    text-decoration: none;
+    color: var(--fg, #F2F2EE);
+    transition: background-color 0.2s ease;
+  }
+
+  /* 2. two_col_index (Compact 2-column hairline directory) */
+  #svc-links-{{ section.id }}.svc-links--two_col_index .svc-links-dir {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid var(--line, #2E2E32);
+    border-left: 1px solid var(--line, #2E2E32);
+  }
+  #svc-links-{{ section.id }}.svc-links--two_col_index .svc-links-row {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 14px;
+    padding: clamp(20px, 2.4vw, 28px) clamp(18px, 2.4vw, 28px);
+    border-right: 1px solid var(--line, #2E2E32);
+    border-bottom: 1px solid var(--line, #2E2E32);
+    text-decoration: none;
+    color: var(--fg, #F2F2EE);
+    min-width: 0;
+    transition: background-color 0.2s ease;
+  }
+
+  /* Shared row elements & hover mechanics */
+  #svc-links-{{ section.id }} .svc-links-row:hover,
+  #svc-links-{{ section.id }} .svc-links-row:focus-visible {
+    background: var(--subtle-fill, rgba(128, 128, 128, 0.04));
+  }
+  #svc-links-{{ section.id }} .svc-links-idx {
+    font-family: var(--font-syne, 'Syne', sans-serif);
+    font-variant-numeric: tabular-nums;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink-3, rgba(185, 185, 178, 0.65));
+    transition: color 0.2s ease;
+  }
+  #svc-links-{{ section.id }} .svc-links-row:hover .svc-links-idx,
+  #svc-links-{{ section.id }} .svc-links-row:focus-visible .svc-links-idx {
+    color: var(--acc-text, var(--acc, #C6F432));
+  }
+  #svc-links-{{ section.id }} .svc-links-title {
+    margin: 0;
+    font-family: var(--font-syne, 'Syne', sans-serif);
+    font-size: clamp(1.1rem, 1.6vw, 1.4rem);
+    line-height: 1.26;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+    color: var(--fg, #F2F2EE);
+    min-width: 0;
+    overflow-wrap: break-word;
+    transition: transform 0.22s ease;
+  }
+  #svc-links-{{ section.id }} .svc-links-arr {
+    font-size: 1.2rem;
+    line-height: 1;
+    color: var(--ink-2, var(--mut, #B9B9B2));
+    transition: transform 0.22s ease, color 0.22s ease;
+  }
+  #svc-links-{{ section.id }} .svc-links-row:hover .svc-links-arr,
+  #svc-links-{{ section.id }} .svc-links-row:focus-visible .svc-links-arr {
+    transform: translateX(5px);
+    color: var(--acc-text, var(--acc, #C6F432));
+  }
+
+  @media (max-width: 760px) {
+    #svc-links-{{ section.id }}.svc-links--two_col_index .svc-links-dir {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    #svc-links-{{ section.id }}.svc-links--directory_rows .svc-links-row {
+      grid-template-columns: 36px minmax(0, 1fr) auto;
+      padding-left: 0;
+      padding-right: 0;
+    }
+    #svc-links-{{ section.id }}.svc-links--two_col_index .svc-links-row {
+      grid-template-columns: 36px minmax(0, 1fr) auto;
+      padding: 18px 16px;
+    }
+  }
+</style>
 
 {% schema %}
 {
@@ -45,6 +180,16 @@
       "id": "color_scheme",
       "label": "Esquema de colores",
       "default": "scheme-1"
+    },
+    {
+      "type": "select",
+      "id": "layout_style",
+      "label": "Estilo de diseño",
+      "default": "directory_rows",
+      "options": [
+        { "value": "directory_rows", "label": "Directorio en filas" },
+        { "value": "two_col_index", "label": "Índice en 2 columnas" }
+      ]
     },
     {
       "type": "text",

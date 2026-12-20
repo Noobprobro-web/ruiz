@@ -1,12 +1,3 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "sections": {
     "hero": {
@@ -61,10 +52,12 @@
         "l5"
       ],
       "settings": {
-        "color_scheme": "",
+        "hero_layout": "audit_diagnostic",
+        "color_scheme": "scheme-1",
         "breadcrumb_label": "CRO (optimización de conversión)",
         "service_name": "Optimización de conversión (CRO)",
         "heading": "CRO: que más de tus visitas se conviertan en clientes",
+        "accent_words": "visitas",
         "intro": "Si tu web recibe visitas pero pocas compras o contactos, analizamos qué lo frena y lo mejoramos.",
         "primary_label": "Pedir mi cotización",
         "secondary_label": "Ver proyectos",
@@ -73,6 +66,54 @@
         "showcase_asset": "rd-full-neo4ic.webp",
         "showcase_url": "neo4ic.com",
         "heading_tag": "h1",
+        "body_tag": "p"
+      }
+    },
+    "audience": {
+      "type": "rd-service-audience",
+      "settings": {
+        "layout_style": "architectural_frame",
+        "color_scheme": "scheme-2",
+        "heading": "¿Para quién es?",
+        "statement": "Para tiendas y webs que ya reciben visitas y quieren sacarles más partido antes de invertir en más anuncios.",
+        "heading_tag": "h3",
+        "subheading_tag": "h3",
+        "body_tag": "p"
+      }
+    },
+    "steps": {
+      "type": "rd-service-steps",
+      "blocks": {
+        "s1": {
+          "type": "step",
+          "settings": {
+            "text": "Nos das acceso a tu web y a tu analítica."
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "text": "Te presentamos el diagnóstico y una propuesta con link de pago."
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "text": "Implementamos las mejoras y medimos el efecto."
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "settings": {
+        "layout_style": "sticky_vertical",
+        "color_scheme": "scheme-1",
+        "heading": "¿Cómo trabajamos?",
+        "heading_tag": "h2",
+        "subheading_tag": "h3",
         "body_tag": "p"
       }
     },
@@ -118,54 +159,9 @@
         "i5"
       ],
       "settings": {
-        "color_scheme": "",
+        "layout_style": "two_col_spec",
+        "color_scheme": "scheme-2",
         "heading": "¿Qué incluye la optimización de conversión?",
-        "heading_tag": "h2",
-        "subheading_tag": "h3",
-        "body_tag": "p"
-      }
-    },
-    "audience": {
-      "type": "rd-service-audience",
-      "settings": {
-        "color_scheme": "",
-        "heading": "¿Para quién es?",
-        "statement": "Para tiendas y webs que ya reciben visitas y quieren sacarles más partido antes de invertir en más anuncios.",
-        "heading_tag": "h3",
-        "subheading_tag": "h3",
-        "body_tag": "p"
-      }
-    },
-    "steps": {
-      "type": "rd-service-steps",
-      "blocks": {
-        "s1": {
-          "type": "step",
-          "settings": {
-            "text": "Nos das acceso a tu web y a tu analítica."
-          }
-        },
-        "s2": {
-          "type": "step",
-          "settings": {
-            "text": "Te presentamos el diagnóstico y una propuesta con link de pago."
-          }
-        },
-        "s3": {
-          "type": "step",
-          "settings": {
-            "text": "Implementamos las mejoras y medimos el efecto."
-          }
-        }
-      },
-      "block_order": [
-        "s1",
-        "s2",
-        "s3"
-      ],
-      "settings": {
-        "color_scheme": "",
-        "heading": "¿Cómo trabajamos?",
         "heading_tag": "h2",
         "subheading_tag": "h3",
         "body_tag": "p"
@@ -194,7 +190,8 @@
         "q2"
       ],
       "settings": {
-        "color_scheme": "",
+        "layout_style": "centered_ledger",
+        "color_scheme": "scheme-1",
         "heading": "Preguntas frecuentes",
         "heading_tag": "h2",
         "subheading_tag": "h3",
@@ -204,7 +201,7 @@
     "quote": {
       "type": "rd-quote-band",
       "settings": {
-        "color_scheme": "",
+        "color_scheme": "scheme-1",
         "heading": "¿Quieres mejorar la conversión de tu web?",
         "subtitle": "Te presentamos el diagnóstico y una propuesta con link de pago.",
         "cta_label": "Pedir mi cotización",
@@ -270,7 +267,8 @@
         "k6"
       ],
       "settings": {
-        "color_scheme": "",
+        "layout_style": "directory_rows",
+        "color_scheme": "scheme-2",
         "heading": "Otros servicios",
         "menu": "",
         "heading_tag": "h2",
@@ -281,9 +279,9 @@
   },
   "order": [
     "hero",
-    "includes",
     "audience",
     "steps",
+    "includes",
     "faq",
     "quote",
     "links"

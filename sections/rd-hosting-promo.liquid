@@ -1,0 +1,2614 @@
+{%- liquid
+  assign target_product = product
+  if target_product == blank and section.settings.promo_product != blank
+    assign target_product = section.settings.promo_product
+  endif
+
+  assign has_product = false
+  if target_product != blank
+    assign has_product = true
+  endif
+
+  assign multiply_enabled = section.settings.multiply_qty_by_months
+  assign multiply_str = multiply_enabled | json
+  assign price_unit = section.settings.price_unit | strip
+  assign price_unit_escaped = price_unit | escape
+  assign unit_suffix = ''
+  if price_unit != blank
+    assign unit_suffix = ' ' | append: price_unit_escaped
+  endif
+  assign currency_code = cart.currency.iso_code | default: shop.currency | default: 'USD' | escape
+
+  assign fallback_price_raw = section.settings.fallback_price | default: '$8.00' | strip
+  assign fallback_num_clean = fallback_price_raw | remove: '$' | remove: 'USD' | remove: 'usd' | remove: '€' | remove: ' ' | replace: ',', '.'
+  assign fallback_cents = fallback_num_clean | times: 100 | round
+  if fallback_cents <= 0
+    assign fallback_cents = 800
+  endif
+  assign fb_3_dollars = fallback_cents | times: 3 | divided_by: 100
+  assign fb_3_rem = fallback_cents | times: 3 | modulo: 100 | prepend: '00' | slice: -2, 2
+  assign fb_6_dollars = fallback_cents | times: 6 | divided_by: 100
+  assign fb_6_rem = fallback_cents | times: 6 | modulo: 100 | prepend: '00' | slice: -2, 2
+  assign fb_12_dollars = fallback_cents | times: 12 | divided_by: 100
+  assign fb_12_rem = fallback_cents | times: 12 | modulo: 100 | prepend: '00' | slice: -2, 2
+  assign fb_prefix = '$'
+  if fallback_price_raw contains '€'
+    assign fb_prefix = '€'
+  endif
+  assign fb_total_1 = fallback_price_raw
+  assign fb_total_3 = fb_prefix | append: fb_3_dollars | append: '.' | append: fb_3_rem
+  assign fb_total_6 = fb_prefix | append: fb_6_dollars | append: '.' | append: fb_6_rem
+  assign fb_total_12 = fb_prefix | append: fb_12_dollars | append: '.' | append: fb_12_rem
+
+  if has_product
+    assign current_variant = target_product.selected_or_first_available_variant
+    assign selected_selling_plan = target_product.selected_selling_plan
+    if selected_selling_plan == blank and current_variant.requires_selling_plan and current_variant.selling_plan_allocations.size > 0
+      assign selected_selling_plan = current_variant.selling_plan_allocations.first.selling_plan
+    endif
+
+    assign active_allocation = nil
+    if selected_selling_plan != blank
+      for alloc in current_variant.selling_plan_allocations
+        if alloc.selling_plan.id == selected_selling_plan.id
+          assign active_allocation = alloc
+          break
+        endif
+      endfor
+    endif
+    if active_allocation == nil and current_variant.requires_selling_plan and current_variant.selling_plan_allocations.size > 0
+      assign active_allocation = current_variant.selling_plan_allocations.first
+    endif
+
+    assign display_price = current_variant.price
+    assign display_compare = current_variant.compare_at_price
+    assign unit_price_shown = display_price
+    assign initial_months = 1
+    if active_allocation != nil
+      assign display_price = active_allocation.price
+      assign unit_price_shown = display_price
+      if active_allocation.compare_at_price > active_allocation.price
+        assign display_compare = active_allocation.compare_at_price
+      endif
+      if active_allocation.per_delivery_price != active_allocation.price
+        assign unit_price_shown = active_allocation.per_delivery_price
+      elsif multiply_enabled
+        assign sp_lc = active_allocation.selling_plan.name | downcase
+        if sp_lc contains '12' or sp_lc contains 'anual' or sp_lc contains 'año' or sp_lc contains 'year'
+          assign initial_months = 12
+        elsif sp_lc contains '6' or sp_lc contains 'semestr'
+          assign initial_months = 6
+        elsif sp_lc contains '3' or sp_lc contains 'trimestr' or sp_lc contains 'quarter'
+          assign initial_months = 3
+        endif
+      endif
+    endif
+
+    assign show_compare = false
+    if display_compare > display_price
+      assign show_compare = true
+    endif
+
+    assign initial_qty = initial_months
+    assign ssr_total_price = display_price | times: initial_qty
+    assign variant_group_ids = current_variant.selling_plan_allocations | map: 'selling_plan' | map: 'group_id'
+  endif
+
+  assign pdp_cta_label = section.settings.cta_label | default: 'Activar hosting por $8/mes' | escape
+  assign pdp_soldout_label = 'product.sold_out' | t | escape
+  assign pdp_unavailable_label = 'product.unavailable' | t | escape
+  assign pdp_adding_label = 'product.adding' | t | escape
+  assign pdp_added_label = 'product.added' | t | escape
+  assign active_btn_label = pdp_cta_label
+  if has_product and current_variant.available == false
+    assign active_btn_label = pdp_soldout_label
+  endif
+
+  assign fallback_cta_url = section.settings.fallback_cta_url | default: '/collections/all'
+  assign sec_label = section.settings.promo_secondary_label | default: 'Agendar migración gratis (30 min)'
+  assign sec_url = section.settings.promo_secondary_url | default: 'https://calendly.com/sebas-ruizdigital/30min'
+
+  assign crumb_label = section.settings.breadcrumb_label | default: 'Hosting y Dominio'
+  assign crumb_url = section.settings.breadcrumb_url
+  assign crumb_ld_url = crumb_url | default: canonical_url | default: request.origin
+  unless crumb_ld_url contains '://'
+    assign crumb_ld_url = crumb_ld_url | prepend: request.origin
+  endunless
+
+  assign raw_heading = section.settings.custom_heading | strip
+  if raw_heading == blank and has_product
+    assign raw_heading = target_product.title
+  endif
+  if raw_heading == blank
+    assign raw_heading = 'Tu web y tu dominio seguros al salir del Kit Digital por $8/mes'
+  endif
+
+  assign accent_tokens_raw = section.settings.accent_words | default: '$8/mes' | downcase | split: '|'
+  assign vault_plan_name = 'Gestión de Hosting + Dominio'
+  if has_product
+    assign vault_plan_name = target_product.title
+  endif
+
+  assign include_blocks = section.blocks | where: 'type', 'include_item'
+  assign compare_blocks = section.blocks | where: 'type', 'compare_row'
+  assign step_blocks = section.blocks | where: 'type', 'step'
+  assign project_blocks = section.blocks | where: 'type', 'related_project'
+  assign faq_blocks = section.blocks | where: 'type', 'faq'
+
+  assign heading_tag = section.settings.heading_tag | default: 'h1'
+  assign subheading_tag = section.settings.subheading_tag | default: 'h3'
+  assign body_tag = section.settings.body_tag | default: 'p'
+-%}
+
+<section
+  class="rd-hp color-{{ section.settings.color_scheme | default: 'scheme-1' }} rd-scheme"
+  id="rd-hp-{{ section.id }}"
+>
+  <div class="wrap hp-zone-hero">
+    <div class="hp-hero-grid">
+      <div class="hp-hero-main">
+        <nav class="hp-crumbs" aria-label="{{ 'general.breadcrumb' | t }}">
+          <a href="{{ routes.root_url }}">Inicio</a>
+          <span class="hp-crumb-sep" aria-hidden="true">/</span>
+          {%- if crumb_url != blank and has_product -%}
+            <a href="{{ crumb_url }}">{{ crumb_label | escape }}</a>
+            <span class="hp-crumb-sep" aria-hidden="true">/</span>
+            <span aria-current="page">{{ target_product.title | escape }}</span>
+          {%- else -%}
+            <span aria-current="page">{{ crumb_label | escape }}</span>
+          {%- endif -%}
+        </nav>
+
+        <{{ heading_tag }} class="hp-title rd-t-{{ heading_tag }}">
+          {%- assign heading_words = raw_heading | split: ' ' -%}
+          {%- for w in heading_words -%}
+            {%- liquid
+              assign w_clean = w | downcase | remove: ',' | remove: '.' | remove: ';' | remove: ':' | remove: '!' | remove: '?'
+              assign is_accent = false
+              for tok in accent_tokens_raw
+                assign t_clean = tok | strip
+                if t_clean != blank and w_clean == t_clean
+                  assign is_accent = true
+                  break
+                endif
+              endfor
+            -%}
+            {%- if is_accent -%}
+              <span class="chrome-acc">{{ w | escape }}</span>
+            {%- else -%}
+              {{- w | escape -}}
+            {%- endif -%}
+            {%- unless forloop.last -%}{{ ' ' }}{%- endunless -%}
+          {%- endfor -%}
+        </{{ heading_tag }}>
+
+        {%- if section.settings.lead_text != blank -%}
+          <{{ body_tag }} class="hp-lead rd-t-{{ body_tag }} rd-text-block">{{ section.settings.lead_text }}</{{ body_tag }}>
+        {%- elsif has_product and target_product.description != blank -%}
+          <div class="hp-lead rd-t-{{ body_tag }}">{{ target_product.description }}</div>
+        {%- endif -%}
+
+        <div class="hp-specs" role="list" aria-label="Garantías clave de infraestructura">
+          <div class="hp-spec-item" role="listitem">
+            <strong class="hp-spec-val tnum">{{ section.settings.spec_1_val | escape }}</strong>
+            <span class="hp-spec-txt">{{ section.settings.spec_1_txt | escape }}</span>
+          </div>
+          <div class="hp-spec-item" role="listitem">
+            <strong class="hp-spec-val tnum">{{ section.settings.spec_2_val | escape }}</strong>
+            <span class="hp-spec-txt">{{ section.settings.spec_2_txt | escape }}</span>
+          </div>
+          <div class="hp-spec-item" role="listitem">
+            <strong class="hp-spec-val tnum">{{ section.settings.spec_3_val | escape }}</strong>
+            <span class="hp-spec-txt">{{ section.settings.spec_3_txt | escape }}</span>
+          </div>
+        </div>
+
+        {%- if include_blocks.size > 0 -%}
+          <div class="hp-inc-wrap">
+            {%- if section.settings.includes_heading != blank -%}
+              <h2 class="hp-sub-h2">{{ section.settings.includes_heading | escape }}</h2>
+            {%- endif -%}
+            <div class="hp-inc-ledger">
+              {%- for block in include_blocks -%}
+                {%- assign inc_num = forloop.index | prepend: '0' | slice: -2, 2 -%}
+                <details class="hp-inc-row" {% if forloop.first %}open{% endif %} {{ block.shopify_attributes }}>
+                  <summary class="hp-inc-sum">
+                    <span class="hp-inc-num tnum">{{ inc_num }}</span>
+                    <span class="hp-inc-ico" aria-hidden="true">{% render 'rd-icon', name: block.settings.icon %}</span>
+                    <span class="hp-inc-copy">
+                      <strong>{{ block.settings.title | escape }}</strong>{{ ' ' }}<span class="hp-muted">{{ block.settings.summary | escape }}</span>
+                    </span>
+                    <span class="hp-plus" aria-hidden="true"></span>
+                  </summary>
+                  {%- if block.settings.detail != blank -%}
+                    <div class="hp-inc-detail">
+                      <{{ body_tag }} class="rd-t-{{ body_tag }} rd-text-block">{{ block.settings.detail | escape }}</{{ body_tag }}>
+                    </div>
+                  {%- endif -%}
+                </details>
+              {%- endfor -%}
+            </div>
+          </div>
+        {%- endif -%}
+      </div>
+
+      {%- render 'rd-hosting-vault',
+        section: section,
+        target_product: target_product,
+        has_product: has_product,
+        vault_plan_name: vault_plan_name,
+        current_variant: current_variant,
+        active_allocation: active_allocation,
+        unit_price_shown: unit_price_shown,
+        show_compare: show_compare,
+        display_compare: display_compare,
+        ssr_total_price: ssr_total_price,
+        initial_qty: initial_qty,
+        variant_group_ids: variant_group_ids,
+        price_unit: price_unit,
+        price_unit_escaped: price_unit_escaped,
+        unit_suffix: unit_suffix,
+        multiply_enabled: multiply_enabled,
+        multiply_str: multiply_str,
+        currency_code: currency_code,
+        pdp_cta_label: pdp_cta_label,
+        pdp_soldout_label: pdp_soldout_label,
+        pdp_unavailable_label: pdp_unavailable_label,
+        pdp_adding_label: pdp_adding_label,
+        pdp_added_label: pdp_added_label,
+        active_btn_label: active_btn_label,
+        fallback_price_raw: fallback_price_raw,
+        fb_total_1: fb_total_1,
+        fb_total_3: fb_total_3,
+        fb_total_6: fb_total_6,
+        fb_total_12: fb_total_12,
+        fallback_cta_url: fallback_cta_url,
+        sec_label: sec_label,
+        sec_url: sec_url
+      -%}
+    </div>
+  </div>
+
+  {%- if compare_blocks.size > 0 -%}
+    <div class="wrap hp-zone">
+      <div class="hp-sec-head">
+        <h2 class="hp-h2">{{ section.settings.compare_heading | escape }}</h2>
+        {%- if section.settings.compare_intro != blank -%}
+          <{{ body_tag }} class="hp-sec-intro rd-t-{{ body_tag }} rd-text-block">{{ section.settings.compare_intro | escape }}</{{ body_tag }}>
+        {%- endif -%}
+      </div>
+
+      <div class="hp-cmp-wrap">
+        <table class="hp-cmp-table">
+          <thead>
+            <tr>
+              <th scope="col">Criterio</th>
+              <th scope="col">Renovación tradicional post Kit Digital</th>
+              <th scope="col" class="is-rd-col">Ruiz Digital ($8 USD/mes)</th>
+            </tr>
+          </thead>
+          <tbody>
+            {%- for block in compare_blocks -%}
+              <tr {{ block.shopify_attributes }}>
+                <th scope="row" data-col-label="Criterio">{{ block.settings.criterion | escape }}</th>
+                <td class="hp-cmp-trad" data-col-label="Renovación tradicional">{{ block.settings.traditional | escape }}</td>
+                <td class="hp-cmp-rd" data-col-label="Ruiz Digital ($8 USD/mes)">
+                  <span class="hp-cmp-rd-inner">
+                    <span class="hp-cmp-ico" aria-hidden="true">{% render 'rd-icon', name: 'check' %}</span>
+                    <span>{{ block.settings.ruiz_value | escape }}</span>
+                  </span>
+                </td>
+              </tr>
+            {%- endfor -%}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  {%- endif -%}
+
+  {%- if step_blocks.size > 0 -%}
+    <div class="wrap hp-zone">
+      <div class="hp-sec-head">
+        <h2 class="hp-h2">{{ section.settings.steps_heading | escape }}</h2>
+      </div>
+
+      <ol class="hp-rail">
+        {%- for block in step_blocks -%}
+          {%- assign st_num = forloop.index | prepend: '0' | slice: -2, 2 -%}
+          <li class="hp-rail-step" {{ block.shopify_attributes }}>
+            <div class="hp-rail-track">
+              <span class="hp-rail-node tnum">{{ st_num }}</span>
+              <span class="hp-rail-line" aria-hidden="true"></span>
+            </div>
+            <div class="hp-rail-body">
+              {%- if block.settings.title != blank -%}
+                <{{ subheading_tag }} class="hp-step-title rd-t-{{ subheading_tag }}">{{ block.settings.title | escape }}</{{ subheading_tag }}>
+              {%- endif -%}
+              {%- if block.settings.text != blank -%}
+                <{{ body_tag }} class="hp-step-txt rd-t-{{ body_tag }} rd-text-block">{{ block.settings.text | escape }}</{{ body_tag }}>
+              {%- endif -%}
+            </div>
+          </li>
+        {%- endfor -%}
+      </ol>
+    </div>
+  {%- endif -%}
+
+  {%- if project_blocks.size > 0 -%}
+    <div class="wrap hp-zone">
+      <div class="hp-sec-head hp-sec-head-split">
+        <h2 class="hp-h2">{{ section.settings.projects_heading | escape }}</h2>
+        <a class="hp-see-all" href="{{ routes.root_url }}#proyectos">
+          <span>Ver todos los proyectos</span>
+          <span aria-hidden="true">{% render 'rd-icon', name: 'arrow-right' %}</span>
+        </a>
+      </div>
+
+      <div class="hp-proj-grid">
+        {%- for block in project_blocks -%}
+          {%- liquid
+            assign full_src = ''
+            if block.settings.full_asset != blank
+              assign full_src = block.settings.full_asset | asset_url
+            elsif block.settings.image != blank
+              assign full_src = block.settings.image | image_url: width: 1600
+            elsif block.settings.asset_image != blank
+              assign full_src = block.settings.asset_image | asset_url
+            endif
+            assign rel_alt = block.settings.image.alt | default: block.settings.title | default: 'Sitio WordPress gestionado por Ruiz Digital' | escape
+          -%}
+          <a
+            class="hp-proj-item"
+            href="{% if full_src != blank %}#rd-project-modal{% else %}{{ routes.root_url }}#proyectos{% endif %}"
+            {% if full_src != blank %}
+              role="button"
+              data-project-open
+              data-full-src="{{ full_src }}"
+              data-title="{{ block.settings.title | escape }}"
+              data-meta="{{ block.settings.category | escape }} · {{ block.settings.year | escape }}"
+              data-url="{{ block.settings.live_url | default: 'ruizdigital.io' | escape }}"
+              data-pills="{{ block.settings.category | escape }}"
+              data-tags="{{ block.settings.category | escape }}"
+              aria-label="Abrir vista completa de {{ block.settings.title | escape }}"
+            {% endif %}
+            {{ block.shopify_attributes }}
+          >
+            <div class="hp-proj-media">
+              {%- if block.settings.image != blank -%}
+                <img
+                  src="{{ block.settings.image | image_url: width: 1280 }}"
+                  alt="{{ rel_alt }}"
+                  width="1280"
+                  height="800"
+                  loading="lazy"
+                  decoding="async"
+                >
+              {%- elsif block.settings.asset_image != blank -%}
+                <img
+                  src="{{ block.settings.asset_image | asset_url }}"
+                  alt="{{ rel_alt }}"
+                  width="1280"
+                  height="800"
+                  loading="lazy"
+                  decoding="async"
+                >
+              {%- else -%}
+                {% render 'rd-project-art', category: block.settings.category, variant: forloop.index %}
+              {%- endif -%}
+            </div>
+            <div class="hp-proj-meta">
+              <div class="hp-proj-top">
+                <{{ subheading_tag }} class="hp-proj-title rd-t-{{ subheading_tag }}">{{ block.settings.title | escape }}</{{ subheading_tag }}>
+                <span class="hp-proj-year tnum">{{ block.settings.category | escape }} · {{ block.settings.year | escape }}</span>
+              </div>
+              {%- if block.settings.live_url != blank -%}
+                <span class="hp-proj-domain">{{ block.settings.live_url | escape }}</span>
+              {%- endif -%}
+            </div>
+          </a>
+        {%- endfor -%}
+      </div>
+    </div>
+  {%- endif -%}
+
+  {%- if faq_blocks.size > 0 -%}
+    <div class="wrap hp-zone hp-zone-faq">
+      <div class="hp-faq-split">
+        <div class="hp-faq-aside">
+          <h2 class="hp-h2">{{ section.settings.faq_heading | escape }}</h2>
+          <p class="hp-faq-note">
+            ¿Dudas con tu agente digitalizador actual o con tus cuentas de correo? Revisamos tu dominio antes de mover un solo registro DNS.
+          </p>
+          {%- if sec_url != blank -%}
+            <a
+              class="hp-faq-link"
+              href="{{ sec_url }}"
+              {% if sec_url contains '://' %}target="_blank" rel="noopener noreferrer"{% endif %}
+            >
+              <span>{{ sec_label | escape }}</span>
+              <span aria-hidden="true">{% render 'rd-icon', name: 'arrow-right' %}</span>
+            </a>
+          {%- endif -%}
+        </div>
+
+        <div class="hp-faq-ledger">
+          {%- for block in faq_blocks -%}
+            <details class="hp-faq-row" {% if forloop.first %}open{% endif %} {{ block.shopify_attributes }}>
+              <summary class="hp-faq-q">
+                <span class="rd-t-{{ subheading_tag }}">{{ block.settings.question | escape }}</span>
+                <span class="hp-plus" aria-hidden="true"></span>
+              </summary>
+              <div class="hp-faq-a">
+                <{{ body_tag }} class="rd-t-{{ body_tag }} rd-text-block">{{ block.settings.answer | escape }}</{{ body_tag }}>
+              </div>
+            </details>
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+  {%- endif -%}
+
+  <div class="hp-mob-bar" id="mob-bar-{{ section.id }}" hidden>
+    <div class="hp-mob-price">
+      <strong class="tnum" data-mob-price>
+        {%- if has_product -%}{{ unit_price_shown | money }}{%- else -%}{{ fallback_price_raw | escape }}{%- endif -%}
+      </strong>
+      {%- if price_unit != blank -%}
+        <small class="hp-muted">{{ price_unit_escaped }}</small>
+      {%- endif -%}
+    </div>
+    {%- if has_product -%}
+      <button
+        type="button"
+        class="vault-btn-primary hp-mob-btn"
+        data-mob-submit
+        {% unless current_variant.available %}disabled{% endunless %}
+      >
+        <span>{{ active_btn_label }}</span>
+      </button>
+    {%- else -%}
+      <a href="#vault-{{ section.id }}" class="vault-btn-primary hp-mob-btn" data-mob-scroll>
+        <span>{{ pdp_cta_label }}</span>
+      </a>
+    {%- endif -%}
+  </div>
+
+  {%- if has_product -%}
+    <script type="application/json" data-pdp-variants-json data-pdp-json>
+      {
+        "variants": [
+          {%- for v in target_product.variants -%}
+            {
+              "id": {{ v.id }},
+              "available": {{ v.available }},
+              "options": {{ v.options | json }},
+              "priceCents": {{ v.price }},
+              "compareCents": {{ v.compare_at_price | default: 0 }},
+              "priceFormatted": {{ v.price | money | json }},
+              "compareFormatted": {{ v.compare_at_price | money | json }},
+              "hasCompare": {% if v.compare_at_price > v.price %}true{% else %}false{% endif %},
+              "requiresSellingPlan": {{ v.requires_selling_plan }},
+              "allocations": [
+                {%- for alloc in v.selling_plan_allocations -%}
+                  {%- capture saving_text -%}
+                    {%- if alloc.selling_plan.price_adjustments.size > 0 -%}
+                      {%- assign a = alloc.selling_plan.price_adjustments.first -%}
+                      {%- if a.value_type == 'percentage' -%}
+                        {{ 'product.subscription_save' | t: value: a.value }}%
+                      {%- elsif a.value_type == 'fixed_amount' -%}
+                        {%- assign am = a.value | money -%}
+                        {{ 'product.subscription_save' | t: value: am }}
+                      {%- endif -%}
+                    {%- endif -%}
+                  {%- endcapture -%}
+                  {
+                    "sellingPlanId": {{ alloc.selling_plan.id }},
+                    "groupId": {{ alloc.selling_plan.group_id | json }},
+                    "name": {{ alloc.selling_plan.name | json }},
+                    "priceCents": {{ alloc.price }},
+                    "perDeliveryCents": {{ alloc.per_delivery_price }},
+                    "compareCents": {{ alloc.compare_at_price | default: 0 }},
+                    "priceFormatted": {{ alloc.price | money | json }},
+                    "perDeliveryFormatted": {{ alloc.per_delivery_price | money | json }},
+                    "isPrepaid": {% if alloc.per_delivery_price != alloc.price %}true{% else %}false{% endif %},
+                    "compareFormatted": {{ alloc.compare_at_price | money | json }},
+                    "hasCompare": {% if alloc.compare_at_price > alloc.price %}true{% else %}false{% endif %},
+                    "savingText": {{ saving_text | strip | json }}
+                  }{%- unless forloop.last -%},{%- endunless -%}
+                {%- endfor -%}
+              ]
+            }{%- unless forloop.last -%},{%- endunless -%}
+          {%- endfor -%}
+        ]
+      }
+    </script>
+  {%- endif -%}
+</section>
+
+<style>
+  #rd-hp-{{ section.id }} {
+    background: var(--bg, #0E0E10);
+    color: var(--fg, #F2F2EE);
+    padding-bottom: clamp(72px, 8vw, 120px);
+  }
+  #rd-hp-{{ section.id }} ::selection {
+    background: var(--acc, #C6F432);
+    color: var(--ink-on-acc, #0E0E10);
+  }
+  #rd-hp-{{ section.id }} .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+  #rd-hp-{{ section.id }} .hp-muted {
+    color: var(--muted, #B9B9B2);
+  }
+  #rd-hp-{{ section.id }} .chrome-acc {
+    color: var(--acc-text, var(--acc, #C6F432));
+    background: none;
+    -webkit-text-fill-color: currentColor;
+  }
+  #rd-hp-{{ section.id }} a:focus-visible,
+  #rd-hp-{{ section.id }} button:focus-visible,
+  #rd-hp-{{ section.id }} summary:focus-visible,
+  #rd-hp-{{ section.id }} .v-pill input:focus-visible + .v-pill-lbl {
+    outline: 2px solid var(--acc, #C6F432);
+    outline-offset: 3px;
+  }
+  #rd-hp-{{ section.id }} .subscriptions_app_embed_block:empty {
+    display: none;
+  }
+
+  /* Zone 1: Asymmetric Split Hero + Sticky Vault */
+  #rd-hp-{{ section.id }} .hp-zone-hero {
+    padding-top: clamp(32px, 4.5vw, 56px);
+  }
+  #rd-hp-{{ section.id }} .hp-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(330px, 0.88fr);
+    gap: clamp(32px, 4.5vw, 64px);
+    align-items: start;
+  }
+  #rd-hp-{{ section.id }} .hp-hero-main {
+    min-width: 0;
+  }
+  #rd-hp-{{ section.id }} .hp-crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--muted, #B9B9B2);
+  }
+  #rd-hp-{{ section.id }} .hp-crumbs a {
+    color: var(--muted, #B9B9B2);
+    text-decoration: none;
+    transition: color 0.18s ease;
+  }
+  #rd-hp-{{ section.id }} .hp-crumbs a:hover {
+    color: var(--fg, #F2F2EE);
+  }
+  #rd-hp-{{ section.id }} .hp-crumbs [aria-current="page"] {
+    color: var(--fg, #F2F2EE);
+  }
+  #rd-hp-{{ section.id }} .hp-crumb-sep {
+    opacity: 0.45;
+  }
+  #rd-hp-{{ section.id }} .hp-title {
+    margin: 20px 0 0;
+    font-family: var(--font-heading, 'Syne', sans-serif);
+    font-size: clamp(2.15rem, 4.1vw, 3.65rem);
+    font-weight: 700;
+    line-height: 1.06;
+    letter-spacing: -0.032em;
+    color: var(--fg, #F2F2EE);
+    text-wrap: balance;
+  }
+  #rd-hp-{{ section.id }} .hp-lead {
+    margin: 20px 0 0;
+    max-width: 62ch;
+    font-size: clamp(1rem, 1.15vw, 1.125rem);
+    line-height: 1.62;
+    color: var(--muted, #B9B9B2);
+  }
+  #rd-hp-{{ section.id }} .hp-lead strong {
+    color: var(--fg, #F2F2EE);
+    font-weight: 600;
+  }
+
+  /* Architectural Spec Strip */
+  #rd-hp-{{ section.id }} .hp-specs {
+    margin-top: 32px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--line, #2E2E32);
+    border-bottom: 1px solid var(--line, #2E2E32);
+  }
+  #rd-hp-{{ section.id }} .hp-spec-item {
+    padding: 20px 18px 20px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+  #rd-hp-{{ section.id }} .hp-spec-item + .hp-spec-item {
+    border-left: 1px solid var(--line, #2E2E32);
+    padding-left: 20px;
+  }
+  #rd-hp-{{ section.id }} .hp-spec-val {
+    font-family: var(--font-heading, 'Syne', sans-serif);
+    font-size: clamp(1.25rem, 1.8vw, 1.55rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--fg, #F2F2EE);
+  }
+  #rd-hp-{{ section.id }} .hp-spec-txt {
+    font-size: 13.5px;
+    line-height: 1.45;
+    color: var(--muted, #B9B9B2);
+  }
+
+  /* Included Infrastructure Ledger */
+  #rd-hp-{{ section.id }} .hp-inc-wrap {
+    margin-top: 40px;
+  }
+  #rd-hp-{{ section.id }} .hp-sub-h2 {
+    margin: 0 0 16px;
+    font-family: var(--font-heading, 'Syne', sans-serif);
+    font-size: clamp(1.2rem, 1.6vw, 1.4rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--fg, #F2F2EE);
+  }
+  #rd-hp-{{ section.id }} .hp-inc-ledger {
+    border-top: 1px solid var(--line, #2E2E32);
+  }
+  #rd-hp-{{ section.id }} .hp-inc-row {
+    border-bottom: 1px solid var(--line, #2E2E32);
+  }
+  #rd-hp-{{ section.id }} .hp-inc-sum {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 28px 20px minmax(0, 1fr) 18px;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 0;
+    cursor: pointer;
+    user-select: none;
+  }
+  #rd-hp-{{ section.id }} .hp-inc-sum::-webkit-details-marker {
+    display: none;
+  }
+  #rd-hp-{{ section.id }} .hp-inc-num {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--muted, #B9B9B2);
+    transition: color 0.18s ease;
+  }
+  #rd-hp-{{ section.id }} .hp-inc-row[open] .hp-inc-num,
+  #rd-hp-{{ section.id }} .hp-inc-sum:hover .hp-inc-num {
+    color: var(--acc-text, var(--acc, #C6F432));
+  }
+  #rd-hp-{{ section.id }} .hp-inc-ico {
+    width: 18px;
+    height: 18px;
+    color: var(--acc-text, var(--acc, #C6F432));
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #rd-hp-{{ section.id }} .hp-inc-ico svg {
+    width: 17px;
+    height: 17px;
+  }
+  #rd-hp-{{ section.id }} .hp-inc-copy {
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--fg, #F2F2EE);
+  }
+  #rd-hp-{{ section.id }} .hp-inc-copy strong {
+    font-weight: 600;
+    color: var(--fg, #F2F2EE);
+  }
+  #rd-hp-{{ section.id }} .hp-inc-detail {
+    padding: 0 30px 18px 60px;
+    color: var(--muted, #B9B9B2);
+    font-size: 14.5px;
+    line-height: 1.6;
+    max-width: 65ch;
+  }
+  #rd-hp-{{ section.id }} .hp-inc-detail p {
+    margin: 0;
+  }
+  #rd-hp-{{ section.id }} .hp-plus {
+    position: relative;
+    width: 14px;
+    height: 14px;
+    flex: 0 0 14px;
+  }
+  #rd-hp-{{ section.id }} .hp-plus::before,
+  #rd-hp-{{ section.id }} .hp-plus::after {
+    content: '';
+    position: absolute;
+    background: var(--fg, #F2F2EE);
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+  #rd-hp-{{ section.id }} .hp-plus::before {
+    top: 6.5px;
+    left: 0;
+    width: 14px;
+    height: 1px;
+  }
+  #rd-hp-{{ section.id }} .hp-plus::after {
+    top: 0;
+    left: 6.5px;
+    width: 1px;
+    height: 14px;
+  }
+  #rd-hp-{{ section.id }} details[open] > summary .hp-plus::after {
+    transform: rotate(90deg);
+    opacity: 0;
+  }
+
+  /* Sticky Checkout Vault */
+  #rd-hp-{{ section.id }} .host-vault {
+    position: sticky;
+    top: 100px;
+    background: var(--surface, #17171A);
+    border: 1px solid var(--acc-border, rgba(198, 244, 50, 0.48));
+    border-radius: 16px;
+    box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.78);
+    overflow: hidden;
+    min-width: 0;
+  }
+  #rd-hp-{{ section.id }} .vault-banner {
+    background: var(--acc, #C6F432);
+    color: var(--ink-on-acc, #0E0E10);
+    padding: 12px 22px;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-align: center;
+    line-height: 1.35;
+  }
+  #rd-hp-{{ section.id }} .vault-body {
+    padding: 24px 26px 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  #rd-hp-{{ section.id }} .vault-head {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  #rd-hp-{{ section.id }} .vault-name {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--muted, #B9B9B2);
+  }
+  #rd-hp-{{ section.id }} .vault-price-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 10px;
+  }
+  #rd-hp-{{ section.id }} .vault-price {
+    font-family: var(--font-heading, 'Syne', sans-serif);
+    font-size: clamp(2.5rem, 3.8vw, 3.25rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.035em;
+    color: var(--fg, #F2F2EE);
+  }
+  #rd-hp-{{ section.id }} .vault-unit {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--muted, #B9B9B2);
+  }
+  #rd-hp-{{ section.id }} .vault-compare {
+    font-size: 13.5px;
+    color: var(--muted, #B9B9B2);
+    text-decoration: line-through;
+    margin-left: 2px;
+  }
+
+  /* Vault Checklist */
+  #rd-hp-{{ section.id }} .vault-checks {
+    list-style: none;
+    margin: 0;
+    padding: 18px 0;
+    border-top: 1px solid var(--line, #2E2E32);
+    border-bottom: 1px solid var(--line, #2E2E32);
+    display: grid;
+    gap: 10px;
+    font-size: 13.5px;
+    line-height: 1.45;
+    color: var(--fg, #F2F2EE);
+  }
+  #rd-hp-{{ section.id }} .vault-checks li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  #rd-hp-{{ section.id }} .vault-check-ico {
+    width: 16px;
+    height: 16px;
+    flex: 0 0 16px;
+    margin-top: 2px;
+    color: var(--acc-text, var(--acc, #C6F432));
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #rd-hp-{{ section.id }} .vault-check-ico svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  /* Vault Form & Frequency Pills */
+  #rd-hp-{{ section.id }} .vault-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  #rd-hp-{{ section.id }} .vault-fs {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+  }
+  #rd-hp-{{ section.id }} .vault-fs legend {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--muted, #B9B9B2);
+    margin-bottom: 10px;
+    padding: 0;
+  }
+  #rd-hp-{{ section.id }} .vault-opt-caption {
+    margin: 0 0 8px;
+    font-size: 12.5px;
+  }
+  #rd-hp-{{ section.id }} .vault-mode-opt {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    color: var(--fg, #F2F2EE);
+    cursor: pointer;
+    margin-bottom: 10px;
+  }
+  #rd-hp-{{ section.id }} .vault-mode-opt input[type="radio"] {
+    accent-color: var(--acc, #C6F432);
+  }
+  #rd-hp-{{ section.id }} .vault-pills {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  #rd-hp-{{ section.id }} .v-pill {
+    display: block;
+    cursor: pointer;
+    min-width: 0;
+  }
+  #rd-hp-{{ section.id }} .v-pill-lbl {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 2px 6px;
+    padding: 10px 12px;
+    border: 1px solid var(--line, #2E2E32);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--fg, #F2F2EE);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.35;
+    transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+  }
+  #rd-hp-{{ section.id }} .v-pill-lbl:hover {
+    border-color: var(--muted, #B9B9B2);
+  }
+  #rd-hp-{{ section.id }} .v-pill-lbl small {
+    font-size: 12px;
+    color: var(--muted, #B9B9B2);
+    font-weight: 500;
+  }
+  #rd-hp-{{ section.id }} .v-pill input:checked + .v-pill-lbl {
+    border-color: var(--acc, #C6F432);
+    background: rgba(198, 244, 50, 0.09);
+    color: var(--fg, #F2F2EE);
+  }
+  #rd-hp-{{ section.id }} .v-pill input:checked + .v-pill-lbl small {
+    color: var(--acc-text, var(--acc, #C6F432));
+  }
+  #rd-hp-{{ section.id }} .v-pill input:disabled + .v-pill-lbl {
+    opacity: 0.42;
+    cursor: not-allowed;
+  }
+
+  /* Vault Period Summary (Flat hairline rows, zero nested card) */
+  #rd-hp-{{ section.id }} .vault-summary {
+    border-top: 1px solid var(--line, #2E2E32);
+    border-bottom: 1px solid var(--line, #2E2E32);
+    padding: 14px 0;
+    display: grid;
+    gap: 8px;
+    font-size: 13.5px;
+  }
+  #rd-hp-{{ section.id }} .vault-sum-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  #rd-hp-{{ section.id }} .vault-total-val {
+    font-size: 15px;
+    color: var(--acc-text, var(--acc, #C6F432));
+  }
+  #rd-hp-{{ section.id }} .vault-saving {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--acc-text, var(--acc, #C6F432));
+  }
+
+  /* Vault Action Buttons */
+  #rd-hp-{{ section.id }} .vault-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 50px;
+    padding: 14px 22px;
+    border: 1px solid var(--acc, #C6F432);
+    border-radius: 10px;
+    background: var(--acc, #C6F432);
+    color: var(--ink-on-acc, #0E0E10);
+    font-family: var(--font-body, 'Inter', sans-serif);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.16s ease, filter 0.16s ease;
+  }
+  #rd-hp-{{ section.id }} .vault-btn-primary:hover:not(:disabled) {
+    filter: brightness(1.05);
+    transform: translateY(-1px);
+  }
+  #rd-hp-{{ section.id }} .vault-btn-primary:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  #rd-hp-{{ section.id }} .vault-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 46px;
+    padding: 12px 18px;
+    border: 1px solid var(--line, #2E2E32);
+    border-radius: 10px;
+    background: transparent;
+    color: var(--fg, #F2F2EE);
+    font-size: 13.5px;
+    font-weight: 600;
+    text-decoration: none;
+    text-align: center;
+    transition: border-color 0.16s ease, color 0.16s ease;
+  }
+  #rd-hp-{{ section.id }} .vault-btn-secondary:hover {
+    border-color: var(--fg, #F2F2EE);
+  }
+  #rd-hp-{{ section.id }} .vault-btn-secondary svg {
+    width: 15px;
+    height: 15px;
+    flex: 0 0 15px;
+  }
+  #rd-hp-{{ section.id }} .vault-feedback {
+    margin: 0;
+    padding: 10px 12px;
+    border: 1px solid var(--line, #2E2E32);
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--fg, #F2F2EE);
+  }
+  #rd-hp-{{ section.id }} .vault-trust {
+    margin: 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: var(--muted, #B9B9B2);
+  }
+  #rd-hp-{{ section.id }} .vault-trust svg {
+    width: 14px;
+    height: 14px;
+    margin-top: 2px;
+    color: var(--acc-text, var(--acc, #C6F432));
+    flex: 0 0 14px;
+  }
+
+  /* Shared Lower Zones Rhythm */
+  #rd-hp-{{ section.id }} .hp-zone {
+    margin-top: clamp(64px, 8vw, 108px);
+    padding-top: clamp(48px, 6vw, 80px);
+    border-top: 1px solid var(--line, #2E2E32);
+  }
+  #rd-hp-{{ section.id }} .hp-sec-head {
+    max-width: 68ch;
+    margin-bottom: clamp(28px, 3.8vw, 44px);
+  }
+  #rd-hp-{{ section.id }} .hp-sec-head-split {
+    max-width: none;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px 24px;
+  }
+  #rd-hp-{{ section.id }} .hp-h2 {
+    margin: 0;
+    font-family: var(--font-heading, 'Syne', sans-serif);
+    font-size: clamp(1.65rem, 2.8vw, 2.45rem);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.028em;
+    color: var(--fg, #F2F2EE);
+    text-wrap: balance;
+  }
+  #rd-hp-{{ section.id }} .hp-sec-intro {
+    margin: 14px 0 0;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--muted, #B9B9B2);
+  }
+
+  /* Zone 2: Kit Digital Exit Comparison Ledger */
+  #rd-hp-{{ section.id }} .hp-cmp-wrap {
+    border-top: 1px solid var(--line, #2E2E32);
+  }
+  #rd-hp-{{ section.id }} .hp-cmp-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+  }
+  #rd-hp-{{ section.id }} .hp-cmp-table thead th {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--line, #2E2E32);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted, #B9B9B2);
+  }
+  #rd-hp-{{ section.id }} .hp-cmp-table thead th:first-child {
+    padding-left: 0;
+    width: 26%;
+  }
+  #rd-hp-{{ section.id }} .hp-cmp-table thead th.is-rd-col {
+    color: var(--acc-text, var(--acc, #C6F432));
+    background: rgba(198, 244, 50, 0.04);
+    border-left: 1px solid var(--line, #2E2E32);
+    width: 38%;
+  }
+  #rd-hp-{{ section.id }} .hp-cmp-table tbody th,
+  #rd-hp-{{ section.id }} .hp-cmp-table tbody td {
+    padding: 20px;
+    border-bottom: 1px solid var(--line, #2E2E32);
+    font-size: 15px;
+    line-height: 1.5;
+    vertical-align: top;
+  }
+  #rd-hp-{{ section.id }} .hp-cmp-table tbody th {
+    padding-left: 0;
+    font-weight: 600;
+    color: var(--fg, #F2F2EE);
+  }
+  #rd-hp-{{ section.id }} .hp-cmp-trad {
+    color: var(--muted, #B9B9B2);
+  }
+  #rd-hp-{{ section.id }} .hp-cmp-rd {
+    color: var(--fg, #F2F2EE);
+    font-weight: 500;
+    background: rgba(198, 244, 50, 0.04);
+    border-left: 1px solid var(--line, #2E2E32);
+  }
+  #rd-hp-{{ section.id }} .hp-cmp-rd-inner {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  #rd-hp-{{ section.id }} .hp-cmp-ico {
+    width: 18px;
+    height: 18px;
+    flex: 0 0 18px;
+    margin-top: 2px;
+    color: var(--acc-text, var(--acc, #C6F432));
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #rd-hp-{{ section.id }} .hp-cmp-ico svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  /* Zone 3: Connected 3-Step Zero-Downtime Migration Rail */
+  #rd-hp-{{ section.id }} .hp-rail {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+  }
+  #rd-hp-{{ section.id }} .hp-rail-step {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding-right: 28px;
+    min-width: 0;
+  }
+  #rd-hp-{{ section.id }} .hp-rail-step:last-child {
+    padding-right: 0;
+  }
+  #rd-hp-{{ section.id }} .hp-rail-track {
+    display: flex;
+    align-items: center;
+    width: 100%;
+  }
+  #rd-hp-{{ section.id }} .hp-rail-node {
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    border-radius: 999px;
+    border: 1px solid var(--acc, #C6F432);
+    background: var(--bg, #0E0E10);
+    color: var(--acc-text, var(--acc, #C6F432));
+    font-family: var(--font-heading, 'Syne', sans-serif);
+    font-size: 13px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #rd-hp-{{ section.id }} .hp-rail-line {
+    flex: 1 1 auto;
+    height: 1px;
+    background: var(--line, #2E2E32);
+    margin-left: 12px;
+  }
+  #rd-hp-{{ section.id }} .hp-rail-step:last-child .hp-rail-line {
+    background: linear-gradient(90deg, var(--line, #2E2E32), transparent);
+  }
+  #rd-hp-{{ section.id }} .hp-step-title {
+    margin: 0 0 8px;
+    font-family: var(--font-heading, 'Syne', sans-serif);
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    color: var(--fg, #F2F2EE);
+  }
+  #rd-hp-{{ section.id }} .hp-step-txt {
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: var(--muted, #B9B9B2);
+    max-width: 38ch;
+  }
+
+  /* Zone 4: Real WordPress Sites Managed */
+  #rd-hp-{{ section.id }} .hp-see-all {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--fg, #F2F2EE);
+    text-decoration: none;
+    border-bottom: 1px solid var(--line, #2E2E32);
+    padding-bottom: 4px;
+    transition: border-color 0.18s ease, color 0.18s ease;
+  }
+  #rd-hp-{{ section.id }} .hp-see-all:hover {
+    color: var(--acc-text, var(--acc, #C6F432));
+    border-color: var(--acc, #C6F432);
+  }
+  #rd-hp-{{ section.id }} .hp-see-all svg {
+    width: 14px;
+    height: 14px;
+  }
+  #rd-hp-{{ section.id }} .hp-proj-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+  #rd-hp-{{ section.id }} .hp-proj-item {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    text-decoration: none;
+    color: inherit;
+    min-width: 0;
+  }
+  #rd-hp-{{ section.id }} .hp-proj-media {
+    aspect-ratio: 16 / 10;
+    border: 1px solid var(--line, #2E2E32);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--surface, #17171A);
+    transition: border-color 0.2s ease;
+  }
+  #rd-hp-{{ section.id }} .hp-proj-item:hover .hp-proj-media {
+    border-color: var(--acc-border, rgba(198, 244, 50, 0.55));
+  }
+  #rd-hp-{{ section.id }} .hp-proj-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  #rd-hp-{{ section.id }} .hp-proj-item:hover .hp-proj-media img {
+    transform: scale(1.025);
+  }
+  #rd-hp-{{ section.id }} .hp-proj-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line, #2E2E32);
+  }
+  #rd-hp-{{ section.id }} .hp-proj-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  #rd-hp-{{ section.id }} .hp-proj-title {
+    margin: 0;
+    font-family: var(--font-heading, 'Syne', sans-serif);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--fg, #F2F2EE);
+  }
+  #rd-hp-{{ section.id }} .hp-proj-year {
+    font-size: 12.5px;
+    color: var(--muted, #B9B9B2);
+    white-space: nowrap;
+  }
+  #rd-hp-{{ section.id }} .hp-proj-domain {
+    font-size: 13px;
+    color: var(--acc-text, var(--acc, #C6F432));
+  }
+
+  /* Zone 5: Split Sticky FAQ Ledger */
+  #rd-hp-{{ section.id }} .hp-faq-split {
+    display: grid;
+    grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+    gap: clamp(32px, 5vw, 72px);
+    align-items: start;
+  }
+  #rd-hp-{{ section.id }} .hp-faq-aside {
+    position: sticky;
+    top: 108px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  #rd-hp-{{ section.id }} .hp-faq-note {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--muted, #B9B9B2);
+    max-width: 40ch;
+  }
+  #rd-hp-{{ section.id }} .hp-faq-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    align-self: flex-start;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--acc-text, var(--acc, #C6F432));
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  #rd-hp-{{ section.id }} .hp-faq-link svg {
+    width: 14px;
+    height: 14px;
+  }
+  #rd-hp-{{ section.id }} .hp-faq-ledger {
+    border-top: 1px solid var(--line, #2E2E32);
+  }
+  #rd-hp-{{ section.id }} .hp-faq-row {
+    border-bottom: 1px solid var(--line, #2E2E32);
+  }
+  #rd-hp-{{ section.id }} .hp-faq-q {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 22px 0;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 1.4;
+    color: var(--fg, #F2F2EE);
+  }
+  #rd-hp-{{ section.id }} .hp-faq-q::-webkit-details-marker {
+    display: none;
+  }
+  #rd-hp-{{ section.id }} .hp-faq-a {
+    padding: 0 28px 22px 0;
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--muted, #B9B9B2);
+    max-width: 68ch;
+  }
+  #rd-hp-{{ section.id }} .hp-faq-a p {
+    margin: 0;
+  }
+
+  /* Mobile Sticky Purchase Bar */
+  #rd-hp-{{ section.id }} .hp-mob-bar {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    z-index: 40;
+    background: var(--surface, #17171A);
+    border: 1px solid var(--acc-border, rgba(198, 244, 50, 0.55));
+    border-radius: 12px;
+    padding: 10px 14px;
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.85);
+  }
+  #rd-hp-{{ section.id }} .hp-mob-bar[hidden] {
+    display: none !important;
+  }
+  #rd-hp-{{ section.id }} .hp-mob-price {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    min-width: 0;
+  }
+  #rd-hp-{{ section.id }} .hp-mob-price strong {
+    font-family: var(--font-heading, 'Syne', sans-serif);
+    font-size: 1.35rem;
+    color: var(--fg, #F2F2EE);
+  }
+  #rd-hp-{{ section.id }} .hp-mob-btn {
+    width: auto;
+    min-height: 42px;
+    padding: 10px 16px;
+    font-size: 13.5px;
+    white-space: nowrap;
+  }
+
+  /* Responsive Breakpoints */
+  @media (max-width: 1023px) {
+    #rd-hp-{{ section.id }} .hp-hero-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 40px;
+    }
+    #rd-hp-{{ section.id }} .host-vault {
+      position: static;
+    }
+    #rd-hp-{{ section.id }} .hp-proj-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    #rd-hp-{{ section.id }} .hp-faq-split {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 28px;
+    }
+    #rd-hp-{{ section.id }} .hp-faq-aside {
+      position: static;
+    }
+    #rd-hp-{{ section.id }} .hp-mob-bar {
+      display: flex;
+    }
+  }
+
+  @media (max-width: 859px) {
+    #rd-hp-{{ section.id }} .hp-rail {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+    }
+    #rd-hp-{{ section.id }} .hp-rail-step {
+      flex-direction: row;
+      align-items: stretch;
+      padding-right: 0;
+      gap: 18px;
+    }
+    #rd-hp-{{ section.id }} .hp-rail-track {
+      flex-direction: column;
+      width: 36px;
+      flex: 0 0 36px;
+    }
+    #rd-hp-{{ section.id }} .hp-rail-line {
+      width: 1px;
+      height: auto;
+      min-height: 28px;
+      margin-left: 0;
+      margin-top: 8px;
+    }
+    #rd-hp-{{ section.id }} .hp-rail-step:last-child .hp-rail-line {
+      display: none;
+    }
+    #rd-hp-{{ section.id }} .hp-rail-body {
+      padding-bottom: 28px;
+    }
+    #rd-hp-{{ section.id }} .hp-rail-step:last-child .hp-rail-body {
+      padding-bottom: 0;
+    }
+    #rd-hp-{{ section.id }} .hp-step-txt {
+      max-width: 60ch;
+    }
+  }
+
+  @media (max-width: 767px) {
+    #rd-hp-{{ section.id }} .hp-cmp-table thead {
+      display: none;
+    }
+    #rd-hp-{{ section.id }} .hp-cmp-table,
+    #rd-hp-{{ section.id }} .hp-cmp-table tbody,
+    #rd-hp-{{ section.id }} .hp-cmp-table tr,
+    #rd-hp-{{ section.id }} .hp-cmp-table th,
+    #rd-hp-{{ section.id }} .hp-cmp-table td {
+      display: block;
+      width: 100%;
+    }
+    #rd-hp-{{ section.id }} .hp-cmp-table tr {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line, #2E2E32);
+    }
+    #rd-hp-{{ section.id }} .hp-cmp-table tbody th,
+    #rd-hp-{{ section.id }} .hp-cmp-table tbody td {
+      border: 0;
+      padding: 6px 0;
+    }
+    #rd-hp-{{ section.id }} .hp-cmp-table tbody th {
+      font-family: var(--font-heading, 'Syne', sans-serif);
+      font-size: 1.05rem;
+      padding-bottom: 8px;
+    }
+    #rd-hp-{{ section.id }} .hp-cmp-trad::before,
+    #rd-hp-{{ section.id }} .hp-cmp-rd::before {
+      content: attr(data-col-label);
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+      color: var(--muted, #B9B9B2);
+    }
+    #rd-hp-{{ section.id }} .hp-cmp-rd {
+      margin-top: 8px;
+      padding: 12px 14px !important;
+      border-left: 1px solid var(--acc, #C6F432) !important;
+    }
+    #rd-hp-{{ section.id }} .hp-cmp-rd::before {
+      color: var(--acc-text, var(--acc, #C6F432));
+    }
+  }
+
+  @media (max-width: 639px) {
+    #rd-hp-{{ section.id }} .hp-specs {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    #rd-hp-{{ section.id }} .hp-spec-item {
+      padding: 16px 0;
+    }
+    #rd-hp-{{ section.id }} .hp-spec-item + .hp-spec-item {
+      border-left: 0;
+      border-top: 1px solid var(--line, #2E2E32);
+      padding-left: 0;
+    }
+    #rd-hp-{{ section.id }} .hp-inc-detail {
+      padding: 0 0 18px 40px;
+    }
+    #rd-hp-{{ section.id }} .vault-body {
+      padding: 20px 18px 22px;
+    }
+    #rd-hp-{{ section.id }} .hp-proj-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 399px) {
+    #rd-hp-{{ section.id }} .vault-pills {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #rd-hp-{{ section.id }} *,
+    #rd-hp-{{ section.id }} *::before,
+    #rd-hp-{{ section.id }} *::after {
+      transition-duration: 0.01ms !important;
+    }
+  }
+</style>
+
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Inicio",
+        "item": {{ request.origin | append: routes.root_url | json }}
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": {{ crumb_label | json }},
+        "item": {{ canonical_url | default: crumb_ld_url | json }}
+      }
+    ]
+  }
+</script>
+
+{%- if faq_blocks.size > 0 -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {%- for block in faq_blocks -%}
+          {
+            "@type": "Question",
+            "name": {{ block.settings.question | json }},
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": {{ block.settings.answer | json }}
+            }
+          }{%- unless forloop.last -%},{%- endunless -%}
+        {%- endfor -%}
+      ]
+    }
+  </script>
+{%- endif -%}
+
+{% javascript %}
+(() => {
+  function extractMonths(name) {
+    const s = String(name || '');
+    const m = s.match(/(\d+)\s*(?:mes|month)/i);
+    if (m) return Math.max(1, Number(m[1]));
+    if (/trimestr|quarter/i.test(s)) return 3;
+    if (/semestr/i.test(s)) return 6;
+    if (/anual|año|year/i.test(s)) return 12;
+    return 1;
+  }
+
+  function formatCents(cents, currency, referenceFormatted) {
+    const amount = Number(cents || 0) / 100;
+    const ref = String(referenceFormatted || '');
+    const useCommaDecimal = /\d\.\d{3},\d{2}/.test(ref) || (/,\d{2}\D*$/.test(ref) && !/\.\d{2}\D*$/.test(ref));
+    const locale = useCommaDecimal ? 'es-ES' : 'en-US';
+
+    if (ref) {
+      const match = ref.match(/^([^\d-]*)(-?[\d.,]+)(.*)$/);
+      if (match) {
+        const prefix = match[1];
+        const numPart = match[2];
+        const suffix = match[3];
+        const decMatch = numPart.match(/[.,](\d+)$/);
+        const decimals = decMatch && decMatch[1].length <= 2 ? decMatch[1].length : 0;
+        try {
+          const formattedNum = new Intl.NumberFormat(locale, {
+            useGrouping: 'always',
+            minimumFractionDigits: decimals,
+            maximumFractionDigits: decimals
+          }).format(amount);
+          return `${prefix}${formattedNum}${suffix}`;
+        } catch {}
+      }
+    }
+
+    try {
+      return new Intl.NumberFormat(locale, {
+        style: 'currency',
+        currency: currency || 'USD'
+      }).format(amount);
+    } catch {
+      return `$${amount.toFixed(2)}`;
+    }
+  }
+
+  function initFallbackVault(sec, fallbackWrap) {
+    const mobBar = sec.querySelector('.hp-mob-bar');
+    const vault = sec.querySelector('.host-vault');
+    const totalLabel = fallbackWrap.querySelector('[data-preview-total-label]');
+    const totalEl = fallbackWrap.querySelector('[data-preview-total]');
+    const radios = fallbackWrap.querySelectorAll('input[data-preview-months]');
+
+    function syncPreview() {
+      const checked = fallbackWrap.querySelector('input[data-preview-months]:checked') || radios[0];
+      if (!checked) return;
+      const months = Math.max(1, Number(checked.dataset.previewMonths || 1));
+      const totalVal = checked.dataset.previewTotalVal || '';
+      if (totalLabel) {
+        totalLabel.textContent = months === 1
+          ? 'Total del periodo (1 mes)'
+          : `Total del periodo (${months} meses)`;
+      }
+      if (totalEl && totalVal) {
+        totalEl.textContent = totalVal;
+      }
+    }
+
+    radios.forEach((r) => r.addEventListener('change', syncPreview));
+    syncPreview();
+
+    if (mobBar && vault && 'IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => {
+        mobBar.hidden = entry.isIntersecting;
+      }, { threshold: 0.1 }).observe(vault);
+    }
+  }
+
+  function initHostingPromo(sec) {
+    if (!sec || sec.dataset.rdHpReady === '1') return;
+    sec.dataset.rdHpReady = '1';
+
+    if (window.gsap && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const vaultEl = sec.querySelector('.host-vault');
+      const specItems = sec.querySelectorAll('.hp-spec-item');
+      if (specItems.length) {
+        window.gsap.from(specItems, {
+          y: 14,
+          opacity: 0.15,
+          duration: 0.65,
+          stagger: 0.07,
+          ease: 'expo.out',
+          clearProps: 'transform,opacity'
+        });
+      }
+      if (vaultEl) {
+        window.gsap.from(vaultEl, {
+          y: 18,
+          opacity: 0.2,
+          duration: 0.75,
+          ease: 'expo.out',
+          clearProps: 'transform,opacity'
+        });
+      }
+    }
+
+    const fallbackWrap = sec.querySelector('[data-pdp-fallback-vault]');
+    if (fallbackWrap) {
+      initFallbackVault(sec, fallbackWrap);
+      return;
+    }
+
+    const jsonEl = sec.querySelector('[data-pdp-variants-json], [data-pdp-json]');
+    const form = sec.querySelector('#pdp-form');
+    if (!jsonEl || !form) return;
+
+    let data;
+    try {
+      data = JSON.parse(jsonEl.textContent);
+    } catch {
+      return;
+    }
+
+    const variants = data.variants || [];
+    const variantInput = form.querySelector('[data-pdp-variant-id]');
+    const spInput = form.querySelector('[data-pdp-selling-plan-input]');
+    const qtyInput = form.querySelector('[data-pdp-qty-input]');
+    const oneTimeWrap = form.querySelector('[data-pdp-onetime-wrap]');
+    const oneTimeRadio = form.querySelector('input[name="purchase_option_mode"][value="one_time"]');
+    const oneTimePriceEl = form.querySelector('[data-pdp-onetime-price]');
+    const priceEl = sec.querySelector('[data-pdp-price]');
+    const compareEl = sec.querySelector('[data-pdp-compare]');
+    const sumMonthly = sec.querySelector('[data-sum-monthly]');
+    const sumTotalLabel = sec.querySelector('[data-sum-total-label]');
+    const sumTotal = sec.querySelector('[data-sum-total]');
+    const sumSaving = sec.querySelector('[data-sum-saving]');
+    const submitBtn = form.querySelector('[data-pdp-submit]');
+    const feedback = form.querySelector('[data-pdp-feedback]');
+    const mobBar = sec.querySelector('.hp-mob-bar');
+    const mobPrice = sec.querySelector('[data-mob-price]');
+    const mobSubmit = sec.querySelector('[data-mob-submit]');
+    const vault = sec.querySelector('.host-vault');
+
+    const ctaLabel = form.dataset.ctaLabel || 'Activar hosting por $8/mes';
+    const soldOutLabel = form.dataset.soldoutLabel || 'No disponible';
+    const unavailableLabel = form.dataset.unavailableLabel || 'Combinación no disponible';
+    const addingLabel = form.dataset.addingLabel || 'Agregando...';
+    const addedLabel = form.dataset.addedLabel || 'Agregado al carrito.';
+    const multiplyEnabled = form.dataset.multiplyMonths === 'true';
+    const priceUnit = (form.dataset.priceUnit || '').trim();
+    const currency = form.dataset.currency || 'USD';
+
+    function setBtnState(enabled, labelText) {
+      [submitBtn, mobSubmit].forEach((btn) => {
+        if (!btn) return;
+        btn.disabled = !enabled;
+        const span = btn.querySelector('span');
+        if (span) span.textContent = labelText;
+        else btn.textContent = labelText;
+      });
+    }
+
+    function setQuantity(nextQty) {
+      if (!qtyInput) return;
+      const nextVal = String(nextQty);
+      if (qtyInput.value !== nextVal) {
+        qtyInput.value = nextVal;
+        qtyInput.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+    }
+
+    function selectedOptions() {
+      const checked = [...form.querySelectorAll('[data-option-position]:checked')];
+      checked.sort((a, b) => Number(a.dataset.optionPosition) - Number(b.dataset.optionPosition));
+      return checked.map((el) => el.value);
+    }
+
+    function findVariant() {
+      const opts = selectedOptions();
+      if (!opts.length) return variants[0] || null;
+      return variants.find((v) => v.options.every((val, i) => val === opts[i])) || null;
+    }
+
+    function updateState() {
+      const v = findVariant();
+      if (!v) {
+        if (spInput) {
+          spInput.value = '';
+          spInput.disabled = true;
+        }
+        setQuantity(1);
+        if (compareEl) compareEl.hidden = true;
+        if (sumSaving) {
+          sumSaving.hidden = true;
+          sumSaving.textContent = '';
+        }
+        setBtnState(false, unavailableLabel);
+        return;
+      }
+
+      if (variantInput) variantInput.value = String(v.id);
+      if (oneTimePriceEl) oneTimePriceEl.textContent = v.priceFormatted;
+
+      if (oneTimeRadio) oneTimeRadio.disabled = Boolean(v.requiresSellingPlan);
+      if (oneTimeWrap) oneTimeWrap.hidden = Boolean(v.requiresSellingPlan);
+      if (v.requiresSellingPlan && oneTimeRadio && oneTimeRadio.checked) {
+        oneTimeRadio.checked = false;
+      }
+
+      const allocations = v.allocations || [];
+      const allocMap = new Map(allocations.map((a) => [String(a.sellingPlanId), a]));
+
+      form.querySelectorAll('input[name="selling_plan_choice"]').forEach((spEl) => {
+        const a = allocMap.get(spEl.value) || null;
+        spEl.disabled = !a;
+        const optWrap = spEl.closest('.v-pill');
+        const pillPrice = optWrap ? optWrap.querySelector('[data-sp-pill-price]') : null;
+        if (pillPrice) {
+          if (a && a.isPrepaid) {
+            pillPrice.hidden = false;
+            pillPrice.textContent = priceUnit
+              ? ` · ${a.perDeliveryFormatted}${priceUnit.startsWith('/') ? priceUnit : ' ' + priceUnit}`
+              : ` · ${a.perDeliveryFormatted}`;
+          } else if (a && multiplyEnabled) {
+            const pillMonths = extractMonths(a.name);
+            if (pillMonths > 1) {
+              pillPrice.hidden = false;
+              pillPrice.textContent = ` · ${formatCents(a.priceCents * pillMonths, currency, a.priceFormatted || v.priceFormatted)}`;
+            } else {
+              pillPrice.hidden = true;
+              pillPrice.textContent = '';
+            }
+          } else {
+            pillPrice.hidden = true;
+            pillPrice.textContent = '';
+          }
+        }
+      });
+
+      form.querySelectorAll('[data-period-pill-price]').forEach((el) => {
+        const m = Math.max(1, Number(el.dataset.periodPillPrice || 1));
+        el.textContent = ` · ${formatCents(v.priceCents * m, currency, v.priceFormatted)}`;
+      });
+
+      form.querySelectorAll('.sub-group').forEach((grp) => {
+        const gId = grp.dataset.groupId;
+        const hasGroupAlloc = allocations.some((a) => String(a.groupId) === String(gId));
+        grp.hidden = !hasGroupAlloc;
+        const gRadio = grp.querySelector('input[name="purchase_option_mode"]');
+        if (gRadio) {
+          gRadio.disabled = !hasGroupAlloc;
+          if (!hasGroupAlloc && gRadio.checked) gRadio.checked = false;
+        }
+      });
+
+      const modeRadio = form.querySelector('input[name="purchase_option_mode"]:checked');
+      const spRadio = form.querySelector('input[name="selling_plan_choice"]:checked');
+
+      let alloc = null;
+      if (modeRadio && modeRadio.value === 'one_time' && !v.requiresSellingPlan) {
+        form.querySelectorAll('input[name="selling_plan_choice"]').forEach((spEl) => {
+          spEl.checked = false;
+        });
+        alloc = null;
+      } else {
+        if (spRadio) {
+          const candidate = allocMap.get(spRadio.value) || null;
+          if (candidate && (!modeRadio || modeRadio.value === 'one_time' || String(candidate.groupId) === modeRadio.value)) {
+            alloc = candidate;
+          }
+        }
+        if (!alloc) {
+          if (modeRadio && modeRadio.value !== 'one_time') {
+            alloc = allocations.find((a) => String(a.groupId) === modeRadio.value) || null;
+          }
+          if (!alloc && allocations.length && (v.requiresSellingPlan || (modeRadio && modeRadio.value !== 'one_time') || !oneTimeRadio)) {
+            alloc = allocations[0];
+          }
+        }
+
+        if (alloc) {
+          const nextSp = form.querySelector(`input[name="selling_plan_choice"][value="${alloc.sellingPlanId}"]`);
+          if (nextSp) nextSp.checked = true;
+          const nextGrp = form.querySelector(`input[name="purchase_option_mode"][value="${alloc.groupId}"]`);
+          if (nextGrp) nextGrp.checked = true;
+        } else {
+          form.querySelectorAll('input[name="selling_plan_choice"]').forEach((spEl) => {
+            spEl.checked = false;
+          });
+          if (oneTimeRadio && !v.requiresSellingPlan) {
+            oneTimeRadio.checked = true;
+          }
+        }
+      }
+
+      if (spInput) {
+        spInput.value = alloc ? String(alloc.sellingPlanId) : '';
+        spInput.disabled = !alloc;
+      }
+
+      const periodFallbackRadio = form.querySelector('input[name="period_months_choice"]:checked');
+      const fallbackMonths = periodFallbackRadio ? Math.max(1, Number(periodFallbackRadio.value || 1)) : 1;
+
+      const months = alloc ? extractMonths(alloc.name) : fallbackMonths;
+      const shouldMultiplyAlloc = Boolean(multiplyEnabled && alloc && !alloc.isPrepaid && months > 1);
+      const shouldMultiplyFallback = Boolean(multiplyEnabled && !alloc && periodFallbackRadio && fallbackMonths > 1);
+
+      const monthlyTxt = alloc ? (alloc.isPrepaid ? alloc.perDeliveryFormatted : alloc.priceFormatted) : v.priceFormatted;
+      let totalTxt = alloc ? alloc.priceFormatted : v.priceFormatted;
+      let totalLabelTxt = alloc ? 'Total del periodo' : 'Total del periodo (1 mes)';
+
+      if (shouldMultiplyAlloc) {
+        setQuantity(months);
+        const totalCents = alloc.priceCents * months;
+        totalTxt = formatCents(totalCents, currency, alloc.priceFormatted || v.priceFormatted);
+        totalLabelTxt = `Total del periodo (${months} meses)`;
+      } else if (shouldMultiplyFallback) {
+        setQuantity(fallbackMonths);
+        const totalCents = v.priceCents * fallbackMonths;
+        totalTxt = formatCents(totalCents, currency, v.priceFormatted);
+        totalLabelTxt = `Total del periodo (${fallbackMonths} meses)`;
+      } else {
+        setQuantity(1);
+      }
+
+      if (priceEl) priceEl.textContent = monthlyTxt;
+      if (mobPrice) mobPrice.textContent = monthlyTxt;
+      if (sumMonthly) sumMonthly.textContent = priceUnit ? `${monthlyTxt} ${priceUnit}` : monthlyTxt;
+      if (sumTotalLabel) sumTotalLabel.textContent = totalLabelTxt;
+      if (sumTotal) sumTotal.textContent = totalTxt;
+
+      if (compareEl) {
+        const showCmp = alloc ? alloc.hasCompare : v.hasCompare;
+        const fallbackCmp = (compareEl.dataset.fallbackCompare || '').trim();
+        if (showCmp) {
+          compareEl.hidden = false;
+          compareEl.textContent = alloc ? alloc.compareFormatted : v.compareFormatted;
+        } else if (fallbackCmp) {
+          compareEl.hidden = false;
+          compareEl.textContent = fallbackCmp;
+        } else {
+          compareEl.hidden = true;
+        }
+      }
+
+      if (sumSaving) {
+        if (alloc && alloc.savingText) {
+          sumSaving.hidden = false;
+          sumSaving.textContent = alloc.savingText;
+        } else {
+          sumSaving.hidden = true;
+          sumSaving.textContent = '';
+        }
+      }
+
+      const canBuy = Boolean(v.available && (!v.requiresSellingPlan || alloc));
+      setBtnState(canBuy, canBuy ? ctaLabel : soldOutLabel);
+    }
+
+    form.querySelectorAll('input[type="radio"]').forEach((r) => {
+      r.addEventListener('change', (e) => {
+        if (e.target.name === 'selling_plan_choice') {
+          const v = findVariant();
+          const alloc = v && (v.allocations || []).find((a) => String(a.sellingPlanId) === e.target.value);
+          const groupId = alloc ? alloc.groupId : e.target.dataset.groupId;
+          if (groupId) {
+            const groupRadio = form.querySelector(`input[name="purchase_option_mode"][value="${groupId}"]`);
+            if (groupRadio) groupRadio.checked = true;
+          }
+        } else if (e.target.name === 'purchase_option_mode') {
+          if (e.target.value === 'one_time') {
+            form.querySelectorAll('input[name="selling_plan_choice"]').forEach((sp) => {
+              sp.checked = false;
+            });
+          } else {
+            const v = findVariant();
+            const groupId = e.target.value;
+            const groupEl = e.target.closest('.sub-group');
+            const choices = groupEl
+              ? [...groupEl.querySelectorAll('input[name="selling_plan_choice"]')]
+              : [...form.querySelectorAll(`input[name="selling_plan_choice"][data-group-id="${groupId}"]`)];
+            const validIds = new Set((v && v.allocations ? v.allocations : []).map((a) => String(a.sellingPlanId)));
+            const alreadyChecked = choices.find((c) => c.checked && !c.disabled && validIds.has(c.value));
+            if (!alreadyChecked) {
+              const firstAvail = choices.find((c) => !c.disabled && validIds.has(c.value))
+                || choices.find((c) => !c.disabled)
+                || choices[0];
+              if (firstAvail) firstAvail.checked = true;
+            }
+          }
+        }
+        updateState();
+      });
+    });
+
+    form.addEventListener('submit', async (e) => {
+      if (document.body.dataset.cartType === 'page') return;
+      e.preventDefault();
+      const v = findVariant();
+      if (!v || !v.available) return;
+      if (submitBtn) submitBtn.disabled = true;
+      if (mobSubmit) mobSubmit.disabled = true;
+      if (feedback) {
+        feedback.hidden = false;
+        feedback.textContent = addingLabel;
+      }
+
+      try {
+        const fd = new FormData(form);
+        const addUrl = (window.RuizRoutes && window.RuizRoutes.cartAdd ? window.RuizRoutes.cartAdd : '/cart/add') + '.js';
+        const res = await fetch(addUrl, {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          body: fd
+        });
+        if (!res.ok) {
+          let errMsg = '';
+          try {
+            const errJson = await res.json();
+            errMsg = errJson.description || errJson.message || '';
+          } catch {}
+          if (res.status === 422 && errMsg) {
+            if (feedback) {
+              feedback.hidden = false;
+              feedback.textContent = errMsg;
+            }
+            return;
+          }
+          throw new Error(errMsg || 'Error al agregar');
+        }
+        if (window.RuizCart) {
+          await window.RuizCart.refresh();
+          window.RuizCart.open();
+        }
+        if (feedback) feedback.textContent = addedLabel;
+      } catch {
+        form.submit();
+      } finally {
+        updateState();
+      }
+    });
+
+    if (mobSubmit) {
+      mobSubmit.addEventListener('click', () => {
+        if (submitBtn && !submitBtn.disabled) submitBtn.click();
+      });
+    }
+
+    if (mobBar && vault && 'IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => {
+        mobBar.hidden = entry.isIntersecting;
+      }, { threshold: 0.1 }).observe(vault);
+    }
+
+    updateState();
+  }
+
+  function bootAll() {
+    document.querySelectorAll('.rd-hp').forEach(initHostingPromo);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootAll);
+  } else {
+    bootAll();
+  }
+
+  document.addEventListener('shopify:section:load', (e) => {
+    if (e.target && e.target.matches && e.target.matches('.rd-hp')) {
+      initHostingPromo(e.target);
+    }
+    if (e.target && e.target.querySelectorAll) {
+      e.target.querySelectorAll('.rd-hp').forEach(initHostingPromo);
+    }
+  });
+})();
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "t:sections.rd_hosting_promo.name",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Esquema de colores",
+      "default": "scheme-1"
+    },
+    {
+      "type": "product",
+      "id": "promo_product",
+      "label": "Producto de Hosting Promo (para plantillas de página)"
+    },
+    {
+      "type": "text",
+      "id": "breadcrumb_label",
+      "label": "Etiqueta de miga de pan",
+      "default": "Hosting y Dominio"
+    },
+    {
+      "type": "url",
+      "id": "breadcrumb_url",
+      "label": "Enlace intermedio de miga de pan (opcional)"
+    },
+    {
+      "type": "text",
+      "id": "custom_heading",
+      "label": "Titular principal",
+      "default": "Tu web y tu dominio seguros al salir del Kit Digital por $8/mes"
+    },
+    {
+      "type": "text",
+      "id": "accent_words",
+      "label": "Palabras en acento lima (separadas por |)",
+      "default": "$8/mes"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "lead_text",
+      "label": "Párrafo principal",
+      "default": "Migramos tu sitio desde tu agente digitalizador sin cortar tu web ni tus correos. <strong>Hosting optimizado, renovación de dominio bajo tu propiedad, SSL y backups diarios externos</strong> en un solo pago claro."
+    },
+    {
+      "type": "text",
+      "id": "spec_1_val",
+      "label": "Métrica 1 valor",
+      "default": "0% cortes"
+    },
+    {
+      "type": "text",
+      "id": "spec_1_txt",
+      "label": "Métrica 1 descripción",
+      "default": "Migración en paralelo sin tumbar web ni correos"
+    },
+    {
+      "type": "text",
+      "id": "spec_2_val",
+      "label": "Métrica 2 valor",
+      "default": "100% tuyo"
+    },
+    {
+      "type": "text",
+      "id": "spec_2_txt",
+      "label": "Métrica 2 descripción",
+      "default": "Dominio y DNS siempre bajo propiedad de tu empresa"
+    },
+    {
+      "type": "text",
+      "id": "spec_3_val",
+      "label": "Métrica 3 valor",
+      "default": "24/7 activo"
+    },
+    {
+      "type": "text",
+      "id": "spec_3_txt",
+      "label": "Métrica 3 descripción",
+      "default": "SSL, backups diarios externos y monitoreo continuo"
+    },
+    {
+      "type": "text",
+      "id": "includes_heading",
+      "label": "Título de infraestructura incluida",
+      "default": "Infraestructura incluida en tus $8/mes"
+    },
+    {
+      "type": "text",
+      "id": "promo_callout",
+      "label": "Cintillo superior del cofre de suscripción",
+      "default": "PROMO ESPECIAL POST KIT DIGITAL · PRECIO FIJO"
+    },
+    {
+      "type": "text",
+      "id": "fallback_price",
+      "label": "Precio visible (modo vista previa sin producto)",
+      "default": "$8.00"
+    },
+    {
+      "type": "text",
+      "id": "price_unit",
+      "label": "Unidad de precio",
+      "default": "/mes"
+    },
+    {
+      "type": "text",
+      "id": "compare_price_fallback",
+      "label": "Precio anterior de referencia (opcional)",
+      "default": "Antes $19/mes"
+    },
+    {
+      "type": "text",
+      "id": "promo_highlights",
+      "label": "Resumen de beneficios en caja (separados por |)",
+      "default": "Migración asistida sin tumbar tu web ni tus correos|Renovación y gestión de dominio + DNS + SSL incluidos|Backups automáticos diarios externos y monitoreo 24/7|Precio fijo promocional para webs que salen del Kit Digital"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_summary",
+      "label": "Mostrar desglose del periodo",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "multiply_qty_by_months",
+      "label": "Multiplicar precio y cantidad por meses (x3, x6, x12)",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Texto del botón principal",
+      "default": "Activar hosting por $8/mes"
+    },
+    {
+      "type": "url",
+      "id": "fallback_cta_url",
+      "label": "Enlace del botón principal (si no hay producto vinculado)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_dynamic_checkout",
+      "label": "Mostrar pago acelerado (Shop Pay / PayPal)",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "promo_secondary_label",
+      "label": "Texto del botón secundario",
+      "default": "Agendar migración gratis (30 min)"
+    },
+    {
+      "type": "url",
+      "id": "promo_secondary_url",
+      "label": "Enlace del botón secundario (Calendly)"
+    },
+    {
+      "type": "text",
+      "id": "trust_note",
+      "label": "Nota de garantía bajo botones",
+      "default": "Precio fijo de $8 USD/mes. Tu dominio permanece 100% a tu nombre."
+    },
+    {
+      "type": "text",
+      "id": "compare_heading",
+      "label": "Título tabla comparativa Kit Digital",
+      "default": "Salir del Kit Digital sin tarifas sorpresa ni bloqueos"
+    },
+    {
+      "type": "text",
+      "id": "compare_intro",
+      "label": "Introducción tabla comparativa",
+      "default": "Compara lo que suele ocurrir al vencer el año subvencionado frente a nuestra gestión directa de infraestructura."
+    },
+    {
+      "type": "text",
+      "id": "steps_heading",
+      "label": "Título riel de migración",
+      "default": "Cómo migramos tu web sin un solo minuto de caída"
+    },
+    {
+      "type": "text",
+      "id": "projects_heading",
+      "label": "Título sitios WordPress gestionados",
+      "default": "Sitios WordPress gestionados por nuestro equipo"
+    },
+    {
+      "type": "text",
+      "id": "faq_heading",
+      "label": "Título preguntas frecuentes",
+      "default": "Preguntas frecuentes sobre Kit Digital y migración"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "Etiqueta semántica del titular",
+      "default": "h1",
+      "options": [
+        { "value": "h1", "label": "H1" },
+        { "value": "h2", "label": "H2" },
+        { "value": "h3", "label": "H3" },
+        { "value": "h4", "label": "H4" },
+        { "value": "h5", "label": "H5" },
+        { "value": "h6", "label": "H6" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "subheading_tag",
+      "label": "Etiqueta semántica de subtítulos",
+      "default": "h3",
+      "options": [
+        { "value": "h1", "label": "H1" },
+        { "value": "h2", "label": "H2" },
+        { "value": "h3", "label": "H3" },
+        { "value": "h4", "label": "H4" },
+        { "value": "h5", "label": "H5" },
+        { "value": "h6", "label": "H6" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "body_tag",
+      "label": "Etiqueta semántica de párrafos",
+      "default": "p",
+      "options": [
+        { "value": "p", "label": "Párrafo (p)" },
+        { "value": "span", "label": "Texto compacto (span)" }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "include_item",
+      "name": "Infraestructura incluida",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icono",
+          "default": "speed",
+          "options": [
+            { "value": "speed", "label": "Velocidad / Servidor" },
+            { "value": "shield", "label": "Seguridad / Dominio" },
+            { "value": "refresh", "label": "Migración / DNS" },
+            { "value": "layers", "label": "Backups / Capas" },
+            { "value": "bag", "label": "Tienda" },
+            { "value": "catalog", "label": "Catálogo" },
+            { "value": "theme", "label": "Tema" },
+            { "value": "checkout", "label": "Pagos" },
+            { "value": "apps", "label": "Integraciones" }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Título",
+          "default": "Hosting rápido gestionado:"
+        },
+        {
+          "type": "text",
+          "id": "summary",
+          "label": "Resumen visible",
+          "default": "servidor optimizado para WordPress y webs corporativas sin sobrecostos."
+        },
+        {
+          "type": "textarea",
+          "id": "detail",
+          "label": "Especificación técnica desplegable",
+          "default": "Alojamiento estable con certificados SSL renovados automáticamente y monitoreo continuo de disponibilidad."
+        }
+      ]
+    },
+    {
+      "type": "compare_row",
+      "name": "Fila comparativa",
+      "settings": [
+        {
+          "type": "text",
+          "id": "criterion",
+          "label": "Criterio",
+          "default": "Costo al terminar el bono"
+        },
+        {
+          "type": "text",
+          "id": "traditional",
+          "label": "Renovación tradicional post Kit Digital",
+          "default": "Renovaciones anuales altas o tarifas sorpresa"
+        },
+        {
+          "type": "text",
+          "id": "ruiz_value",
+          "label": "Ruiz Digital ($8 USD/mes)",
+          "default": "$8 USD/mes claros (1, 3, 6 o 12 meses)"
+        }
+      ]
+    },
+    {
+      "type": "step",
+      "name": "Paso de migración",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Título del paso",
+          "default": "Activas tu plan de $8/mes"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Detalle del paso",
+          "default": "Eliges la frecuencia que prefieras (1, 3, 6 o 12 meses) con precio fijo transparente."
+        }
+      ]
+    },
+    {
+      "type": "related_project",
+      "name": "Sitio gestionado",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Nombre del sitio",
+          "default": "e-Finanzia"
+        },
+        {
+          "type": "select",
+          "id": "category",
+          "label": "Plataforma",
+          "default": "WordPress",
+          "options": [
+            { "value": "WordPress", "label": "WordPress" },
+            { "value": "Shopify", "label": "Shopify" },
+            { "value": "Mantenimiento", "label": "Mantenimiento" }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "year",
+          "label": "Año",
+          "default": "2026"
+        },
+        {
+          "type": "text",
+          "id": "live_url",
+          "label": "Dominio público",
+          "default": "efinanzia.com"
+        },
+        {
+          "type": "text",
+          "id": "asset_image",
+          "label": "Miniatura en assets/"
+        },
+        {
+          "type": "text",
+          "id": "full_asset",
+          "label": "Captura completa en assets/"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Imagen personalizada (opcional)"
+        }
+      ]
+    },
+    {
+      "type": "faq",
+      "name": "Pregunta frecuente",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Pregunta",
+          "default": "¿Se va a caer mi web o perderé mis correos durante la migración?"
+        },
+        {
+          "type": "textarea",
+          "id": "answer",
+          "label": "Respuesta",
+          "default": "No. Migramos una copia completa primero, conservamos tus registros MX y de correo tal cual están y ejecutamos el cambio sin cortes."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.rd_hosting_promo.name",
+      "blocks": [
+        {
+          "type": "include_item",
+          "settings": {
+            "icon": "speed",
+            "title": "Hosting rápido gestionado:",
+            "summary": "servidor optimizado para WordPress y webs corporativas sin sobrecostos.",
+            "detail": "Alojamiento estable con certificados SSL renovados automáticamente y monitoreo continuo de disponibilidad."
+          }
+        },
+        {
+          "type": "include_item",
+          "settings": {
+            "icon": "shield",
+            "title": "Renovación y control de tu dominio:",
+            "summary": "renovación anual, registros DNS y correos intactos bajo tu propiedad.",
+            "detail": "Nos encargamos de los DNS y la renovación de tu dominio para que nunca expire por descuido ni pierdas el control legal de tu marca."
+          }
+        },
+        {
+          "type": "include_item",
+          "settings": {
+            "icon": "refresh",
+            "title": "Migración asistida sin cortes:",
+            "summary": "movemos tu web desde el proveedor del Kit Digital sin tumbar el sitio.",
+            "detail": "Clonamos tu sitio, verificamos enlaces y formularios en paralelo y hacemos el cambio de DNS de forma controlada."
+          }
+        },
+        {
+          "type": "include_item",
+          "settings": {
+            "icon": "layers",
+            "title": "Backups automáticos diarios:",
+            "summary": "respaldos periódicos fuera del servidor para restaurar rápido ante cualquier fallo.",
+            "detail": "Guardamos copias externas automáticas de archivos y base de datos para que tu web esté siempre protegida."
+          }
+        },
+        {
+          "type": "compare_row",
+          "settings": {
+            "criterion": "Costo al terminar el bono",
+            "traditional": "Renovaciones anuales altas o tarifas sorpresa",
+            "ruiz_value": "$8 USD/mes claros (1, 3, 6 o 12 meses)"
+          }
+        },
+        {
+          "type": "compare_row",
+          "settings": {
+            "criterion": "Propiedad del dominio",
+            "traditional": "A veces retenido en cuenta del agente anterior",
+            "ruiz_value": "100% a tu nombre con acceso y código Auth siempre"
+          }
+        },
+        {
+          "type": "compare_row",
+          "settings": {
+            "criterion": "Correos corporativos",
+            "traditional": "Riesgo de corte al cambiar de proveedor sin cuidado",
+            "ruiz_value": "Registros MX intactos, cero correos perdidos"
+          }
+        },
+        {
+          "type": "compare_row",
+          "settings": {
+            "criterion": "Respaldos y soporte",
+            "traditional": "Tickets lentos y copias solo bajo pedido",
+            "ruiz_value": "Backups diarios externos, SSL activo y trato directo"
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "title": "Activas tu plan de $8/mes",
+            "text": "Eliges frecuencia mensual, trimestral, semestral o anual con tarifa fija sin letra pequeña."
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "title": "Clonamos tu sitio en paralelo",
+            "text": "Coordinamos accesos (o agendamos 30 min) y preparamos tu web y registros MX sin interrumpir el servicio actual."
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "title": "Cambio de DNS con cero caídas",
+            "text": "Apuntamos tu dominio de forma controlada y tu web queda activa con SSL, monitoreo 24/7 y backups diarios."
+          }
+        },
+        {
+          "type": "related_project",
+          "settings": {
+            "title": "e-Finanzia",
+            "category": "WordPress",
+            "year": "2026",
+            "live_url": "efinanzia.com",
+            "asset_image": "rd-work-efinanzia.webp",
+            "full_asset": "rd-full-efinanzia.webp"
+          }
+        },
+        {
+          "type": "related_project",
+          "settings": {
+            "title": "Alicia Psicología",
+            "category": "WordPress",
+            "year": "2026",
+            "live_url": "aliciapsicologia.com",
+            "asset_image": "rd-work-alicia.webp",
+            "full_asset": "rd-full-alicia.webp"
+          }
+        },
+        {
+          "type": "related_project",
+          "settings": {
+            "title": "Altea Educativa",
+            "category": "WordPress",
+            "year": "2026",
+            "live_url": "alteaeducativa.com",
+            "asset_image": "rd-work-altea.webp",
+            "full_asset": "rd-full-altea.webp"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "¿Se va a caer mi web o perderé mis correos durante la migración?",
+            "answer": "No. Migramos una copia completa primero, conservamos tus registros MX y de correo tal cual están y ejecutamos el cambio sin cortes."
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "¿El dominio sigue siendo mío?",
+            "answer": "Sí, siempre. Gestionamos la renovación y la configuración técnica, pero el dominio pertenece a tu negocio y te entregamos el código de transferencia cuando lo necesites."
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "¿Qué incluye exactamente el precio de $8 USD al mes?",
+            "answer": "Incluye alojamiento web optimizado, renovación y gestión técnica de dominio principal, certificado SSL, backups diarios externos, monitoreo 24/7 y la migración inicial desde tu proveedor del Kit Digital."
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "¿Qué pasa si también necesito cambios de diseño o mejoras mensuales?",
+            "answer": "Este plan cubre infraestructura (hosting, dominio, SSL y backups). Si necesitas cambios de contenido, nuevas secciones o mejoras continuas, puedes pasar cuando quieras a uno de nuestros planes de mantenimiento."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

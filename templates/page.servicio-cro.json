@@ -167,7 +167,7 @@
         "i5"
       ],
       "settings": {
-        "color_scheme": "scheme-2",
+        "color_scheme": "scheme-5",
         "heading": "¿Qué incluye la optimización de conversión?",
         "heading_tag": "h2",
         "subheading_tag": "h3",
@@ -208,7 +208,7 @@
     "quote": {
       "type": "rd-quote-band",
       "settings": {
-        "color_scheme": "scheme-1",
+        "color_scheme": "scheme-4",
         "heading": "¿Quieres mejorar la conversión de tu web?",
         "subtitle": "Te presentamos el diagnóstico y una propuesta con link de pago.",
         "cta_label": "Pedir mi cotización",
@@ -274,7 +274,7 @@
         "k6"
       ],
       "settings": {
-        "color_scheme": "scheme-2",
+        "color_scheme": "scheme-1",
         "layout_style": "directory_rows",
         "heading": "Otros servicios",
         "menu": "",

@@ -363,6 +363,14 @@
             "url": "#proyectos",
             "row": "2"
           }
+        },
+        "brand_qVKXaz": {
+          "type": "brand",
+          "settings": {
+            "name": "Vimly",
+            "url": "#proyectos",
+            "row": "2"
+          }
         }
       },
       "block_order": [
@@ -380,7 +388,8 @@
         "brand_12",
         "brand_13",
         "brand_14",
-        "brand_15"
+        "brand_15",
+        "brand_qVKXaz"
       ],
       "settings": {
         "color_scheme": "scheme-3",

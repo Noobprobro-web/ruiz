@@ -62,12 +62,13 @@
         "rel_2": {
           "type": "related_project",
           "settings": {
-            "title": "neo4ic",
-            "category": "Shopify",
+            "title": "Vimly",
+            "category": "Mantenimiento",
             "year": "2026",
-            "live_url": "neo4ic.com",
-            "asset_image": "rd-work-neo4ic.webp",
-            "full_asset": "rd-full-neo4ic.webp"
+            "live_url": "vimly.com",
+            "asset_image": "",
+            "full_asset": "",
+            "image": "shopify://shop_images/vimly.png"
           }
         },
         "rel_3": {

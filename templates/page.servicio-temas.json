@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "hero": {
@@ -52,19 +61,20 @@
         "l5"
       ],
       "settings": {
-        "hero_layout": "code_blueprint",
         "color_scheme": "scheme-1",
+        "hero_layout": "code_blueprint",
         "breadcrumb_label": "Temas Shopify a medida",
         "service_name": "Temas Shopify a medida",
-        "heading": "Temas Shopify a medida para marcas con identidad propia",
-        "accent_words": "medida",
+        "heading": "Temas Shopify a medida, construidos desde cero",
         "intro": "Si una plantilla se te quedó corta, diseñamos y programamos un tema Shopify hecho para tu marca.",
         "primary_label": "Pedir mi cotización",
         "secondary_label": "Ver proyectos",
         "secondary_url": "/#proyectos",
         "diagram_title": "Plano de tema · Liquid OS 2.0",
         "showcase_asset": "rd-full-cucuyo.png",
-        "showcase_url": "cucuyohome.com"
+        "showcase_url": "cucuyohome.com",
+        "heading_tag": "h1",
+        "body_tag": "p"
       }
     },
     "includes": {
@@ -109,18 +119,23 @@
         "i5"
       ],
       "settings": {
-        "layout_style": "two_col_spec",
         "color_scheme": "scheme-1",
-        "heading": "¿Qué incluye un tema Shopify a medida?"
+        "heading": "¿Qué incluye un tema Shopify a medida?",
+        "heading_tag": "h2",
+        "subheading_tag": "h3",
+        "body_tag": "p"
       }
     },
     "audience": {
       "type": "rd-service-audience",
       "settings": {
-        "layout_style": "architectural_frame",
         "color_scheme": "scheme-2",
+        "layout_style": "architectural_frame",
         "heading": "¿Para quién es?",
-        "statement": "Para marcas que quieren una tienda distinta a las demás, y para agencias que necesitan un developer de temas."
+        "statement": "Para marcas que quieren una tienda distinta a las demás, y para agencias que necesitan un developer de temas.",
+        "heading_tag": "h2",
+        "subheading_tag": "h3",
+        "body_tag": "p"
       }
     },
     "steps": {
@@ -151,9 +166,12 @@
         "s3"
       ],
       "settings": {
-        "layout_style": "sticky_vertical",
         "color_scheme": "scheme-1",
-        "heading": "¿Cómo trabajamos?"
+        "layout_style": "sticky_vertical",
+        "heading": "¿Cómo trabajamos?",
+        "heading_tag": "h2",
+        "subheading_tag": "h3",
+        "body_tag": "p"
       }
     },
     "faq": {
@@ -179,9 +197,12 @@
         "q2"
       ],
       "settings": {
-        "layout_style": "split_sticky",
         "color_scheme": "scheme-2",
-        "heading": "Preguntas frecuentes"
+        "layout_style": "split_sticky",
+        "heading": "Preguntas frecuentes",
+        "heading_tag": "h2",
+        "subheading_tag": "h3",
+        "body_tag": "p"
       }
     },
     "quote": {
@@ -190,7 +211,12 @@
         "color_scheme": "scheme-1",
         "heading": "¿Quieres cotizar un tema Shopify a medida?",
         "subtitle": "Revisamos tu marca y tus referencias. Recibes una propuesta con alcance claro y link de pago.",
-        "cta_label": "Pedir mi cotización"
+        "cta_label": "Pedir mi cotización",
+        "form_title": "Cuéntanos qué necesitas",
+        "form_subtitle": "Te respondemos con una propuesta clara y link de pago.",
+        "success_title": "Solicitud enviada.",
+        "heading_tag": "h2",
+        "body_tag": "p"
       }
     },
     "links": {
@@ -248,9 +274,13 @@
         "k6"
       ],
       "settings": {
-        "layout_style": "directory_rows",
         "color_scheme": "scheme-1",
-        "heading": "Otros servicios"
+        "layout_style": "directory_rows",
+        "heading": "Otros servicios",
+        "menu": "",
+        "heading_tag": "h2",
+        "subheading_tag": "h3",
+        "body_tag": "p"
       }
     }
   },

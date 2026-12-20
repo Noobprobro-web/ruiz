@@ -18,8 +18,12 @@
     when 'rd-full-taiji.webp'
       assign showcase_h = 3385
   endcase
+  assign use_cucuyo_preview = false
   if section.settings.showcase_image != blank
     assign showcase_src = section.settings.showcase_image | image_url: width: 1440
+  elsif showcase_file == 'rd-full-cucuyo.png' and hero_layout == 'code_blueprint'
+    assign showcase_src = 'rd-full-cucuyo.webp' | asset_url
+    assign use_cucuyo_preview = true
   endif
   assign heading_text = section.settings.heading | default: page.title
   assign h_words = heading_text | split: ' '
@@ -94,6 +98,28 @@
     <span class="svc-viewport">
       {%- if section.settings.showcase_image != blank -%}
         {{ section.settings.showcase_image | image_url: width: 1440 | image_tag: class: 'svc-shot', loading: 'eager', decoding: 'async', alt: shot_alt }}
+      {%- elsif use_cucuyo_preview -%}
+        {%- assign preview_sizes = '(max-width: 980px) calc(100vw - 40px), (max-width: 1400px) 50vw, 704px' -%}
+        <picture>
+          <source
+            media="(hover: none), (prefers-reduced-motion: reduce)"
+            srcset="{{ 'rd-cucuyo-top-640.webp' | asset_url }} 640w, {{ 'rd-cucuyo-top-1120.webp' | asset_url }} 1120w"
+            sizes="{{ preview_sizes }}"
+            width="1120"
+            height="1344"
+          >
+          <img
+            class="svc-shot svc-shot--cucuyo-preview"
+            src="{{ 'rd-cucuyo-preview-640.webp' | asset_url }}"
+            srcset="{{ 'rd-cucuyo-preview-640.webp' | asset_url }} 640w, {{ 'rd-cucuyo-preview-1120.webp' | asset_url }} 1120w"
+            sizes="{{ preview_sizes }}"
+            alt="{{ svc_name | escape }} · {{ showcase_url | escape }}"
+            width="1120"
+            height="2275"
+            loading="eager"
+            decoding="async"
+          >
+        </picture>
       {%- else -%}
         <img
           class="svc-shot"
@@ -614,6 +640,9 @@
     #svc-hero-{{ section.id }} .svc-frame:hover .svc-shot,
     #svc-hero-{{ section.id }} .svc-cg-main-shot:hover .svc-shot {
       transform: translateY(-22%);
+    }
+    #svc-hero-{{ section.id }} .svc-frame:hover .svc-shot--cucuyo-preview {
+      transform: translateY(-52.69%);
     }
   }
 

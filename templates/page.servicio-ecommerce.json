@@ -188,7 +188,7 @@
           "type": "question",
           "settings": {
             "question": "¿Cuánto cuesta un ecommerce?",
-            "answer": "[AÑADE RANGO DE PRECIO]."
+            "answer": "A partir de $300 dolares américanos, aunque todo va dependiendo del alcance, objetivo y complejidad del proyecto."
           }
         }
       },
@@ -208,7 +208,7 @@
     "quote": {
       "type": "rd-quote-band",
       "settings": {
-        "color_scheme": "scheme-2",
+        "color_scheme": "scheme-4",
         "heading": "¿Quieres lanzar o mejorar tu ecommerce?",
         "subtitle": "Cuéntanos tu producto y tu forma de vender. Recibes una propuesta con alcance claro y link de pago.",
         "cta_label": "Pedir mi cotización",

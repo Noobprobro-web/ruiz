@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "hero": {
@@ -52,12 +61,11 @@
         "l5"
       ],
       "settings": {
-        "hero_layout": "audit_diagnostic",
         "color_scheme": "scheme-1",
+        "hero_layout": "audit_diagnostic",
         "breadcrumb_label": "CRO (optimización de conversión)",
         "service_name": "Optimización de conversión (CRO)",
-        "heading": "CRO: que más de tus visitas se conviertan en clientes",
-        "accent_words": "visitas",
+        "heading": "CRO y conversión: destraba los pedidos de tu tienda",
         "intro": "Si tu web recibe visitas pero pocas compras o contactos, analizamos qué lo frena y lo mejoramos.",
         "primary_label": "Pedir mi cotización",
         "secondary_label": "Ver proyectos",
@@ -72,8 +80,8 @@
     "audience": {
       "type": "rd-service-audience",
       "settings": {
-        "layout_style": "architectural_frame",
         "color_scheme": "scheme-2",
+        "layout_style": "architectural_frame",
         "heading": "¿Para quién es?",
         "statement": "Para tiendas y webs que ya reciben visitas y quieren sacarles más partido antes de invertir en más anuncios.",
         "heading_tag": "h3",
@@ -109,8 +117,8 @@
         "s3"
       ],
       "settings": {
-        "layout_style": "sticky_vertical",
         "color_scheme": "scheme-1",
+        "layout_style": "sticky_vertical",
         "heading": "¿Cómo trabajamos?",
         "heading_tag": "h2",
         "subheading_tag": "h3",
@@ -159,7 +167,6 @@
         "i5"
       ],
       "settings": {
-        "layout_style": "two_col_spec",
         "color_scheme": "scheme-2",
         "heading": "¿Qué incluye la optimización de conversión?",
         "heading_tag": "h2",
@@ -190,8 +197,8 @@
         "q2"
       ],
       "settings": {
-        "layout_style": "centered_ledger",
         "color_scheme": "scheme-1",
+        "layout_style": "centered_ledger",
         "heading": "Preguntas frecuentes",
         "heading_tag": "h2",
         "subheading_tag": "h3",
@@ -267,8 +274,8 @@
         "k6"
       ],
       "settings": {
-        "layout_style": "directory_rows",
         "color_scheme": "scheme-2",
+        "layout_style": "directory_rows",
         "heading": "Otros servicios",
         "menu": "",
         "heading_tag": "h2",

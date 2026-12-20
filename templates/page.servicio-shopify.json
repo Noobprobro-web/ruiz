@@ -1,16 +1,67 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "hero": {
       "type": "rd-service-hero",
       "blocks": {
-        "l1": { "type": "layer", "settings": { "icon": "catalog", "label": "Catálogo, colecciones, variantes y páginas", "detail": "Configuración de la tienda: catálogo, colecciones, variantes y páginas." } },
-        "l2": { "type": "layer", "settings": { "icon": "theme", "label": "Diseño y tema personalizado", "detail": "Diseño y tema personalizado con secciones editables." } },
-        "l3": { "type": "layer", "settings": { "icon": "checkout", "label": "Pagos, envíos e impuestos", "detail": "Pagos, envíos e impuestos configurados." } },
-        "l4": { "type": "layer", "settings": { "icon": "apps", "label": "Apps de dropshipping y suscripciones", "detail": "Apps necesarias, incluidas las de dropshipping y suscripciones." } },
-        "l5": { "type": "layer", "settings": { "icon": "speed", "label": "Optimización de velocidad", "detail": "Optimización de velocidad." } }
+        "l1": {
+          "type": "layer",
+          "settings": {
+            "icon": "catalog",
+            "label": "Catálogo, colecciones, variantes y páginas",
+            "detail": "Configuración de la tienda: catálogo, colecciones, variantes y páginas."
+          }
+        },
+        "l2": {
+          "type": "layer",
+          "settings": {
+            "icon": "theme",
+            "label": "Diseño y tema personalizado",
+            "detail": "Diseño y tema personalizado con secciones editables."
+          }
+        },
+        "l3": {
+          "type": "layer",
+          "settings": {
+            "icon": "checkout",
+            "label": "Pagos, envíos e impuestos",
+            "detail": "Pagos, envíos e impuestos configurados."
+          }
+        },
+        "l4": {
+          "type": "layer",
+          "settings": {
+            "icon": "apps",
+            "label": "Apps de dropshipping y suscripciones",
+            "detail": "Apps necesarias, incluidas las de dropshipping y suscripciones."
+          }
+        },
+        "l5": {
+          "type": "layer",
+          "settings": {
+            "icon": "speed",
+            "label": "Optimización de velocidad",
+            "detail": "Optimización de velocidad."
+          }
+        }
       },
-      "block_order": ["l1", "l2", "l3", "l4", "l5"],
+      "block_order": [
+        "l1",
+        "l2",
+        "l3",
+        "l4",
+        "l5"
+      ],
       "settings": {
+        "color_scheme": "",
         "breadcrumb_label": "Desarrollo Shopify",
         "service_name": "Desarrollo Shopify",
         "heading": "Desarrollo Shopify para tiendas que quieren vender más",
@@ -20,76 +71,222 @@
         "secondary_url": "/#proyectos",
         "diagram_title": "Plano de tienda · Shopify",
         "showcase_asset": "rd-full-aiklo.webp",
-        "showcase_url": "aiklo.es"
+        "showcase_url": "aiklo.es",
+        "showcase_image": "shopify://shop_images/daily_melt.png",
+        "heading_tag": "h1",
+        "body_tag": "p"
       }
     },
     "includes": {
       "type": "rd-service-includes",
       "blocks": {
-        "i1": { "type": "item", "settings": { "text": "Configuración de la tienda: catálogo, colecciones, variantes y páginas." } },
-        "i2": { "type": "item", "settings": { "text": "Diseño y tema personalizado con secciones editables." } },
-        "i3": { "type": "item", "settings": { "text": "Pagos, envíos e impuestos configurados." } },
-        "i4": { "type": "item", "settings": { "text": "Apps necesarias, incluidas las de dropshipping y suscripciones." } },
-        "i5": { "type": "item", "settings": { "text": "Optimización de velocidad." } }
+        "i1": {
+          "type": "item",
+          "settings": {
+            "text": "Configuración de la tienda: catálogo, colecciones, variantes y páginas."
+          }
+        },
+        "i2": {
+          "type": "item",
+          "settings": {
+            "text": "Diseño y tema personalizado con secciones editables."
+          }
+        },
+        "i3": {
+          "type": "item",
+          "settings": {
+            "text": "Pagos, envíos e impuestos configurados."
+          }
+        },
+        "i4": {
+          "type": "item",
+          "settings": {
+            "text": "Apps necesarias, incluidas las de dropshipping y suscripciones."
+          }
+        },
+        "i5": {
+          "type": "item",
+          "settings": {
+            "text": "Optimización de velocidad."
+          }
+        }
       },
-      "block_order": ["i1", "i2", "i3", "i4", "i5"],
+      "block_order": [
+        "i1",
+        "i2",
+        "i3",
+        "i4",
+        "i5"
+      ],
       "settings": {
-        "heading": "¿Qué incluye el desarrollo de una tienda Shopify?"
+        "color_scheme": "",
+        "heading": "¿Qué incluye el desarrollo de una tienda Shopify?",
+        "heading_tag": "h2",
+        "subheading_tag": "h3",
+        "body_tag": "p"
       }
     },
     "audience": {
       "type": "rd-service-audience",
       "settings": {
+        "color_scheme": "",
         "heading": "¿Para quién es?",
-        "statement": "Para marcas que lanzan su tienda o que migran a Shopify desde otra plataforma."
+        "statement": "Para marcas que lanzan su tienda o que migran a Shopify desde otra plataforma.",
+        "heading_tag": "h3",
+        "subheading_tag": "h3",
+        "body_tag": "p"
       }
     },
     "steps": {
       "type": "rd-service-steps",
       "blocks": {
-        "s1": { "type": "step", "settings": { "text": "Nos cuentas qué vendes y a quién." } },
-        "s2": { "type": "step", "settings": { "text": "Recibes una propuesta con alcance claro y link de pago." } },
-        "s3": { "type": "step", "settings": { "text": "Construimos la tienda y te la entregamos lista para vender." } }
+        "s1": {
+          "type": "step",
+          "settings": {
+            "text": "Nos cuentas qué vendes y a quién."
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "text": "Recibes una propuesta con alcance claro y link de pago."
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "text": "Construimos la tienda y te la entregamos lista para vender."
+          }
+        }
       },
-      "block_order": ["s1", "s2", "s3"],
+      "block_order": [
+        "s1",
+        "s2",
+        "s3"
+      ],
       "settings": {
-        "heading": "¿Cómo trabajamos?"
+        "color_scheme": "",
+        "heading": "¿Cómo trabajamos?",
+        "heading_tag": "h2",
+        "subheading_tag": "h3",
+        "body_tag": "p"
       }
     },
     "faq": {
       "type": "rd-service-faq",
       "blocks": {
-        "q1": { "type": "question", "settings": { "question": "¿Cuánto cuesta una tienda Shopify?", "answer": "[AÑADE RANGO DE PRECIO]. Se cotiza según catálogo y personalización." } },
-        "q2": { "type": "question", "settings": { "question": "¿Puedo migrar mi tienda actual?", "answer": "Sí, lo vemos en la propuesta. [CONFIRMA QUÉ MIGRACIONES OFRECES]" } }
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "¿Cuánto cuesta una tienda Shopify?",
+            "answer": "[AÑADE RANGO DE PRECIO]. Se cotiza según catálogo y personalización."
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "¿Puedo migrar mi tienda actual?",
+            "answer": "Sí, lo vemos en la propuesta. [CONFIRMA QUÉ MIGRACIONES OFRECES]"
+          }
+        }
       },
-      "block_order": ["q1", "q2"],
+      "block_order": [
+        "q1",
+        "q2"
+      ],
       "settings": {
-        "heading": "Preguntas frecuentes"
+        "color_scheme": "",
+        "heading": "Preguntas frecuentes",
+        "heading_tag": "h2",
+        "subheading_tag": "h3",
+        "body_tag": "p"
       }
     },
     "quote": {
       "type": "rd-quote-band",
       "settings": {
+        "color_scheme": "",
         "heading": "¿Quieres cotizar tu tienda Shopify?",
         "subtitle": "Cuéntanos qué vendes y a quién. Recibes una propuesta con alcance claro y link de pago.",
-        "cta_label": "Pedir mi cotización"
+        "cta_label": "Pedir mi cotización",
+        "form_title": "Cuéntanos qué necesitas",
+        "form_subtitle": "Te respondemos con una propuesta clara y link de pago.",
+        "success_title": "Solicitud enviada.",
+        "heading_tag": "h2",
+        "body_tag": "p"
       }
     },
     "links": {
       "type": "rd-service-links",
       "blocks": {
-        "k1": { "type": "service_link", "settings": { "title": "Creación de páginas web", "url": "/pages/creacion-de-paginas-web" } },
-        "k2": { "type": "service_link", "settings": { "title": "Temas Shopify a medida", "url": "/pages/temas-shopify" } },
-        "k3": { "type": "service_link", "settings": { "title": "Ecommerce", "url": "/pages/ecommerce" } },
-        "k4": { "type": "service_link", "settings": { "title": "CRO (optimización de conversión)", "url": "/pages/cro-optimizacion-de-conversion" } },
-        "k5": { "type": "service_link", "settings": { "title": "Gestión de redes sociales", "url": "/pages/gestion-de-redes-sociales" } },
-        "k6": { "type": "service_link", "settings": { "title": "Mantenimiento web", "url": "/pages/mantenimiento-web" } }
+        "k1": {
+          "type": "service_link",
+          "settings": {
+            "title": "Creación de páginas web",
+            "url": "/pages/creacion-de-paginas-web"
+          }
+        },
+        "k2": {
+          "type": "service_link",
+          "settings": {
+            "title": "Temas Shopify a medida",
+            "url": "/pages/temas-shopify"
+          }
+        },
+        "k3": {
+          "type": "service_link",
+          "settings": {
+            "title": "Ecommerce",
+            "url": "/pages/ecommerce"
+          }
+        },
+        "k4": {
+          "type": "service_link",
+          "settings": {
+            "title": "CRO (optimización de conversión)",
+            "url": "/pages/cro-optimizacion-de-conversion"
+          }
+        },
+        "k5": {
+          "type": "service_link",
+          "settings": {
+            "title": "Gestión de redes sociales",
+            "url": "/pages/gestion-de-redes-sociales"
+          }
+        },
+        "k6": {
+          "type": "service_link",
+          "settings": {
+            "title": "Mantenimiento web",
+            "url": "/pages/mantenimiento-web"
+          }
+        }
       },
-      "block_order": ["k1", "k2", "k3", "k4", "k5", "k6"],
+      "block_order": [
+        "k1",
+        "k2",
+        "k3",
+        "k4",
+        "k5",
+        "k6"
+      ],
       "settings": {
-        "heading": "Otros servicios"
+        "color_scheme": "",
+        "heading": "Otros servicios",
+        "menu": "",
+        "heading_tag": "h2",
+        "subheading_tag": "h3",
+        "body_tag": "p"
       }
     }
   },
-  "order": ["hero", "includes", "audience", "steps", "faq", "quote", "links"]
+  "order": [
+    "hero",
+    "includes",
+    "audience",
+    "steps",
+    "faq",
+    "quote",
+    "links"
+  ]
 }

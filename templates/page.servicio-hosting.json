@@ -184,7 +184,7 @@
         "fq_4"
       ],
       "settings": {
-        "color_scheme": "scheme-1",
+        "color_scheme": "scheme-2",
         "promo_product": "mantenimiento-web-pro",
         "breadcrumb_label": "Hosting y Dominio",
         "breadcrumb_url": "",
@@ -220,22 +220,9 @@
         "subheading_tag": "h3",
         "body_tag": "p"
       }
-    },
-    "rd_service_links": {
-      "type": "rd-service-links",
-      "settings": {
-        "color_scheme": "",
-        "layout_style": "directory_rows",
-        "heading": "Otros servicios",
-        "menu": "main-menu",
-        "heading_tag": "h2",
-        "subheading_tag": "h3",
-        "body_tag": "p"
-      }
     }
   },
   "order": [
-    "rd_hosting_promo",
-    "rd_service_links"
+    "rd_hosting_promo"
   ]
 }

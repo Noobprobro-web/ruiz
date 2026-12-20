@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "rd_hosting_promo": {
@@ -176,7 +185,9 @@
       ],
       "settings": {
         "color_scheme": "scheme-1",
+        "promo_product": "mantenimiento-web-pro",
         "breadcrumb_label": "Hosting y Dominio",
+        "breadcrumb_url": "",
         "custom_heading": "Tu web y tu dominio seguros al salir del Kit Digital por $8/mes",
         "accent_words": "$8/mes",
         "lead_text": "Migramos tu sitio desde tu agente digitalizador sin cortar tu web ni tus correos. <strong>Hosting optimizado, renovación de dominio bajo tu propiedad, SSL y backups diarios externos</strong> en un solo pago claro.",
@@ -212,7 +223,15 @@
     },
     "rd_service_links": {
       "type": "rd-service-links",
-      "settings": {}
+      "settings": {
+        "color_scheme": "",
+        "layout_style": "directory_rows",
+        "heading": "Otros servicios",
+        "menu": "main-menu",
+        "heading_tag": "h2",
+        "subheading_tag": "h3",
+        "body_tag": "p"
+      }
     }
   },
   "order": [

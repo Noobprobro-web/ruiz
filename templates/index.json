@@ -475,7 +475,7 @@
     "rd_projects": {
       "type": "rd-projects",
       "blocks": {
-        "proj_1": {
+        "project_PaTNkP": {
           "type": "project",
           "settings": {
             "title": "Alicia Psicología",
@@ -511,6 +511,19 @@
             "asset_slug": "dailymelt",
             "placement": "stack",
             "image": "shopify://shop_images/daily_melt.png"
+          }
+        },
+        "proj_1": {
+          "type": "project",
+          "settings": {
+            "title": "Vimly",
+            "meta": "Wordpress · Corporativa",
+            "category": "Mantenimiento",
+            "tags": "Wordpress,Mantenimiento,Elementor",
+            "url": "aliciagonzalezpsicologia.com",
+            "asset_slug": "",
+            "placement": "rail",
+            "image": "shopify://shop_images/vimly.png"
           }
         },
         "proj_4": {
@@ -671,9 +684,10 @@
         }
       },
       "block_order": [
-        "proj_1",
+        "project_PaTNkP",
         "proj_2",
         "proj_3",
+        "proj_1",
         "proj_4",
         "proj_5",
         "proj_6",

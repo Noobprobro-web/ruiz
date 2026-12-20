@@ -73,6 +73,7 @@
         "diagram_title": "Plano de web · WordPress",
         "showcase_asset": "rd-full-efinanzia.webp",
         "showcase_url": "efinanzia.com",
+        "showcase_image": "shopify://shop_images/efinanzia.png",
         "heading_tag": "h1",
         "body_tag": "p"
       }
